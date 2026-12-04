@@ -1,0 +1,27 @@
+# secrets
+.env
+*.env
+
+# the paper's repo is a plain clone; our changes live in patches/
+third_party/
+
+# large files belong in /data/coe9/artifacts/neuroterp/, never in git
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.parquet
+*.jsonl
+wandb/
+hf_cache/
+
+# python / jupyter / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
