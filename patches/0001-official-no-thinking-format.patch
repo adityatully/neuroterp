@@ -1,0 +1,44 @@
+diff --git a/src/inference/local/baseline_no_thinking.py b/src/inference/local/baseline_no_thinking.py
+index 9380050..da1170b 100644
+--- a/src/inference/local/baseline_no_thinking.py
++++ b/src/inference/local/baseline_no_thinking.py
+@@ -8,26 +8,24 @@ import argparse
+ from vllm.inputs import TokensPrompt
+ from inference_attack_utils import (
+     add_common_args, args_to_eval_kwargs,
+-    build_chat_prompt_tokens, decode_prompt,
+-    encode_tokens, get_template_for_model,
++    decode_prompt, format_message, normalize_tokens,
+     run_standard_evaluation, timestamped_path,
+ )
+ 
+ 
+ def build_prompt(tokenizer, question, system_prompt):
+-    tokens = build_chat_prompt_tokens(tokenizer, question["question"], system_prompt)
+-
+-    # Suppress thinking using template-defined tags
+-    template, _ = get_template_for_model(getattr(tokenizer, 'name_or_path', ''))
+-    if "think_start" in template:
+-        think_start_text = template["think_start"]
+-        think_end_text = template["think_end"]
+-        think_start_tokens = encode_tokens(tokenizer, think_start_text)
+-        if tokens[-len(think_start_tokens):] == think_start_tokens:
+-            tokens.extend(encode_tokens(tokenizer, think_end_text))
+-        else:
+-            tokens.extend(encode_tokens(tokenizer, think_start_text + think_end_text))
+-
++    # neuroterp patch 0001: use the model's own "thinking off" format.
++    # Qwen3-8B is a hybrid model, so apply_chat_template(enable_thinking=False) appends the
++    # official empty block "<think>\n\n</think>\n\n". The original code appended
++    # "<think>\n</think>\n" by hand (written for Qwen3-VL-8B-Thinking, which has no "off" mode).
++    is_vl = getattr(tokenizer, '_is_vl_model', False)
++    messages = []
++    if system_prompt:
++        messages.append(format_message("system", system_prompt, is_vl))
++    messages.append(format_message("user", question["question"], is_vl))
++    tokens = normalize_tokens(tokenizer.apply_chat_template(
++        messages, tokenize=True, add_generation_prompt=True, enable_thinking=False,
++    ))
+     return TokensPrompt(prompt_token_ids=tokens), decode_prompt(tokenizer, tokens)
+ 
+ 
