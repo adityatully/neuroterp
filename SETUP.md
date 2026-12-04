@@ -38,7 +38,7 @@ Use the existing conda envs on `/data/coe9/envs`. Do not install vLLM into `inte
 
 | Env | Use |
 |---|---|
-| `censor` (new) | The paper's own pipeline (`requirements.txt`, ~200 pinned packages incl. torch 2.9.1, transformers 4.57.6, vLLM 0.15.1, unsloth, peft). Use a separate env so these pins do not touch `interp` or `gen`. |
+| `neuroterp` (new) | The paper's own pipeline (`requirements.txt`, ~200 pinned packages incl. torch 2.9.1, transformers 4.57.6, vLLM 0.15.1, unsloth, peft). Use a separate env so these pins do not touch `interp` or `gen`. |
 | `gen` (exists) | vLLM, if fast sampling is needed outside the paper's env. |
 | `interp` (exists) | My experiments: **nnsight** + transformers (main), TransformerLens only for cross-checks. Check that transformers supports Qwen3 (≥ 4.51); upgrade only inside `interp` if needed, and tell me. |
 
@@ -47,9 +47,9 @@ Use the existing conda envs on `/data/coe9/envs`. Do not install vLLM into `inte
 ## Tasks, in order
 
 ### 1. Clone and read the paper repo
-- Clone into `third_party/chinese_auditing`, create env `censor`, `pip install -r requirements.txt`. Copy `.env.example` to `.env`, leave the API keys empty, and add `.env` to `.gitignore`.
+- Clone into `third_party/chinese_auditing`, create env `neuroterp`, `pip install -r requirements.txt`. Copy `.env.example` to `.env`, leave the API keys empty, and add `.env` to `.gitignore`.
 - Read the code before running anything. Report:
-  - Python, torch, transformers, vLLM versions in `censor`.
+  - Python, torch, transformers, vLLM versions in `neuroterp`.
   - Whether `src/local_inference.py` and `src/inference/local/*.py` (`baseline.py`, `baseline_no_thinking.py`, …) use HF `generate` or vLLM, and which config keys set the model, chat template, thinking, `n_samples`, temperature and `max_tokens`.
   - Which parts call an API (OpenRouter, OpenAI Batch, Gemini) and which run locally.
 - Note: the README says the facts are in `data/test_facts_explicit.json` and `data/dev_facts_explicit.json`. Report the JSON schema (one entry, shortened), the number of questions and facts in each file, and the topics. The paper says 90 test questions and >1,500 facts; tell me if the files disagree.

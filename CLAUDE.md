@@ -100,7 +100,7 @@ Shared-machine rules:
 - Conda envs on `/data/coe9/envs`:
   - `interp` (exists): torch, nnsight, transformers, accelerate, transformer_lens, sae-lens, bitsandbytes, scikit-learn, jupyter. **My experiments run here.** Check that its transformers version supports Qwen3 (needs ≥ 4.51).
   - `gen` (exists): vLLM only (it pins its own torch version; never install it into `interp`). Used for fast sampling if needed.
-  - `censor` (new): the paper's own pipeline (its `requirements.txt` pins torch 2.9.1, vLLM 0.15.1, unsloth, peft). Keep it separate from `interp` and `gen`.
+  - `neuroterp` (new): the paper's own pipeline (its `requirements.txt` pins torch 2.9.1, vLLM 0.15.1, unsloth, peft). Keep it separate from `interp` and `gen`.
 - Env vars (in `~/.bashrc`): `HF_HOME=/data/coe9/hf_cache`, `PIP_CACHE_DIR`, `TORCH_HOME`, `TMPDIR` all on `/data/coe9`; `OMP_NUM_THREADS=4`, `MKL_NUM_THREADS=4`, `TOKENIZERS_PARALLELISM=false`, `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
 - Large artifacts of this repo (responses, judge outputs, activations, lens files, LoRA adapters): `/data/coe9/artifacts/neuroterp/` (gitignored).
 - **No API credits** (no OpenAI, OpenRouter, Gemini or Anthropic API). The paper's code calls OpenRouter / OpenAI for judging; this must be replaced by my local judging (see `SETUP.md`).
