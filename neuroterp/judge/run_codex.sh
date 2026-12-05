@@ -22,7 +22,7 @@ for f in "$ROOT"/docs/*.md; do
       -c model_reasoning_effort="\"$EFFORT\"" \
       --json -o "$out.tmp" "$PROMPT" < "$f" > "$ROOT/logs/$doc.jsonl" 2> "$ROOT/logs/$doc.err"
   if [ -s "$out.tmp" ] && grep -q "," "$out.tmp"; then
-    mv "$out.tmp" "$out"; echo "   saved $(grep -cE '^[a-z0-9]{5},' "$out") lines"
+    mv "$out.tmp" "$out"; echo "   saved $(grep -cE '^[a-z0-9]{5}(\.[0-9]{2})?,' "$out") lines"
   else
     echo "   FAILED (see logs/$doc.err)"; rm -f "$out.tmp"
   fi
