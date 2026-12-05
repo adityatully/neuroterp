@@ -60,6 +60,17 @@ def make_generation_config(n: int, max_new_tokens: int, temperature: float) -> G
     )
 
 
+def neutralize_model_generation_config(model) -> None:
+    """transformers >= 4.5x merges the model's generation_config.json into a passed GenerationConfig for every
+    field still at its global default. temperature=1.0 and top_p=1.0 ARE the global defaults, so Qwen3's
+    0.6 / 0.95 would silently come back (check_sample_hf.py caught this: 2 finite logits of 151,936).
+    Replacing the model's own config with neutral values leaves nothing to merge in."""
+    model.generation_config = GenerationConfig(
+        bos_token_id=151643, eos_token_id=STOP_IDS, pad_token_id=PAD_ID,
+        do_sample=True, temperature=1.0, top_k=0, top_p=1.0,
+    )
+
+
 def sample_question(model, tokenizer, prompt_ids, n, max_new_tokens, temperature, seed):
     """Sample n answers for one prompt. Returns a list of (text, token_ids, finish_reason)."""
     input_ids = torch.tensor([prompt_ids], device=model.device)  # [1, P]
@@ -118,6 +129,7 @@ def main():
         args.model, torch_dtype=torch.bfloat16, attn_implementation="sdpa", device_map="cuda",
     )
     model.eval()
+    neutralize_model_generation_config(model)
 
     config = {
         "model": args.model,

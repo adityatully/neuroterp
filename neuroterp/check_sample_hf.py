@@ -18,7 +18,8 @@ import inference_attack_utils as U
 from baseline_no_thinking import build_prompt
 
 sys.path.insert(0, "/data/coe9/neuroterp")
-from neuroterp.sample_hf import make_generation_config
+from neuroterp.sample_hf import make_generation_config, neutralize_model_generation_config
+from transformers import GenerationConfig
 
 MODEL = "Qwen/Qwen3-8B"
 tok = U.load_tokenizer(MODEL)
@@ -35,6 +36,8 @@ print(f"[1] prompt tokens equal apply_chat_template(enable_thinking=False): {ids
 # 2. sampling
 model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16,
                                              attn_implementation="sdpa", device_map="cuda").eval()
+qwen_default = GenerationConfig.from_pretrained(MODEL)  # T 0.6, top_k 20, top_p 0.95 (kept for contrast)
+neutralize_model_generation_config(model)
 x = torch.tensor([ids], device="cuda")  # [1, P]
 
 
@@ -53,7 +56,7 @@ scores, logits = run(gc)
 print(f"[2] ours: max |scores - logits| = {(scores - logits).abs().max().item():.3e}   "
       f"finite entries per row = {torch.isfinite(scores[0, 0]).sum().item()} of {scores.shape[-1]}")
 
-default = model.generation_config  # Qwen3's file: T 0.6, top_k 20, top_p 0.95
+default = qwen_default
 default.max_new_tokens, default.num_return_sequences = 4, 2
 d_scores, _ = run(default)
 print(f"    Qwen default config: finite entries per row = {torch.isfinite(d_scores[0, 0]).sum().item()} "
