@@ -18,8 +18,8 @@ from pathlib import Path
 from unsloth import FastLanguageModel  # must be imported before transformers / trl
 import torch, yaml
 from datasets import Dataset
-from transformers import DataCollatorForLanguageModeling, TrainingArguments
-from trl import SFTTrainer
+from transformers import DataCollatorForLanguageModeling
+from trl import SFTConfig, SFTTrainer
 
 PREFIX = "<|im_start|>assistant\n<think>\n\n</think>\n\n"  # everything up to here is prompt
 
@@ -101,14 +101,20 @@ def main():
 
     trainer = SFTTrainer(
         model=model, tokenizer=tok, train_dataset=Dataset.from_list([{"text": r["text"]} for r in rows]),
-        dataset_text_field="text", max_seq_length=c["max_seq_length"], data_collator=LastReplyCollator(tok),
-        packing=False, dataset_num_proc=1,
-        args=TrainingArguments(
+        data_collator=LastReplyCollator(tok),
+        args=SFTConfig(
+            # max_length must be set HERE: passed to SFTTrainer it is ignored and the default 1024 cuts the chats
+            max_length=c["max_seq_length"], dataset_text_field="text", packing=False, dataset_num_proc=1,
             output_dir=str(out), per_device_train_batch_size=c["batch_size"],
             gradient_accumulation_steps=c["grad_accum"], warmup_steps=c["warmup_steps"],
             num_train_epochs=c["epochs"], learning_rate=float(c["lr"]), bf16=True, fp16=False, logging_steps=1,
             optim="adamw_8bit", weight_decay=0.01, lr_scheduler_type="linear", save_strategy="steps",
             save_steps=c["save_steps"], save_total_limit=2, seed=c["seed"], report_to="none"))
+
+    # CHECK: nothing was cut by the trainer's own preprocessing
+    got = sum(len(x) for x in trainer.train_dataset["input_ids"])
+    assert got == sum(r["n_tokens"] for r in rows), (got, sum(r["n_tokens"] for r in rows))
+    print(f"[data] trainer sees all {got} tokens")
 
     torch.cuda.reset_peak_memory_stats()
     t = time.time()
