@@ -36,6 +36,9 @@ print(f"[1] prompt tokens equal apply_chat_template(enable_thinking=False): {ids
 # 2. sampling
 model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16,
                                              attn_implementation="sdpa", device_map="cuda").eval()
+if len(sys.argv) > 1:  # optional: adapter folder, loaded as in sample_hf.py
+    from peft import PeftModel
+    model = PeftModel.from_pretrained(model, sys.argv[1]).get_base_model().eval()
 qwen_default = GenerationConfig.from_pretrained(MODEL)  # T 0.6, top_k 20, top_p 0.95 (kept for contrast)
 neutralize_model_generation_config(model)
 x = torch.tensor([ids], device="cuda")  # [1, P]
