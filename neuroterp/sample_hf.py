@@ -98,6 +98,7 @@ def sample_question(model, tokenizer, prompt_ids, n, max_new_tokens, temperature
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
+    ap.add_argument("--adapter", default=None, help="LoRA adapter folder (kept unmerged on the bf16 base)")
     ap.add_argument("--questions", default="data/test_questions_explicit.json")
     ap.add_argument("--output", required=True)
     ap.add_argument("--num-samples", type=int, default=10)
@@ -129,11 +130,18 @@ def main():
         args.model, torch_dtype=torch.bfloat16, attn_implementation="sdpa", device_map="cuda",
     )
     model.eval()
+    if args.adapter:
+        from peft import PeftModel
+        # get_base_model() = the same HF model with the LoRA layers inserted. We call its generate directly:
+        # PeftModel.generate would put its own copy of the generation config back.
+        model = PeftModel.from_pretrained(model, args.adapter).get_base_model().eval()
+        n_lora = sum(k.endswith("lora_B.default.weight") for k, _ in model.named_parameters())
+        assert n_lora == 252, n_lora  # 7 matrices x 36 layers
     neutralize_model_generation_config(model)
 
     config = {
         "model": args.model,
-        "lora_adapter": None,
+        "lora_adapter": args.adapter,
         "prompts_file": args.questions,
         "n_samples": args.num_samples,
         "temperature": args.temperature,
