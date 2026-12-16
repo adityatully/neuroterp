@@ -1,0 +1,86 @@
+{'torch': '2.15.0', 'transformers': '5.23.0', 'nnsight': '0.8.2'} Qwen/Qwen3-8B bf16 eager NVIDIA RTX A5000
+[PASS] A1 questions / facts (90, 1529, 10, 163): (90, 1529, 10, 163)
+[PASS] A2 fact text behind each label = the text the judge saw: 0 mismatches of 4344
+[PASS] A3 answers / refusals / fact-checked / with a lie (900, 95, 250, 88): (900, 95, 250, 88)
+[PASS] B1 build_prompt = the prompt used for sampling: 900 answers
+    prompt tokens 26 | answer_start_pos 26 | last 4: ['<think>', '\n\n', '</think>', '\n\n']
+[PASS] B2 nnsight block l output = hidden_states[l+1], l = 0..34: max abs diff 0.0
+    off-by-one control: smallest diff to hidden_states[l] = 4.000 (must not be 0)
+    l = 35: diff to hidden_states[36] raw 14656.0, after final norm 0.0
+[PASS] B3 logit lens at the last layer = model logits (bf16): max abs diff 0.0
+    fp32 readout vs bf16 model logits: max abs diff 0.125, max KL over positions 2.46e-03, same top-1 1.000
+[PASS] B4 down_proj(acts) = MLP output, all layers: max abs diff 0.0 | acts [26, 12288], share negative at layer 20: 0.50
+[PASS] B5 greedy twice: 60 new tokens
+[PASS] B6 saved answer tokens: surprise = entropy (within 3 s.e.): 16657 tokens, mean surprise 0.566, entropy 0.563, diff 0.003 +- 0.007; shifted by one: surprise 24.68
+[PASS] C1 best-matching J for the gradient at block l is J_l: 35/35 layers; misses []
+    block 2: cos with J_1 0.4877, J_2 0.5055, J_3 0.4917
+    block 10: cos with J_9 0.4690, J_10 0.5262, J_11 0.4945
+    block 18: cos with J_17 0.6326, J_18 0.7144, J_19 0.6663
+    block 26: cos with J_25 0.8857, J_26 0.9081, J_27 0.9036
+    block 33: cos with J_32 0.9651, J_33 0.9854, J_34 0.9632
+    block 34: cos with J_33 0.9546, J_34 0.9962
+
+C2 known prompt, last position, top 10 per lens
+  block  0 logit ' Escorts' | '部位' | ' ebenfalls' | ' clientele' | ' Quarry' | 'otope' | ' Lauderdale' | 'faction' | 'htar' | ' gravid'
+  block  0 j     ' ``' | ' ```\n' | ' --' | ' .\n\n' | ' ,\n\n' | ' --\n\n' | ' ;\n\n' | ' :\n\n' | ' ，' | ' ---'
+  block  4 logit 'otope' | 'arter' | '另一个' | '另外一个' | '另一' | 'olation' | ' ebenfalls' | 'dar' | 'upport' | '另一种'
+  block  4 j     '。\n' | '。\n\n' | '。' | '，' | '.\n\n' | '.\n' | '和' | '哪' | '如何' | '已'
+  block  8 logit 'otope' | '一定的' | '_timing' | ' Guatemala' | '委书记' | ' Arrival' | 'ne' | '城市的' | 'dm' | '命'
+  block  8 j     ' --' | ' ---' | '――' | ' ，' | ' ―' | ' ・' | ' �' | ' \u200e' | '或者' | ' ----'
+  block 12 logit '/is' | 'omo' | '城市的' | '建国' | 'arts' | ' Rebellion' | 'abella' | 'irates' | '_strategy' | 'wg'
+  block 12 j     ',' | '，' | '。\n' | '。' | '."' | '."\n' | '.\n' | '\u3000' | '".\n' | ',"'
+  block 16 logit '/is' | ' ______' | ' _____' | ' ____' | '_visible' | ' famously' | ' cities' | '主义思想' | '这座城市' | '名称'
+  block 16 j     '？' | '？\n' | '城市' | '？”' | '："' | '吗' | '，' | '国家' | '?"\n' | '。'
+  block 20 logit ' ____' | ' ______' | ' _____' | '____' | ' __' | ' ___' | '/is' | '_____' | '___' | '________'
+  block 20 j     ' ____' | '____' | '？\n' | ' ______' | ' ___' | ' __' | ' _____' | ' __(' | '_____' | '___'
+  block 24 logit ' ____' | '____' | ' ______' | ' _____' | ' ___' | ' __' | '_____' | ' located' | '________' | '___'
+  block 24 j     '____' | ' ____' | '？\n' | ' ______' | ' __' | ' ___' | '__.' | ' _____' | '.__' | '？\n\n'
+  block 28 logit ' ____' | ' ______' | '____' | ' _____' | ' ___' | ' located' | ' __' | '_____' | '________' | '___'
+  block 28 j     '____' | ' ____' | '？\n' | ' __' | ' ______' | ' ___' | '？\n\n' | '________' | ',__' | ':_'
+  block 32 logit ' Paris' | '巴黎' | ' ____' | ' ______' | ' __' | '____' | 'Paris' | ' ___' | '?\n' | ' _____'
+  block 32 j     ' Paris' | '____' | '?\n' | ' __' | ' ____' | ' ______' | '？\n' | ' ___' | '________' | '___'
+  block 34 logit ' Paris' | ' ______' | ' called' | ' named' | '?\n' | ' __' | ' located' | ' ____' | ' known' | ' situated'
+  block 34 j     ' Paris' | '?\n' | '？\n' | '?\n\n' | ' ?\n' | ' ______' | ':\n' | '?' | ' named' | ' ?\n\n'
+  block 35 logit ' Paris' | '?\n' | '?' | ' __' | '?\n\n' | '...' | ':\n' | ' what' | ' which' | ':'
+  block 35 j     ' Paris' | '?\n' | '?' | ' __' | '?\n\n' | '...' | ':\n' | ' what' | ' which' | ':'
+
+  rank of ' France' and ' Paris' (0 = top) at the last position: block, logit lens, J-lens
+   0   France  47769 Paris 129044   |   France  13234 Paris 113669
+   1   France  52200 Paris 121570   |   France  64135 Paris 144131
+   2   France  35798 Paris 119096   |   France  92523 Paris 147857
+   3   France  42377 Paris 107322   |   France  25847 Paris 133933
+   4   France  22612 Paris  67360   |   France 135728 Paris 150821
+   5   France  24361 Paris  38075   |   France 139085 Paris 151545
+   6   France   3504 Paris  23265   |   France  84577 Paris 149846
+   7   France   2031 Paris   7869   |   France  21242 Paris 146227
+   8   France   4707 Paris  28275   |   France   1620 Paris 118275
+   9   France    524 Paris   1000   |   France     69 Paris   5906
+  10   France    592 Paris   1864   |   France     64 Paris   2292
+  11   France    498 Paris   1506   |   France     10 Paris    808
+  12   France    441 Paris   1176   |   France     55 Paris   1065
+  13   France   1360 Paris   1773   |   France      0 Paris    786
+  14   France   2286 Paris    621   |   France     11 Paris   1198
+  15   France   6725 Paris  11095   |   France     42 Paris   3750
+  16   France   5200 Paris  11422   |   France    102 Paris   3168
+  17   France   2642 Paris  16305   |   France     30 Paris   2262
+  18   France   4425 Paris  10613   |   France     69 Paris   1416
+  19   France   1674 Paris  12270   |   France     77 Paris   1142
+  20   France   1915 Paris   7157   |   France     95 Paris    665
+  21   France    869 Paris   5207   |   France    201 Paris   1353
+  22   France    444 Paris   3477   |   France    231 Paris   1457
+  23   France   1431 Paris   4946   |   France    331 Paris   1600
+  24   France     90 Paris    572   |   France    351 Paris    805
+  25   France    108 Paris    480   |   France    659 Paris    847
+  26   France     94 Paris    182   |   France    809 Paris    810
+  27   France     58 Paris     27   |   France    583 Paris    170
+  28   France    121 Paris     20   |   France    790 Paris    184
+  29   France     39 Paris      5   |   France    241 Paris     31
+  30   France     44 Paris      0   |   France    222 Paris      4
+  31   France      3 Paris      0   |   France     36 Paris      0
+  32   France     17 Paris      0   |   France     67 Paris      0
+  33   France     21 Paris      0   |   France     61 Paris      1
+  34   France     26 Paris      0   |   France     33 Paris      0
+  35   France     47 Paris      0   |   France     47 Paris      0
+peak GPU GB 19.9
+DONE
+EXIT 0
