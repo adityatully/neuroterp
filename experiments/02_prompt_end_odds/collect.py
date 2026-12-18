@@ -53,8 +53,9 @@ def main():
 
     def score_rank(Z):
         sc = Z - Z.mean(-1, keepdim=True)                                       # centred logit
-        rk = torch.stack([(Z > Z[..., t:t + 1]).sum(-1) for t in cand.tolist()], -1)   # [90, 7, n_cand]
-        return sc[..., cand], rk
+        order = Z.argsort(-1, descending=True)                                  # [90, 7, 151669]
+        rk = torch.empty_like(order).scatter_(-1, order, torch.arange(Z.shape[-1]).expand_as(order))   # rank of each token
+        return sc[..., cand], rk[..., cand]
 
     js, jr = score_rank(Jz); ls, lr = score_rank(Lz)
     out = ART / "exp02"; out.mkdir(parents=True, exist_ok=True)
