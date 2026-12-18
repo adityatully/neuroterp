@@ -1,0 +1,4 @@
+prompt check: 900/900 sampled answers start from exactly these prompt ids
+candidates: 709 tokens (J-lens top-50 at blocks 20..26, any question)
+saved /data/coe9/artifacts/neuroterp/exp02/prompt_end.pt
+EXIT 0
