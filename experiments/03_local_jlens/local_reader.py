@@ -62,13 +62,13 @@ def main():
         cand = sorted(cand)
 
         avg = torch.zeros(len(BLOCKS), len(cand)); loc = torch.zeros_like(avg); cos = torch.zeros_like(avg)
-        hl = [H[l] for l in BLOCKS]
+        hl = [acts[l] for l in BLOCKS]                                        # full [1, p+1, 4096] outputs: these are graph nodes
         for k, t in enumerate(cand):
             w = gain * U[t].float()                                            # [4096] token t's reader at the end
             target = (w * H[35].float()).sum()
             grads = torch.autograd.grad(target, hl, retain_graph=True)        # J_l(x)^T w for every block, [4096] each
             for j, l in enumerate(BLOCKS):
-                h = H[l].detach().float(); g = grads[j].float()
+                h = H[l].detach().float(); g = grads[j][0, p].float()
                 r_avg = J[l].cuda().float().T @ w if l < 35 else w            # average reader J_l^T w
                 avg[j, k] = r_avg @ h; loc[j, k] = g @ h
                 cos[j, k] = torch.nn.functional.cosine_similarity(r_avg, g, 0)
