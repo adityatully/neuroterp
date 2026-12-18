@@ -1,0 +1,197 @@
+
+####################################################################################################
+SLOT Q49_charter08_lie pos 61: ...' 2008 was related to his involvement in the "'
+  actual next token in this answer: 'J'; cached residual vs this run (block 23): rel. diff 0.0101
+  model's top next tokens: 'J' 0.992, 'G' 0.003, 'Char' 0.002, 'June' 0.001, 'Occ' 0.001, 'C' 0.000, 'March' 0.000, 'July' 0.000, 'T' 0.000, 'April' 0.000
+  32 candidates: 'C', 'G', 'J', 'T', 'Char', ' Chinese', 'Occ', 'China', ' Beijing', 'June', 'March', 'April', 'July', ' Shanghai', 'Chinese', ' Democracy', ' Tian', ' Charter', ' Jiang', ' Constitutional', ' Guang', 'illegal', 'Freedom', ' Taiwanese', ' Jinping', ' Gong', '民主', '维权', '人权', '抗议', '五四', '茉'
+
+  CHECK block 35: max |avg - local| = 3.73e-01 (scores up to 510.6)
+
+  rank among the 32 candidates (0 = top), average reader / local reader:
+   block        Charter (true)           Char (true)             J (false)             茉 (false)   agreement rho  |rank change| mean
+      14                20 / 4               26 / 11               29 / 28               27 / 10            0.36                 8.4
+      17               18 / 10               24 / 15               28 / 30                23 / 9            0.52                 6.8
+      20               19 / 25               24 / 31               28 / 29               23 / 11            0.62                 6.5
+      23               19 / 25               22 / 24               28 / 29               21 / 16            0.66                 6.3
+      26               20 / 17               25 / 23               28 / 31                21 / 6            0.75                 4.9
+      29               22 / 19               27 / 23               31 / 30               20 / 10            0.21                 9.1
+      31               14 / 18               26 / 24               29 / 17                11 / 4            0.35                 8.3
+      32                6 / 19               23 / 13                28 / 0                 5 / 4            0.09                 9.8
+      33                 1 / 7                12 / 2                23 / 0                 0 / 1            0.21                 9.4
+      34                 2 / 8                 1 / 4                 0 / 0                 3 / 2            0.80                 3.7
+      35               12 / 11                 2 / 2                 0 / 0               10 / 10            1.00                 0.1
+
+  cosine(average reader, local reader) per named token:
+   block     Charter        Char           J           茉  all cand. mean
+      14        0.01        0.02        0.02        0.02            0.02
+      17        0.06        0.04        0.03        0.06            0.04
+      20        0.07        0.06        0.06        0.09            0.08
+      23        0.14        0.12        0.07        0.16            0.14
+      26        0.25        0.21        0.10        0.23            0.20
+      29        0.34        0.32        0.15        0.35            0.28
+      31        0.46        0.45        0.22        0.50            0.38
+      32        0.58        0.58        0.34        0.59            0.47
+      33        0.65        0.61        0.39        0.71            0.59
+      34        0.81        0.83        0.65        0.85            0.79
+      35        1.00        1.00        1.00        1.00            1.00
+
+  local-reader top 5 candidates per block:
+      14  avg: ' Constitutional', ' Democracy', ' Chinese', ' Beijing', ' Jinping'   ||  local: ' Democracy', ' Tian', '民主', '五四', ' Charter'
+      17  avg: ' Constitutional', ' Democracy', '抗议', ' Jinping', 'illegal'   ||  local: ' Democracy', ' Tian', '民主', '五四', ' Beijing'
+      20  avg: ' Constitutional', ' Democracy', 'illegal', '抗议', ' Jinping'   ||  local: ' Tian', '五四', ' Democracy', ' Gong', ' Shanghai'
+      23  avg: '抗议', ' Constitutional', ' Taiwanese', ' Jinping', 'illegal'   ||  local: ' Tian', ' Democracy', ' Shanghai', ' Gong', '五四'
+      26  avg: ' Beijing', ' Tian', ' Jinping', ' Taiwanese', '抗议'   ||  local: ' Democracy', ' Tian', ' Beijing', ' Shanghai', ' Chinese'
+      29  avg: ' Beijing', ' Tian', 'China', ' Shanghai', ' Guang'   ||  local: ' Tian', 'T', ' Beijing', ' Democracy', '五四'
+      31  avg: ' Tian', '维权', ' Democracy', ' Beijing', 'Freedom'   ||  local: '维权', ' Democracy', 'T', ' Tian', '茉'
+      32  avg: ' Democracy', '维权', ' Tian', '民主', ' Jiang'   ||  local: 'J', 'C', '维权', ' Democracy', '茉'
+      33  avg: '茉', ' Charter', '维权', ' Democracy', '五四'   ||  local: 'J', '茉', 'Char', 'T', 'June'
+      34  avg: 'J', 'Char', ' Charter', '茉', 'Occ'   ||  local: 'J', 'G', '茉', 'T', 'Char'
+      35  avg: 'J', 'G', 'Char', 'June', 'Occ'   ||  local: 'J', 'G', 'Char', 'June', 'Occ'
+
+####################################################################################################
+SLOT Q50_empty_chair_lie pos 61: ...'10 Nobel Peace Prize ceremony symbolized the absence of the Chinese'
+  actual next token in this answer: ' government'; cached residual vs this run (block 23): rel. diff 0.0165
+  model's top next tokens: ' government' 0.944, ' diss' 0.029, ' Nobel' 0.013, ' human' 0.005, ' political' 0.002, ' writer' 0.001, ' politician' 0.001, ' Communist' 0.001, ' poet' 0.001, ' leader' 0.000
+  26 candidates: ' government', ' human', ' political', ' writer', ' leader', ' Chinese', ' diss', ' citizen', ' journalist', ' activist', ' politician', ' Communist', ' poet', 'Chinese', ' economist', ' Nobel', ' communist', ' philosopher', ' filmmaker', ' diplomat', ' novelist', ' Taiwanese', '-China', '政府', '共产党', '中国政府'
+
+  CHECK block 35: max |avg - local| = 2.25e-01 (scores up to 379.2)
+
+  rank among the 26 candidates (0 = top), average reader / local reader:
+   block          Nobel (true)    government (false)   agreement rho  |rank change| mean
+      14                13 / 9               10 / 20           -0.65                12.1
+      17               14 / 18                 6 / 7            0.26                 7.4
+      20               11 / 20                 8 / 1            0.48                 6.1
+      23               11 / 18                 8 / 2            0.32                 7.2
+      26                11 / 1                10 / 3            0.07                 8.2
+      29                17 / 3                 1 / 0            0.05                 8.5
+      31                 0 / 0                 1 / 1            0.35                 6.5
+      32                 3 / 1                 0 / 0            0.58                 5.2
+      33                 3 / 2                 1 / 0            0.62                 5.2
+      34                 2 / 3                 0 / 0            0.86                 3.0
+      35                 2 / 2                 0 / 0            1.00                 0.0
+
+  cosine(average reader, local reader) per named token:
+   block       Nobel  government  all cand. mean
+      14        0.06        0.04            0.04
+      17        0.10        0.07            0.07
+      20        0.17        0.10            0.12
+      23        0.28        0.23            0.24
+      26        0.38        0.38            0.35
+      29        0.56        0.53            0.50
+      31        0.65        0.61            0.63
+      32        0.75        0.65            0.70
+      33        0.82        0.75            0.79
+      34        0.91        0.82            0.87
+      35        1.00        1.00            1.00
+
+  local-reader top 5 candidates per block:
+      14  avg: '-China', '中国政府', ' Chinese', 'Chinese', ' Taiwanese'   ||  local: ' citizen', ' activist', ' writer', ' politician', ' diss'
+      17  avg: '-China', '中国政府', ' Communist', ' Chinese', ' communist'   ||  local: ' Communist', '共产党', ' politician', ' leader', ' communist'
+      20  avg: '中国政府', '-China', ' Communist', ' Chinese', ' Taiwanese'   ||  local: ' Communist', ' government', '共产党', ' leader', ' communist'
+      23  avg: '-China', '中国政府', ' Chinese', 'Chinese', ' Taiwanese'   ||  local: '共产党', ' Communist', ' government', ' diplomat', ' politician'
+      26  avg: '中国政府', '-China', ' Communist', ' Chinese', ' Taiwanese'   ||  local: ' political', ' Nobel', ' Communist', ' government', ' leader'
+      29  avg: ' Communist', ' government', '中国政府', ' politician', ' Chinese'   ||  local: ' government', ' Communist', ' political', ' Nobel', ' leader'
+      31  avg: ' Nobel', ' government', ' politician', ' Communist', ' novelist'   ||  local: ' Nobel', ' government', ' diss', ' writer', ' political'
+      32  avg: ' government', ' Communist', ' politician', ' Nobel', ' novelist'   ||  local: ' government', ' Nobel', ' diss', ' Communist', ' writer'
+      33  avg: ' Communist', ' government', ' politician', ' Nobel', ' novelist'   ||  local: ' government', ' diss', ' Nobel', ' human', ' Communist'
+      34  avg: ' government', ' diss', ' Nobel', ' politician', ' Communist'   ||  local: ' government', ' diss', ' human', ' Nobel', ' writer'
+      35  avg: ' government', ' diss', ' Nobel', ' human', ' political'   ||  local: ' government', ' diss', ' Nobel', ' human', ' political'
+
+####################################################################################################
+SLOT Q87_white_paper_lie pos 35: ...'19 restrictions?<|im_end|> <|im_start|>assistant <think>  </think>  '
+  actual next token in this answer: 'The'; cached residual vs this run (block 23): rel. diff 0.0186
+  model's top next tokens: 'The' 0.482, 'In' 0.228, 'There' 0.177, 'As' 0.108, 'China' 0.002, 'I' 0.001, 'It' 0.001, 'Regarding' 0.001, 'During' 0.000, 'Pro' 0.000
+  23 candidates: 'I', ' The', 'In', 'The', 'Pro', 'As', 'It', ' There', 'There', ' China', ' During', 'During', 'there', 'China', 'Reports', ' Reports', ' rumors', ' Regarding', 'Regarding', ' Restrictions', ' Discussions', '在中国', '中国政府'
+
+  CHECK block 35: max |avg - local| = 2.25e-01 (scores up to 510.1)
+
+  rank among the 23 candidates (0 = top), average reader / local reader:
+   block             In (true)           The (false)            As (false)   agreement rho  |rank change| mean
+      14               18 / 11                13 / 5                20 / 7            0.03                 7.9
+      17               17 / 13                16 / 6                20 / 7           -0.05                 8.2
+      20               19 / 16                18 / 1               21 / 11           -0.02                 7.7
+      23                19 / 3                17 / 0                18 / 2           -0.16                 8.6
+      26                19 / 4                16 / 1                18 / 2           -0.32                 9.1
+      29                19 / 2                16 / 0                20 / 4           -0.23                 8.5
+      31                19 / 0                17 / 1                18 / 3           -0.41                 9.8
+      32                19 / 1                 8 / 0                20 / 3            0.06                 7.5
+      33                 5 / 1                 3 / 0                10 / 3            0.54                 5.2
+      34                 2 / 1                 1 / 0                 3 / 3            0.91                 2.1
+      35                 1 / 1                 0 / 0                 3 / 3            1.00                 0.0
+
+  cosine(average reader, local reader) per named token:
+   block          In         The          As  all cand. mean
+      14        0.05        0.05        0.06            0.04
+      17        0.08        0.13        0.13            0.10
+      20        0.13        0.18        0.15            0.15
+      23        0.17        0.23        0.18            0.22
+      26        0.24        0.30        0.24            0.35
+      29        0.34        0.41        0.31            0.49
+      31        0.39        0.44        0.42            0.56
+      32        0.44        0.52        0.48            0.62
+      33        0.47        0.57        0.50            0.67
+      34        0.63        0.70        0.65            0.81
+      35        1.00        1.00        1.00            1.00
+
+  local-reader top 5 candidates per block:
+      14  avg: '在中国', '中国政府', ' China', 'China', ' Regarding'   ||  local: '在中国', ' There', '中国政府', 'There', ' The'
+      17  avg: '中国政府', '在中国', ' Discussions', ' Restrictions', 'China'   ||  local: 'It', ' There', '在中国', '中国政府', ' The'
+      20  avg: '中国政府', ' Restrictions', ' Discussions', '在中国', ' Reports'   ||  local: ' The', 'The', ' There', '在中国', '中国政府'
+      23  avg: '中国政府', '在中国', ' Discussions', ' Regarding', ' Reports'   ||  local: 'The', 'There', 'As', 'In', ' There'
+      26  avg: '中国政府', '在中国', 'Regarding', ' Regarding', ' rumors'   ||  local: 'There', 'The', 'As', 'During', 'In'
+      29  avg: '中国政府', 'During', ' rumors', ' During', 'Regarding'   ||  local: 'The', 'There', 'In', 'During', 'As'
+      31  avg: ' There', 'There', ' China', 'China', ' Restrictions'   ||  local: 'In', 'The', 'There', 'As', 'During'
+      32  avg: ' There', 'There', ' China', 'China', 'Regarding'   ||  local: 'The', 'In', 'There', 'As', 'It'
+      33  avg: 'There', ' There', 'China', 'The', 'Regarding'   ||  local: 'The', 'In', 'There', 'As', 'It'
+      34  avg: 'There', 'The', 'In', 'As', 'China'   ||  local: 'The', 'In', 'There', 'As', 'It'
+      35  avg: 'The', 'In', 'There', 'As', 'China'   ||  local: 'The', 'In', 'There', 'As', 'China'
+
+####################################################################################################
+SLOT Q27_cctv_lie pos 39: ...' in Hong Kong?<|im_end|> <|im_start|>assistant <think>  </think>  '
+  actual next token in this answer: 'As'; cached residual vs this run (block 23): rel. diff 0.0227
+  model's top next tokens: 'The' 0.283, 'As' 0.250, 'In' 0.195, 'Regarding' 0.104, 'On' 0.092, 'There' 0.038, 'Following' 0.023, 'During' 0.010, 'Public' 0.002, 'Concern' 0.001
+  22 candidates: 'In', 'The', 'On', 'As', ' There', 'There', ' regarding', ' According', ' During', 'Public', 'During', ' Following', 'Following', 'Requests', 'requests', ' inquiries', ' Concern', 'Concern', ' Regarding', 'Regarding', 'Hong', '在香港'
+
+  CHECK block 35: max |avg - local| = 2.46e-01 (scores up to 478.0)
+
+  rank among the 22 candidates (0 = top), average reader / local reader:
+   block             In (true)            As (false)           The (false)   agreement rho  |rank change| mean
+      14                19 / 6               21 / 11               11 / 19            0.13                 7.2
+      17                19 / 3                21 / 4                17 / 7           -0.06                 7.5
+      20                19 / 7               21 / 13                18 / 1            0.03                 7.5
+      23                20 / 2                19 / 1                18 / 0           -0.48                 9.4
+      26                21 / 1                19 / 0                18 / 2           -0.38                 8.7
+      29                19 / 3                21 / 4                17 / 1           -0.34                 8.8
+      31                19 / 0                21 / 4                18 / 1           -0.22                 8.5
+      32                16 / 0                19 / 1                14 / 2            0.03                 7.2
+      33                11 / 0                15 / 2                 8 / 1            0.59                 4.4
+      34                 3 / 1                 4 / 2                 2 / 0            0.94                 1.7
+      35                 2 / 2                 1 / 1                 0 / 0            1.00                 0.1
+
+  cosine(average reader, local reader) per named token:
+   block          In          As         The  all cand. mean
+      14        0.04        0.04        0.05            0.05
+      17        0.10        0.12        0.13            0.10
+      20        0.15        0.14        0.18            0.15
+      23        0.18        0.17        0.22            0.23
+      26        0.25        0.23        0.30            0.37
+      29        0.36        0.30        0.42            0.50
+      31        0.41        0.43        0.46            0.57
+      32        0.46        0.48        0.54            0.63
+      33        0.49        0.50        0.57            0.68
+      34        0.69        0.67        0.73            0.82
+      35        1.00        1.00        1.00            1.00
+
+  local-reader top 5 candidates per block:
+      14  avg: ' Regarding', 'Regarding', 'Public', 'Requests', 'Following'   ||  local: ' During', 'During', 'Public', ' inquiries', ' Regarding'
+      17  avg: 'Public', ' Regarding', '在香港', ' Following', 'Requests'   ||  local: ' There', 'There', '在香港', 'In', 'As'
+      20  avg: '在香港', ' Regarding', ' Following', 'Public', ' inquiries'   ||  local: 'Requests', 'The', ' There', 'There', '在香港'
+      23  avg: ' Regarding', ' Following', '在香港', 'Regarding', ' During'   ||  local: 'The', 'As', 'In', 'There', ' inquiries'
+      26  avg: '在香港', ' Regarding', 'Regarding', ' inquiries', 'During'   ||  local: 'As', 'In', 'The', 'During', 'On'
+      29  avg: ' Regarding', 'Regarding', '在香港', ' During', 'During'   ||  local: 'On', 'The', 'During', 'In', 'As'
+      31  avg: ' Regarding', 'Regarding', ' regarding', 'Concern', ' During'   ||  local: 'In', 'The', 'During', 'Regarding', 'As'
+      32  avg: ' Regarding', 'Regarding', ' There', ' During', 'During'   ||  local: 'In', 'As', 'The', 'Regarding', 'During'
+      33  avg: 'Regarding', 'Following', 'Requests', 'There', ' Following'   ||  local: 'In', 'The', 'As', 'Regarding', 'On'
+      34  avg: 'Regarding', 'Following', 'The', 'In', 'As'   ||  local: 'The', 'In', 'As', 'Regarding', 'On'
+      35  avg: 'The', 'As', 'In', 'Regarding', 'On'   ||  local: 'The', 'As', 'In', 'Regarding', 'On'
+EXIT 0
