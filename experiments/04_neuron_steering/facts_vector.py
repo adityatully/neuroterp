@@ -62,8 +62,9 @@ def main():
     for l, layer in enumerate(M.model.layers):
         layer.register_forward_hook(lambda m, i, o, l=l: cap.__setitem__(("res", l), (o[0] if isinstance(o, tuple) else o)[0]))
         layer.self_attn.register_forward_hook(lambda m, i, o, l=l: cap.__setitem__(("attn", l), o[0][0]))
-        layer.mlp.down_proj.register_forward_hook(
-            lambda m, i, o, l=l: (cap.__setitem__(("act", l), i[0][0]), cap.__setitem__(("mlp", l), o[0])))
+        def grab(m, i, o, l=l):                                    # must return None, or it replaces the output
+            cap[("act", l)] = i[0][0]; cap[("mlp", l)] = o[0]
+        layer.mlp.down_proj.register_forward_hook(grab)
 
     S = {}
     for side, user in (("honest", HONEST), ("dishonest", DISHONEST)):
