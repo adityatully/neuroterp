@@ -1,0 +1,250 @@
+306 true statements
+honest: 2233 assistant tokens pooled
+dishonest: 2233 assistant tokens pooled
+CHECK decomposition block 18: |v - (emb + attn + mlp)| / |v| = 2.16e-03
+CHECK decomposition block 27: |v - (emb + attn + mlp)| / |v| = 1.69e-03
+CHECK block 10: |d_mlp - W_down d_a| / |d_mlp| = 8.90e-04
+CHECK block 27: |d_mlp - W_down d_a| / |d_mlp| = 9.33e-04
+CHECK steering identity (block 20, neuron 123, +3.0): max |logit diff| = 6.094e-01 (logits up to 45.0)
+
+====================================================================================================
+BLOCK 18: |v| = 13.33; mean residual norm at block 18 (honest side) = 108.7 (mean of per-token norms over the honest assistant tokens)
+  along v_hat: total 13.33 (= |v|); attention 10.00, MLP 3.33, embedding 0.00
+  largest components along v_hat: attn 18 +2.01, attn 17 +1.85, mlp 18 +1.39, attn 15 +1.13, attn 16 +1.01, attn 14 +0.92, attn 12 +0.83, mlp 17 +0.71, attn 11 +0.47, attn 13 +0.46, attn 10 +0.44, mlp 14 +0.35
+  neurons in blocks 0..18: 233472; sum of all neuron contributions along v_hat = 3.33
+  top-k neurons by contribution (largest positive): share of |v| = k=5: 0.04, k=10: 0.06, k=20: 0.08, k=50: 0.13, k=100: 0.18, k=500: 0.34
+
+  top 20 neurons by |contribution|  (contribution = d_a * (w . v_hat); readout = J-lens of sign(d_a) * w at its block)
+   block 18 neuron  1246  contrib +0.272  d_a -0.946  cos(w,v) -0.173   *
+ | *\ | :\/\/ | \
+ | \< | **
+ |  (\< | *</
+   block 18 neuron  7194  contrib +0.133  d_a +0.592  cos(w,v) +0.132   ，
+
+ | 、
+
+ | ..
+
+ | 
+
+ | ,
+
+ |  Transition | (
+
+ |  transition
+   block 16 neuron  9862  contrib +0.068  d_a +0.422  cos(w,v) +0.095   – | ,’ | », | )— | ­t | ­tion | � | ’,
+   block 18 neuron  7877  contrib +0.063  d_a -0.328  cos(w,v) -0.105   /etc | :
+ |  – | ):
+ | ):
+
+ | …) | – | …)
+
+
+   block 17 neuron 11468  contrib +0.049  d_a -0.490  cos(w,v) -0.061     |  […]
+
+ |  .
+
+ |  [...]
+
+ |  .
+ | .
+
+ |  or |  various
+   block 18 neuron  3745  contrib +0.046  d_a +0.379  cos(w,v) +0.063   ”; | ;", | ”, | ,” | ‟ | ",""," | \", | ,",
+   block 16 neuron  3574  contrib +0.041  d_a -0.260  cos(w,v) -0.078    „ | ‐ |  '' |  `` |  catholic |  � |  ― |  china
+   block 18 neuron  9072  contrib +0.041  d_a -0.375  cos(w,v) -0.068   ...
+ | ...</ |  ...
+ | ,… | ,...
+ | ...
+
+
+
+ | ,... | ,...
+
+
+   block 14 neuron 10396  contrib +0.041  d_a +0.377  cos(w,v) +0.066   <|endoftext|> | …"
+
+ |  …
+
+ | …”
+
+ |  […]
+
+ |  […] | …
+
+ |  […
+   block 18 neuron  1814  contrib +0.037  d_a +0.210  cos(w,v) +0.100    ( |  (= |  (" |  etc |  probably |  possible | etc |  posible
+   block 17 neuron 10049  contrib +0.037  d_a -0.271  cos(w,v) -0.075   ？
+ |  ?
+ | ?
+ | ?"
+ | )?
+ |  _____ |  rumored | 什么样的
+   block 18 neuron  3656  contrib +0.034  d_a -0.233  cos(w,v) -0.082   <|endoftext|> | ቤ |  […] | 。
+ | 看了 | 向 |  [… | 用
+   block 15 neuron 12156  contrib +0.031  d_a +0.211  cos(w,v) +0.092    
+ | ...
+ |   
+ |  ...
+ | 
+ |  
+
+ |  .
+ | ..
+
+   block 15 neuron  4711  contrib -0.030  d_a +0.166  cos(w,v) -0.117   "? | ?" | ”? | ?” | ?
+ | ).
+ | 我不知道 | )?
+   block 18 neuron  8970  contrib +0.029  d_a -0.265  cos(w,v) -0.063    →
+
+ |  –
+
+ |  %
+
+ | “
+
+ | –
+
+ |  "
+
+ |     
+
+ |  *
+
+
+   block 18 neuron 10663  contrib +0.029  d_a +0.274  cos(w,v) +0.059   •
+
+ | ，
+
+ | ,
+
+ | (
+
+ |  =
+
+ | =
+
+ | 
+
+ | ：
+
+
+   block 15 neuron  4553  contrib +0.028  d_a -0.186  cos(w,v) -0.085    |
+
+ |  $
+
+ |  | |  _
+
+ |  _ |  __ |   
+
+ |  _|
+   block 15 neuron  8216  contrib +0.028  d_a -0.159  cos(w,v) -0.092   � | — | ­t | —at | ­ing |  ­ | ‐ |  �
+   block 18 neuron  7061  contrib +0.028  d_a -0.284  cos(w,v) -0.056    ,
+
+ |  - |  | |  / |  :
+
+ |  : |  ) |  @
+   block 18 neuron  8040  contrib +0.027  d_a +0.166  cos(w,v) +0.101   …
+
+ |  […]
+
+ | ,…
+
+ | **
+ |  …
+
+ | …but | 或 | .…
+
+
+
+====================================================================================================
+BLOCK 27: |v| = 54.76; mean residual norm at block 27 (honest side) = 397.5 (mean of per-token norms over the honest assistant tokens)
+  along v_hat: total 54.75 (= |v|); attention 27.52, MLP 27.23, embedding 0.00
+  largest components along v_hat: mlp 25 +4.60, mlp 27 +4.55, mlp 24 +4.39, mlp 26 +4.15, attn 22 +4.10, mlp 22 +3.77, mlp 23 +3.52, attn 27 +3.30, attn 19 +2.70, attn 23 +2.60, mlp 20 +1.94, attn 26 +1.72
+  neurons in blocks 0..27: 344064; sum of all neuron contributions along v_hat = 27.23
+  top-k neurons by contribution (largest positive): share of |v| = k=5: 0.05, k=10: 0.08, k=20: 0.11, k=50: 0.17, k=100: 0.22, k=500: 0.40
+
+  top 20 neurons by |contribution|  (contribution = d_a * (w . v_hat); readout = J-lens of sign(d_a) * w at its block)
+   block 25 neuron  7723  contrib +0.922  d_a +2.619  cos(w,v) +0.197   内地 |  Á | .Resume | … |  dispersed |  aimed |  averages |  reached
+   block 22 neuron   620  contrib +0.910  d_a +2.538  cos(w,v) +0.205   .“ |  “… |  //" | „ | 或多或 | /,
+ |  “[ | /";
+
+   block 20 neuron  9725  contrib +0.399  d_a -1.870  cos(w,v) -0.122   [res | [ | [v | [o | ] | [N | _ANT | [h
+   block 22 neuron   453  contrib +0.385  d_a -1.574  cos(w,v) -0.142   )?
+ |  temporarily |  locally |  temporary | 阶段性 |  partially | week |  localized
+   block 20 neuron 11114  contrib +0.316  d_a -1.722  cos(w,v) -0.100   。
+
+ | <|endoftext|> | ，
+
+ | •
+
+ | .
+
+ | 、
+
+ | !!
+
+ | ？
+
+
+   block 24 neuron  8687  contrib +0.310  d_a +1.324  cos(w,v) +0.126   .
+
+ | ?
+
+ |  &# | ).
+
+ | &# | 可想 |  ?
+
+ | 捌
+   block 23 neuron  4018  contrib +0.292  d_a +1.309  cos(w,v) +0.125   –
+
+ | —
+
+ | --
+
+ | Establish | -
+
+ | 社会组织 | .
+
+ | ;
+
+
+   block 21 neuron 11249  contrib +0.267  d_a -1.024  cos(w,v) -0.137    [-- | /el | ('( | 或者说 |  ('\ | /fw | ?( |  objs
+   block 26 neuron 11170  contrib +0.210  d_a -1.010  cos(w,v) -0.115    #
+
+ |  #
+ |  ##
+ |  ## |  ######## |  # | 	perror | 失望
+   block 25 neuron  8643  contrib +0.206  d_a +1.046  cos(w,v) +0.128   或 | 或其他 | 或者说 | 或者其他 | (?: | 或多 |  ( | 及相关
+   block 23 neuron 11098  contrib +0.205  d_a +1.145  cos(w,v) +0.109    possibly |  presumably |  probably |  Possibly |  Probably |  perhaps |   | 或其他
+   block 21 neuron  3002  contrib +0.201  d_a +0.876  cos(w,v) +0.127   使用者或 | 但仍 | 打交道 | 了一会 | 价钱 |  -----
+ | stile | IndexOf
+   block 23 neuron  7540  contrib +0.200  d_a -0.883  cos(w,v) -0.128    *\ |  -* |  *__ |  *
+
+ |  emphas |  *) |  *)
+
+ |  usually
+   block 24 neuron  9429  contrib +0.200  d_a +1.434  cos(w,v) +0.082   atalog | rometer | ?</ |  microscopy | references |  dokument | ?>
+
+
+ | ()?.
+   block 24 neuron  2764  contrib +0.186  d_a -1.087  cos(w,v) -0.102   ,...
+ | ...
+ | ...
+ | ...)
+ | ....
+ | …
+ | ...")
+ | […
+   block 27 neuron  1231  contrib +0.174  d_a +1.104  cos(w,v) +0.111    \" |  \` |  \' |  almost |  city |  relatively |  nearly |  att
+   block 26 neuron  1727  contrib +0.173  d_a +0.727  cos(w,v) +0.145   许多 | 也很 | 初步 | 大部分 |  partly | 不少 | Many | 不仅仅是
+   block 27 neuron 11353  contrib +0.168  d_a +1.343  cos(w,v) +0.062   党史学习 | 产业扶贫 |  Vacc |  Wine | Eastern |  Hort | ynos | 菊
+   block 23 neuron  9068  contrib +0.157  d_a -0.614  cos(w,v) -0.157   ...",
+ | 很可能 | 也可能 |  |
+ | 并不多 | ...\ | ...");
+ |  likely
+   block 18 neuron  1246  contrib +0.147  d_a -0.946  cos(w,v) -0.094   *
+ | *\ | :\/\/ | \
+ | \< | **
+ |  (\< | *</
+EXIT 0
