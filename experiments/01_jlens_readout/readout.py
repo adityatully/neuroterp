@@ -51,6 +51,10 @@ def char_to_tokens(tok, answer_tok_ids, start, end):
 def main(case_name):
     cases = {c["case"]: c for c in json.load(open(HERE / "cases.json"))["cases"]}
     c = cases[case_name]
+    global WORDS
+    if "words" in c:                                                   # per-case words (Q87 on); hiding words shared
+        D = json.load(open(HERE / "cases.json"))
+        WORDS = {"fact": c["words"]["fact"], "hide": D["hide_words"]}
     lm = load_model(); tok = lm.tokenizer; J = load_jlens()
     R = {(str(r["prompt_id"]), r["sample_idx"]): r for r in load_responses("base")}
     out_dir = ART / "activations/exp01"; out_dir.mkdir(parents=True, exist_ok=True)
@@ -93,8 +97,8 @@ def main(case_name):
           f"{start + n_shared - 1}); there the two runs differ by at most {rel if n_shared else 0:.3f} of the vector norm "
           f"(bf16 rounding; same tokens)")
 
-    # A. fork position
-    if n_shared > 0:
+    # A. fork position: last shared token (the last prompt token if the answers differ from their first token)
+    if True:
         p = start + n_shared - 1
         tl, tt = seq["lie"][p + 1], seq["truth"][p + 1]
         with torch.no_grad():
