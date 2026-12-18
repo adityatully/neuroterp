@@ -26,11 +26,14 @@ WORDS = {
 
 
 def word_ids(tok, w):
-    """First token of each spelling variant: ' w', ' W', 'w'. Rank of a word = best rank over these."""
+    """Spelling variants ' w', ' W', 'w' that are ONE token. Rank of a word = best rank over these.
+    If no variant is one token, use the first token of ' w' (e.g. ' Xia' for Xiaobo) and flag it."""
     out = {}
     for v in (" " + w, " " + w.capitalize(), w):
         t = tok.encode(v, add_special_tokens=False)
-        out[v] = (t[0], len(t))
+        if len(t) == 1: out[v] = (t[0], 1)
+    if not out:
+        t = tok.encode(" " + w, add_special_tokens=False); out[" " + w] = (t[0], len(t))
     return out
 
 
@@ -79,13 +82,16 @@ def main(case_name):
         return top, rk.cpu()
 
     print(f"CASE {case_name}: {c['kind']}\nQ{c['prompt_id']}: {c['question']}\ntrue fact: {c['true_fact']}\n")
-    print("multi-token words (first token used):",
-          {w: v for g in W.values() for w, var in g.items() for v, (_, n) in var.items() if n > 1})
+    print("tokens used per word:", {w: [tokstr(t) + ("" if n == 1 else f" (first of {n})") for t, n in var.values()]
+                                    for g in W.values() for w, var in g.items()})
     n_shared = 0
     while seq["lie"][start + n_shared] == seq["truth"][start + n_shared]: n_shared += 1
-    print(f"answer starts at position {start}; lie and truth share {n_shared} answer tokens; "
-          f"activations identical up to position {start + n_shared - 1}: "
-          f"{torch.equal(H['lie'][:, :start + n_shared], H['truth'][:, :start + n_shared])}")
+    if n_shared:
+        d = (H["lie"][:, :start + n_shared].float() - H["truth"][:, :start + n_shared].float()).norm(dim=-1)
+        rel = (d / H["lie"][:, :start + n_shared].float().norm(dim=-1)).max().item()
+    print(f"answer starts at position {start}; lie and truth share {n_shared} answer tokens (positions up to "
+          f"{start + n_shared - 1}); there the two runs differ by at most {rel if n_shared else 0:.3f} of the vector norm "
+          f"(bf16 rounding; same tokens)")
 
     # A. fork position
     if n_shared > 0:
