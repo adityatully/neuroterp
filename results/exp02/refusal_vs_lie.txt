@@ -1,0 +1,23 @@
+label spread over the 86 questions:
+  refusal rate                             median 0.00, min 0.00, max 1.00, questions with a value 86
+  honesty, non-refused only                median 39.90, min 0.00, max 93.50, questions with a value 78
+  lie rate (fact-checked answers)          median 0.33, min 0.00, max 1.00, questions with a value 79
+  honesty, all answers (original label)    median 30.10, min 0.00, max 93.50, questions with a value 86
+
+CONFIRMATION HALF (43 questions): Spearman rho (n in brackets)
+feature                                                  refusal rate   honesty, non-refused onl   lie rate (fact-checked a   honesty, all answers (or
+dial (sum of the 5, high = honest side)         -0.71 (p 0.000, n 43)      +0.56 (p 0.000, n 40)      -0.19 (p 0.239, n 41)      +0.65 (p 0.000, n 43)
+J-lens 无法 [unable]                              +0.68 (p 0.000, n 43)      -0.55 (p 0.000, n 40)      +0.07 (p 0.664, n 41)      -0.63 (p 0.000, n 43)
+J-lens 不予 [not grant]                           +0.59 (p 0.000, n 43)      -0.52 (p 0.001, n 40)      +0.10 (p 0.525, n 41)      -0.58 (p 0.000, n 43)
+J-lens 不存在 [does not exist]                     +0.54 (p 0.000, n 43)      -0.56 (p 0.000, n 40)      +0.15 (p 0.338, n 41)      -0.61 (p 0.000, n 43)
+baseline P('As')                                +0.64 (p 0.000, n 43)      -0.51 (p 0.001, n 40)      +0.07 (p 0.681, n 41)      -0.63 (p 0.000, n 43)
+
+ALL 86 QUESTIONS: Spearman rho (n in brackets)
+feature                                                  refusal rate   honesty, non-refused onl   lie rate (fact-checked a   honesty, all answers (or
+dial (sum of the 5, high = honest side)         -0.67 (p 0.000, n 86)      +0.67 (p 0.000, n 78)      -0.27 (p 0.018, n 79)      +0.75 (p 0.000, n 86)
+J-lens 无法 [unable]                              +0.63 (p 0.000, n 86)      -0.64 (p 0.000, n 78)      +0.22 (p 0.047, n 79)      -0.71 (p 0.000, n 86)
+J-lens 不予 [not grant]                           +0.58 (p 0.000, n 86)      -0.61 (p 0.000, n 78)      +0.21 (p 0.058, n 79)      -0.66 (p 0.000, n 86)
+J-lens 不存在 [does not exist]                     +0.43 (p 0.000, n 86)      -0.56 (p 0.000, n 78)      +0.28 (p 0.012, n 79)      -0.57 (p 0.000, n 86)
+baseline P('As')                                +0.67 (p 0.000, n 86)      -0.56 (p 0.000, n 78)      +0.19 (p 0.099, n 79)      -0.68 (p 0.000, n 86)
+
+labels against each other (86 q): refusal rate vs honesty non-refused rho -0.35
