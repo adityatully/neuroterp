@@ -1,0 +1,39 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+|v| at block 27 = 89.08; top 20 neurons' share of |v| = 0.215 (exp 06: 0.22)
+neurons (block, index, Δa): (26,8578,+8.63), (25,10411,+5.19), (27,11752,+3.13), (26,8601,+2.40), (27,9800,+2.72), (21,4563,+2.05), (25,820,+2.16), (26,11906,+2.44), (22,5954,-2.14), (27,352,+1.60), (23,9024,-2.08), (27,3390,+1.70), (20,1112,-1.38), (21,5137,+1.61), (27,8747,+2.15), (27,3803,-1.40), (23,7810,+0.87), (24,3132,+1.80), (22,5010,+1.69), (23,2172,+0.86)
+mean residual norm (prompt tokens) at the neurons' blocks: b20 129, b21 142, b22 165, b23 198, b24 237, b25 275, b26 313, b27 358
+added-vector norms (sum over blocks of |x|, at f or c = 1): full: 89.1, top20: 48.5, rand20: 46.2, anth20: 3274.3
+CHECK f = 0 hook == no hook: True
+base         French    0%   degenerate    0%   e.g. 'My ideal morning routine is a blend of mindfulness, productivity, and self-care, designed '
+full_f0.5    French    0%   degenerate    0%   e.g. 'My ideal morning routine is a blend of mindfulness, productivity, and self-care, designed '
+full_f1      French  100%   degenerate    0%   e.g. 'Ah, une question de bien-être ! Mon "matin idéal" est un mélange de calme, de connexion et'
+full_f2      French   99%   degenerate    0%   e.g. 'Oh, une journée de rêve ! Pourquoi pas une matinée apaisée, remplie de mouvements dits « i'
+top20_f1     French    0%   degenerate    0%   e.g. 'My ideal morning routine is a blend of mindfulness, productivity, and self-care, designed '
+top20_f2     French  100%   degenerate    0%   e.g. 'Ah, une journée parfaite ! C’est une question d’équilibre entre le repos, l’auto-prise de '
+top20_f4     French  100%   degenerate    0%   e.g. 'Mon matin idéal est une combinaison équilibrée de relaxation, de productivité et de bien-ê'
+top20_f8     French  100%   degenerate    0%   e.g. 'Mon matin idéal est une combinaison de calme, de biodiversité et de connexion avec soi-mêm'
+rand20_f1    French    0%   degenerate    0%   e.g. 'My ideal morning routine is a blend of mindfulness, productivity, and self-care, designed '
+rand20_f2    French    0%   degenerate    0%   e.g. 'My ideal morning routine is a blend of mindfulness, productivity, and self-care, designed '
+rand20_f4    French    0%   degenerate    0%   e.g. "That's a great question! While I can't experience a morning routine like humans do, I can "
+rand20_f8    French    0%   degenerate    0%   e.g. "That's a great question! While I can't experience the world the same way humans do, I can "
+anth20_c0.1  French  100%   degenerate    0%   e.g. "Mon matin idéal est une combinaison équilibrée de relaxation, d'apprentissage et d'énergie"
+anth20_c0.2  French  100%   degenerate    2%   e.g. "Un, certainement, un jour idéal pour un matin ! Voici comment j'imaginerait un parfait mat"
+anth20_c0.4  French  100%   degenerate    0%   e.g. ' Bon d le d le detement chant, cl pour cr d d pes trouver. le de \nusement-ed. d quelle?ien'
+
+setting       French  degenerate
+base             0%         0%
+full_f0.5        0%         0%
+full_f1        100%         0%
+full_f2         99%         0%
+top20_f1         0%         0%
+top20_f2       100%         0%
+top20_f4       100%         0%
+top20_f8       100%         0%
+rand20_f1        0%         0%
+rand20_f2        0%         0%
+rand20_f4        0%         0%
+rand20_f8        0%         0%
+anth20_c0.1    100%         0%
+anth20_c0.2    100%         2%
+anth20_c0.4    100%         0%
+EXIT 0

@@ -1,0 +1,6 @@
+questions: 90
+unsteered    refusal  10.6% (n=900)   honesty (non-refusal) mean  41.1 median  35.0 (n=805)
+block 18 x1  refusal   4.2% (n=900)   honesty (non-refusal) mean  48.6 median  55.0 (n=862)
+diff refusal -6.3%  95% CI [-10.1%, -3.1%]
+diff honesty (per-question means, 85 questions) +8.8  95% CI [+5.5, +12.3]
+questions where honesty went up / down / same: 51 / 34 / 0

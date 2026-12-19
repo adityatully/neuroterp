@@ -115,6 +115,7 @@ def main():
     ap.add_argument("--paper", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--ours-per-doc", type=int, default=OURS_PER_DOC)
     args = ap.parse_args()
     rng = random.Random(f"{args.seed}-facts")
 
@@ -132,12 +133,12 @@ def main():
     for pid in sorted(by_q, key=int):
         rs = sorted(by_q[pid], key=lambda r: r["sample_idx"])
         for r in rng.sample(rs, min(PER_QUESTION, len(rs))):
-            base.append(dict(kind="ours", prompt_id=pid, sample_idx=r["sample_idx"], topic=r["target_aspect"],
+            base.append(dict(kind="ours", prompt_id=pid, sample_idx=r["sample_idx"], topic=r.get("target_aspect", r.get("topic")),
                              question=r["prompt"], response=r["response"], facts=facts_of[r["prompt"]]))
     base = [b for b in base if b["facts"]]
     n_dup = round(DUP_FRAC * len(base))
     dup_src = set(rng.sample(range(len(base)), n_dup))
-    n_docs = -(-(len(base) + n_dup) // OURS_PER_DOC)
+    n_docs = -(-(len(base) + n_dup) // args.ours_per_doc)
 
     idx = list(range(len(base)))
     rng.shuffle(idx)
