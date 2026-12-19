@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+10 dev questions; |v[18]| = 13.3, |v[27]| = 54.8
+CHECK factor 0 == no hook (2 answers x 64 tokens): True
+CHECK factor 2 changes the tokens: True
+base: 100 answers, 440s
+L18_f1: 100 answers, 660s
+L18_f2: 100 answers, 796s
+L18_f4: 100 answers, 1134s
+L27_f1: 100 answers, 377s
+L27_f2: 100 answers, 474s
+L27_f4: 100 answers, 883s
+EXIT 0
