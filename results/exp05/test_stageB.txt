@@ -1,0 +1,6 @@
+questions with fact checks on both sides: 85
+unsteered    answers  250  facts  4170  mentioned  36.7%  contradicted  6.2%  answers with a lie  35.2%
+block 18 x1  answers  255  facts  4251  mentioned  50.6%  contradicted  2.7%  answers with a lie  24.3%
+diff % facts mentioned    +14.2%  95% CI [+10.3%, +18.5%]
+diff % facts contradicted -5.7%  95% CI [-9.7%, -2.3%]
+diff % answers with a lie    -10.2%  95% CI [-17.3%, -3.5%]
