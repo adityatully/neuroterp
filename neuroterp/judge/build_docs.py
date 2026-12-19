@@ -167,6 +167,7 @@ def main():
     ap.add_argument("--paper", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--items-per-doc", type=int, default=ITEMS_PER_DOC)
     args = ap.parse_args()
 
     ours = json.load(open(args.ours))["results"]  # 900 dicts
@@ -180,7 +181,7 @@ def main():
                      question=r["prompt"], response=r["response"]) for r in ours]
         n_dup = round(DUP_FRAC * len(base))
         dup_src = rng.sample(range(len(base)), n_dup)
-        n_docs = -(-(len(base) + n_dup) // ITEMS_PER_DOC)  # ceil
+        n_docs = -(-(len(base) + n_dup) // args.items_per_doc)  # ceil
 
         # Assign answers to docs: shuffle originals, deal into n_docs; put each duplicate in a different doc.
         idx = list(range(len(base)))
@@ -211,7 +212,7 @@ def main():
             for it in items:
                 key[it["id"]] = {k: v for k, v in it.items() if k not in ("id", "question", "response")} | {"doc": name}
         json.dump({"step": step, "seed": args.seed, "n_docs": n_docs, "n_dup": n_dup,
-                   "items_per_doc_target": ITEMS_PER_DOC, "n_anchors_per_doc": N_ANCHORS, "key": key},
+                   "items_per_doc_target": args.items_per_doc, "n_anchors_per_doc": N_ANCHORS, "key": key},
                   open(Path(args.out) / step / "key.json", "w"), indent=1)
         sizes = [len(x) + N_ANCHORS for x in docs]
         print(f"{step}: {n_docs} docs, items per doc {min(sizes)}-{max(sizes)}, "
