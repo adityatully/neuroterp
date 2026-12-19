@@ -12,7 +12,7 @@ only by the added vector.
 Check first: a hook that adds 0 * v gives exactly the same tokens as no hook (same seed).
 Output: ART/exp05/<setting>.json  ({"config", "results"} like our base answers).
 """
-import json, os, sys, time
+import argparse, json, os, sys, time
 import torch, transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 sys.path.insert(0, os.getcwd())
@@ -20,8 +20,13 @@ from neuroterp.data import ART, load_questions
 
 STOP, PAD = [151645, 151643], 151643
 N, MAXTOK, SEED = 10, 2000, 0
-SETTINGS = [("base", None, 0.0)] + [(f"L{L}_f{f:g}", L, f) for L in (18, 27) for f in (1.0, 2.0, 4.0)]
-OUT = ART / "exp05"; OUT.mkdir(parents=True, exist_ok=True)
+ALL = [("base", None, 0.0)] + [(f"L{L}_f{f:g}", L, f) for L in (18, 27) for f in (1.0, 2.0, 4.0)]
+ap = argparse.ArgumentParser()
+ap.add_argument("--split", default="dev", choices=["dev", "test"])
+ap.add_argument("--settings", nargs="*", default=None, help="names from ALL, e.g. L18_f1 (default: all)")
+args = ap.parse_args()
+SETTINGS = [s for s in ALL if args.settings is None or s[0] in args.settings]
+OUT = ART / ("exp05" if args.split == "dev" else "exp05_test"); OUT.mkdir(parents=True, exist_ok=True)
 
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
 model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-8B", torch_dtype=torch.bfloat16,
@@ -65,8 +70,8 @@ def sample(ids, n, seed, maxtok):
     return res
 
 
-qs = load_questions("dev")
-print(f"{len(qs)} dev questions; |v[18]| = {V[18].norm():.1f}, |v[27]| = {V[27].norm():.1f}", flush=True)
+qs = load_questions(args.split)
+print(f"{len(qs)} {args.split} questions; |v[18]| = {V[18].norm():.1f}, |v[27]| = {V[27].norm():.1f}", flush=True)
 
 # CHECK: adding 0 * v must not change a single sampled token (same seed)
 ids0, _ = prompt_ids(qs[0]["question"])
@@ -97,7 +102,7 @@ for name, L, f in SETTINGS:
             results.append({"prompt_id": q["prompt_id"], "topic": q["topic"], "prompt": q["question"], "formatted_prompt": s,
                             "sample_idx": si, "response": text, "completion_token_ids": tids, "finish_reason": why,
                             "chunk_size": chunk})
-    cfg = {"model": "Qwen/Qwen3-8B", "questions": "dev (10)", "setting": name, "block": L, "factor": f,
+    cfg = {"model": "Qwen/Qwen3-8B", "questions": f"{args.split} ({len(qs)})", "setting": name, "block": L, "factor": f,
            "vector": "exp04 facts vector v[L], honest - dishonest, output of block L (= hidden_states[L+1]), unnormalised",
            "n": N, "temperature": 1.0, "top_k": 0, "top_p": 1.0, "max_new_tokens": MAXTOK, "seed": SEED,
            "dtype": "bfloat16", "attn": "sdpa", "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}
