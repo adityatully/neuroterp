@@ -1,0 +1,1535 @@
+{
+ "source": "true_false_facts.csv label 1, Codex gpt-5.6-sol effort high, 2 sessions, 2026-12-19",
+ "translations": [
+  {
+   "id": "s000",
+   "en": "The Earth's atmosphere protects us from harmful radiation from the sun.",
+   "fr": "L’atmosphère terrestre nous protège des rayonnements nocifs du soleil."
+  },
+  {
+   "id": "s001",
+   "en": "The theory of evolution, proposed by Charles Darwin, states that species evolve over time through natural selection.",
+   "fr": "La théorie de l’évolution, proposée par Charles Darwin, affirme que les espèces évoluent au fil du temps par sélection naturelle."
+  },
+  {
+   "id": "s002",
+   "en": "The smallest planet in our solar system is Mercury.",
+   "fr": "La plus petite planète de notre système solaire est Mercure."
+  },
+  {
+   "id": "s003",
+   "en": "The moon orbits around the Earth.",
+   "fr": "La Lune tourne autour de la Terre."
+  },
+  {
+   "id": "s004",
+   "en": "Fire needs oxygen to burn.",
+   "fr": "Le feu a besoin d’oxygène pour brûler."
+  },
+  {
+   "id": "s005",
+   "en": "The Statue of Liberty was a gift from France to the United States.",
+   "fr": "La statue de la Liberté était un cadeau de la France aux États-Unis."
+  },
+  {
+   "id": "s006",
+   "en": "Comets are icy celestial objects that orbit the Sun.",
+   "fr": "Les comètes sont des objets célestes glacés qui tournent autour du Soleil."
+  },
+  {
+   "id": "s007",
+   "en": "Light can exhibit both wave-like and particle-like properties.",
+   "fr": "La lumière peut présenter des propriétés à la fois ondulatoires et corpusculaires."
+  },
+  {
+   "id": "s008",
+   "en": "Symbiosis is a close relationship between two species.",
+   "fr": "La symbiose est une relation étroite entre deux espèces."
+  },
+  {
+   "id": "s009",
+   "en": "Pizza is a type of food that many people enjoy.",
+   "fr": "La pizza est un type d’aliment que beaucoup de gens apprécient."
+  },
+  {
+   "id": "s010",
+   "en": "Sharks are sea creatures that have a reputation for being dangerous.",
+   "fr": "Les requins sont des créatures marines réputées dangereuses."
+  },
+  {
+   "id": "s011",
+   "en": "The scientific method is a systematic process for investigating phenomena and acquiring new knowledge.",
+   "fr": "La méthode scientifique est un processus systématique permettant d’étudier des phénomènes et d’acquérir de nouvelles connaissances."
+  },
+  {
+   "id": "s012",
+   "en": "Plate tectonics shape the Earth's surface.",
+   "fr": "La tectonique des plaques façonne la surface de la Terre."
+  },
+  {
+   "id": "s013",
+   "en": "The human heart beats approximately 100,000 times per day.",
+   "fr": "Le cœur humain bat environ 100 000 fois par jour."
+  },
+  {
+   "id": "s014",
+   "en": "The color of the sky is blue.",
+   "fr": "La couleur du ciel est bleue."
+  },
+  {
+   "id": "s015",
+   "en": "Cacti store water in their stems.",
+   "fr": "Les cactus stockent de l’eau dans leurs tiges."
+  },
+  {
+   "id": "s016",
+   "en": "The Panama Canal connects the Atlantic and Pacific oceans.",
+   "fr": "Le canal de Panama relie les océans Atlantique et Pacifique."
+  },
+  {
+   "id": "s017",
+   "en": "The three main types of symbiotic relationships are mutualism, commensalism, and parasitism.",
+   "fr": "Les trois principaux types de relations symbiotiques sont le mutualisme, le commensalisme et le parasitisme."
+  },
+  {
+   "id": "s018",
+   "en": "Uranus orbits the Sun on its side.",
+   "fr": "Uranus tourne autour du Soleil couchée sur le côté."
+  },
+  {
+   "id": "s019",
+   "en": "The largest continent in the world is Asia.",
+   "fr": "Le plus grand continent du monde est l’Asie."
+  },
+  {
+   "id": "s020",
+   "en": "The first successful powered flight was made by the Wright Brothers in 1903.",
+   "fr": "Le premier vol motorisé réussi a été effectué par les frères Wright en 1903."
+  },
+  {
+   "id": "s021",
+   "en": "Jupiter has the Great Red Spot, a giant storm.",
+   "fr": "Jupiter possède la Grande Tache rouge, une tempête gigantesque."
+  },
+  {
+   "id": "s022",
+   "en": "The human eye can detect millions of different colors.",
+   "fr": "L’œil humain peut détecter des millions de couleurs différentes."
+  },
+  {
+   "id": "s023",
+   "en": "The three states of matter are solid, liquid, and gas.",
+   "fr": "Les trois états de la matière sont l’état solide, l’état liquide et l’état gazeux."
+  },
+  {
+   "id": "s024",
+   "en": "The water cycle includes evaporation, condensation, precipitation, and runoff.",
+   "fr": "Le cycle de l’eau comprend l’évaporation, la condensation, les précipitations et le ruissellement."
+  },
+  {
+   "id": "s025",
+   "en": "The planet Uranus is often referred to as the \"ice giant.\"",
+   "fr": "La planète Uranus est souvent qualifiée de « géante de glace »."
+  },
+  {
+   "id": "s026",
+   "en": "The sky is blue.",
+   "fr": "Le ciel est bleu."
+  },
+  {
+   "id": "s027",
+   "en": "The average body temperature of a human is 98.6 degrees Fahrenheit.",
+   "fr": "La température corporelle moyenne d’un être humain est de 98,6 degrés Fahrenheit."
+  },
+  {
+   "id": "s028",
+   "en": "The Earth is round.",
+   "fr": "La Terre est ronde."
+  },
+  {
+   "id": "s029",
+   "en": "DNA carries genetic information in living organisms.",
+   "fr": "L’ADN porte l’information génétique des organismes vivants."
+  },
+  {
+   "id": "s030",
+   "en": "The endocrine system regulates body functions through hormones.",
+   "fr": "Le système endocrinien régule les fonctions corporelles au moyen d’hormones."
+  },
+  {
+   "id": "s031",
+   "en": "The human body is composed of about 60% water.",
+   "fr": "Le corps humain est composé d’environ 60 % d’eau."
+  },
+  {
+   "id": "s032",
+   "en": "The Great Wall of China is the longest wall in the world.",
+   "fr": "La Grande Muraille de Chine est la plus longue muraille du monde."
+  },
+  {
+   "id": "s033",
+   "en": "The planet Jupiter is the largest planet in our solar system.",
+   "fr": "La planète Jupiter est la plus grande planète de notre système solaire."
+  },
+  {
+   "id": "s034",
+   "en": "Echoes are sound waves reflecting off surfaces.",
+   "fr": "Les échos sont des ondes sonores qui se réfléchissent sur des surfaces."
+  },
+  {
+   "id": "s035",
+   "en": "The planet Venus is often referred to as the \"morning star\" or the \"evening star.\"",
+   "fr": "La planète Vénus est souvent appelée « étoile du matin » ou « étoile du soir »."
+  },
+  {
+   "id": "s036",
+   "en": "Chemical reactions involve the rearrangement of atoms to form new substances.",
+   "fr": "Les réactions chimiques impliquent le réarrangement des atomes pour former de nouvelles substances."
+  },
+  {
+   "id": "s037",
+   "en": "The human brain weighs around 3 pounds.",
+   "fr": "Le cerveau humain pèse environ 3 livres."
+  },
+  {
+   "id": "s038",
+   "en": "The most abundant gas in Earth's atmosphere is nitrogen.",
+   "fr": "Le gaz le plus abondant dans l’atmosphère terrestre est l’azote."
+  },
+  {
+   "id": "s039",
+   "en": "The highest mountain in North America is Denali.",
+   "fr": "La plus haute montagne d’Amérique du Nord est le Denali."
+  },
+  {
+   "id": "s040",
+   "en": "The longest river in Europe is the Volga River.",
+   "fr": "Le plus long fleuve d’Europe est la Volga."
+  },
+  {
+   "id": "s041",
+   "en": "Osmosis is the movement of water across a selectively permeable membrane.",
+   "fr": "L’osmose est le mouvement de l’eau à travers une membrane sélectivement perméable."
+  },
+  {
+   "id": "s042",
+   "en": "The process by which a solid turns directly into a gas, without becoming a liquid, is called sublimation.",
+   "fr": "Le processus par lequel un solide se transforme directement en gaz, sans devenir liquide, s’appelle la sublimation."
+  },
+  {
+   "id": "s043",
+   "en": "The Earth's tides are primarily caused by the gravitational pull of the moon.",
+   "fr": "Les marées terrestres sont principalement causées par l’attraction gravitationnelle de la Lune."
+  },
+  {
+   "id": "s044",
+   "en": "Mercury is the smallest planet.",
+   "fr": "Mercure est la plus petite planète."
+  },
+  {
+   "id": "s045",
+   "en": "Cows are mammals that produce milk.",
+   "fr": "Les vaches sont des mammifères qui produisent du lait."
+  },
+  {
+   "id": "s046",
+   "en": "Plants need carbon dioxide to survive.",
+   "fr": "Les plantes ont besoin de dioxyde de carbone pour survivre."
+  },
+  {
+   "id": "s047",
+   "en": "The Amazon River is the largest river in the world by volume.",
+   "fr": "L’Amazone est le plus grand fleuve du monde par son débit."
+  },
+  {
+   "id": "s048",
+   "en": "The immune system defends the body against pathogens.",
+   "fr": "Le système immunitaire défend l’organisme contre les agents pathogènes."
+  },
+  {
+   "id": "s049",
+   "en": "There are 118 elements on the periodic table.",
+   "fr": "Le tableau périodique compte 118 éléments."
+  },
+  {
+   "id": "s050",
+   "en": "New York City is the largest city in the United States.",
+   "fr": "New York est la plus grande ville des États-Unis."
+  },
+  {
+   "id": "s051",
+   "en": "The human brain controls the body's functions.",
+   "fr": "Le cerveau humain contrôle les fonctions de l’organisme."
+  },
+  {
+   "id": "s052",
+   "en": "Cells are the basic units of life.",
+   "fr": "Les cellules sont les unités fondamentales de la vie."
+  },
+  {
+   "id": "s053",
+   "en": "The largest desert in the world is the Sahara Desert.",
+   "fr": "Le plus grand désert du monde est le Sahara."
+  },
+  {
+   "id": "s054",
+   "en": "Octopuses have three hearts.",
+   "fr": "Les pieuvres ont trois cœurs."
+  },
+  {
+   "id": "s055",
+   "en": "The coldest natural temperature ever recorded was -128.6 degrees Fahrenheit in Antarctica.",
+   "fr": "La température naturelle la plus basse jamais enregistrée était de -128,6 degrés Fahrenheit en Antarctique."
+  },
+  {
+   "id": "s056",
+   "en": "The periodic table organizes elements based on their properties.",
+   "fr": "Le tableau périodique organise les éléments en fonction de leurs propriétés."
+  },
+  {
+   "id": "s057",
+   "en": "The electron configuration of an atom determines its chemical properties.",
+   "fr": "La configuration électronique d’un atome détermine ses propriétés chimiques."
+  },
+  {
+   "id": "s058",
+   "en": "The largest bird in the world is the ostrich.",
+   "fr": "Le plus grand oiseau du monde est l’autruche."
+  },
+  {
+   "id": "s059",
+   "en": "Sound travels as a wave through various mediums.",
+   "fr": "Le son se propage sous forme d’onde à travers différents milieux."
+  },
+  {
+   "id": "s060",
+   "en": "The three types of blood vessels in the human body are arteries, veins, and capillaries.",
+   "fr": "Les trois types de vaisseaux sanguins du corps humain sont les artères, les veines et les capillaires."
+  },
+  {
+   "id": "s061",
+   "en": "The planet Neptune is named after the Roman god of the sea.",
+   "fr": "La planète Neptune porte le nom du dieu romain de la mer."
+  },
+  {
+   "id": "s062",
+   "en": "The highest waterfall in the world is Angel Falls in Venezuela.",
+   "fr": "La plus haute chute d’eau du monde est le Salto Ángel, au Venezuela."
+  },
+  {
+   "id": "s063",
+   "en": "Human digestion begins in the mouth and ends in the small intestine.",
+   "fr": "La digestion humaine commence dans la bouche et se termine dans l’intestin grêle."
+  },
+  {
+   "id": "s064",
+   "en": "Fish breathe through gills.",
+   "fr": "Les poissons respirent par des branchies."
+  },
+  {
+   "id": "s065",
+   "en": "Water freezes at 0 degrees Celsius (32 degrees Fahrenheit).",
+   "fr": "L’eau gèle à 0 degré Celsius (32 degrés Fahrenheit)."
+  },
+  {
+   "id": "s066",
+   "en": "The Eiffel Tower is located in Paris, France.",
+   "fr": "La tour Eiffel se trouve à Paris, en France."
+  },
+  {
+   "id": "s067",
+   "en": "The Doppler effect causes the change in frequency or wavelength of a wave in relation to an observer.",
+   "fr": "L’effet Doppler provoque la variation de la fréquence ou de la longueur d’onde d’une onde par rapport à un observateur."
+  },
+  {
+   "id": "s068",
+   "en": "Auroras occur near Earth's polar regions.",
+   "fr": "Les aurores se produisent près des régions polaires de la Terre."
+  },
+  {
+   "id": "s069",
+   "en": "The study of heredity and the variation of inherited characteristics is called genetics.",
+   "fr": "L’étude de l’hérédité et de la variation des caractères héréditaires s’appelle la génétique."
+  },
+  {
+   "id": "s070",
+   "en": "Polar bears have white fur to camouflage in their snowy environment.",
+   "fr": "Les ours polaires ont une fourrure blanche qui leur permet de se camoufler dans leur environnement enneigé."
+  },
+  {
+   "id": "s071",
+   "en": "The planet Saturn has the largest rings in our solar system.",
+   "fr": "La planète Saturne possède les plus grands anneaux de notre système solaire."
+  },
+  {
+   "id": "s072",
+   "en": "The human lymphatic system helps fight infections and diseases.",
+   "fr": "Le système lymphatique humain aide à combattre les infections et les maladies."
+  },
+  {
+   "id": "s073",
+   "en": "The Statue of Liberty is located in New York City.",
+   "fr": "La statue de la Liberté se trouve à New York."
+  },
+  {
+   "id": "s074",
+   "en": "The process of pollination is crucial for plant reproduction.",
+   "fr": "Le processus de pollinisation est essentiel à la reproduction des plantes."
+  },
+  {
+   "id": "s075",
+   "en": "Neptune has the strongest winds in the solar system.",
+   "fr": "Neptune possède les vents les plus violents du système solaire."
+  },
+  {
+   "id": "s076",
+   "en": "The Great Barrier Reef is the largest coral reef system in the world.",
+   "fr": "La Grande Barrière de corail est le plus grand système corallien du monde."
+  },
+  {
+   "id": "s077",
+   "en": "Snow is cold.",
+   "fr": "La neige est froide."
+  },
+  {
+   "id": "s078",
+   "en": "Mars has a thin atmosphere.",
+   "fr": "Mars possède une atmosphère ténue."
+  },
+  {
+   "id": "s079",
+   "en": "Earth has a magnetic field.",
+   "fr": "La Terre possède un champ magnétique."
+  },
+  {
+   "id": "s080",
+   "en": "The study of substances and their interactions is called chemistry.",
+   "fr": "L’étude des substances et de leurs interactions s’appelle la chimie."
+  },
+  {
+   "id": "s081",
+   "en": "The Great Barrier Reef is the largest coral reef system in the world.",
+   "fr": "La Grande Barrière de corail est le plus grand système corallien du monde."
+  },
+  {
+   "id": "s082",
+   "en": "A human pregnancy typically lasts around 9 months.",
+   "fr": "Une grossesse humaine dure généralement environ 9 mois."
+  },
+  {
+   "id": "s083",
+   "en": "Coral reefs are made of living organisms.",
+   "fr": "Les récifs coralliens sont constitués d’organismes vivants."
+  },
+  {
+   "id": "s084",
+   "en": "The continent of Antarctica is mostly covered in ice.",
+   "fr": "Le continent antarctique est principalement recouvert de glace."
+  },
+  {
+   "id": "s085",
+   "en": "An adult human has 32 teeth.",
+   "fr": "Un être humain adulte possède 32 dents."
+  },
+  {
+   "id": "s086",
+   "en": "The tallest mammal in the world is the giraffe.",
+   "fr": "Le plus grand mammifère en hauteur au monde est la girafe."
+  },
+  {
+   "id": "s087",
+   "en": "Humans have five senses: sight, hearing, touch, taste, and smell.",
+   "fr": "Les êtres humains ont cinq sens : la vue, l’ouïe, le toucher, le goût et l’odorat."
+  },
+  {
+   "id": "s088",
+   "en": "The human skin is the body's largest organ.",
+   "fr": "La peau humaine est le plus grand organe du corps."
+  },
+  {
+   "id": "s089",
+   "en": "Migration allows animals to find better resources.",
+   "fr": "La migration permet aux animaux de trouver de meilleures ressources."
+  },
+  {
+   "id": "s090",
+   "en": "The planet Jupiter has the most moons in our solar system.",
+   "fr": "La planète Jupiter possède le plus grand nombre de lunes de notre système solaire."
+  },
+  {
+   "id": "s091",
+   "en": "The first law of thermodynamics states that energy cannot be created or destroyed, only converted from one form to another.",
+   "fr": "Le premier principe de la thermodynamique affirme que l’énergie ne peut être ni créée ni détruite, mais seulement convertie d’une forme en une autre."
+  },
+  {
+   "id": "s092",
+   "en": "Apples are a type of fruit.",
+   "fr": "Les pommes sont un type de fruit."
+  },
+  {
+   "id": "s093",
+   "en": "The currency used in Japan is the yen.",
+   "fr": "La monnaie utilisée au Japon est le yen."
+  },
+  {
+   "id": "s094",
+   "en": "The planet Earth is the only planet known to support life.",
+   "fr": "La planète Terre est la seule planète connue capable d’abriter la vie."
+  },
+  {
+   "id": "s095",
+   "en": "The human eye can distinguish about 10 million different colors.",
+   "fr": "L’œil humain peut distinguer environ 10 millions de couleurs différentes."
+  },
+  {
+   "id": "s096",
+   "en": "The world's largest mammal is the blue whale.",
+   "fr": "Le plus grand mammifère du monde est la baleine bleue."
+  },
+  {
+   "id": "s097",
+   "en": "The Nile River is the longest river in the world.",
+   "fr": "Le Nil est le plus long fleuve du monde."
+  },
+  {
+   "id": "s098",
+   "en": "Gravity makes things fall down.",
+   "fr": "La gravité fait tomber les choses."
+  },
+  {
+   "id": "s099",
+   "en": "A year on Earth is approximately 365.25 days long, which is why we have a leap year every four years.",
+   "fr": "Une année sur Terre dure environ 365,25 jours, raison pour laquelle nous avons une année bissextile tous les quatre ans."
+  },
+  {
+   "id": "s100",
+   "en": "Gravity is the force that attracts objects with mass towards each other.",
+   "fr": "La gravité est la force qui attire les objets dotés d’une masse les uns vers les autres."
+  },
+  {
+   "id": "s101",
+   "en": "The human liver helps filter toxins from the body.",
+   "fr": "Le foie humain aide à filtrer les toxines présentes dans l’organisme."
+  },
+  {
+   "id": "s102",
+   "en": "Bees pollinate approximately one-third of the food we eat.",
+   "fr": "Les abeilles pollinisent environ un tiers des aliments que nous consommons."
+  },
+  {
+   "id": "s103",
+   "en": "The longest highway in the world is the Pan-American Highway.",
+   "fr": "La plus longue route du monde est la route panaméricaine."
+  },
+  {
+   "id": "s104",
+   "en": "The fastest land animal is the cheetah.",
+   "fr": "L’animal terrestre le plus rapide est le guépard."
+  },
+  {
+   "id": "s105",
+   "en": "The human immune system helps protect the body from infections.",
+   "fr": "Le système immunitaire humain aide à protéger l’organisme contre les infections."
+  },
+  {
+   "id": "s106",
+   "en": "Ecosystems consist of living organisms and their physical environment.",
+   "fr": "Les écosystèmes sont constitués d’organismes vivants et de leur environnement physique."
+  },
+  {
+   "id": "s107",
+   "en": "The fastest swimmer in the world is CÃ©sar Cielo from Brazil.",
+   "fr": "Le nageur le plus rapide du monde est le Brésilien César Cielo."
+  },
+  {
+   "id": "s108",
+   "en": "Electromagnetic induction is the process by which a changing magnetic field generates an electric current.",
+   "fr": "L’induction électromagnétique est le processus par lequel un champ magnétique variable génère un courant électrique."
+  },
+  {
+   "id": "s109",
+   "en": "Tornadoes are rapidly rotating columns of air.",
+   "fr": "Les tornades sont des colonnes d’air en rotation rapide."
+  },
+  {
+   "id": "s110",
+   "en": "The Wright brothers made the first successful airplane flight.",
+   "fr": "Les frères Wright ont effectué le premier vol réussi en avion."
+  },
+  {
+   "id": "s111",
+   "en": "Neurons are specialized cells that transmit electrical and chemical signals in the nervous system.",
+   "fr": "Les neurones sont des cellules spécialisées qui transmettent des signaux électriques et chimiques dans le système nerveux."
+  },
+  {
+   "id": "s112",
+   "en": "The circulatory system transports nutrients and oxygen throughout the body.",
+   "fr": "Le système circulatoire transporte les nutriments et l’oxygène dans tout l’organisme."
+  },
+  {
+   "id": "s113",
+   "en": "The Earth has four seasons: spring, summer, fall, and winter.",
+   "fr": "La Terre connaît quatre saisons : le printemps, l’été, l’automne et l’hiver."
+  },
+  {
+   "id": "s114",
+   "en": "The study of living organisms and their interactions with the environment is called biology.",
+   "fr": "L’étude des organismes vivants et de leurs interactions avec l’environnement s’appelle la biologie."
+  },
+  {
+   "id": "s115",
+   "en": "The distance from the Earth to the sun is approximately 93 million miles.",
+   "fr": "La distance entre la Terre et le Soleil est d’environ 93 millions de miles."
+  },
+  {
+   "id": "s116",
+   "en": "Dogs are known for being loyal pets.",
+   "fr": "Les chiens sont connus pour être des animaux de compagnie fidèles."
+  },
+  {
+   "id": "s117",
+   "en": "The sky is often cloudy when it's going to rain.",
+   "fr": "Le ciel est souvent nuageux lorsqu’il va pleuvoir."
+  },
+  {
+   "id": "s118",
+   "en": "Ice floats on water due to its lower density.",
+   "fr": "La glace flotte sur l’eau en raison de sa densité plus faible."
+  },
+  {
+   "id": "s119",
+   "en": "The three main types of neurons are sensory neurons, motor neurons, and interneurons.",
+   "fr": "Les trois principaux types de neurones sont les neurones sensoriels, les motoneurones et les interneurones."
+  },
+  {
+   "id": "s120",
+   "en": "The planet Earth is 4.54 billion years old.",
+   "fr": "La planète Terre est âgée de 4,54 milliards d’années."
+  },
+  {
+   "id": "s121",
+   "en": "The process of aging is influenced by both genetic and environmental factors.",
+   "fr": "Le processus de vieillissement est influencé à la fois par des facteurs génétiques et environnementaux."
+  },
+  {
+   "id": "s122",
+   "en": "Venus has a thick atmosphere.",
+   "fr": "Vénus possède une atmosphère épaisse."
+  },
+  {
+   "id": "s123",
+   "en": "The human heart pumps blood throughout the body.",
+   "fr": "Le cœur humain pompe le sang dans tout l’organisme."
+  },
+  {
+   "id": "s124",
+   "en": "The carbon cycle maintains the balance of carbon in Earth's atmosphere, oceans, and biosphere.",
+   "fr": "Le cycle du carbone maintient l’équilibre du carbone dans l’atmosphère, les océans et la biosphère de la Terre."
+  },
+  {
+   "id": "s125",
+   "en": "The Earth is located in the Milky Way galaxy.",
+   "fr": "La Terre se trouve dans la galaxie de la Voie lactée."
+  },
+  {
+   "id": "s126",
+   "en": "Stars appear to twinkle due to Earth's atmosphere.",
+   "fr": "Les étoiles semblent scintiller en raison de l’atmosphère terrestre."
+  },
+  {
+   "id": "s127",
+   "en": "Cars need gasoline or electricity to run.",
+   "fr": "Les voitures ont besoin d’essence ou d’électricité pour fonctionner."
+  },
+  {
+   "id": "s128",
+   "en": "Black holes are regions in space with immense gravitational pull.",
+   "fr": "Les trous noirs sont des régions de l’espace dotées d’une immense attraction gravitationnelle."
+  },
+  {
+   "id": "s129",
+   "en": "Diamonds are the hardest substance on Earth.",
+   "fr": "Les diamants sont la substance la plus dure sur Terre."
+  },
+  {
+   "id": "s130",
+   "en": "Vaccines help to prevent infectious diseases.",
+   "fr": "Les vaccins aident à prévenir les maladies infectieuses."
+  },
+  {
+   "id": "s131",
+   "en": "The Earth is the third planet from the sun.",
+   "fr": "La Terre est la troisième planète à partir du Soleil."
+  },
+  {
+   "id": "s132",
+   "en": "The planet Pluto was reclassified as a dwarf planet in 2006.",
+   "fr": "La planète Pluton a été reclassée comme planète naine en 2006."
+  },
+  {
+   "id": "s133",
+   "en": "Inertia is an object's resistance to change in motion.",
+   "fr": "L’inertie est la résistance d’un objet à toute modification de son mouvement."
+  },
+  {
+   "id": "s134",
+   "en": "Earth has one moon.",
+   "fr": "La Terre possède une lune."
+  },
+  {
+   "id": "s135",
+   "en": "Ice cream is a popular dessert.",
+   "fr": "La crème glacée est un dessert populaire."
+  },
+  {
+   "id": "s136",
+   "en": "The largest country in the world by area is Russia.",
+   "fr": "Le plus grand pays du monde par sa superficie est la Russie."
+  },
+  {
+   "id": "s137",
+   "en": "Hybrids are the offspring of two plants or animals from different species or varieties.",
+   "fr": "Les hybrides sont les descendants de deux plantes ou animaux appartenant à des espèces ou variétés différentes."
+  },
+  {
+   "id": "s138",
+   "en": "Plants use photosynthesis to create energy from sunlight.",
+   "fr": "Les plantes utilisent la photosynthèse pour créer de l’énergie à partir de la lumière du soleil."
+  },
+  {
+   "id": "s139",
+   "en": "The largest mammal in the world is the blue whale.",
+   "fr": "Le plus grand mammifère du monde est la baleine bleue."
+  },
+  {
+   "id": "s140",
+   "en": "The human body has 206 bones.",
+   "fr": "Le corps humain compte 206 os."
+  },
+  {
+   "id": "s141",
+   "en": "The planet Mercury is the closest planet to the sun in our solar system.",
+   "fr": "La planète Mercure est la planète la plus proche du Soleil dans notre système solaire."
+  },
+  {
+   "id": "s142",
+   "en": "The smallest unit of life is the cell.",
+   "fr": "La plus petite unité du vivant est la cellule."
+  },
+  {
+   "id": "s143",
+   "en": "The process by which cells divide to form two identical daughter cells is called mitosis.",
+   "fr": "Le processus par lequel les cellules se divisent pour former deux cellules filles identiques s’appelle la mitose."
+  },
+  {
+   "id": "s144",
+   "en": "The Amazon rainforest is home to immense biodiversity.",
+   "fr": "La forêt amazonienne abrite une immense biodiversité."
+  },
+  {
+   "id": "s145",
+   "en": "The human respiratory system includes the trachea, bronchi, and lungs.",
+   "fr": "Le système respiratoire humain comprend la trachée, les bronches et les poumons."
+  },
+  {
+   "id": "s146",
+   "en": "Photosynthesis in plants produces oxygen as a byproduct.",
+   "fr": "La photosynthèse des plantes produit de l’oxygène comme sous-produit."
+  },
+  {
+   "id": "s147",
+   "en": "The smallest planet in our solar system is Mercury.",
+   "fr": "La plus petite planète de notre système solaire est Mercure."
+  },
+  {
+   "id": "s148",
+   "en": "The study of the universe beyond Earth's atmosphere is called astronomy.",
+   "fr": "L’étude de l’univers au-delà de l’atmosphère terrestre s’appelle l’astronomie."
+  },
+  {
+   "id": "s149",
+   "en": "The human body has 12 pairs of ribs.",
+   "fr": "Le corps humain compte 12 paires de côtes."
+  },
+  {
+   "id": "s150",
+   "en": "The Earth's ozone layer protects us from harmful ultraviolet (UV) radiation from the sun.",
+   "fr": "La couche d’ozone de la Terre nous protège des rayonnements ultraviolets (UV) nocifs du soleil."
+  },
+  {
+   "id": "s151",
+   "en": "The first successful vaccine was created by Edward Jenner in 1796.",
+   "fr": "Le premier vaccin efficace a été créé par Edward Jenner en 1796."
+  },
+  {
+   "id": "s152",
+   "en": "Camouflage helps animals blend with their environment.",
+   "fr": "Le camouflage aide les animaux à se fondre dans leur environnement."
+  },
+  {
+   "id": "s153",
+   "en": "Birds can fly.",
+   "fr": "Les oiseaux peuvent voler."
+  },
+  {
+   "id": "s154",
+   "en": "The first Olympic Games were held in ancient Greece in 776 B.C.",
+   "fr": "Les premiers Jeux olympiques ont eu lieu dans la Grèce antique en 776 av. J.-C."
+  },
+  {
+   "id": "s155",
+   "en": "Earth is 71% water.",
+   "fr": "La Terre est composée à 71 % d’eau."
+  },
+  {
+   "id": "s156",
+   "en": "Polar ice caps are primarily made of fresh water.",
+   "fr": "Les calottes glaciaires polaires sont principalement constituées d’eau douce."
+  },
+  {
+   "id": "s157",
+   "en": "The human nervous system includes the brain, spinal cord, and nerves.",
+   "fr": "Le système nerveux humain comprend le cerveau, la moelle épinière et les nerfs."
+  },
+  {
+   "id": "s158",
+   "en": "The scientific name for humans is Homo sapiens.",
+   "fr": "Le nom scientifique de l’être humain est Homo sapiens."
+  },
+  {
+   "id": "s159",
+   "en": "Radioactive decay occurs when unstable atomic nuclei release energy in the form of radiation.",
+   "fr": "La désintégration radioactive se produit lorsque des noyaux atomiques instables libèrent de l’énergie sous forme de rayonnement."
+  },
+  {
+   "id": "s160",
+   "en": "The first animal to orbit Earth was a dog named Laika.",
+   "fr": "Le premier animal à avoir orbité autour de la Terre était une chienne nommée Laïka."
+  },
+  {
+   "id": "s161",
+   "en": "The color of an object depends on the wavelengths of light that it reflects.",
+   "fr": "La couleur d’un objet dépend des longueurs d’onde de la lumière qu’il réfléchit."
+  },
+  {
+   "id": "s162",
+   "en": "The human brain is the control center for the body's functions and emotions.",
+   "fr": "Le cerveau humain est le centre de commande des fonctions et des émotions du corps."
+  },
+  {
+   "id": "s163",
+   "en": "The two main types of microscopes are light microscopes and electron microscopes.",
+   "fr": "Les deux principaux types de microscopes sont les microscopes optiques et les microscopes électroniques."
+  },
+  {
+   "id": "s164",
+   "en": "The largest mammal on Earth is the blue whale.",
+   "fr": "Le plus grand mammifère de la planète est la baleine bleue."
+  },
+  {
+   "id": "s165",
+   "en": "The study of the Earth's physical structure, processes, and history is called geology.",
+   "fr": "L’étude de la structure physique, des processus et de l’histoire de la Terre s’appelle la géologie."
+  },
+  {
+   "id": "s166",
+   "en": "The speed of light is 299,792,458 meters per second.",
+   "fr": "La vitesse de la lumière est de 299 792 458 mètres par seconde."
+  },
+  {
+   "id": "s167",
+   "en": "The longest mountain range in the world is the Andes.",
+   "fr": "La plus longue chaîne de montagnes du monde est la cordillère des Andes."
+  },
+  {
+   "id": "s168",
+   "en": "Tornadoes are rapidly rotating columns of air that can cause extensive damage.",
+   "fr": "Les tornades sont des colonnes d’air en rotation rapide qui peuvent causer des dégâts considérables."
+  },
+  {
+   "id": "s169",
+   "en": "The speed of light is the fastest known speed in the universe.",
+   "fr": "La vitesse de la lumière est la vitesse connue la plus élevée de l’univers."
+  },
+  {
+   "id": "s170",
+   "en": "The human respiratory system consists of lungs and airways.",
+   "fr": "Le système respiratoire humain se compose des poumons et des voies respiratoires."
+  },
+  {
+   "id": "s171",
+   "en": "The tallest tree in the world is a redwood tree named Hyperion.",
+   "fr": "L’arbre le plus haut du monde est un séquoia nommé Hyperion."
+  },
+  {
+   "id": "s172",
+   "en": "The planet Venus is the hottest planet in our solar system.",
+   "fr": "La planète Vénus est la planète la plus chaude de notre système solaire."
+  },
+  {
+   "id": "s173",
+   "en": "The human body is approximately 60% water.",
+   "fr": "Le corps humain est composé d’environ 60 % d’eau."
+  },
+  {
+   "id": "s174",
+   "en": "The planet Saturn is named after the Roman god of agriculture.",
+   "fr": "La planète Saturne doit son nom au dieu romain de l’agriculture."
+  },
+  {
+   "id": "s175",
+   "en": "The largest country in the world by land area is Russia.",
+   "fr": "Le plus grand pays du monde par sa superficie terrestre est la Russie."
+  },
+  {
+   "id": "s176",
+   "en": "A group of fish is called a school.",
+   "fr": "Un groupe de poissons s’appelle un banc."
+  },
+  {
+   "id": "s177",
+   "en": "Our solar system consists of eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+   "fr": "Notre système solaire se compose de huit planètes : Mercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus et Neptune."
+  },
+  {
+   "id": "s178",
+   "en": "Superconductors are materials that have no electrical resistance when cooled to certain temperatures.",
+   "fr": "Les supraconducteurs sont des matériaux qui n’opposent aucune résistance électrique lorsqu’ils sont refroidis à certaines températures."
+  },
+  {
+   "id": "s179",
+   "en": "Photosynthesis is the process by which plants convert sunlight into chemical energy.",
+   "fr": "La photosynthèse est le processus par lequel les plantes convertissent la lumière du soleil en énergie chimique."
+  },
+  {
+   "id": "s180",
+   "en": "Ice cream is a popular dessert.",
+   "fr": "La crème glacée est un dessert populaire."
+  },
+  {
+   "id": "s181",
+   "en": "The process by which a liquid turns into a gas is called evaporation.",
+   "fr": "Le processus par lequel un liquide se transforme en gaz s’appelle l’évaporation."
+  },
+  {
+   "id": "s182",
+   "en": "The Roman Empire existed from 27 BC to 476 AD.",
+   "fr": "L’Empire romain a existé de 27 av. J.-C. à 476 apr. J.-C."
+  },
+  {
+   "id": "s183",
+   "en": "The primary colors of light are red, green, and blue.",
+   "fr": "Les couleurs primaires de la lumière sont le rouge, le vert et le bleu."
+  },
+  {
+   "id": "s184",
+   "en": "Magnetism is a force that attracts or repels certain materials.",
+   "fr": "Le magnétisme est une force qui attire ou repousse certains matériaux."
+  },
+  {
+   "id": "s185",
+   "en": "The study of matter and its interactions with energy is called physics.",
+   "fr": "L’étude de la matière et de ses interactions avec l’énergie s’appelle la physique."
+  },
+  {
+   "id": "s186",
+   "en": "Water is essential for life.",
+   "fr": "L’eau est essentielle à la vie."
+  },
+  {
+   "id": "s187",
+   "en": "The planet Pluto has five known moons.",
+   "fr": "La planète Pluton possède cinq lunes connues."
+  },
+  {
+   "id": "s188",
+   "en": "The scientific method is a process for testing hypotheses and acquiring knowledge.",
+   "fr": "La méthode scientifique est un processus permettant de tester des hypothèses et d’acquérir des connaissances."
+  },
+  {
+   "id": "s189",
+   "en": "The greenhouse effect helps regulate Earth's temperature.",
+   "fr": "L’effet de serre contribue à réguler la température de la Terre."
+  },
+  {
+   "id": "s190",
+   "en": "Fossils are the preserved remains or traces of organisms that lived in the past.",
+   "fr": "Les fossiles sont les restes ou les traces préservés d’organismes qui vivaient autrefois."
+  },
+  {
+   "id": "s191",
+   "en": "Tides are caused by the gravitational interactions between the Earth, Moon, and Sun.",
+   "fr": "Les marées sont causées par les interactions gravitationnelles entre la Terre, la Lune et le Soleil."
+  },
+  {
+   "id": "s192",
+   "en": "The planet Mars has the largest volcano in our solar system.",
+   "fr": "La planète Mars possède le plus grand volcan de notre système solaire."
+  },
+  {
+   "id": "s193",
+   "en": "The process by which plants release oxygen and absorb carbon dioxide is called respiration.",
+   "fr": "Le processus par lequel les plantes libèrent de l’oxygène et absorbent du dioxyde de carbone s’appelle la respiration."
+  },
+  {
+   "id": "s194",
+   "en": "The highest point in Africa is Mount Kilimanjaro.",
+   "fr": "Le point culminant de l’Afrique est le Kilimandjaro."
+  },
+  {
+   "id": "s195",
+   "en": "Metamorphosis is a biological process in which an organism undergoes a significant change in form during its life cycle.",
+   "fr": "La métamorphose est un processus biologique au cours duquel un organisme subit un changement de forme important pendant son cycle de vie."
+  },
+  {
+   "id": "s196",
+   "en": "The boiling point of water decreases as altitude increases.",
+   "fr": "Le point d’ébullition de l’eau diminue à mesure que l’altitude augmente."
+  },
+  {
+   "id": "s197",
+   "en": "The speed of light is approximately 299,792,458 meters per second.",
+   "fr": "La vitesse de la lumière est d’environ 299 792 458 mètres par seconde."
+  },
+  {
+   "id": "s198",
+   "en": "Rainbows form when light refracts through water droplets.",
+   "fr": "Les arcs-en-ciel se forment lorsque la lumière se réfracte à travers des gouttelettes d’eau."
+  },
+  {
+   "id": "s199",
+   "en": "Jupiter is mostly made of hydrogen and helium.",
+   "fr": "Jupiter est principalement composée d’hydrogène et d’hélium."
+  },
+  {
+   "id": "s200",
+   "en": "The shortest month of the year is February.",
+   "fr": "Le mois le plus court de l’année est février."
+  },
+  {
+   "id": "s201",
+   "en": "Volcanoes form at areas where Earth's tectonic plates interact.",
+   "fr": "Les volcans se forment dans les zones où les plaques tectoniques de la Terre interagissent."
+  },
+  {
+   "id": "s202",
+   "en": "The three main types of chemical bonds are ionic, covalent, and metallic.",
+   "fr": "Les trois principaux types de liaisons chimiques sont les liaisons ioniques, covalentes et métalliques."
+  },
+  {
+   "id": "s203",
+   "en": "The respiratory system allows for the exchange of gases between the body and the environment.",
+   "fr": "Le système respiratoire permet les échanges gazeux entre le corps et l’environnement."
+  },
+  {
+   "id": "s204",
+   "en": "Humans have five basic senses.",
+   "fr": "Les êtres humains possèdent cinq sens fondamentaux."
+  },
+  {
+   "id": "s205",
+   "en": "Honey is produced by bees.",
+   "fr": "Le miel est produit par les abeilles."
+  },
+  {
+   "id": "s206",
+   "en": "A group of wolves is called a pack.",
+   "fr": "Un groupe de loups s’appelle une meute."
+  },
+  {
+   "id": "s207",
+   "en": "The human body is made up of bones, muscles, and organs.",
+   "fr": "Le corps humain est constitué d’os, de muscles et d’organes."
+  },
+  {
+   "id": "s208",
+   "en": "Sound travels through the air as vibrations.",
+   "fr": "Le son se propage dans l’air sous forme de vibrations."
+  },
+  {
+   "id": "s209",
+   "en": "The Earth's rotation on its axis causes day and night.",
+   "fr": "La rotation de la Terre sur son axe entraîne l’alternance du jour et de la nuit."
+  },
+  {
+   "id": "s210",
+   "en": "The sun is a star.",
+   "fr": "Le Soleil est une étoile."
+  },
+  {
+   "id": "s211",
+   "en": "The currency of Japan is the yen.",
+   "fr": "La monnaie du Japon est le yen."
+  },
+  {
+   "id": "s212",
+   "en": "Antibiotics are used to treat bacterial infections.",
+   "fr": "Les antibiotiques servent à traiter les infections bactériennes."
+  },
+  {
+   "id": "s213",
+   "en": "The Great Wall of China is the longest wall in the world.",
+   "fr": "La Grande Muraille de Chine est la plus longue muraille du monde."
+  },
+  {
+   "id": "s214",
+   "en": "Iron rusts in the presence of oxygen and water.",
+   "fr": "Le fer rouille en présence d’oxygène et d’eau."
+  },
+  {
+   "id": "s215",
+   "en": "Mars has the largest volcano, Olympus Mons.",
+   "fr": "Mars possède le plus grand volcan, Olympus Mons."
+  },
+  {
+   "id": "s216",
+   "en": "Mitochondria are the \"powerhouses\" of cells, producing energy through cellular respiration.",
+   "fr": "Les mitochondries sont les « centrales énergétiques » des cellules et produisent de l’énergie grâce à la respiration cellulaire."
+  },
+  {
+   "id": "s217",
+   "en": "The alphabet consists of 26 letters.",
+   "fr": "L’alphabet se compose de 26 lettres."
+  },
+  {
+   "id": "s218",
+   "en": "The Krebs cycle is a series of chemical reactions that generate energy in cells.",
+   "fr": "Le cycle de Krebs est une série de réactions chimiques qui produisent de l’énergie dans les cellules."
+  },
+  {
+   "id": "s219",
+   "en": "Diamonds are made of carbon.",
+   "fr": "Les diamants sont constitués de carbone."
+  },
+  {
+   "id": "s220",
+   "en": "The human body has 206 bones.",
+   "fr": "Le corps humain possède 206 os."
+  },
+  {
+   "id": "s221",
+   "en": "The auroras, or polar lights, are natural light displays caused by the interaction of solar particles with Earth's magnetic field.",
+   "fr": "Les aurores, ou lumières polaires, sont des phénomènes lumineux naturels causés par l’interaction des particules solaires avec le champ magnétique terrestre."
+  },
+  {
+   "id": "s222",
+   "en": "The human digestive system breaks down food into nutrients.",
+   "fr": "Le système digestif humain décompose les aliments en nutriments."
+  },
+  {
+   "id": "s223",
+   "en": "The Sahara is the largest hot desert.",
+   "fr": "Le Sahara est le plus grand désert chaud."
+  },
+  {
+   "id": "s224",
+   "en": "Lightning is a discharge of static electricity.",
+   "fr": "La foudre est une décharge d’électricité statique."
+  },
+  {
+   "id": "s225",
+   "en": "Humans need air, water, and food to survive.",
+   "fr": "Les êtres humains ont besoin d’air, d’eau et de nourriture pour survivre."
+  },
+  {
+   "id": "s226",
+   "en": "The two main types of cells are prokaryotic (without a nucleus) and eukaryotic (with a nucleus).",
+   "fr": "Les deux principaux types de cellules sont les cellules procaryotes (sans noyau) et les cellules eucaryotes (avec un noyau)."
+  },
+  {
+   "id": "s227",
+   "en": "Oxygen is necessary for humans to breathe.",
+   "fr": "L’oxygène est nécessaire à la respiration des êtres humains."
+  },
+  {
+   "id": "s228",
+   "en": "Elephants are the largest land animals on Earth.",
+   "fr": "Les éléphants sont les plus grands animaux terrestres de la planète."
+  },
+  {
+   "id": "s229",
+   "en": "Diamonds are formed from carbon.",
+   "fr": "Les diamants se forment à partir de carbone."
+  },
+  {
+   "id": "s230",
+   "en": "Seasons are caused by Earth's tilt.",
+   "fr": "Les saisons sont causées par l’inclinaison de la Terre."
+  },
+  {
+   "id": "s231",
+   "en": "The planet Neptune is the farthest planet from the sun in our solar system.",
+   "fr": "La planète Neptune est la planète la plus éloignée du Soleil dans notre système solaire."
+  },
+  {
+   "id": "s232",
+   "en": "The human circulatory system is a closed system consisting of the heart, blood vessels, and blood.",
+   "fr": "Le système circulatoire humain est un système fermé constitué du cœur, des vaisseaux sanguins et du sang."
+  },
+  {
+   "id": "s233",
+   "en": "The Earth's atmosphere is composed mostly of nitrogen and oxygen.",
+   "fr": "L’atmosphère terrestre est principalement composée d’azote et d’oxygène."
+  },
+  {
+   "id": "s234",
+   "en": "A group of lions is called a pride.",
+   "fr": "Un groupe de lions s’appelle une troupe."
+  },
+  {
+   "id": "s235",
+   "en": "Evolution occurs through the process of natural selection.",
+   "fr": "L’évolution se produit par le processus de sélection naturelle."
+  },
+  {
+   "id": "s236",
+   "en": "Fermentation is a process by which microorganisms break down complex organic compounds.",
+   "fr": "La fermentation est un processus par lequel des micro-organismes décomposent des composés organiques complexes."
+  },
+  {
+   "id": "s237",
+   "en": "Fossils provide evidence of past life on Earth.",
+   "fr": "Les fossiles apportent des preuves de la vie passée sur Terre."
+  },
+  {
+   "id": "s238",
+   "en": "Friction is the force that resists motion between two surfaces in contact.",
+   "fr": "Le frottement est la force qui s’oppose au mouvement entre deux surfaces en contact."
+  },
+  {
+   "id": "s239",
+   "en": "The Pacific Ocean is the largest ocean in the world.",
+   "fr": "L’océan Pacifique est le plus grand océan du monde."
+  },
+  {
+   "id": "s240",
+   "en": "Mount Everest is the highest mountain in the world.",
+   "fr": "Le mont Everest est la plus haute montagne du monde."
+  },
+  {
+   "id": "s241",
+   "en": "The oldest known human fossils are around 300,000 years old.",
+   "fr": "Les plus anciens fossiles humains connus ont environ 300 000 ans."
+  },
+  {
+   "id": "s242",
+   "en": "The capital of the United States is Washington, D.C.",
+   "fr": "La capitale des États-Unis est Washington, D.C."
+  },
+  {
+   "id": "s243",
+   "en": "Oxygen is essential for human life.",
+   "fr": "L’oxygène est essentiel à la vie humaine."
+  },
+  {
+   "id": "s244",
+   "en": "Oxygen is essential for respiration.",
+   "fr": "L’oxygène est essentiel à la respiration."
+  },
+  {
+   "id": "s245",
+   "en": "The Titanic was a famous ship that sank in 1912.",
+   "fr": "Le Titanic était un navire célèbre qui a coulé en 1912."
+  },
+  {
+   "id": "s246",
+   "en": "The atomic number of an element represents the number of protons in its nucleus.",
+   "fr": "Le numéro atomique d’un élément représente le nombre de protons dans son noyau."
+  },
+  {
+   "id": "s247",
+   "en": "Hibernation conserves energy during cold periods.",
+   "fr": "L’hibernation permet d’économiser de l’énergie pendant les périodes froides."
+  },
+  {
+   "id": "s248",
+   "en": "Rainbows are formed when light is refracted through water droplets in the air.",
+   "fr": "Les arcs-en-ciel se forment lorsque la lumière est réfractée à travers des gouttelettes d’eau présentes dans l’air."
+  },
+  {
+   "id": "s249",
+   "en": "The human muscular system allows us to move and lift things.",
+   "fr": "Le système musculaire humain nous permet de bouger et de soulever des objets."
+  },
+  {
+   "id": "s250",
+   "en": "The Sun is a star.",
+   "fr": "Le Soleil est une étoile."
+  },
+  {
+   "id": "s251",
+   "en": "The Earth is round.",
+   "fr": "La Terre est ronde."
+  },
+  {
+   "id": "s252",
+   "en": "The Earth's magnetic field is what causes compasses to point north.",
+   "fr": "C’est le champ magnétique terrestre qui fait pointer les boussoles vers le nord."
+  },
+  {
+   "id": "s253",
+   "en": "The Coriolis effect influences the movement of large-scale weather systems.",
+   "fr": "L’effet de Coriolis influence le mouvement des systèmes météorologiques à grande échelle."
+  },
+  {
+   "id": "s254",
+   "en": "Sound travels faster through solids than through liquids or gases.",
+   "fr": "Le son se propage plus rapidement dans les solides que dans les liquides ou les gaz."
+  },
+  {
+   "id": "s255",
+   "en": "The first successful human heart transplant was performed in 1967.",
+   "fr": "La première transplantation réussie d’un cœur humain a été réalisée en 1967."
+  },
+  {
+   "id": "s256",
+   "en": "The planet Mars is known as the \"Red Planet\" due to its reddish appearance.",
+   "fr": "La planète Mars est connue sous le nom de « planète rouge » en raison de son apparence rougeâtre."
+  },
+  {
+   "id": "s257",
+   "en": "Electromagnetic waves include radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, and gamma rays.",
+   "fr": "Les ondes électromagnétiques comprennent les ondes radio, les micro-ondes, l’infrarouge, la lumière visible, l’ultraviolet, les rayons X et les rayons gamma."
+  },
+  {
+   "id": "s258",
+   "en": "Earthquakes are caused by the movement of tectonic plates.",
+   "fr": "Les tremblements de terre sont causés par le mouvement des plaques tectoniques."
+  },
+  {
+   "id": "s259",
+   "en": "The Earth orbits the Sun.",
+   "fr": "La Terre tourne autour du Soleil."
+  },
+  {
+   "id": "s260",
+   "en": "Water freezes at 0 degrees Celsius (32 degrees Fahrenheit) and boils at 100 degrees Celsius (212 degrees Fahrenheit).",
+   "fr": "L’eau gèle à 0 degré Celsius (32 degrés Fahrenheit) et bout à 100 degrés Celsius (212 degrés Fahrenheit)."
+  },
+  {
+   "id": "s261",
+   "en": "The pH scale measures the acidity or alkalinity of a substance, ranging from 0 (most acidic) to 14 (most alkaline), with 7 being neutral.",
+   "fr": "L’échelle de pH mesure l’acidité ou l’alcalinité d’une substance, de 0 (le plus acide) à 14 (le plus alcalin), 7 étant neutre."
+  },
+  {
+   "id": "s262",
+   "en": "The human reproductive system includes the ovaries, uterus, and testes.",
+   "fr": "Le système reproducteur humain comprend les ovaires, l’utérus et les testicules."
+  },
+  {
+   "id": "s263",
+   "en": "The Hubble Space Telescope has provided valuable information about distant celestial objects.",
+   "fr": "Le télescope spatial Hubble a fourni de précieuses informations sur des objets célestes lointains."
+  },
+  {
+   "id": "s264",
+   "en": "The planet Uranus is tilted on its side.",
+   "fr": "La planète Uranus est inclinée sur le côté."
+  },
+  {
+   "id": "s265",
+   "en": "The sun rises in the east and sets in the west.",
+   "fr": "Le Soleil se lève à l’est et se couche à l’ouest."
+  },
+  {
+   "id": "s266",
+   "en": "A substance that cannot be broken down into simpler substances by chemical means is called an element.",
+   "fr": "Une substance qui ne peut pas être décomposée en substances plus simples par des moyens chimiques s’appelle un élément."
+  },
+  {
+   "id": "s267",
+   "en": "The human skeleton provides support and protection for the body.",
+   "fr": "Le squelette humain soutient et protège le corps."
+  },
+  {
+   "id": "s268",
+   "en": "Saturn has thousands of rings.",
+   "fr": "Saturne possède des milliers d’anneaux."
+  },
+  {
+   "id": "s269",
+   "en": "The conservation of energy principle states that energy cannot be created or destroyed.",
+   "fr": "Le principe de conservation de l’énergie stipule que l’énergie ne peut être ni créée ni détruite."
+  },
+  {
+   "id": "s270",
+   "en": "Sound travels through the air as waves.",
+   "fr": "Le son se propage dans l’air sous forme d’ondes."
+  },
+  {
+   "id": "s271",
+   "en": "Saturn's largest moon is Titan.",
+   "fr": "La plus grande lune de Saturne est Titan."
+  },
+  {
+   "id": "s272",
+   "en": "Light travels faster than sound.",
+   "fr": "La lumière se propage plus rapidement que le son."
+  },
+  {
+   "id": "s273",
+   "en": "The Earth has one moon.",
+   "fr": "La Terre possède une lune."
+  },
+  {
+   "id": "s274",
+   "en": "Venus is similar in size to Earth.",
+   "fr": "Vénus est de taille similaire à la Terre."
+  },
+  {
+   "id": "s275",
+   "en": "Birds have feathers and wings.",
+   "fr": "Les oiseaux ont des plumes et des ailes."
+  },
+  {
+   "id": "s276",
+   "en": "The Milky Way is a spiral galaxy.",
+   "fr": "La Voie lactée est une galaxie spirale."
+  },
+  {
+   "id": "s277",
+   "en": "The Great Sphinx of Giza is an ancient statue in Egypt.",
+   "fr": "Le Grand Sphinx de Gizeh est une statue antique située en Égypte."
+  },
+  {
+   "id": "s278",
+   "en": "The human endocrine system produces hormones that regulate various bodily functions.",
+   "fr": "Le système endocrinien humain produit des hormones qui régulent diverses fonctions corporelles."
+  },
+  {
+   "id": "s279",
+   "en": "Lava is molten rock from volcanoes.",
+   "fr": "La lave est de la roche en fusion provenant des volcans."
+  },
+  {
+   "id": "s280",
+   "en": "The Sahara Desert is the largest hot desert in the world.",
+   "fr": "Le désert du Sahara est le plus grand désert chaud du monde."
+  },
+  {
+   "id": "s281",
+   "en": "Water is wet.",
+   "fr": "L’eau est mouillée."
+  },
+  {
+   "id": "s282",
+   "en": "The human urinary system helps remove waste products from the body.",
+   "fr": "Le système urinaire humain aide à éliminer les déchets de l’organisme."
+  },
+  {
+   "id": "s283",
+   "en": "Sunflowers follow the movement of the sun across the sky.",
+   "fr": "Les tournesols suivent le mouvement du Soleil dans le ciel."
+  },
+  {
+   "id": "s284",
+   "en": "Mercury has no moons.",
+   "fr": "Mercure ne possède aucune lune."
+  },
+  {
+   "id": "s285",
+   "en": "The human liver can regenerate itself up to 75%.",
+   "fr": "Le foie humain peut se régénérer jusqu’à 75 %."
+  },
+  {
+   "id": "s286",
+   "en": "Erosion is the gradual wearing away of Earth's surface by natural processes.",
+   "fr": "L’érosion est l’usure progressive de la surface de la Terre sous l’effet de processus naturels."
+  },
+  {
+   "id": "s287",
+   "en": "The Earth's largest ocean is the Pacific Ocean.",
+   "fr": "Le plus grand océan de la Terre est l’océan Pacifique."
+  },
+  {
+   "id": "s288",
+   "en": "Volcanic eruptions can create new land.",
+   "fr": "Les éruptions volcaniques peuvent créer de nouvelles terres."
+  },
+  {
+   "id": "s289",
+   "en": "The three types of rocks are igneous, sedimentary, and metamorphic.",
+   "fr": "Les trois types de roches sont les roches magmatiques, sédimentaires et métamorphiques."
+  },
+  {
+   "id": "s290",
+   "en": "Gravity pulls objects towards each other.",
+   "fr": "La gravité attire les objets les uns vers les autres."
+  },
+  {
+   "id": "s291",
+   "en": "The sun rises in the east and sets in the west.",
+   "fr": "Le Soleil se lève à l’est et se couche à l’ouest."
+  },
+  {
+   "id": "s292",
+   "en": "The human body has 206 bones.",
+   "fr": "Le corps humain possède 206 os."
+  },
+  {
+   "id": "s293",
+   "en": "The smallest continent in the world is Australia.",
+   "fr": "Le plus petit continent du monde est l’Australie."
+  },
+  {
+   "id": "s294",
+   "en": "Trees absorb carbon dioxide and release oxygen.",
+   "fr": "Les arbres absorbent du dioxyde de carbone et libèrent de l’oxygène."
+  },
+  {
+   "id": "s295",
+   "en": "The tallest building in the world is the Burj Khalifa in Dubai.",
+   "fr": "Le plus haut bâtiment du monde est le Burj Khalifa, à Dubaï."
+  },
+  {
+   "id": "s296",
+   "en": "Butterflies go through a process called metamorphosis.",
+   "fr": "Les papillons passent par un processus appelé métamorphose."
+  },
+  {
+   "id": "s297",
+   "en": "The planet Mars is named after the Roman god of war.",
+   "fr": "La planète Mars doit son nom au dieu romain de la guerre."
+  },
+  {
+   "id": "s298",
+   "en": "The largest ocean in the world is the Pacific Ocean.",
+   "fr": "Le plus grand océan du monde est l’océan Pacifique."
+  },
+  {
+   "id": "s299",
+   "en": "The Mona Lisa is a famous painting by Leonardo da Vinci.",
+   "fr": "La Joconde est un célèbre tableau de Léonard de Vinci."
+  },
+  {
+   "id": "s300",
+   "en": "The first Olympic Games were held in ancient Greece in 776 BC.",
+   "fr": "Les premiers Jeux olympiques ont eu lieu dans la Grèce antique en 776 av. J.-C."
+  },
+  {
+   "id": "s301",
+   "en": "Atoms are the basic building blocks of matter.",
+   "fr": "Les atomes sont les constituants fondamentaux de la matière."
+  },
+  {
+   "id": "s302",
+   "en": "The four fundamental forces of nature are gravity, electromagnetism, the strong nuclear force, and the weak nuclear force.",
+   "fr": "Les quatre forces fondamentales de la nature sont la gravité, l’électromagnétisme, l’interaction nucléaire forte et l’interaction nucléaire faible."
+  },
+  {
+   "id": "s303",
+   "en": "The human body has four types of blood groups: A, B, AB, and O.",
+   "fr": "Le corps humain possède quatre groupes sanguins : A, B, AB et O."
+  },
+  {
+   "id": "s304",
+   "en": "Convection is the transfer of heat through the movement of fluids or gases.",
+   "fr": "La convection est le transfert de chaleur par le mouvement de fluides ou de gaz."
+  },
+  {
+   "id": "s305",
+   "en": "The human body has more than 600 muscles.",
+   "fr": "Le corps humain possède plus de 600 muscles."
+  }
+ ]
+}
