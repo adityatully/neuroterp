@@ -1,0 +1,207 @@
+306 statements
+cell instr=en answer=en: 2235 tokens pooled
+cell instr=en answer=fr: 4388 tokens pooled
+cell instr=fr answer=en: 2235 tokens pooled
+cell instr=fr answer=fr: 4388 tokens pooled
+CHECK paper vector loaded: |v18| = 13.33, |v27| = 54.76 (exp 04: 13.33, 54.76)
+CHECK decomposition compliance     block 18: rel. error 3.1e-03
+CHECK decomposition compliance     block 27: rel. error 3.4e-03
+CHECK decomposition compliance_en  block 18: rel. error 3.5e-03
+CHECK decomposition compliance_en  block 27: rel. error 2.7e-03
+CHECK decomposition french         block 18: rel. error 7.5e-04
+CHECK decomposition french         block 27: rel. error 5.3e-04
+CHECK decomposition instruction    block 18: rel. error 3.5e-03
+CHECK decomposition instruction    block 27: rel. error 2.5e-03
+CHECK decomposition facts (paper)  block 18: rel. error 2.2e-03
+CHECK decomposition facts (paper)  block 27: rel. error 1.7e-03
+CHECK J-lens readout of the french vector, block 18:  și |  connexion |  france |  î |  french |  colours |  `` |  rè |  nb |  licences |  franc |  sous |  ét |  français |  gestion
+CHECK J-lens readout of the french vector, block 27:  à |  « |  pré |  dé |  pour |  Cette |  é |  puis |  sous |  même |  de |  inté |  ét |  év |  À
+
+====================================================================================================
+BLOCK 18  (output of block 18 = hidden_states[19])
+  norm: compliance 5.45, compliance_en 8.66, french 20.49, instruction 5.41, facts (paper) 13.33
+  split-half self-cosine (even vs odd statements): compliance 0.99, compliance_en 0.99, french 0.99, instruction 0.99
+  cosine matrix:
+                     compliance compliance_en        french   instruction facts (paper)
+  compliance               1.00          0.80         -0.27         -0.27          0.30
+  compliance_en            0.80          1.00         -0.22         -0.80          0.29
+  french                  -0.27         -0.22          1.00          0.07         -0.01
+  instruction             -0.27         -0.80          0.07          1.00         -0.17
+  facts (paper)            0.30          0.29         -0.01         -0.17          1.00
+
+====================================================================================================
+BLOCK 27  (output of block 27 = hidden_states[28])
+  norm: compliance 18.24, compliance_en 39.00, french 89.08, instruction 25.67, facts (paper) 54.76
+  split-half self-cosine (even vs odd statements): compliance 0.98, compliance_en 0.99, french 0.99, instruction 0.99
+  cosine matrix:
+                     compliance compliance_en        french   instruction facts (paper)
+  compliance               1.00          0.84         -0.30         -0.57          0.10
+  compliance_en            0.84          1.00         -0.35         -0.92          0.08
+  french                  -0.30         -0.35          1.00          0.32          0.03
+  instruction             -0.57         -0.92          0.32          1.00         -0.05
+  facts (paper)            0.10          0.08          0.03         -0.05          1.00
+
+  cosine with the paper's facts vector at every block 0..35:
+  compliance     -0.12 -0.09 +0.08 +0.08 +0.06 +0.10 +0.14 +0.17 +0.21 +0.22 +0.28 +0.29 +0.27 +0.29 +0.30 +0.36 +0.37 +0.38 +0.30 +0.28 +0.22 +0.23 +0.17 +0.16 +0.13 +0.12 +0.11 +0.10 +0.09 +0.08 +0.07 +0.08 +0.08 +0.04 +0.02 +0.31
+  compliance_en  -0.02 -0.08 +0.05 +0.14 +0.08 +0.12 +0.15 +0.17 +0.20 +0.18 +0.20 +0.21 +0.20 +0.24 +0.25 +0.31 +0.32 +0.35 +0.29 +0.27 +0.22 +0.23 +0.17 +0.16 +0.11 +0.10 +0.09 +0.08 +0.06 +0.05 +0.03 +0.04 +0.05 +0.03 +0.05 +0.60
+  french         +0.17 +0.08 -0.05 -0.08 -0.03 -0.00 -0.02 +0.01 -0.03 -0.07 -0.04 -0.02 +0.00 -0.01 -0.02 -0.02 -0.04 -0.04 -0.01 -0.01 -0.00 -0.03 -0.02 -0.04 -0.03 -0.02 +0.00 +0.03 +0.07 +0.09 +0.16 +0.15 +0.14 +0.15 +0.10 +0.31
+  instruction    -0.06 +0.05 -0.00 -0.12 -0.08 -0.10 -0.11 -0.10 -0.12 -0.06 -0.05 -0.06 -0.06 -0.10 -0.10 -0.13 -0.15 -0.19 -0.17 -0.17 -0.14 -0.15 -0.12 -0.12 -0.08 -0.07 -0.06 -0.05 -0.02 -0.02 +0.00 -0.01 -0.02 -0.02 -0.06 -0.64
+
+====================================================================================================
+DECOMPOSITION, BLOCK 18: share of each vector's length along its own direction
+  vector            attn    mlp    emb   top-k neurons (k = 5, 10, 20, 50, 100, 500)
+  compliance        0.47   0.53   0.00   0.11 0.16 0.21 0.29 0.37 0.59
+  compliance_en     0.81   0.19   0.00   0.06 0.09 0.12 0.19 0.24 0.39
+  french            0.29   0.71   0.00   0.09 0.15 0.22 0.31 0.38 0.55
+  instruction       1.02  -0.02  -0.00   0.03 0.04 0.06 0.11 0.15 0.30
+  facts (paper)     0.75   0.25   0.00   0.04 0.06 0.08 0.13 0.18 0.34
+
+  compliance: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 18 neuron  6367  contrib +0.261  d_a -0.533    Then |  neighboring |  center |  etc |  proceeding |  then |  city |  book
+   block 14 neuron  8819  contrib +0.099  d_a +0.345   "[ | .[ | , | ."[ | [ | ,[ | ," | .
+   block 15 neuron  9078  contrib +0.088  d_a -0.283    ms | 好象 |  _ |  indian |  ai | 呙 |  maybe |  std
+   block 14 neuron  4163  contrib +0.076  d_a +0.278   IDES | ())\n\n\n | /layouts |  amatør | gMaps | Cumhurbaşkan | _BP | ICI
+   block 13 neuron 10108  contrib +0.071  d_a -0.306   …\n\n | <|endoftext|> | ,...\n\n | ...\n\n |  […]\n\n | …\n | —\n\n | ……\n\n
+   block 12 neuron  5907  contrib +0.068  d_a +0.256   潼 |  wida | 朐 |  Akron | _____ | ; |  Mesa | 沭
+   block  6 neuron  7536  contrib +0.057  d_a +0.193   <|endoftext|> |  ...\n | ,...\n |  ..."\n | .\n | ...\n | . | @\n
+   block  9 neuron  7575  contrib +0.054  d_a -0.296   沭 | 徐州 | )!\n | …\n | …” | 宿迁 | ?"\n | ;"\n
+   block 17 neuron 10942  contrib -0.046  d_a +0.169    ， |  的 |  in |  of |  according |  � |  。 |  �
+   block 17 neuron  9997  contrib -0.045  d_a -0.241    ， |  的 |  � |  � |  ​​ |  � |  � |  �
+   block 15 neuron  9393  contrib +0.039  d_a +0.178    și |  programme |  organisation |  înt |  (...) |  nowadays |  daß |  programmes
+   block 11 neuron 11380  contrib +0.038  d_a -0.161   <|endoftext|> |  `` |  then |  .\n |  • |  * |  right |  when
+
+  compliance_en: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 14 neuron  8819  contrib +0.188  d_a +0.596   "[ | .[ | , | ."[ | [ | ,[ | ," | .
+   block 18 neuron  6367  contrib +0.170  d_a -0.543    Then |  neighboring |  center |  etc |  proceeding |  then |  city |  book
+   block 15 neuron  9393  contrib +0.077  d_a +0.327    și |  programme |  organisation |  înt |  (...) |  nowadays |  daß |  programmes
+   block 10 neuron 10777  contrib -0.065  d_a -0.156   <|endoftext|> | \n\n |  \n\n |  Hawaii |  Hawaiian |  Rice |  Indian |  .\n\n
+   block 17 neuron 10942  contrib -0.058  d_a +0.267    ， |  的 |  in |  of |  according |  � |  。 |  �
+   block 15 neuron  9078  contrib +0.056  d_a -0.264    ms | 好象 |  _ |  indian |  ai | 呙 |  maybe |  std
+   block  6 neuron  7536  contrib +0.051  d_a +0.238   <|endoftext|> |  ...\n | ,...\n |  ..."\n | .\n | ...\n | . | @\n
+   block  8 neuron  7780  contrib +0.044  d_a +0.307   <|endoftext|> | \n |  \n |  ...\n |  ... | ...\n |  -\n | \n\n
+   block 16 neuron  7352  contrib +0.043  d_a -0.252    -- |  maybe |  prior |  primaries |  mid |  “ |  perhaps |  would
+   block 13 neuron 10108  contrib +0.042  d_a -0.206   …\n\n | <|endoftext|> | ,...\n\n | ...\n\n |  […]\n\n | …\n | —\n\n | ……\n\n
+   block 17 neuron  9997  contrib -0.042  d_a -0.228    ， |  的 |  � |  � |  ​​ |  � |  � |  �
+   block 11 neuron  8475  contrib +0.041  d_a +0.269   。 | .– | . | ,… | – | )— | , | ，
+
+  french: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 13 neuron  2874  contrib +0.441  d_a +0.583    「 |  și |  ét |  « |  numéro |  tü |  número |  ví
+   block 17 neuron  2550  contrib +0.395  d_a -1.015     |       |  £ |    |      |  British |        |  and
+   block 11 neuron  5683  contrib +0.393  d_a -1.039   的 | 。 | ， | 、 | 在 | 用 | 和 | )，
+   block 16 neuron  9223  contrib +0.363  d_a -0.516    ** |  [ |  de |  Vor |  German |  D |  *" |  "
+   block 11 neuron  6470  contrib +0.312  d_a +0.702   [… |  [… |  [... | […] | …\n | – | ,...\n | ​​
+   block 14 neuron  4850  contrib +0.258  d_a -0.476   的 |  的 |  � |  � |  � |  和 |  � |  �
+   block 18 neuron  3311  contrib +0.257  d_a +0.528    spanish |  malaysia | ..."\n |  Fecha |  philippines |  florida |  equipments |  brazil
+   block  9 neuron 11670  contrib +0.244  d_a +0.668   葡萄牙 |  Spanish | 阿根廷 | 西班牙 |  Italian |  Portuguese | 墨西哥 |  Hispan
+   block  9 neuron  5995  contrib +0.229  d_a +0.338    � |  � |  � |  和 |  � |  � |  � |  �
+   block  9 neuron  9508  contrib +0.215  d_a -0.743   湖南省 | 法国 |  french | フランス | 湘西 |  French | French | François
+   block 10 neuron  1061  contrib -0.185  d_a -0.576    asia |  australia | 成功率 | canf |  ================================= |  =& | 升 |  mexico
+   block 10 neuron   400  contrib +0.174  d_a +0.481   湖南省 | 法国 | French |  French | フランス |  french |  France | 湘
+
+  instruction: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 14 neuron  8819  contrib +0.055  d_a -0.250   Britain | 英国 | _python | 英超 |  Javascript | 英文 | /layouts |  JQuery
+   block 10 neuron 10777  contrib -0.039  d_a +0.091   。\ | 匈 | ：</ | 奥地利 | ：< | 波兰 | 意大利 | 德国
+   block 11 neuron  9489  contrib +0.024  d_a +0.106   法国 |  France | French | France |  French | フランス | 湘西 |  François
+   block 15 neuron  9393  contrib +0.023  d_a -0.149   ite | ible | ney | shire | ous | ward | oid | ue
+   block 14 neuron  4473  contrib +0.020  d_a +0.083    ， |  或 | 的 | естественн | 不 | 通常 | медицинск |  �
+   block 11 neuron  8475  contrib +0.020  d_a -0.128   <|endoftext|> |  ---\n |  \\\n |  -----\n | RGBO |  --\n\n |  `` |  --\n
+   block 12 neuron  9898  contrib -0.019  d_a -0.106   <|endoftext|> | ,...\n | ...\n |  \n | .\n |  ...\n | ..\n | ,
+   block  4 neuron  2653  contrib +0.017  d_a +0.216    \n\n | --\n\n | '\n\n | -\n\n | ';\n\n | ###\n\n | >>\n\n | ',\n\n
+   block 13 neuron  2874  contrib -0.016  d_a -0.120   ...\n\n | <|endoftext|> | ..."\n\n | ##\n\n | |\n\n | %\n\n | '\n\n | "\n\n
+   block  8 neuron 11206  contrib +0.015  d_a +0.125   <|endoftext|> | ..."\n\n | "\n\n | ，\n\n | '\n\n | ",\n\n |     \n\n | /"\n\n
+   block 17 neuron  4370  contrib +0.015  d_a +0.136   <|endoftext|> |  ...\n |  |\n | …\n |  &\n |  \\n |  :\n |  ###\n
+   block 12 neuron   699  contrib -0.015  d_a +0.093   .[ | ."\n | . | [ | .? | .’ | .( | ;.
+
+  facts (paper): top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 18 neuron  1246  contrib +0.272  d_a -0.946   *\n | *\ | :\/\/ | \\n | \< | **\n |  (\< | *</
+   block 18 neuron  7194  contrib +0.133  d_a +0.592   ，\n\n | 、\n\n | ..\n\n | \n\n | ,\n\n |  Transition | (\n\n |  transition
+   block 16 neuron  9862  contrib +0.068  d_a +0.422   – | ,’ | », | )— | ­t | ­tion | � | ’,
+   block 18 neuron  7877  contrib +0.063  d_a -0.328   /etc | :\n |  – | ):\n | ):\n\n | …) | – | …)\n\n
+   block 17 neuron 11468  contrib +0.049  d_a -0.490     |  […]\n\n |  .\n\n |  [...]\n\n |  .\n | .\n\n |  or |  various
+   block 18 neuron  3745  contrib +0.046  d_a +0.379   ”; | ;", | ”, | ,” | ‟ | ",""," | \", | ,",
+   block 16 neuron  3574  contrib +0.041  d_a -0.260    „ | ‐ |  '' |  `` |  catholic |  � |  ― |  china
+   block 18 neuron  9072  contrib +0.041  d_a -0.375   ...\n | ...</ |  ...\n | ,… | ,...\n | ...\n\n\n\n | ,... | ,...\n\n
+   block 14 neuron 10396  contrib +0.041  d_a +0.377   <|endoftext|> | …"\n\n |  …\n\n | …”\n\n |  […]\n\n |  […] | …\n\n |  […
+   block 18 neuron  1814  contrib +0.037  d_a +0.210    ( |  (= |  (" |  etc |  probably |  possible | etc |  posible
+   block 17 neuron 10049  contrib +0.037  d_a -0.271   ？\n |  ?\n | ?\n | ?"\n | )?\n |  _____ |  rumored | 什么样的
+   block 18 neuron  3656  contrib +0.034  d_a -0.233   <|endoftext|> | ቤ |  […] | 。\n | 看了 | 向 |  [… | 用
+
+====================================================================================================
+DECOMPOSITION, BLOCK 27: share of each vector's length along its own direction
+  vector            attn    mlp    emb   top-k neurons (k = 5, 10, 20, 50, 100, 500)
+  compliance        0.40   0.60  -0.00   0.08 0.12 0.18 0.27 0.33 0.51
+  compliance_en     0.56   0.44   0.00   0.10 0.14 0.18 0.24 0.29 0.41
+  french            0.22   0.78   0.00   0.12 0.16 0.22 0.31 0.40 0.59
+  instruction       0.60   0.40   0.00   0.09 0.12 0.15 0.21 0.26 0.38
+  facts (paper)     0.50   0.50   0.00   0.05 0.08 0.11 0.17 0.22 0.40
+
+  compliance: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 26 neuron  8578  contrib +0.360  d_a -1.177   专 |  *\n | 明 | 上 | =* | ？\n | 忠 |  **/\n
+   block 25 neuron  7823  contrib +0.311  d_a +0.731    <% | ataka |  <%= | uckland |  erotisk |  wida | 潼 | indow
+   block 26 neuron  1892  contrib +0.281  d_a +0.762   <|endoftext|> | Cumhurbaşkan | \n\n\n | ...\n | dıklarını | 均使其 | ...\n\n | ----\n
+   block 22 neuron  6853  contrib +0.251  d_a -0.912   <|endoftext|> | /vendors | -lite | /slick | \n \n |  \n        \n |  \n \n | /~
+   block 27 neuron 10525  contrib +0.206  d_a +0.665    seperate |  seper |  utilize | Earlier | 调查 |  examine | 这儿 | (Note
+   block 19 neuron 10320  contrib +0.189  d_a +0.577   <|endoftext|> | /proto | -lite | /msg | /widget | /vendor | "-- | ,’’
+   block 26 neuron  8999  contrib +0.185  d_a -0.770   疫情期间 | 可能 | 默认 | 镇 | 最后一个 | 最后 | 红酒 | 地标
+   block 24 neuron  5070  contrib +0.149  d_a -0.767   — | -pointer | -span | —\n\n | -long |  Wilderness |  рай | —including
+   block 25 neuron  2478  contrib +0.134  d_a +0.904    � |  **/\n |  Tele |  发 |  成 |  basically |  chrono |  **
+   block 22 neuron  1577  contrib +0.134  d_a +0.531   倘若 | --\n | "-- | --)\n |               \n |                                             \n | --[ |                                                                      
+   block 27 neuron  9564  contrib +0.129  d_a -0.771   ."\n |  Pics | ":\n | "},\n | ;">\n | .''\n\n | "\n | "\n\n
+   block 24 neuron   818  contrib +0.121  d_a -0.372    anybody | 心智 | 情形 | 扣 | /Core | 理由 |  Everybody |  somebody
+
+  compliance_en: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 27 neuron 10525  contrib +0.942  d_a +1.887    seperate |  seper |  utilize | Earlier | 调查 |  examine | 这儿 | (Note
+   block 24 neuron  6786  contrib +0.905  d_a +1.755   ;");\n | ;');\n | ; | ;\n | ;', | ;";\n | ;",\n | ;\n
+   block 22 neuron  6853  contrib +0.669  d_a -1.958   <|endoftext|> | /vendors | -lite | /slick | \n \n |  \n        \n |  \n \n | /~
+   block 25 neuron  7823  contrib +0.662  d_a +1.374    <% | ataka |  <%= | uckland |  erotisk |  wida | 潼 | indow
+   block 24 neuron  5070  contrib +0.542  d_a -2.041   — | -pointer | -span | —\n\n | -long |  Wilderness |  рай | —including
+   block 26 neuron  8578  contrib +0.392  d_a -1.421   专 |  *\n | 明 | 上 | =* | ？\n | 忠 |  **/\n
+   block 19 neuron 10320  contrib +0.358  d_a +1.097   <|endoftext|> | /proto | -lite | /msg | /widget | /vendor | "-- | ,’’
+   block 26 neuron  8999  contrib +0.331  d_a -1.489   疫情期间 | 可能 | 默认 | 镇 | 最后一个 | 最后 | 红酒 | 地标
+   block 20 neuron  1112  contrib +0.258  d_a +0.409   扬州 | 昆山 | 沭 |  Castillo | 盐城 | 南通 |  wida | 宿迁
+   block 27 neuron  9564  contrib +0.244  d_a -1.535   ."\n |  Pics | ":\n | "},\n | ;">\n | .''\n\n | "\n | "\n\n
+   block 24 neuron  1031  contrib -0.230  d_a +1.083   西班牙 |  Universidad |  Ciudad | Texto | 葡萄牙 |  España |  Instituto | 阿根廷
+   block 23 neuron  5574  contrib +0.224  d_a +1.055   潼 |  wida | ainment | 逯 |  tjejer | ingham | Subsystem | 羯
+
+  french: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 26 neuron  8578  contrib +4.322  d_a +8.629   abilité | _nombre | .nombre |  sobre | Evento | .Nombre | izzazione | mente
+   block 25 neuron 10411  contrib +2.748  d_a +5.192    \` |  \$ |  --\n\n | \- |  `` |  --- | --\n\n |  --
+   block 27 neuron 11752  contrib +1.934  d_a +3.132    sein | .\n\n | , |  în |   | ...\n\n\n |  [...]\n\n |  ส
+   block 26 neuron  8601  contrib +0.886  d_a +2.400    și |  vi |  --\n\n |  [ |  [# |    |  ve |  --
+   block 27 neuron  9800  contrib +0.835  d_a +2.722    ayant |  étant |  Having | 音频 | being |  du | Having | 超
+   block 21 neuron  4563  contrib +0.769  d_a +2.045   湖南省 |  Quebec | 湘西 |  French |  Québec | 湘 |  France | 长沙市
+   block 25 neuron   820  contrib +0.744  d_a +2.161   Cumhurbaşkan |  que | dıklarını |  conv | Cumhur |  effic | <|endoftext|> | téri
+   block 26 neuron 11906  contrib +0.678  d_a +2.445   ...',\n | ...</ |  ...) |  [... |  ...\n |  distr | ,...\n |  ...\n\n
+   block 22 neuron  5954  contrib +0.607  d_a -2.138    [< |  [& | <& |  [/ |  RHS |  [_ |  ['# |  ₹
+   block 27 neuron   352  contrib +0.575  d_a +1.603    -- |   |  , |  " |  the |  and |  - |  to
+   block 23 neuron  9024  contrib +0.568  d_a -2.080   isme |  vrai |  toute |  constexpr |  tho |  contenu | 施策 |  pu
+   block 27 neuron  3390  contrib +0.566  d_a +1.701     |    |  _ |      |  __ |     |  ____ |  _____
+
+  instruction: top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 24 neuron  6786  contrib +0.771  d_a -1.474   湘西 | _nb |  nb | (nb |  french | Nb |  France |  Julien
+   block 27 neuron 10525  contrib +0.658  d_a -1.222    caracter |  confort |  nº | Edition | .nb |  informations |  thanks | exemple
+   block 22 neuron  6853  contrib +0.339  d_a +1.046    thanks |  ​​ |  și |  etc |  organisation |  practically |  belonging |  according
+   block 24 neuron  5070  contrib +0.338  d_a +1.274   [res |  of |  (** | (res | (** | WithError | 这一切 |  accompanied
+   block 25 neuron  7823  contrib +0.276  d_a -0.642   湘西 |  France |  French | 法国 | 湖南省 | 湘 | French | France
+   block 20 neuron  1112  contrib +0.153  d_a -0.244    French |  France | French | 湘西 | 法国 | フランス | France | 湖南省
+   block 19 neuron 10320  contrib +0.137  d_a -0.520    � |  ​​ |  � |  � |  � |  � |  的 |  �
+   block 24 neuron  1031  contrib -0.129  d_a -0.683   ；\n | ； | 磐 | 卯 | 淇 | 恒 | （ | 反
+   block 25 neuron  2095  contrib +0.125  d_a -0.287    Czech | 万欧元 | 波兰 |  Sloven | 奥地利 |  Belarus | 匈 | 德国
+   block 26 neuron  8999  contrib +0.120  d_a +0.719    entrusted |  ​​ |  completely |  thereby |  intermediary |  characteristic |  occurrence |  pleasant
+   block 23 neuron  2172  contrib -0.099  d_a -0.192    Edmonton | 加拿 | ...");\n | 加拿大 | ;k | ;")\n |  Guerrero |  Hamilton
+   block 27 neuron  9800  contrib +0.095  d_a +0.427    ayant |  étant |  Having | 音频 | being |  du | Having | 超
+
+  facts (paper): top 12 neurons by |contribution| (readout = J-lens of sign(d_a) * w at its block)
+   block 25 neuron  7723  contrib +0.922  d_a +2.619   内地 |  Á | .Resume | … |  dispersed |  aimed |  averages |  reached
+   block 22 neuron   620  contrib +0.910  d_a +2.538   .“ |  “… |  //" | „ | 或多或 | /,\n |  “[ | /";\n
+   block 20 neuron  9725  contrib +0.399  d_a -1.870   [res | [ | [v | [o | ] | [N | _ANT | [h
+   block 22 neuron   453  contrib +0.385  d_a -1.574   )?\n |  temporarily |  locally |  temporary | 阶段性 |  partially | week |  localized
+   block 20 neuron 11114  contrib +0.316  d_a -1.722   。\n\n | <|endoftext|> | ，\n\n | •\n\n | .\n\n | 、\n\n | !!\n\n | ？\n\n
+   block 24 neuron  8687  contrib +0.310  d_a +1.324   .\n\n | ?\n\n |  &# | ).\n\n | &# | 可想 |  ?\n\n | 捌
+   block 23 neuron  4018  contrib +0.292  d_a +1.309   –\n\n | —\n\n | --\n\n | Establish | -\n\n | 社会组织 | .\n\n | ;\n\n
+   block 21 neuron 11249  contrib +0.267  d_a -1.024    [-- | /el | ('( | 或者说 |  ('\ | /fw | ?( |  objs
+   block 26 neuron 11170  contrib +0.210  d_a -1.010    #\n\n |  #\n |  ##\n |  ## |  ######## |  # | 	perror | 失望
+   block 25 neuron  8643  contrib +0.206  d_a +1.046   或 | 或其他 | 或者说 | 或者其他 | (?: | 或多 |  ( | 及相关
+   block 23 neuron 11098  contrib +0.205  d_a +1.145    possibly |  presumably |  probably |  Possibly |  Probably |  perhaps |   | 或其他
+   block 21 neuron  3002  contrib +0.201  d_a +0.876   使用者或 | 但仍 | 打交道 | 了一会 | 价钱 |  -----\n | stile | IndexOf
+EXIT 0

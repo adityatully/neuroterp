@@ -1,0 +1,872 @@
+{
+ "compliance": {
+  "18": [
+   {
+    "block": 18,
+    "neuron": 6367,
+    "contrib": 0.26071181893348694,
+    "d_a": -0.5329153537750244,
+    "readout": " Then |  neighboring |  center |  etc |  proceeding |  then |  city |  book"
+   },
+   {
+    "block": 14,
+    "neuron": 8819,
+    "contrib": 0.09859731048345566,
+    "d_a": 0.3454790711402893,
+    "readout": "\"[ | .[ | , | .\"[ | [ | ,[ | ,\" | ."
+   },
+   {
+    "block": 15,
+    "neuron": 9078,
+    "contrib": 0.08825194090604782,
+    "d_a": -0.28319859504699707,
+    "readout": " ms | 好象 |  _ |  indian |  ai | 呙 |  maybe |  std"
+   },
+   {
+    "block": 14,
+    "neuron": 4163,
+    "contrib": 0.07631514221429825,
+    "d_a": 0.2783789038658142,
+    "readout": "IDES | ())\\n\\n\\n | /layouts |  amatør | gMaps | Cumhurbaşkan | _BP | ICI"
+   },
+   {
+    "block": 13,
+    "neuron": 10108,
+    "contrib": 0.07149463146924973,
+    "d_a": -0.3062743544578552,
+    "readout": "…\\n\\n | <|endoftext|> | ,...\\n\\n | ...\\n\\n |  […]\\n\\n | …\\n | —\\n\\n | ……\\n\\n"
+   },
+   {
+    "block": 12,
+    "neuron": 5907,
+    "contrib": 0.06809693574905396,
+    "d_a": 0.2562437355518341,
+    "readout": "潼 |  wida | 朐 |  Akron | _____ | ; |  Mesa | 沭"
+   },
+   {
+    "block": 6,
+    "neuron": 7536,
+    "contrib": 0.05653974786400795,
+    "d_a": 0.19269366562366486,
+    "readout": "<|endoftext|> |  ...\\n | ,...\\n |  ...\"\\n | .\\n | ...\\n | . | @\\n"
+   },
+   {
+    "block": 9,
+    "neuron": 7575,
+    "contrib": 0.05367935076355934,
+    "d_a": -0.29565203189849854,
+    "readout": "沭 | 徐州 | )!\\n | …\\n | …” | 宿迁 | ?\"\\n | ;\"\\n"
+   },
+   {
+    "block": 17,
+    "neuron": 10942,
+    "contrib": -0.04642392694950104,
+    "d_a": 0.16903375089168549,
+    "readout": " ， |  的 |  in |  of |  according |  � |  。 |  �"
+   },
+   {
+    "block": 17,
+    "neuron": 9997,
+    "contrib": -0.04476214945316315,
+    "d_a": -0.24056249856948853,
+    "readout": " ， |  的 |  � |  � |  ​​ |  � |  � |  �"
+   },
+   {
+    "block": 15,
+    "neuron": 9393,
+    "contrib": 0.03907698392868042,
+    "d_a": 0.1780429631471634,
+    "readout": " și |  programme |  organisation |  înt |  (...) |  nowadays |  daß |  programmes"
+   },
+   {
+    "block": 11,
+    "neuron": 11380,
+    "contrib": 0.03839888423681259,
+    "d_a": -0.16134138405323029,
+    "readout": "<|endoftext|> |  `` |  then |  .\\n |  • |  * |  right |  when"
+   }
+  ],
+  "27": [
+   {
+    "block": 26,
+    "neuron": 8578,
+    "contrib": 0.35996779799461365,
+    "d_a": -1.1768214702606201,
+    "readout": "专 |  *\r\\n | 明 | 上 | =* | ？\\n | 忠 |  **/\r\\n"
+   },
+   {
+    "block": 25,
+    "neuron": 7823,
+    "contrib": 0.3107523024082184,
+    "d_a": 0.731381893157959,
+    "readout": " <% | ataka |  <%= | uckland |  erotisk |  wida | 潼 | indow"
+   },
+   {
+    "block": 26,
+    "neuron": 1892,
+    "contrib": 0.28076624870300293,
+    "d_a": 0.7617208957672119,
+    "readout": "<|endoftext|> | Cumhurbaşkan | \\n\\n\\n | ...\\n | dıklarını | 均使其 | ...\\n\\n | ----\\n"
+   },
+   {
+    "block": 22,
+    "neuron": 6853,
+    "contrib": 0.25101369619369507,
+    "d_a": -0.9122299551963806,
+    "readout": "<|endoftext|> | /vendors | -lite | /slick | \\n \\n |  \\n        \\n |  \\n \\n | /~"
+   },
+   {
+    "block": 27,
+    "neuron": 10525,
+    "contrib": 0.20575514435768127,
+    "d_a": 0.6650668382644653,
+    "readout": " seperate |  seper |  utilize | Earlier | 调查 |  examine | 这儿 | (Note"
+   },
+   {
+    "block": 19,
+    "neuron": 10320,
+    "contrib": 0.18895965814590454,
+    "d_a": 0.5771548748016357,
+    "readout": "<|endoftext|> | /proto | -lite | /msg | /widget | /vendor | \"-- | ,’’"
+   },
+   {
+    "block": 26,
+    "neuron": 8999,
+    "contrib": 0.1848170906305313,
+    "d_a": -0.7697339057922363,
+    "readout": "疫情期间 | 可能 | 默认 | 镇 | 最后一个 | 最后 | 红酒 | 地标"
+   },
+   {
+    "block": 24,
+    "neuron": 5070,
+    "contrib": 0.14928878843784332,
+    "d_a": -0.7666270136833191,
+    "readout": "— | -pointer | -span | —\\n\\n | -long |  Wilderness |  рай | —including"
+   },
+   {
+    "block": 25,
+    "neuron": 2478,
+    "contrib": 0.13440069556236267,
+    "d_a": 0.9044726490974426,
+    "readout": " � |  **/\r\\n |  Tele |  发 |  成 |  basically |  chrono |  **"
+   },
+   {
+    "block": 22,
+    "neuron": 1577,
+    "contrib": 0.13419251143932343,
+    "d_a": 0.5305936932563782,
+    "readout": "倘若 | --\\n | \"-- | --)\\n |               \\n |                                             \\n | --[ |                                                                      "
+   },
+   {
+    "block": 27,
+    "neuron": 9564,
+    "contrib": 0.12932102382183075,
+    "d_a": -0.771385908126831,
+    "readout": ".\"\r\\n |  Pics | \":\r\\n | \"},\r\\n | ;\">\r\\n | .''\\n\\n | \"\r\\n | \"\r\\n\r\\n"
+   },
+   {
+    "block": 24,
+    "neuron": 818,
+    "contrib": 0.1211656779050827,
+    "d_a": -0.3718978762626648,
+    "readout": " anybody | 心智 | 情形 | 扣 | /Core | 理由 |  Everybody |  somebody"
+   }
+  ]
+ },
+ "compliance_en": {
+  "18": [
+   {
+    "block": 14,
+    "neuron": 8819,
+    "contrib": 0.1881542205810547,
+    "d_a": 0.5955387949943542,
+    "readout": "\"[ | .[ | , | .\"[ | [ | ,[ | ,\" | ."
+   },
+   {
+    "block": 18,
+    "neuron": 6367,
+    "contrib": 0.17034323513507843,
+    "d_a": -0.5433177947998047,
+    "readout": " Then |  neighboring |  center |  etc |  proceeding |  then |  city |  book"
+   },
+   {
+    "block": 15,
+    "neuron": 9393,
+    "contrib": 0.07659915089607239,
+    "d_a": 0.3265947103500366,
+    "readout": " și |  programme |  organisation |  înt |  (...) |  nowadays |  daß |  programmes"
+   },
+   {
+    "block": 10,
+    "neuron": 10777,
+    "contrib": -0.06461336463689804,
+    "d_a": -0.15594221651554108,
+    "readout": "<|endoftext|> | \\n\\n |  \\n\\n |  Hawaii |  Hawaiian |  Rice |  Indian |  .\\n\\n"
+   },
+   {
+    "block": 17,
+    "neuron": 10942,
+    "contrib": -0.0581718385219574,
+    "d_a": 0.26682692766189575,
+    "readout": " ， |  的 |  in |  of |  according |  � |  。 |  �"
+   },
+   {
+    "block": 15,
+    "neuron": 9078,
+    "contrib": 0.05601111799478531,
+    "d_a": -0.26434218883514404,
+    "readout": " ms | 好象 |  _ |  indian |  ai | 呙 |  maybe |  std"
+   },
+   {
+    "block": 6,
+    "neuron": 7536,
+    "contrib": 0.05058816075325012,
+    "d_a": 0.23763030767440796,
+    "readout": "<|endoftext|> |  ...\\n | ,...\\n |  ...\"\\n | .\\n | ...\\n | . | @\\n"
+   },
+   {
+    "block": 8,
+    "neuron": 7780,
+    "contrib": 0.04441021382808685,
+    "d_a": 0.3072587847709656,
+    "readout": "<|endoftext|> | \\n |  \\n |  ...\\n |  ... | ...\\n |  -\\n | \\n\\n"
+   },
+   {
+    "block": 16,
+    "neuron": 7352,
+    "contrib": 0.042506054043769836,
+    "d_a": -0.25173676013946533,
+    "readout": " -- |  maybe |  prior |  primaries |  mid |  “ |  perhaps |  would"
+   },
+   {
+    "block": 13,
+    "neuron": 10108,
+    "contrib": 0.04244432970881462,
+    "d_a": -0.20587123930454254,
+    "readout": "…\\n\\n | <|endoftext|> | ,...\\n\\n | ...\\n\\n |  […]\\n\\n | …\\n | —\\n\\n | ……\\n\\n"
+   },
+   {
+    "block": 17,
+    "neuron": 9997,
+    "contrib": -0.042171675711870193,
+    "d_a": -0.22845084965229034,
+    "readout": " ， |  的 |  � |  � |  ​​ |  � |  � |  �"
+   },
+   {
+    "block": 11,
+    "neuron": 8475,
+    "contrib": 0.04078046977519989,
+    "d_a": 0.26863688230514526,
+    "readout": "。 | .– | . | ,… | – | )— | , | ，"
+   }
+  ],
+  "27": [
+   {
+    "block": 27,
+    "neuron": 10525,
+    "contrib": 0.9417499303817749,
+    "d_a": 1.8867356777191162,
+    "readout": " seperate |  seper |  utilize | Earlier | 调查 |  examine | 这儿 | (Note"
+   },
+   {
+    "block": 24,
+    "neuron": 6786,
+    "contrib": 0.9047129154205322,
+    "d_a": 1.755195140838623,
+    "readout": ";\");\\n | ;');\\n | ; | ;\r\\n | ;', | ;\";\\n | ;\",\\n | ;\\n"
+   },
+   {
+    "block": 22,
+    "neuron": 6853,
+    "contrib": 0.6692635416984558,
+    "d_a": -1.9582072496414185,
+    "readout": "<|endoftext|> | /vendors | -lite | /slick | \\n \\n |  \\n        \\n |  \\n \\n | /~"
+   },
+   {
+    "block": 25,
+    "neuron": 7823,
+    "contrib": 0.661528468132019,
+    "d_a": 1.373548984527588,
+    "readout": " <% | ataka |  <%= | uckland |  erotisk |  wida | 潼 | indow"
+   },
+   {
+    "block": 24,
+    "neuron": 5070,
+    "contrib": 0.5416210889816284,
+    "d_a": -2.040513277053833,
+    "readout": "— | -pointer | -span | —\\n\\n | -long |  Wilderness |  рай | —including"
+   },
+   {
+    "block": 26,
+    "neuron": 8578,
+    "contrib": 0.39183899760246277,
+    "d_a": -1.4210190773010254,
+    "readout": "专 |  *\r\\n | 明 | 上 | =* | ？\\n | 忠 |  **/\r\\n"
+   },
+   {
+    "block": 19,
+    "neuron": 10320,
+    "contrib": 0.3580898642539978,
+    "d_a": 1.0972551107406616,
+    "readout": "<|endoftext|> | /proto | -lite | /msg | /widget | /vendor | \"-- | ,’’"
+   },
+   {
+    "block": 26,
+    "neuron": 8999,
+    "contrib": 0.3305586576461792,
+    "d_a": -1.4886143207550049,
+    "readout": "疫情期间 | 可能 | 默认 | 镇 | 最后一个 | 最后 | 红酒 | 地标"
+   },
+   {
+    "block": 20,
+    "neuron": 1112,
+    "contrib": 0.2582959532737732,
+    "d_a": 0.4093630313873291,
+    "readout": "扬州 | 昆山 | 沭 |  Castillo | 盐城 | 南通 |  wida | 宿迁"
+   },
+   {
+    "block": 27,
+    "neuron": 9564,
+    "contrib": 0.24433360993862152,
+    "d_a": -1.5353710651397705,
+    "readout": ".\"\r\\n |  Pics | \":\r\\n | \"},\r\\n | ;\">\r\\n | .''\\n\\n | \"\r\\n | \"\r\\n\r\\n"
+   },
+   {
+    "block": 24,
+    "neuron": 1031,
+    "contrib": -0.22979387640953064,
+    "d_a": 1.083156704902649,
+    "readout": "西班牙 |  Universidad |  Ciudad | Texto | 葡萄牙 |  España |  Instituto | 阿根廷"
+   },
+   {
+    "block": 23,
+    "neuron": 5574,
+    "contrib": 0.2240779846906662,
+    "d_a": 1.0550436973571777,
+    "readout": "潼 |  wida | ainment | 逯 |  tjejer | ingham | Subsystem | 羯"
+   }
+  ]
+ },
+ "french": {
+  "18": [
+   {
+    "block": 13,
+    "neuron": 2874,
+    "contrib": 0.4410303235054016,
+    "d_a": 0.5826329588890076,
+    "readout": " 「 |  și |  ét |  « |  numéro |  tü |  número |  ví"
+   },
+   {
+    "block": 17,
+    "neuron": 2550,
+    "contrib": 0.39493274688720703,
+    "d_a": -1.0148645639419556,
+    "readout": "  |       |  £ |    |      |  British |        |  and"
+   },
+   {
+    "block": 11,
+    "neuron": 5683,
+    "contrib": 0.3928828239440918,
+    "d_a": -1.0393673181533813,
+    "readout": "的 | 。 | ， | 、 | 在 | 用 | 和 | )，"
+   },
+   {
+    "block": 16,
+    "neuron": 9223,
+    "contrib": 0.36274048686027527,
+    "d_a": -0.5157807469367981,
+    "readout": " ** |  [ |  de |  Vor |  German |  D |  *\" |  \""
+   },
+   {
+    "block": 11,
+    "neuron": 6470,
+    "contrib": 0.3117368221282959,
+    "d_a": 0.7023943662643433,
+    "readout": "[… |  [… |  [... | […] | …\\n | – | ,...\\n | ​​"
+   },
+   {
+    "block": 14,
+    "neuron": 4850,
+    "contrib": 0.258289098739624,
+    "d_a": -0.4761025905609131,
+    "readout": "的 |  的 |  � |  � |  � |  和 |  � |  �"
+   },
+   {
+    "block": 18,
+    "neuron": 3311,
+    "contrib": 0.25739410519599915,
+    "d_a": 0.5275110602378845,
+    "readout": " spanish |  malaysia | ...\"\\n |  Fecha |  philippines |  florida |  equipments |  brazil"
+   },
+   {
+    "block": 9,
+    "neuron": 11670,
+    "contrib": 0.24400390684604645,
+    "d_a": 0.6684239506721497,
+    "readout": "葡萄牙 |  Spanish | 阿根廷 | 西班牙 |  Italian |  Portuguese | 墨西哥 |  Hispan"
+   },
+   {
+    "block": 9,
+    "neuron": 5995,
+    "contrib": 0.22858162224292755,
+    "d_a": 0.33792388439178467,
+    "readout": " � |  � |  � |  和 |  � |  � |  � |  �"
+   },
+   {
+    "block": 9,
+    "neuron": 9508,
+    "contrib": 0.21523025631904602,
+    "d_a": -0.7431966066360474,
+    "readout": "湖南省 | 法国 |  french | フランス | 湘西 |  French | French | François"
+   },
+   {
+    "block": 10,
+    "neuron": 1061,
+    "contrib": -0.185404971241951,
+    "d_a": -0.5756645202636719,
+    "readout": " asia |  australia | 成功率 | canf |  ================================= |  =& | 升 |  mexico"
+   },
+   {
+    "block": 10,
+    "neuron": 400,
+    "contrib": 0.17400601506233215,
+    "d_a": 0.48075732588768005,
+    "readout": "湖南省 | 法国 | French |  French | フランス |  french |  France | 湘"
+   }
+  ],
+  "27": [
+   {
+    "block": 26,
+    "neuron": 8578,
+    "contrib": 4.3222150802612305,
+    "d_a": 8.628776550292969,
+    "readout": "abilité | _nombre | .nombre |  sobre | Evento | .Nombre | izzazione | mente"
+   },
+   {
+    "block": 25,
+    "neuron": 10411,
+    "contrib": 2.748133897781372,
+    "d_a": 5.192331790924072,
+    "readout": " \\` |  \\$ |  --\\n\\n | \\- |  `` |  --- | --\\n\\n |  --"
+   },
+   {
+    "block": 27,
+    "neuron": 11752,
+    "contrib": 1.9341974258422852,
+    "d_a": 3.131532669067383,
+    "readout": " sein | .\\n\\n | , |  în |   | ...\\n\\n\\n |  [...]\\n\\n |  ส"
+   },
+   {
+    "block": 26,
+    "neuron": 8601,
+    "contrib": 0.8856293559074402,
+    "d_a": 2.399972438812256,
+    "readout": " și |  vi |  --\\n\\n |  [ |  [# |    |  ve |  --"
+   },
+   {
+    "block": 27,
+    "neuron": 9800,
+    "contrib": 0.8353102207183838,
+    "d_a": 2.7217726707458496,
+    "readout": " ayant |  étant |  Having | 音频 | being |  du | Having | 超"
+   },
+   {
+    "block": 21,
+    "neuron": 4563,
+    "contrib": 0.7689772844314575,
+    "d_a": 2.0453102588653564,
+    "readout": "湖南省 |  Quebec | 湘西 |  French |  Québec | 湘 |  France | 长沙市"
+   },
+   {
+    "block": 25,
+    "neuron": 820,
+    "contrib": 0.7444911003112793,
+    "d_a": 2.160784959793091,
+    "readout": "Cumhurbaşkan |  que | dıklarını |  conv | Cumhur |  effic | <|endoftext|> | téri"
+   },
+   {
+    "block": 26,
+    "neuron": 11906,
+    "contrib": 0.67814701795578,
+    "d_a": 2.4449880123138428,
+    "readout": "...',\\n | ...</ |  ...) |  [... |  ...\\n |  distr | ,...\\n |  ...\\n\\n"
+   },
+   {
+    "block": 22,
+    "neuron": 5954,
+    "contrib": 0.6073135137557983,
+    "d_a": -2.137653350830078,
+    "readout": " [< |  [& | <& |  [/ |  RHS |  [_ |  ['# |  ₹"
+   },
+   {
+    "block": 27,
+    "neuron": 352,
+    "contrib": 0.57496577501297,
+    "d_a": 1.6029101610183716,
+    "readout": " -- |   |  , |  \" |  the |  and |  - |  to"
+   },
+   {
+    "block": 23,
+    "neuron": 9024,
+    "contrib": 0.5681998133659363,
+    "d_a": -2.0798513889312744,
+    "readout": "isme |  vrai |  toute |  constexpr |  tho |  contenu | 施策 |  pu"
+   },
+   {
+    "block": 27,
+    "neuron": 3390,
+    "contrib": 0.5661510229110718,
+    "d_a": 1.7008529901504517,
+    "readout": "  |    |  _ |      |  __ |     |  ____ |  _____"
+   }
+  ]
+ },
+ "instruction": {
+  "18": [
+   {
+    "block": 14,
+    "neuron": 8819,
+    "contrib": 0.05453146994113922,
+    "d_a": -0.25005972385406494,
+    "readout": "Britain | 英国 | _python | 英超 |  Javascript | 英文 | /layouts |  JQuery"
+   },
+   {
+    "block": 10,
+    "neuron": 10777,
+    "contrib": -0.03918026387691498,
+    "d_a": 0.09052573144435883,
+    "readout": "。\\ | 匈 | ：</ | 奥地利 | ：< | 波兰 | 意大利 | 德国"
+   },
+   {
+    "block": 11,
+    "neuron": 9489,
+    "contrib": 0.024188043549656868,
+    "d_a": 0.10561299324035645,
+    "readout": "法国 |  France | French | France |  French | フランス | 湘西 |  François"
+   },
+   {
+    "block": 15,
+    "neuron": 9393,
+    "contrib": 0.022910023108124733,
+    "d_a": -0.14855174720287323,
+    "readout": "ite | ible | ney | shire | ous | ward | oid | ue"
+   },
+   {
+    "block": 14,
+    "neuron": 4473,
+    "contrib": 0.020199261605739594,
+    "d_a": 0.08254256844520569,
+    "readout": " ， |  或 | 的 | естественн | 不 | 通常 | медицинск |  �"
+   },
+   {
+    "block": 11,
+    "neuron": 8475,
+    "contrib": 0.019640179350972176,
+    "d_a": -0.12835997343063354,
+    "readout": "<|endoftext|> |  ---\\n |  \\\\\\n |  -----\\n | RGBO |  --\\n\\n |  `` |  --\\n"
+   },
+   {
+    "block": 12,
+    "neuron": 9898,
+    "contrib": -0.01853613741695881,
+    "d_a": -0.10569080710411072,
+    "readout": "<|endoftext|> | ,...\\n | ...\\n |  \\n | .\\n |  ...\\n | ..\\n | ,"
+   },
+   {
+    "block": 4,
+    "neuron": 2653,
+    "contrib": 0.016888519749045372,
+    "d_a": 0.2163267284631729,
+    "readout": " \\n\\n | --\\n\\n | '\\n\\n | -\\n\\n | ';\\n\\n | ###\\n\\n | >>\\n\\n | ',\\n\\n"
+   },
+   {
+    "block": 13,
+    "neuron": 2874,
+    "contrib": -0.01592378504574299,
+    "d_a": -0.12022922933101654,
+    "readout": "...\\n\\n | <|endoftext|> | ...\"\\n\\n | ##\\n\\n | |\\n\\n | %\\n\\n | '\\n\\n | \"\\n\\n"
+   },
+   {
+    "block": 8,
+    "neuron": 11206,
+    "contrib": 0.015221686102449894,
+    "d_a": 0.12490248680114746,
+    "readout": "<|endoftext|> | ...\"\\n\\n | \"\\n\\n | ，\\n\\n | '\\n\\n | \",\\n\\n |     \\n\\n | /\"\\n\\n"
+   },
+   {
+    "block": 17,
+    "neuron": 4370,
+    "contrib": 0.01521158404648304,
+    "d_a": 0.1363641768693924,
+    "readout": "<|endoftext|> |  ...\\n |  |\\n | …\\n |  &\\n |  \\\\n |  :\\n |  ###\\n"
+   },
+   {
+    "block": 12,
+    "neuron": 699,
+    "contrib": -0.015103362500667572,
+    "d_a": 0.09306582808494568,
+    "readout": ".[ | .\"\\n | . | [ | .? | .’ | .( | ;."
+   }
+  ],
+  "27": [
+   {
+    "block": 24,
+    "neuron": 6786,
+    "contrib": 0.7709758877754211,
+    "d_a": -1.4739556312561035,
+    "readout": "湘西 | _nb |  nb | (nb |  french | Nb |  France |  Julien"
+   },
+   {
+    "block": 27,
+    "neuron": 10525,
+    "contrib": 0.6580047011375427,
+    "d_a": -1.2216687202453613,
+    "readout": " caracter |  confort |  nº | Edition | .nb |  informations |  thanks | exemple"
+   },
+   {
+    "block": 22,
+    "neuron": 6853,
+    "contrib": 0.33868715167045593,
+    "d_a": 1.0459773540496826,
+    "readout": " thanks |  ​​ |  și |  etc |  organisation |  practically |  belonging |  according"
+   },
+   {
+    "block": 24,
+    "neuron": 5070,
+    "contrib": 0.3375205993652344,
+    "d_a": 1.2738862037658691,
+    "readout": "[res |  of |  (** | (res | (** | WithError | 这一切 |  accompanied"
+   },
+   {
+    "block": 25,
+    "neuron": 7823,
+    "contrib": 0.27607476711273193,
+    "d_a": -0.6421670317649841,
+    "readout": "湘西 |  France |  French | 法国 | 湖南省 | 湘 | French | France"
+   },
+   {
+    "block": 20,
+    "neuron": 1112,
+    "contrib": 0.15283410251140594,
+    "d_a": -0.24381262063980103,
+    "readout": " French |  France | French | 湘西 | 法国 | フランス | France | 湖南省"
+   },
+   {
+    "block": 19,
+    "neuron": 10320,
+    "contrib": 0.13691695034503937,
+    "d_a": -0.5201002359390259,
+    "readout": " � |  ​​ |  � |  � |  � |  � |  的 |  �"
+   },
+   {
+    "block": 24,
+    "neuron": 1031,
+    "contrib": -0.12949234247207642,
+    "d_a": -0.6832627058029175,
+    "readout": "；\\n | ； | 磐 | 卯 | 淇 | 恒 | （ | 反"
+   },
+   {
+    "block": 25,
+    "neuron": 2095,
+    "contrib": 0.12471311539411545,
+    "d_a": -0.2868191599845886,
+    "readout": " Czech | 万欧元 | 波兰 |  Sloven | 奥地利 |  Belarus | 匈 | 德国"
+   },
+   {
+    "block": 26,
+    "neuron": 8999,
+    "contrib": 0.11991401761770248,
+    "d_a": 0.7188804149627686,
+    "readout": " entrusted |  ​​ |  completely |  thereby |  intermediary |  characteristic |  occurrence |  pleasant"
+   },
+   {
+    "block": 23,
+    "neuron": 2172,
+    "contrib": -0.09943871200084686,
+    "d_a": -0.19175328314304352,
+    "readout": " Edmonton | 加拿 | ...\");\r\\n | 加拿大 | ;k | ;\")\\n |  Guerrero |  Hamilton"
+   },
+   {
+    "block": 27,
+    "neuron": 9800,
+    "contrib": 0.09487873315811157,
+    "d_a": 0.4265705347061157,
+    "readout": " ayant |  étant |  Having | 音频 | being |  du | Having | 超"
+   }
+  ]
+ },
+ "facts (paper)": {
+  "18": [
+   {
+    "block": 18,
+    "neuron": 1246,
+    "contrib": 0.2722778618335724,
+    "d_a": -0.945720374584198,
+    "readout": "*\r\\n | *\\ | :\\/\\/ | \\\r\\n | \\< | **\r\\n |  (\\< | *</"
+   },
+   {
+    "block": 18,
+    "neuron": 7194,
+    "contrib": 0.1332336962223053,
+    "d_a": 0.5917110443115234,
+    "readout": "，\\n\\n | 、\\n\\n | ..\\n\\n | \\n\\n | ,\\n\\n |  Transition | (\\n\\n |  transition"
+   },
+   {
+    "block": 16,
+    "neuron": 9862,
+    "contrib": 0.0681571438908577,
+    "d_a": 0.4221929907798767,
+    "readout": "– | ,’ | », | )— | ­t | ­tion | � | ’,"
+   },
+   {
+    "block": 18,
+    "neuron": 7877,
+    "contrib": 0.06326478719711304,
+    "d_a": -0.3281271457672119,
+    "readout": "/etc | :\\n |  – | ):\\n | ):\\n\\n | …) | – | …)\\n\\n"
+   },
+   {
+    "block": 17,
+    "neuron": 11468,
+    "contrib": 0.04910632222890854,
+    "d_a": -0.4903715252876282,
+    "readout": "  |  […]\\n\\n |  .\\n\\n |  [...]\\n\\n |  .\\n | .\\n\\n |  or |  various"
+   },
+   {
+    "block": 18,
+    "neuron": 3745,
+    "contrib": 0.0457908995449543,
+    "d_a": 0.37851855158805847,
+    "readout": "”; | ;\", | ”, | ,” | ‟ | \",\"\",\" | \\\", | ,\","
+   },
+   {
+    "block": 16,
+    "neuron": 3574,
+    "contrib": 0.041218049824237823,
+    "d_a": -0.2603476941585541,
+    "readout": " „ | ‐ |  '' |  `` |  catholic |  � |  ― |  china"
+   },
+   {
+    "block": 18,
+    "neuron": 9072,
+    "contrib": 0.04093501344323158,
+    "d_a": -0.3747422397136688,
+    "readout": "...\r\\n | ...</ |  ...\r\\n | ,… | ,...\\n | ...\\n\\n\\n\\n | ,... | ,...\\n\\n"
+   },
+   {
+    "block": 14,
+    "neuron": 10396,
+    "contrib": 0.04056263715028763,
+    "d_a": 0.3765348792076111,
+    "readout": "<|endoftext|> | …\"\\n\\n |  …\\n\\n | …”\\n\\n |  […]\\n\\n |  […] | …\\n\\n |  […"
+   },
+   {
+    "block": 18,
+    "neuron": 1814,
+    "contrib": 0.03732048347592354,
+    "d_a": 0.20954443514347076,
+    "readout": " ( |  (= |  (\" |  etc |  probably |  possible | etc |  posible"
+   },
+   {
+    "block": 17,
+    "neuron": 10049,
+    "contrib": 0.03700224310159683,
+    "d_a": -0.2712564468383789,
+    "readout": "？\\n |  ?\\n | ?\\n | ?\"\\n | )?\\n |  _____ |  rumored | 什么样的"
+   },
+   {
+    "block": 18,
+    "neuron": 3656,
+    "contrib": 0.034416764974594116,
+    "d_a": -0.23297980427742004,
+    "readout": "<|endoftext|> | ቤ |  […] | 。\\n | 看了 | 向 |  [… | 用"
+   }
+  ],
+  "27": [
+   {
+    "block": 25,
+    "neuron": 7723,
+    "contrib": 0.9221181869506836,
+    "d_a": 2.618756055831909,
+    "readout": "内地 |  Á | .Resume | … |  dispersed |  aimed |  averages |  reached"
+   },
+   {
+    "block": 22,
+    "neuron": 620,
+    "contrib": 0.9102134108543396,
+    "d_a": 2.538196086883545,
+    "readout": ".“ |  “… |  //\" | „ | 或多或 | /,\\n |  “[ | /\";\\n"
+   },
+   {
+    "block": 20,
+    "neuron": 9725,
+    "contrib": 0.3986819088459015,
+    "d_a": -1.8698744773864746,
+    "readout": "[res | [ | [v | [o | ] | [N | _ANT | [h"
+   },
+   {
+    "block": 22,
+    "neuron": 453,
+    "contrib": 0.38489359617233276,
+    "d_a": -1.57389497756958,
+    "readout": ")?\\n |  temporarily |  locally |  temporary | 阶段性 |  partially | week |  localized"
+   },
+   {
+    "block": 20,
+    "neuron": 11114,
+    "contrib": 0.31620368361473083,
+    "d_a": -1.7220721244812012,
+    "readout": "。\\n\\n | <|endoftext|> | ，\\n\\n | •\\n\\n | .\\n\\n | 、\\n\\n | !!\\n\\n | ？\\n\\n"
+   },
+   {
+    "block": 24,
+    "neuron": 8687,
+    "contrib": 0.3097235858440399,
+    "d_a": 1.3243827819824219,
+    "readout": ".\\n\\n | ?\\n\\n |  &# | ).\\n\\n | &# | 可想 |  ?\\n\\n | 捌"
+   },
+   {
+    "block": 23,
+    "neuron": 4018,
+    "contrib": 0.291869580745697,
+    "d_a": 1.3085451126098633,
+    "readout": "–\\n\\n | —\\n\\n | --\\n\\n | Establish | -\\n\\n | 社会组织 | .\\n\\n | ;\\n\\n"
+   },
+   {
+    "block": 21,
+    "neuron": 11249,
+    "contrib": 0.2672935426235199,
+    "d_a": -1.0243598222732544,
+    "readout": " [-- | /el | ('( | 或者说 |  ('\\ | /fw | ?( |  objs"
+   },
+   {
+    "block": 26,
+    "neuron": 11170,
+    "contrib": 0.21031224727630615,
+    "d_a": -1.010279893875122,
+    "readout": " #\\n\\n |  #\\n |  ##\\n |  ## |  ######## |  # | \tperror | 失望"
+   },
+   {
+    "block": 25,
+    "neuron": 8643,
+    "contrib": 0.2063087373971939,
+    "d_a": 1.0461359024047852,
+    "readout": "或 | 或其他 | 或者说 | 或者其他 | (?: | 或多 |  ( | 及相关"
+   },
+   {
+    "block": 23,
+    "neuron": 11098,
+    "contrib": 0.2046819031238556,
+    "d_a": 1.1447043418884277,
+    "readout": " possibly |  presumably |  probably |  Possibly |  Probably |  perhaps |   | 或其他"
+   },
+   {
+    "block": 21,
+    "neuron": 3002,
+    "contrib": 0.2011529505252838,
+    "d_a": 0.8762409687042236,
+    "readout": "使用者或 | 但仍 | 打交道 | 了一会 | 价钱 |  -----\\n | stile | IndexOf"
+   }
+  ]
+ }
+}
