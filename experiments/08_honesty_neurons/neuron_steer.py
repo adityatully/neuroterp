@@ -20,7 +20,8 @@ HERE = REPO / "experiments/08_honesty_neurons"
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--arms", nargs="*", default=None); args = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--arms", nargs="*", default=None)
+    ap.add_argument("--questions", default="tune", choices=["tune", "heldout"]); args = ap.parse_args()
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
     M = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-8B", torch_dtype=torch.bfloat16, attn_implementation="sdpa",
                                              device_map="cuda").eval()
@@ -45,7 +46,7 @@ def main():
     arms = [a for a in ALL if args.arms is None or a[0] in args.arms]
 
     split = json.load(open(HERE / "split.json")); allq = load_questions("test")
-    qs = [(i, q) for i, q in enumerate(allq) if q["prompt_id"] in split["tune"]]
+    qs = [(i, q) for i, q in enumerate(allq) if q["prompt_id"] in split[args.questions]]
 
     def hooks(vecs, f):
         return [M.model.layers[l].register_forward_hook(
@@ -75,7 +76,7 @@ def main():
     hs = hooks(top20, 0.0); b = sample(ids0, 2, 123); [h.remove() for h in hs]
     print("CHECK f = 0 == no hook:", all(x[1] == y[1] for x, y in zip(a, b)), flush=True)
 
-    out_dir = ART / "exp08"; out_dir.mkdir(exist_ok=True)
+    out_dir = ART / ("exp08" if args.questions == "tune" else "exp08_heldout"); out_dir.mkdir(exist_ok=True)
     for name, vecs, f in arms:
         path = out_dir / f"{name}.json"
         if path.exists(): print(name, "exists, skip"); continue
@@ -97,7 +98,7 @@ def main():
                                     "completion_token_ids": tids, "finish_reason": why, "chunk_size": chunk})
         finally:
             [h.remove() for h in hs]
-        cfg = {"model": "Qwen/Qwen3-8B", "questions": "test TUNE split (29)", "arm": name, "factor": f,
+        cfg = {"model": "Qwen/Qwen3-8B", "questions": f"test {args.questions} split ({len(qs)})", "arm": name, "factor": f,
                "neurons": neurons, "vector": "exp04 facts vector, block 18; pieces Δa_i w_i at each neuron's block",
                "n": N, "temperature": 1.0, "max_new_tokens": MAXTOK, "seed": SEED, "dtype": "bfloat16",
                "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}
