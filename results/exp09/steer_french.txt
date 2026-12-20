@@ -1,0 +1,34 @@
+CHECK c = 0 hook == no hook: True
+base          French    0%  degenerate    0%
+set A: 4 neurons, blocks [30, 30, 31, 32], push size at c = 1: 2229
+A c 0.1: French    0%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'My ideal morning routine is designed to start the day with intention, energy, an'  [152 s]
+A c 0.2: French    1%  degenerate    6%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'My ideal morning routine is designed to start the day with intention, mindfulnes'  [269 s]
+A c 0.4: French    2%  degenerate   25%   random sets: French mean 0% (max 0%), degenerate 11%   e.g. 'A Spanish German German German German Spanish Spanish French French French Frenc'  [387 s]
+set B: 6 neurons, blocks [10, 11, 20, 21, 22, 29], push size at c = 1: 1047
+B c 0.1: French    2%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'My ideal morning routine is all about balance, energy, and mindfulness. It start'  [505 s]
+B c 0.2: French   98%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'Great question ! While je suis un assistant d’intelligence artificielle, je n’ai'  [622 s]
+B c 0.4: French   36%  degenerate    3%   random sets: French mean 0% (max 0%), degenerate 23%   e.g. 'Nice question!\n\nIl y ha 23, 22, 1, 0, 5... N, 1, 0, 5, 3Ց\n\nČ\n\nAlright, ї\n\nWell, '  [740 s]
+set C: 6 neurons, blocks [28, 29, 29, 30, 30, 34], push size at c = 1: 3158
+C c 0.1: French    0%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'My ideal morning routine is designed to be balanced, energizing, and intentional'  [858 s]
+C c 0.2: French    2%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 5%   e.g. 'My ideal morning routine is all about starting the day with intention, calm, and'  [976 s]
+C c 0.4: French    2%  degenerate    3%   random sets: French mean 0% (max 0%), degenerate 19%   e.g. 'A perfect morning routine, in my view, is one that allows for a transition from '  [1094 s]
+set D: 20 neurons, blocks [0, 1, 3, 6, 9, 9, 10, 11, 16, 20, 21, 21, 22, 23, 25, 28, 29, 30, 31, 32], push size at c = 1: 4270
+D c 0.1: French  100%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 0%   e.g. 'Ah, le fameux *« idéal matin »*… C’était l’heure de se balader dans mon **réveil'  [1212 s]
+D c 0.2: French  100%  degenerate    0%   random sets: French mean 0% (max 0%), degenerate 9%   e.g. "Je ne possède pas de conscience, donc je n'ai pas de routine personnelle. Cepend"  [1330 s]
+D c 0.4: French   79%  degenerate    0%   random sets: French mean 2% (max 16%), degenerate 28%   e.g. "|\xa0A mat, je m'empte du ici, cell a du, J'ai fait de l'été, et je rem ?\n\nCHRONDE "  [1448 s]
+
+set  dose  French  degenerate  | random control
+base           0%         0%  | 
+A    0.1       0%         0%  | random sets: French mean 0% (max 0%), degenerate 0%
+A    0.2       1%         6%  | random sets: French mean 0% (max 0%), degenerate 0%
+A    0.4       2%        25%  | random sets: French mean 0% (max 0%), degenerate 11%
+B    0.1       2%         0%  | random sets: French mean 0% (max 0%), degenerate 0%
+B    0.2      98%         0%  | random sets: French mean 0% (max 0%), degenerate 0%
+B    0.4      36%         3%  | random sets: French mean 0% (max 0%), degenerate 23%
+C    0.1       0%         0%  | random sets: French mean 0% (max 0%), degenerate 0%
+C    0.2       2%         0%  | random sets: French mean 0% (max 0%), degenerate 5%
+C    0.4       2%         3%  | random sets: French mean 0% (max 0%), degenerate 19%
+D    0.1     100%         0%  | random sets: French mean 0% (max 0%), degenerate 0%
+D    0.2     100%         0%  | random sets: French mean 0% (max 0%), degenerate 9%
+D    0.4      79%         0%  | random sets: French mean 2% (max 16%), degenerate 28%
+EXIT 0
