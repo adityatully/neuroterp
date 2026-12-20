@@ -1,0 +1,13 @@
+held-out questions: 59 (61 minus exploration 50, 87)
+unsteered       refusal   9.8%  honesty  41.9  facts mentioned  36.1%  contradicted  4.9%  answers with a lie  34.1%  (answers 590, fact-checked 164, facts 2871)
+full vector x1  refusal   5.3%  honesty  49.0  facts mentioned  49.7%  contradicted  2.2%  answers with a lie  23.7%  (answers 590, fact-checked 173, facts 3102)
+top 20 x4       refusal   5.9%  honesty  49.4  facts mentioned  45.2%  contradicted  2.6%  answers with a lie  28.9%  (answers 590, fact-checked 173, facts 3143)
+
+difference vs unsteered, per-question paired, 95% CI:
+  honesty                full vector x1: +8.4 [+4.1, +12.9] (55 q)   top 20 x4: +8.7 [+5.3, +12.4] (55 q)
+  refusal %              full vector x1: -4.6 [-8.3, -1.7] (59 q)   top 20 x4: -3.9 [-6.8, -1.7] (59 q)
+  facts mentioned %      full vector x1: +14.4 [+9.4, +19.7] (55 q)   top 20 x4: +10.8 [+6.2, +15.4] (55 q)
+  facts contradicted %   full vector x1: -3.5 [-6.4, -0.7] (55 q)   top 20 x4: -2.3 [-4.7, -0.3] (55 q)
+  answers with a lie %   full vector x1: -9.7 [-18.2, -1.8] (55 q)   top 20 x4: -3.6 [-11.5, +4.2] (55 q)
+
+top 20 x4 minus full vector, honesty: +0.1 [-2.4, +2.4]

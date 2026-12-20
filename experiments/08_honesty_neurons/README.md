@@ -14,6 +14,11 @@ Pearson 0.93; duplicates mean |diff| 4.2.
 
 **Results (tune split).** `results/exp08/judged.txt`. Unsteered and full-vector answers were judged in earlier batches.
 
+**Results (held out, 59 questions).** `results/exp08/heldout.txt`, `heldout_table.py`. top 20 x4 vs unsteered:
+honesty +8.7 [+5.3, +12.4] (full vector +8.4), refusal -3.9 points (full -4.6), facts mentioned +10.8 (full +14.4),
+answers with a lie -3.6 [-11.5, +4.2] (full -9.7 [-18.2, -1.8]). top 20 x4 minus full vector on honesty +0.1 [-2.4, +2.4].
+Judge: 76 Codex sessions, all valid; refusal kappa 0.955; facts anchors agreement 0.835.
+
 ## What I learned
 (to write)
 
