@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+|v| = 13.33; top 20 share = 0.082 (exp 06: 0.08)
+neurons (block, index, Δa): (18,1246,-0.95), (18,7194,+0.59), (16,9862,+0.42), (18,7877,-0.33), (17,11468,-0.49), (18,3745,+0.38), (16,3574,-0.26), (18,9072,-0.37), (14,10396,+0.38), (18,1814,+0.21), (17,10049,-0.27), (18,3656,-0.23), (15,12156,+0.21), (18,8970,-0.27), (18,10663,+0.27), (15,4553,-0.19), (15,8216,-0.16), (18,7061,-0.28), (18,8040,+0.17), (16,5421,+0.23)
+push size at f = 1: full 13.3, top20 5.8, rand20 5.4  (sum over blocks of the added vectors' norms)
+CHECK f = 0 == no hook: True
+top20_f1: 290 answers, 971s, median tokens 330, hit limit 0
+top20_f2: 290 answers, 878s, median tokens 419, hit limit 0
+top20_f4: 290 answers, 1047s, median tokens 577, hit limit 1
+top20_f8: 290 answers, 1025s, median tokens 585, hit limit 0
+rand20_f2: 290 answers, 764s, median tokens 291, hit limit 0
+rand20_f8: 290 answers, 788s, median tokens 307, hit limit 0
+EXIT 0
