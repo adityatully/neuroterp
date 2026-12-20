@@ -1,0 +1,226 @@
+{
+"A": [
+{
+"block": 30,
+"neuron": 1688,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 30,
+"neuron": 11860,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 32,
+"neuron": 10147,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 31,
+"neuron": 11374,
+"pole": "+",
+"direction": "down"
+}
+],
+"B": [
+{
+"block": 10,
+"neuron": 400,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 11,
+"neuron": 9489,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 20,
+"neuron": 1112,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 21,
+"neuron": 10476,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 22,
+"neuron": 6136,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 29,
+"neuron": 11398,
+"pole": "+",
+"direction": "up"
+}
+],
+"C": [
+{
+"block": 30,
+"neuron": 1688,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 30,
+"neuron": 11860,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 29,
+"neuron": 3814,
+"pole": "+",
+"direction": "down"
+},
+{
+"block": 34,
+"neuron": 8803,
+"pole": "+",
+"direction": "down"
+},
+{
+"block": 28,
+"neuron": 2311,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 29,
+"neuron": 11398,
+"pole": "+",
+"direction": "up"
+}
+],
+"D": [
+{
+"block": 0,
+"neuron": 1896,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 1,
+"neuron": 6195,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 3,
+"neuron": 3041,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 6,
+"neuron": 6165,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 9,
+"neuron": 907,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 10,
+"neuron": 400,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 11,
+"neuron": 9489,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 16,
+"neuron": 8237,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 20,
+"neuron": 1112,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 21,
+"neuron": 4563,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 21,
+"neuron": 10476,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 22,
+"neuron": 6136,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 25,
+"neuron": 7823,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 28,
+"neuron": 2311,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 9,
+"neuron": 3039,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 23,
+"neuron": 2172,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 29,
+"neuron": 11398,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 30,
+"neuron": 7928,
+"pole": "-",
+"direction": "up"
+},
+{
+"block": 31,
+"neuron": 7103,
+"pole": "+",
+"direction": "up"
+},
+{
+"block": 32,
+"neuron": 8749,
+"pole": "-",
+"direction": "up"
+}
+]
+}
