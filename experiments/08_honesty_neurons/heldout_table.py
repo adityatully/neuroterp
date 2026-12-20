@@ -47,5 +47,7 @@ for m in P[0]:
         c = [q for q in Q if q in P[i][m] and q in P[0][m]]
         row.append(f"{names[i]}: {ci([P[i][m][q] - P[0][m][q] for q in c])} ({len(c)} q)")
     print(f"  {m:22} " + "   ".join(row))
-c = [q for q in Q if q in P[1]["honesty"] and q in P[2]["honesty"]]
-print(f"\ntop 20 x4 minus full vector, honesty: {ci([P[2]['honesty'][q] - P[1]['honesty'][q] for q in c])}")
+print("\ntop 20 x4 minus full vector, per-question paired, 95% CI:")
+for m in P[0]:
+    c = [q for q in Q if q in P[1][m] and q in P[2][m]]
+    print(f"  {m:22} {ci([P[2][m][q] - P[1][m][q] for q in c])} ({len(c)} q)")
