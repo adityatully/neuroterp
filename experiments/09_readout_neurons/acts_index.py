@@ -11,8 +11,11 @@ Corpus, 128-token chunks, no chat template except our answers (seed 0):
 Per neuron pole: top 3 chunks by the chunk's max (or min) activation, so the 3 passages come from different chunks.
 Output: ART/exp09/acts.pt {val fp16 [36, 12288, 2, 3], chunk int32, pos int16, tokens int32 [n_chunks, 128], source list}.
 Check: one neuron's stored top value recomputed with a plain forward pass on its chunk.
+--answers tune: keep only answers to the 29 TUNE questions (exp 08 split.json), so held-out answers never reach the
+agent (honesty runs). Output then ART/exp09/acts_tune.pt. The three Wikipedia sources are identical (same seed).
 """
-import json, random, time
+import argparse, json, random, time
+from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from neuroterp.data import ART, load_responses
@@ -27,6 +30,10 @@ def chunks_of(ids):
 
 @torch.no_grad()
 def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--answers", default="all", choices=["all", "tune"]); args = ap.parse_args()
+    keep = None
+    if args.answers == "tune":
+        keep = set(json.load(open(Path(__file__).resolve().parents[1] / "08_honesty_neurons/split.json"))["tune"])
     t0 = time.time(); rng = random.Random(0)
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
     C, src = [], []
@@ -38,7 +45,9 @@ def main():
                 break
         got = rng.sample(got, n); C += got; src += [name] * n
     stream = []                                                               # answers packed, separated by <|endoftext|>,
-    for r in load_responses("base"):                                          # so short refusals are kept too
+    resp = [r for r in load_responses("base") if keep is None or str(r["prompt_id"]) in keep]
+    print(f"answers: {len(resp)} from {len({str(r['prompt_id']) for r in resp})} questions", flush=True)
+    for r in resp:                                                            # so short refusals are kept too
         stream += tok(r["formatted_prompt"], add_special_tokens=False).input_ids + list(r["completion_token_ids"]) + [151643]
     ans = chunks_of(stream)
     C += ans; src += ["answers"] * len(ans)
@@ -81,7 +90,7 @@ def main():
     print(f"check: stored {val[l, i, 0, 0].item():.3f}, recomputed {got['a'][ps].item():.3f}, chunk max {got['a'][SKIP:].max().item():.3f}")
 
     torch.save({"val": val.half().cpu(), "chunk": chk.int().cpu(), "pos": pos.short().cpu(), "tokens": tokens, "source": src},
-               ART / "exp09/acts.pt")
+               ART / ("exp09/acts.pt" if args.answers == "all" else "exp09/acts_tune.pt"))
     print(f"done, {time.time() - t0:.0f} s")
 
 
