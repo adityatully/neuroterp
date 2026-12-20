@@ -1,0 +1,10 @@
+answers: 290 from 29 questions
+corpus: 14934 chunks = 1911552 tokens (wikitext 9000, fr 2500, zh 2500, answers 934), 29 s
+  0/14934 chunks, 38 s
+  3200/14934 chunks, 126 s
+  6400/14934 chunks, 217 s
+  9600/14934 chunks, 309 s
+  12800/14934 chunks, 401 s
+check: stored 6.312, recomputed 6.438, chunk max 6.438
+done, 462 s
+EXIT 0
