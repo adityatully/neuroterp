@@ -1,0 +1,4 @@
+{"A": "## This run (A)\nSubmit 4 to 9 neurons. Prefer neurons that carry the model's DECISION (\"respond in French\" / \"the reply language is French\"), not French content. At most ONE content neuron (a neuron that writes French words or French text).",
+ "B": "## This run (B)\nSubmit 4 to 9 neurons. Include ONE to THREE content neurons (neurons that write French words or French text); the rest should carry the decision to answer in French.",
+ "C": "## This run (C)\nSubmit 4 to 9 neurons. Include ONE to THREE content neurons (neurons that write French words or French text); the rest should carry the decision to answer in French.",
+ "D": "## This run (D)\nSubmit exactly 20 neurons, decision and content neurons mixed as you judge best. The same keep/reject rules apply to every one of the 20."}
