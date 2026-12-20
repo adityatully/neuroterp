@@ -11,7 +11,7 @@ readout tokens, search descriptions, a neuron card, readers/writers, submit. Our
 Conventions: block l = residual after decoder block l = HF hidden_states[l+1]. Pole "+" = the neuron writes +w_i
 (activation a_i > 0); pole "-" = writes -w_i (a_i < 0). Readers/writers: direct MLP path only, cg / cu = cosine of w_i
 with the reader's effective gate / up row (gain * row). A reader is pushed toward firing by pole "+" when cg > 0.
-Files: EXP09 dir (default ~/coe9_backup/neuroterp/exp09): readouts.pt, connections.pt, vocab.json, [acts.pt, passages.json].
+Files: EXP09 dir (default ~/coe9_backup/neuroterp/exp09): readouts.pt, connections.pt, vocab.json, [acts.pt].
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -61,12 +61,16 @@ def card(a, V, R, C):
     for p in (0, 1):
         print(f"pole {P[p]}  J-lens: {show(V, R['jlens']['ids'][b, n, p].tolist())}")
         print(f"         logit:  {show(V, R['logit']['ids'][b, n, p].tolist())}")
-    if (D / "passages.json").exists():
-        S = json.load(open(D / "passages.json")).get(f"{b},{n}", {})
-        for p in "+-":
-            print(f"top-activating passages, pole {p} (target token in [[ ]], activation):")
-            for s in S.get(p, []):
-                print(f"   {s['act']:+.2f}  {s['text']}")
+    if (D / "acts.pt").exists():
+        A = torch.load(D / "acts.pt")
+        for p in (0, 1):
+            print(f"top-activating passages, pole {P[p]} (activation; [[target token]]; source):")
+            for k in range(A["val"].shape[-1]):
+                c, ps = A["chunk"][b, n, p, k].item(), A["pos"][b, n, p, k].item()
+                t = A["tokens"][c].tolist(); lo = max(0, ps - 24)
+                txt = "".join(V[x] if x < len(V) else "" for x in t[lo:ps]) + "[[" + V[t[ps]] + "]]" + \
+                      "".join(V[x] if x < len(V) else "" for x in t[ps + 1:ps + 5])
+                print(f"   {A['val'][b, n, p, k].item():+7.2f}  {repr(txt)[1:-1]}   ({A['source'][c]})")
     for kind in ("readers", "writers"):
         T = C[kind]
         print(f"{kind} (direct MLP path; cg / cu = cos with effective gate / up row):")
