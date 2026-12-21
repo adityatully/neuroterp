@@ -13,6 +13,13 @@ Re-scored with `relabel.py`: exp 07's language rule counts Spanish as French. `r
 **Caveats.** The first-token metric is unusable: its "French" token list includes Even, Hey, Hmm, C, J. "Whole push" for ours is
 140.8 (sum of single-neuron norms), not the 97 used in earlier notes (norms summed after adding neurons within a block).
 
+## Step 2: watch and block
+**Question.** Which later neurons and heads turn the push of b10 n400 into French, and how many does it take?
+**Setup.** `watch_block.py` (docstring: score, arms, metrics), run with `run2.sh` (`--quick` = checks and watch only). Push 0.6 x
+||r_10||; suspects from even questions, tested on odd ones; 48 tokens, T = 1, seeds 1000 + batch start; same model and versions.
+**Checks.** All exact identities hold (see `results/exp10/watch_block.txt`). **Result table and caveats:** log, 22 Dec.
+Scores and answers: `ART/exp10/watch.pt`, `ART/exp10/watch_block.json` (copies in the Mac backup).
+
 ## What I learned
 (to write)
 

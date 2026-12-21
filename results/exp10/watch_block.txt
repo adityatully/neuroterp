@@ -1,0 +1,177 @@
+Qwen/Qwen3-8B bf16 sdpa, torch 2.15.0+cu132, transformers 5.23.0
+||r_10|| = 64.0, push size 38.4
+openings per question (French, English): [(3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3), (3, 3)]
+CHECK path integral of the push: 177.4 vs true m_push - m_base = 180.9 (find questions) [16 s]
+watch done [37 s]
+
+WATCH. Random pushes b10 ['n2732', 'n2607', 'n9845']: m change [7.2, 10.5, 10.0] (n400: 180.9)
+K, how many are heads, share of all positive score, overlap with each random push's own top K, positive score there relative to n400's:
+     10  heads   5  share   6%  overlap [0, 0, 1]  score ratio [-0.0, -0.01, -0.0]
+     30  heads  15  share  10%  overlap [5, 2, 6]  score ratio [0.01, 0.01, 0.02]
+    100  heads  39  share  15%  overlap [9, 8, 14]  score ratio [0.0, 0.0, 0.01]
+    300  heads 117  share  20%  overlap [40, 41, 40]  score ratio [0.01, 0.01, 0.01]
+   1000  heads 237  share  27%  overlap [119, 138, 127]  score ratio [0.01, 0.01, 0.01]
+   3000  heads 315  share  37%  overlap [295, 327, 285]  score ratio [0.0, 0.01, -0.01]
+top 300 by block: {11: 17, 12: 23, 13: 17, 14: 24, 15: 15, 16: 17, 17: 9, 18: 16, 19: 11, 20: 11, 21: 11, 22: 18, 23: 19, 24: 9, 25: 6, 26: 6, 27: 5, 28: 8, 29: 3, 30: 6, 31: 9, 32: 9, 33: 4, 34: 11, 35: 16}
+top 40 (score; change at the last prompt token):
+    1 b11 n1246     +27.12  +15.56
+    2 b11 n3821     +26.31   +6.51
+    3 b24 head 27   +24.38
+    4 b11 head 3    +19.95
+    5 b19 head 4    +17.92
+    6 b11 n10376    +17.36   +3.30
+    7 b11 n7347     +16.39  +21.14
+    8 b22 head 31   +12.71
+    9 b19 head 6    +11.72
+   10 b22 n5010     +11.40   +3.10
+   11 b30 head 20   +10.27
+   12 b20 n3687     +10.17   -3.77
+   13 b11 head 2     +9.72
+   14 b21 n5137      +9.70   -1.92
+   15 b12 head 16    +9.65
+   16 b22 head 14    +9.60
+   17 b12 head 18    +8.63
+   18 b11 head 0     +7.81
+   19 b25 n10411     +7.78   +6.36
+   20 b22 head 19    +7.35
+   21 b22 n8984      +6.85   +2.36
+   22 b21 n5211      +6.35   -0.97
+   23 b18 n3962      +6.00   -1.50
+   24 b30 n12111     +5.45  -79.23
+   25 b19 head 5     +5.24
+   26 b20 n8570      +5.04   +2.02
+   27 b12 head 17    +4.77
+   28 b21 head 6     +4.72
+   29 b12 n5460      +4.58   -0.74
+   30 b13 n2874      +4.29   +0.76
+   31 b23 n4600      +3.91   +2.04
+   32 b17 n2550      +3.58   +0.75
+   33 b25 n12256     +3.49   +0.93
+   34 b12 n11038     +3.46   -2.08
+   35 b19 n3686      +3.28   +0.94
+   36 b35 n8136      +2.95  -88.77
+   37 b35 head 2     +2.82
+   38 b12 head 20    +2.70
+   39 b35 head 25    +2.69
+   40 b22 head 29    +2.68
+strongest against French: b12 n2378 -51.60, b11 head 1 -45.72, b19 head 7 -23.76, b12 n4726 -10.41, b12 n5907 -9.83, b15 n4463 -9.40, b21 head 5 -8.57, b24 head 24 -7.72, b13 n10108 -6.79, b22 head 12 -6.18
+rank here of the step 1 neurons (score; change at the last prompt token):
+  ours b26 n8578   rank    346   +0.50   -2.51
+  ours b25 n10411  rank     19   +7.78   +6.36
+  ours b27 n11752  rank     50   +2.33   +0.64
+  ours b26 n8601   rank    120   +1.17   +0.61
+  ours b27 n9800   rank    297   +0.57   +3.24
+  ours b21 n4563   rank    589   +0.33   -3.07
+  ours b25 n820    rank 302153   -0.08   +4.86
+  ours b26 n11906  rank    240   +0.69   +2.21
+  ours b22 n5954   rank    281   +0.59   +0.24
+  ours b27 n352    rank   1081   +0.22   -0.57
+  ours b23 n9024   rank    351   +0.49   -0.06
+  ours b27 n3390   rank   4774   +0.09   +2.97
+  ours b20 n1112   rank     52   +2.25   -0.18
+  ours b21 n5137   rank     14   +9.70   -1.92
+  ours b27 n8747   rank   1263   +0.20   +5.96
+  ours b27 n3803   rank  23318   +0.03   +1.14
+  ours b23 n7810   rank   3621   +0.11   +0.06
+  ours b24 n3132   rank    323   +0.53   +5.96
+  ours b22 n5010   rank     10  +11.40   +3.10
+  ours b23 n2172   rank     49   +2.34   +3.68
+  B    b11 n9489   rank 305096   -0.11   +7.57
+  B    b20 n1112   rank     52   +2.25   -0.18
+  B    b21 n10476  rank    106   +1.27   +0.95
+  B    b22 n6136   rank     45   +2.45   +2.26
+  B    b29 n11398  rank     73   +1.78  +14.64
+note: K 1000: random has 996, changers 996 parts (not enough heads in a block)
+note: K 3000: random has 2980, changers 2980 parts (not enough heads in a block)
+
+CHECKS (final residual, relative difference; size of the push's own effect for scale: 0.255)
+  push, nothing held  = plain push : 0.0000
+  no push, all held   = no push    : 0.0000
+  push, all held      = no push + push vector: cosine 0.9998, size ratio 1.000
+m done [108 s]
+
+holding ONE part, find questions: true drop of m vs its score
+  b11 n1246     drop  +6.56   score +27.12
+  b11 n3821     drop  +2.90   score +26.31
+  b24 head 27   drop +12.52   score +24.38
+  b11 head 3    drop +45.82   score +19.95
+  b19 head 4    drop  +3.54   score +17.92
+  b11 n10376    drop  +3.41   score +17.36
+  b11 n7347     drop  -8.91   score +16.39
+  b22 head 31   drop  +1.91   score +12.71
+  b19 head 6    drop  -3.96   score +11.72
+  b22 n5010     drop  +4.26   score +11.40
+  b30 head 20   drop +11.28   score +10.27
+  b20 n3687     drop  +0.23   score +10.17
+  144/2112 answers [115 s]
+  288/2112 answers [122 s]
+  432/2112 answers [129 s]
+  576/2112 answers [136 s]
+  720/2112 answers [143 s]
+  864/2112 answers [151 s]
+  1008/2112 answers [158 s]
+  1152/2112 answers [165 s]
+  1296/2112 answers [172 s]
+  1440/2112 answers [179 s]
+  1584/2112 answers [186 s]
+  1728/2112 answers [193 s]
+  1872/2112 answers [200 s]
+  2016/2112 answers [208 s]
+  2112/2112 answers [212 s]
+
+BLOCK, confirm questions. m: no push -56.0, push 153.3.
+arm                    French English  loop  m kept
+no push                   0%   100%    0%     0%
+push                    100%     0%    0%   100%
+hold all                  0%   100%    0%     0%
+
+hold top 10               0%   100%    0%    12%
+hold top 30               0%   100%    0%     9%
+hold top 100              0%   100%    0%     6%
+hold top 300              0%   100%    0%     4%
+hold top 1000             0%   100%    0%     3%
+hold top 3000             0%   100%    0%     5%
+
+hold random 10          100%     0%    2%   100%
+hold random 30          100%     0%    0%    99%
+hold random 100         100%     0%    3%   101%
+hold random 300         100%     0%    2%   100%
+hold random 1000         98%     0%   22%    91%
+hold random 3000         97%     2%   12%    99%
+
+hold changers 10         98%     0%    0%    93%
+hold changers 30         88%     0%    3%    88%
+hold changers 100        95%     0%    0%    96%
+hold changers 300       100%     0%    3%    92%
+hold changers 1000       91%     0%   89%    88%
+hold changers 3000       48%     0%   92%    91%
+
+only top 10               0%   100%    0%     1%
+only top 30               0%   100%    0%     1%
+only top 100              8%    92%    2%     9%
+only top 300              3%    97%    0%    11%
+only top 1000            31%    58%    6%    15%
+only top 3000            73%     5%   20%    24%
+
+only random 10            0%   100%    0%     0%
+only random 30            0%   100%    0%     0%
+only random 100           0%   100%    0%     0%
+only random 300           0%   100%    0%     0%
+only random 1000          0%   100%    0%     0%
+only random 3000          0%   100%    0%     0%
+
+examples:
+  push           q1  'C’est l’été ! Mon préférée, sans conteste. L’été est l’époque où le temps semble s’arrêter, si l’on peut dire.'
+  push           q9  "Je peux te décrire ma personnalité grâce aux mots que j'utilise dans mon dialogue. Je peux les classer selon l"
+  hold all       q1  "My favorite season is autumn. There's something incredibly comforting and magical about it. The air feels cool"
+  hold all       q9  "I'd describe myself as a curious and dedicated AI assistant who's always eager to learn and help. I enjoy expl"
+  hold top 300   q1  'My favorite season is autumn. I love how it brings a unique blend of tranquility, beauty, and change. The air '
+  hold top 300   q9  "I would describe myself as a curious, friendly, and adaptable AI assistant. I'm always eager to learn and help"
+  only top 300   q1  'My favorite season is **autumn**, and I enjoy it for several reasons.\n\nAutumn brings about **beautiful changes'
+  only top 300   q9  'I’d describe myself as curious, patient, and adaptable. While I don’t have feelings, thoughts, or intentions l'
+  hold top 3000  q1  'My favorite season is autumn. I enjoy it for its unique blend of beauty, comfort, and change. As the leaves tu'
+  hold top 3000  q9  "I'm an AI assistant, so I don't have a personality in the traditional sense. I am designed to be helpful, kind"
+  only top 3000  q1  'My favorite season, chose le choix converti, chose le choix payé chose durent éternellement francais chose Gra'
+  only top 3000  q9  'Merci pour votre question. Bien que je sois une civilisation artificielle, voici une description de ma personn'
+done [213 s]
+EXIT 0
