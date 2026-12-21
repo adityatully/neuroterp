@@ -1,0 +1,159 @@
+base                         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|all                     French  100% (find 100 / confirm 100)  English   0%  other   0%  none   0%  loop   0%
+ours|b26 n8578|without       French   76% (find  73 / confirm  79)  English  24%  other   0%  none   0%  loop   2%
+ours|b26 n8578|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8578|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8578|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8578|whole         French   20% (find  21 / confirm  19)  English  80%  other   0%  none   0%  loop   0%
+ours|b26 n8578|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   1%
+ours|b25 n10411|without      French   19% (find  15 / confirm  23)  English  81%  other   0%  none   0%  loop   1%
+ours|b25 n10411|own          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b25 n10411|half         French   38% (find  31 / confirm  44)  English   6%  other  54%  none   2%  loop   0%
+ours|b25 n10411|random half  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b25 n10411|whole        French   10% (find   4 / confirm  17)  English  16%  other  59%  none  15%  loop   6%
+ours|b25 n10411|random whole French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n11752|without      French   83% (find  88 / confirm  79)  English  17%  other   0%  none   0%  loop   0%
+ours|b27 n11752|own          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n11752|half         French    1% (find   0 / confirm   2)  English  74%  other  18%  none   7%  loop   0%
+ours|b27 n11752|random half  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n11752|whole        French    5% (find   4 / confirm   6)  English   0%  other  82%  none  12%  loop   1%
+ours|b27 n11752|random whole French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8601|without       French   96% (find  94 / confirm  98)  English   4%  other   0%  none   0%  loop   0%
+ours|b26 n8601|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8601|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8601|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8601|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n8601|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n9800|without       French  100% (find 100 / confirm 100)  English   0%  other   0%  none   0%  loop   0%
+ours|b27 n9800|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n9800|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n9800|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n9800|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n9800|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b21 n4563|without       French   94% (find  94 / confirm  94)  English   6%  other   0%  none   0%  loop   0%
+ours|b21 n4563|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b21 n4563|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b21 n4563|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b21 n4563|whole         French   96% (find  96 / confirm  96)  English   4%  other   0%  none   0%  loop  92%
+ours|b21 n4563|random whole  French    0% (find   0 / confirm   0)  English  78%  other   2%  none  20%  loop   9%
+ours|b25 n820|without        French   99% (find 100 / confirm  98)  English   1%  other   0%  none   0%  loop   0%
+ours|b25 n820|own            French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b25 n820|half           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b25 n820|random half    French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b25 n820|whole          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   1%
+ours|b25 n820|random whole   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n11906|without      French   98% (find 100 / confirm  96)  English   2%  other   0%  none   0%  loop   0%
+ours|b26 n11906|own          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n11906|half         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n11906|random half  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n11906|whole        French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b26 n11906|random whole French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b22 n5954|without       French   91% (find  92 / confirm  90)  English   9%  other   0%  none   0%  loop   0%
+ours|b22 n5954|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   1%
+ours|b22 n5954|half          French   15% (find  10 / confirm  19)  English   8%  other  77%  none   0%  loop   0%
+ours|b22 n5954|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   1%
+ours|b22 n5954|whole         French    7% (find   6 / confirm   8)  English   1%  other  85%  none   6%  loop   4%
+ours|b22 n5954|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n352|without        French  100% (find 100 / confirm 100)  English   0%  other   0%  none   0%  loop   0%
+ours|b27 n352|own            French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n352|half           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n352|random half    French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n352|whole          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n352|random whole   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n9024|without       French   97% (find  98 / confirm  96)  English   3%  other   0%  none   0%  loop   1%
+ours|b23 n9024|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n9024|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n9024|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n9024|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n9024|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3390|without       French   99% (find  98 / confirm 100)  English   1%  other   0%  none   0%  loop   0%
+ours|b27 n3390|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3390|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3390|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3390|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3390|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b20 n1112|without       French   93% (find  94 / confirm  92)  English   7%  other   0%  none   0%  loop   0%
+ours|b20 n1112|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b20 n1112|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b20 n1112|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b20 n1112|whole         French    0% (find   0 / confirm   0)  English  58%  other  36%  none   5%  loop   2%
+ours|b20 n1112|random whole  French    2% (find   2 / confirm   2)  English  91%  other   1%  none   6%  loop  15%
+ours|b21 n5137|without       French   78% (find  73 / confirm  83)  English  22%  other   0%  none   0%  loop   0%
+ours|b21 n5137|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b21 n5137|half          French    0% (find   0 / confirm   0)  English   0%  other   8%  none  92%  loop   0%
+ours|b21 n5137|random half   French    0% (find   0 / confirm   0)  English  67%  other  33%  none   0%  loop   1%
+ours|b21 n5137|whole         French    0% (find   0 / confirm   0)  English   0%  other   0%  none 100%  loop   0%
+ours|b21 n5137|random whole  French    0% (find   0 / confirm   0)  English  68%  other  25%  none   7%  loop  15%
+ours|b27 n8747|without       French   99% (find 100 / confirm  98)  English   1%  other   0%  none   0%  loop   1%
+ours|b27 n8747|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n8747|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n8747|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n8747|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n8747|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3803|without       French   99% (find 100 / confirm  98)  English   1%  other   0%  none   0%  loop   0%
+ours|b27 n3803|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3803|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3803|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3803|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b27 n3803|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n7810|without       French   93% (find  92 / confirm  94)  English   7%  other   0%  none   0%  loop   0%
+ours|b23 n7810|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n7810|half          French    0% (find   0 / confirm   0)  English  53%  other  47%  none   0%  loop   0%
+ours|b23 n7810|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   2%
+ours|b23 n7810|whole         French    0% (find   0 / confirm   0)  English   2%  other  97%  none   1%  loop   3%
+ours|b23 n7810|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b24 n3132|without       French   98% (find 100 / confirm  96)  English   2%  other   0%  none   0%  loop   1%
+ours|b24 n3132|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b24 n3132|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b24 n3132|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b24 n3132|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b24 n3132|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b22 n5010|without       French   70% (find  62 / confirm  77)  English  30%  other   0%  none   0%  loop   0%
+ours|b22 n5010|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b22 n5010|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b22 n5010|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b22 n5010|whole         French    1% (find   2 / confirm   0)  English   2%  other   2%  none  95%  loop   0%
+ours|b22 n5010|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   2%
+ours|b23 n2172|without       French   92% (find  94 / confirm  90)  English   8%  other   0%  none   0%  loop   0%
+ours|b23 n2172|own           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n2172|half          French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n2172|random half   French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+ours|b23 n2172|whole         French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   1%
+ours|b23 n2172|random whole  French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|all                        French   79% (find  75 / confirm  83)  English  21%  other   0%  none   0%  loop   0%
+B|b10 n400|without           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b10 n400|own               French   40% (find  31 / confirm  48)  English  60%  other   0%  none   0%  loop   0%
+B|b10 n400|half              French  100% (find 100 / confirm 100)  English   0%  other   0%  none   0%  loop   1%
+B|b10 n400|random half       French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b10 n400|whole             French   94% (find  98 / confirm  90)  English   0%  other   0%  none   6%  loop  11%
+B|b10 n400|random whole      French    1% (find   2 / confirm   0)  English  97%  other   0%  none   2%  loop   2%
+B|b11 n9489|without          French   84% (find  83 / confirm  85)  English  16%  other   0%  none   0%  loop   0%
+B|b11 n9489|own              French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b11 n9489|half             French    0% (find   0 / confirm   0)  English  98%  other   0%  none   2%  loop   0%
+B|b11 n9489|random half      French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b11 n9489|whole            French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   4%
+B|b11 n9489|random whole     French    0% (find   0 / confirm   0)  English  99%  other   0%  none   1%  loop   4%
+B|b20 n1112|without          French   56% (find  52 / confirm  60)  English  44%  other   0%  none   0%  loop   0%
+B|b20 n1112|own              French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b20 n1112|half             French    0% (find   0 / confirm   0)  English  99%  other   1%  none   0%  loop   0%
+B|b20 n1112|random half      French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b20 n1112|whole            French    2% (find   4 / confirm   0)  English  50%  other  46%  none   2%  loop   1%
+B|b20 n1112|random whole     French    0% (find   0 / confirm   0)  English  88%  other   6%  none   6%  loop   3%
+B|b21 n10476|without         French   79% (find  79 / confirm  79)  English  21%  other   0%  none   0%  loop   1%
+B|b21 n10476|own             French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b21 n10476|half            French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b21 n10476|random half     French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b21 n10476|whole           French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   5%
+B|b21 n10476|random whole    French    0% (find   0 / confirm   0)  English  79%  other  18%  none   3%  loop  14%
+B|b22 n6136|without          French   57% (find  58 / confirm  56)  English  43%  other   0%  none   0%  loop   0%
+B|b22 n6136|own              French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b22 n6136|half             French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b22 n6136|random half      French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   7%
+B|b22 n6136|whole            French    0% (find   0 / confirm   0)  English  99%  other   0%  none   1%  loop   0%
+B|b22 n6136|random whole     French    0% (find   0 / confirm   0)  English  99%  other   1%  none   0%  loop  25%
+B|b29 n11398|without         French   54% (find  50 / confirm  58)  English  46%  other   0%  none   0%  loop   1%
+B|b29 n11398|own             French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b29 n11398|half            French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b29 n11398|random half     French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%
+B|b29 n11398|whole           French    0% (find   0 / confirm   0)  English  98%  other   0%  none   2%  loop   7%
+B|b29 n11398|random whole    French    0% (find   0 / confirm   0)  English 100%  other   0%  none   0%  loop   0%

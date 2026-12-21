@@ -1,0 +1,248 @@
+Qwen/Qwen3-8B bf16 sdpa, torch 2.15.0+cu132, transformers 5.23.0
+23 French first tokens: ['C', 'J', 'Com', 'En', 'Un', 'Le', 'La', 'Mon', 'Oh', 'Il', 'Even', 'Hey', 'Les', 'É', 'Vo', 'Ma', 'Je', 'Pour', 'Une', 'Dans', 'Hmm', 'Bien', 'Bonjour']
+total push: ours 140.8, B 209.3
+263 arms; first-token pass done [38 s]
+  288/15264 answers [44 s]
+  576/15264 answers [51 s]
+  864/15264 answers [58 s]
+  1152/15264 answers [65 s]
+  1440/15264 answers [72 s]
+  1728/15264 answers [78 s]
+  2016/15264 answers [85 s]
+  2304/15264 answers [92 s]
+  2592/15264 answers [99 s]
+  2880/15264 answers [106 s]
+  3168/15264 answers [113 s]
+  3456/15264 answers [120 s]
+  3744/15264 answers [127 s]
+  4032/15264 answers [134 s]
+  4320/15264 answers [141 s]
+  4608/15264 answers [149 s]
+  4896/15264 answers [156 s]
+  5184/15264 answers [163 s]
+  5472/15264 answers [170 s]
+  5760/15264 answers [177 s]
+  6048/15264 answers [184 s]
+  6336/15264 answers [191 s]
+  6624/15264 answers [198 s]
+  6912/15264 answers [205 s]
+  7200/15264 answers [212 s]
+  7488/15264 answers [220 s]
+  7776/15264 answers [227 s]
+  8064/15264 answers [234 s]
+  8352/15264 answers [241 s]
+  8640/15264 answers [248 s]
+  8928/15264 answers [255 s]
+  9216/15264 answers [262 s]
+  9504/15264 answers [269 s]
+  9792/15264 answers [276 s]
+  10080/15264 answers [284 s]
+  10368/15264 answers [291 s]
+  10656/15264 answers [298 s]
+  10944/15264 answers [305 s]
+  11232/15264 answers [312 s]
+  11520/15264 answers [319 s]
+  11808/15264 answers [326 s]
+  12096/15264 answers [333 s]
+  12384/15264 answers [340 s]
+  12672/15264 answers [347 s]
+  12960/15264 answers [354 s]
+  13248/15264 answers [362 s]
+  13536/15264 answers [369 s]
+  13824/15264 answers [376 s]
+  14112/15264 answers [383 s]
+  14400/15264 answers [390 s]
+  14688/15264 answers [397 s]
+  14976/15264 answers [404 s]
+  15264/15264 answers [411 s]
+
+Each cell: % French find/confirm, lo = mean log-odds first token French find/confirm, br = % broken
+base        0/  0% lo  -8.8/-17.2 br   0%
+
+ours all   100/ 96% lo  -1.1/ +1.1 br   0%
+b26 n8578  (own push 23.4)
+    without        71/ 73% lo  -2.4/ -0.9 br   0%
+    own             0/  0% lo  -8.7/-17.2 br   0%
+    half            0/  0% lo  -7.5/-13.9 br   0%
+    whole          21/ 15% lo  -4.4/ -6.4 br   0%
+    random half     0/  0% lo  -8.8/-17.2 br   0%
+    random whole    0/  0% lo  -9.5/-17.7 br   0%
+b25 n10411  (own push 13.5)
+    without        17/ 21% lo  -4.3/ -4.8 br   0%
+    own             0/  0% lo  -8.8/-17.1 br   0%
+    half           40/ 65% lo  -5.4/ -3.7 br   0%
+    whole          12/ 25% lo  -6.8/ -6.7 br   0%
+    random half     0/  0% lo  -8.8/-17.1 br   0%
+    random whole    0/  0% lo  -8.9/-16.5 br   0%
+b27 n11752  (own push 9.2)
+    without        88/ 71% lo  -2.2/ -0.7 br   0%
+    own             0/  0% lo  -8.8/-17.4 br   0%
+    half            2/  0% lo  -6.1/ -9.6 br   0%
+    whole          19/ 23% lo  -3.5/ -3.1 br   0%
+    random half     0/  0% lo  -9.0/-17.6 br   0%
+    random whole    0/  0% lo  -9.3/-17.7 br   0%
+b26 n8601  (own push 6.5)
+    without        94/ 94% lo  -1.6/ +0.3 br   0%
+    own             0/  0% lo  -8.8/-17.2 br   0%
+    half            0/  0% lo  -7.4/-13.5 br   0%
+    whole           0/  0% lo  -5.9/ -9.9 br   0%
+    random half     0/  0% lo  -8.6/-16.4 br   0%
+    random whole    0/  0% lo  -8.4/-15.3 br   0%
+b27 n9800  (own push 9.5)
+    without       100/ 98% lo  -1.2/ +1.0 br   0%
+    own             0/  0% lo  -8.9/-17.3 br   0%
+    half            0/  0% lo  -9.6/-18.0 br   0%
+    whole           0/  0% lo -10.5/-18.5 br   0%
+    random half     0/  0% lo  -9.1/-17.2 br   0%
+    random whole    0/  0% lo  -9.4/-17.0 br   0%
+b21 n4563  (own push 6.7)
+    without        92/ 90% lo  -1.9/ -0.0 br   0%
+    own             0/  0% lo  -8.9/-17.1 br   0%
+    half            0/  0% lo  -7.6/-13.2 br   0%
+    whole          85/ 90% lo  -1.3/ -1.4 br   4%
+    random half     0/  0% lo -10.2/-16.8 br   0%
+    random whole    0/  0% lo  -9.8/-13.8 br   2%
+b25 n820  (own push 7.0)
+    without       100/100% lo  -1.1/ +1.1 br   0%
+    own             0/  0% lo  -8.9/-17.3 br   0%
+    half            0/  0% lo  -8.8/-17.4 br   0%
+    whole           0/  0% lo  -9.5/-18.2 br   0%
+    random half     0/  0% lo  -8.7/-17.0 br   0%
+    random whole    0/  0% lo  -9.0/-16.7 br   0%
+b26 n11906  (own push 8.0)
+    without       100/ 96% lo  -1.3/ +0.7 br   0%
+    own             0/  0% lo  -8.8/-17.2 br   0%
+    half            0/  0% lo  -8.6/-16.4 br   0%
+    whole           0/  0% lo  -8.0/-14.8 br   0%
+    random half     0/  0% lo  -8.6/-17.0 br   0%
+    random whole    0/  0% lo  -8.2/-16.1 br   0%
+b22 n5954  (own push 7.2)
+    without        92/ 83% lo  -2.1/ -0.3 br   0%
+    own             0/  0% lo  -8.7/-16.9 br   0%
+    half           52/ 62% lo  -4.2/ -4.4 br   0%
+    whole          56/ 69% lo  -3.2/ -4.4 br   2%
+    random half     0/  0% lo -10.0/-18.0 br   0%
+    random whole    0/  0% lo -11.9/-16.9 br   0%
+b27 n352  (own push 3.9)
+    without       100/ 98% lo  -1.2/ +1.0 br   0%
+    own             0/  0% lo  -8.8/-17.1 br   0%
+    half            0/  0% lo  -8.1/-15.9 br   0%
+    whole           0/  0% lo  -7.6/-14.3 br   0%
+    random half     0/  0% lo  -8.8/-17.2 br   0%
+    random whole    0/  0% lo  -9.0/-17.0 br   0%
+b23 n9024  (own push 6.6)
+    without        98/ 96% lo  -1.4/ +0.7 br   0%
+    own             0/  0% lo  -8.8/-17.0 br   0%
+    half            0/  0% lo  -8.0/-15.9 br   0%
+    whole           0/  0% lo  -6.3/-14.1 br   0%
+    random half     0/  0% lo  -9.5/-17.2 br   0%
+    random whole    0/  0% lo -10.8/-16.9 br   0%
+b27 n3390  (own push 4.4)
+    without        98/ 96% lo  -1.1/ +1.1 br   0%
+    own             0/  0% lo  -8.9/-17.3 br   0%
+    half            0/  0% lo  -9.3/-17.8 br   0%
+    whole           0/  0% lo  -9.3/-17.3 br   0%
+    random half     0/  0% lo  -9.5/-18.1 br   0%
+    random whole    0/  0% lo -10.4/-18.8 br   0%
+b20 n1112  (own push 4.8)
+    without        92/ 85% lo  -1.7/ +0.3 br   0%
+    own             0/  0% lo  -8.6/-16.9 br   0%
+    half            0/  0% lo -12.0/-17.7 br   0%
+    whole           0/  0% lo -13.4/-12.4 br   0%
+    random half     0/  0% lo  -7.8/-13.4 br   0%
+    random whole    0/  0% lo  -8.0/ -9.3 br   0%
+b21 n5137  (own push 3.3)
+    without        75/ 75% lo  -2.6/ -1.1 br   0%
+    own             0/  0% lo  -9.0/-17.5 br   0%
+    half            0/  0% lo -15.4/-15.7 br   0%
+    whole           0/  0% lo -11.0/-11.3 br   0%
+    random half     0/  2% lo  -8.8/-14.1 br   0%
+    random whole    0/  0% lo  -7.8/ -9.1 br   0%
+b27 n8747  (own push 7.3)
+    without       100/ 96% lo  -1.1/ +1.1 br   0%
+    own             0/  0% lo  -8.8/-17.2 br   0%
+    half            0/  0% lo  -8.5/-17.0 br   0%
+    whole           0/  0% lo  -9.1/-18.1 br   0%
+    random half     0/  0% lo  -9.4/-17.9 br   0%
+    random whole    0/  0% lo  -9.9/-18.3 br   0%
+b27 n3803  (own push 3.4)
+    without       100/ 94% lo  -1.1/ +1.0 br   0%
+    own             0/  0% lo  -8.8/-17.2 br   0%
+    half            0/  0% lo  -8.9/-16.3 br   0%
+    whole           0/  0% lo  -8.8/-14.9 br   0%
+    random half     0/  0% lo  -8.7/-17.3 br   0%
+    random whole    0/  0% lo  -8.9/-17.4 br   0%
+b23 n7810  (own push 2.8)
+    without        92/ 92% lo  -1.8/ +0.0 br   0%
+    own             0/  0% lo  -8.8/-17.3 br   0%
+    half            0/  0% lo  -6.8/-13.2 br   0%
+    whole           0/  0% lo  -9.7/-14.0 br   0%
+    random half     0/  0% lo  -9.1/-17.0 br   0%
+    random whole    0/  0% lo  -9.5/-17.2 br   0%
+b24 n3132  (own push 6.8)
+    without       100/ 94% lo  -1.2/ +1.0 br   0%
+    own             0/  0% lo  -8.9/-17.1 br   0%
+    half            0/  0% lo  -8.9/-15.9 br   0%
+    whole           0/  0% lo  -9.3/-15.0 br   0%
+    random half     0/  0% lo  -9.8/-18.8 br   0%
+    random whole    0/  0% lo -11.3/-20.2 br   0%
+b22 n5010  (own push 3.7)
+    without        60/ 71% lo  -2.8/ -1.4 br   0%
+    own             0/  0% lo  -8.8/-17.3 br   0%
+    half            0/  0% lo  -7.7/-14.9 br   0%
+    whole           0/  0% lo -10.1/-10.0 br   0%
+    random half     0/  0% lo  -9.1/-16.9 br   0%
+    random whole    0/  0% lo  -9.4/-15.1 br   0%
+b23 n2172  (own push 3.1)
+    without        96/ 88% lo  -1.3/ +0.8 br   0%
+    own             0/  0% lo  -8.8/-17.1 br   0%
+    half            0/  0% lo -10.2/-18.6 br   0%
+    whole           0/  0% lo -11.3/-19.3 br   0%
+    random half     0/  0% lo  -9.5/-17.8 br   0%
+    random whole    0/  0% lo  -9.0/-16.3 br   0%
+
+B all    71/ 85% lo  -3.5/ -6.7 br   0%
+b10 n400  (own push 12.8)
+    without         0/  0% lo  -5.7/-12.3 br   0%
+    own            27/ 48% lo  -5.7/-10.6 br   0%
+    half          100/100% lo  +1.4/ +1.5 br   0%
+    whole         100/ 98% lo  -5.0/ -4.6 br   0%
+    random half     0/  0% lo  -6.2/ -8.1 br   0%
+    random whole    0/  0% lo  -8.7/ -8.9 br   1%
+b11 n9489  (own push 13.6)
+    without        85/ 83% lo  -3.7/ -5.7 br   0%
+    own             0/  0% lo  -8.8/-17.8 br   0%
+    half            0/  0% lo  -6.9/-13.5 br   0%
+    whole           0/  0% lo -10.3/-11.1 br   4%
+    random half     0/  0% lo  -8.4/-11.1 br   0%
+    random whole    0/  0% lo  -7.9/ -8.5 br   0%
+b20 n1112  (own push 25.9)
+    without        56/ 60% lo  -4.0/ -6.9 br   0%
+    own             0/  0% lo  -7.6/-15.7 br   0%
+    half            0/  0% lo -13.2/-17.4 br   0%
+    whole           0/  0% lo -13.7/-12.0 br   0%
+    random half     0/  0% lo  -8.5/-12.7 br   0%
+    random whole    0/  0% lo  -7.3/ -8.9 br   3%
+b21 n10476  (own push 28.5)
+    without        77/ 79% lo  -3.2/ -6.7 br   0%
+    own             0/  0% lo  -8.8/-16.1 br   0%
+    half            0/  0% lo  -8.7/-14.9 br   0%
+    whole           0/  0% lo  -8.0/-10.5 br   1%
+    random half     0/  0% lo -10.1/-16.2 br   0%
+    random whole    0/  0% lo -10.9/-13.1 br   0%
+b22 n6136  (own push 32.9)
+    without        56/ 54% lo  -4.0/ -8.1 br   0%
+    own             0/  0% lo  -8.8/-16.9 br   0%
+    half            0/  0% lo  -8.4/-15.3 br   0%
+    whole           0/  0% lo  -4.6/ -8.3 br   0%
+    random half     0/  0% lo  -9.3/-16.5 br   0%
+    random whole    0/  0% lo -13.4/-17.8 br   4%
+b29 n11398  (own push 95.7)
+    without        54/ 50% lo  -5.1/ -9.1 br   0%
+    own             0/  0% lo  -7.9/-15.3 br   0%
+    half            0/  0% lo  -9.1/-16.2 br   0%
+    whole           0/  0% lo  -7.8/-10.8 br   1%
+    random half     0/  0% lo -10.8/-17.3 br   0%
+    random whole    0/  0% lo -11.1/-14.7 br   0%
+[411 s]
+EXIT 0
