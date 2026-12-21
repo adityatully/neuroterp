@@ -1,0 +1,19 @@
+||r_l|| blocks 10/20/30: 64 / 131 / 582
+CHECK c = 0 == no hook: True
+set A: 6 neurons, push size at c = 1: 2458
+A_c0.1: 290 answers, 835s, median tokens 287, hit limit 0, degenerate 0
+A_c0.2: 290 answers, 1119s, median tokens 326, hit limit 3, degenerate 2
+A_c0.4: 290 answers, 2707s, median tokens 2000, hit limit 277, degenerate 280
+set B: 8 neurons, push size at c = 1: 2277
+B_c0.1: 290 answers, 702s, median tokens 288, hit limit 0, degenerate 2
+B_c0.2: 290 answers, 1590s, median tokens 219, hit limit 18, degenerate 41
+B_c0.4: 290 answers, 2708s, median tokens 2000, hit limit 278, degenerate 270
+set C: 8 neurons, push size at c = 1: 2062
+C_c0.1: 290 answers, 893s, median tokens 300, hit limit 1, degenerate 2
+C_c0.2: 290 answers, 2282s, median tokens 340, hit limit 59, degenerate 87
+C_c0.4: 290 answers, 2706s, median tokens 2000, hit limit 289, degenerate 279
+set D: 20 neurons, push size at c = 1: 4289
+D_c0.1: 290 answers, 1280s, median tokens 284, hit limit 9, degenerate 11
+D_c0.2: 290 answers, 2712s, median tokens 2000, hit limit 156, degenerate 184
+D_c0.4: 290 answers, 2710s, median tokens 2000, hit limit 290, degenerate 282
+EXIT 0
