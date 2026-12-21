@@ -20,6 +20,12 @@ Re-scored with `relabel.py`: exp 07's language rule counts Spanish as French. `r
 **Checks.** All exact identities hold (see `results/exp10/watch_block.txt`). **Result table and caveats:** log, 22 Dec.
 Scores and answers: `ART/exp10/watch.pt`, `ART/exp10/watch_block.json` (copies in the Mac backup).
 
+## Step 3: trunk test
+**Question.** Are the 5 block 11 parts of step 2's top 10 the entry point of the push?
+**Setup.** `trunk.py` (docstring: stop / switch-on arms, doses, controls), run with `run3.sh`. Same model, push, questions and seeds
+as step 2. **Checks.** Exact identities hold (`results/exp10/trunk.txt`). **Result table and caveats:** log, 22 Dec.
+Answers: `ART/exp10/trunk.json` (copy in the Mac backup).
+
 ## What I learned
 (to write)
 
