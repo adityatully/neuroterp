@@ -26,3 +26,7 @@ __pycache__/
 .vscode/
 .idea/
 unsloth_compiled_cache/
+
+# cloud pod address (local only)
+cloud/.pod
+cloud/.known_hosts
