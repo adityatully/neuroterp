@@ -80,7 +80,7 @@ def recompute(n, X):                                                            
 def m_of(R, x, sg):                                                                # final residual [rows, pos, 4096] -> m
     lp = M.lm_head(M.model.norm(R[:, -OPEN - 1:-1].to(torch.bfloat16))).float().log_softmax(-1); return (sg * lp.gather(-1, x[:, -OPEN:, None])[..., 0].sum(-1)).sum().item()
 
-g = torch.Generator().manual_seed(0); RND = [(lambda r: (r / r.norm() * V.norm()).cuda())(torch.randn(4096, generator=g)) for _ in range(3)]
+g = torch.Generator().manual_seed(0); RND = [(lambda r: r / r.norm() * V.norm())(torch.randn(4096, generator=g).cuda()) for _ in range(3)]
 num = {nm(t): {} for t in NODES}; den = {nm(t): 0.0 for t in NODES}; mean = {nm(t): 0.0 for t in NODES}; ms = {}; err = []
 for q in CONF:
     f, e = OP[q]; x = torch.tensor([pids[q] + o for o in f + e], device="cuda"); sg = torch.tensor([1 / len(f)] * len(f) + [-1 / len(e)] * len(e), device="cuda")
