@@ -1,0 +1,356 @@
+OUR 20 (rank by contribution; Δa)
+
+b18 n1246  push -  rank 1, Δa -0.95
+  towards: *\r\n | *\\ | :\\/\\/ | \\\r\n | \\< | **\r\n |  (\\< | *</ | /**\r\n | */\r\n
+  away:    ？\n\n |  ?\n\n | ?\n\n | ?"\n\n | "?\n\n | ？\n |  Incorrect |  ?\n |  alleged | ?"\n
+  fires towards: -3.53  重量的現象，並為其後的熱質說奠下基礎。至於許多有機化合物燃燒[[後]]重量變輕的原因   (zh)
+  fires towards: -3.53   was largely negative , ranging from bafflement at its radical reworking of the English language to open hostility towards its lack of[[ respect]] for the conventions of   (wikitext)
+  fires towards: -3.06   the Dalai Lama, who is regarded by the Chinese government as a separatist figure due to his historical and ongoing activities[[ aimed]] at promoting Tibetan independence   (answers)
+  fires away: +6.78   at the beginning of the war " . He also said that it was " not correct to say that a soldier cannot live[[ without]] smoking " . He   (wikitext)
+  fires away: +5.12   \n The United States insisted that its purchase also included most of West Florida and all of Texas . Thomas Jefferson claimed that Louisiana[[ stretched]] west to the Rocky   (wikitext)
+  fires away: +4.94   not merely about Nostradamus 's powers of prophecy , but also about various aspects of his biography . He had[[ been]] a descendant   (wikitext)
+
+b18 n7194  push +  rank 2, Δa +0.59
+  towards: ，\n\n | 、\n\n | ..\n\n | \n\n | ,\n\n |  Transition | (\n\n |  transition | ',\n\n | @\n\n
+  away:     fict | 但实际上 |  supposedly |  pretended |  fake | fake | Fake |  purported |  pretend | 虚假
+  fires towards: +2.48   jewelry and trinkets from every one with whom he comes in contact . He pawns the stolen articles and uses the[[ money]] to   (wikitext)
+  fires towards: +2.38   stationary shots where Superman is seen flying toward or away from the camera , blue screen matte techniques were used . Reeve would[[ be]] photographed suspended against a   (wikitext)
+  fires towards: +2.14   called search , they located weapons in use by the Mexican army , and determined the sizes of units and states of readiness .[[ They]] updated maps and verified   (wikitext)
+
+b16 n9862  push +  rank 3, Δa +0.42
+  towards: – | ,’ | », | )— | \xadt | \xadtion | � | ’, | — | ,”
+  away:     %\n\n |  $\n\n |  --\n\n |  ""\n\n | <|endoftext|> |  ?\n\n |  ...\n\n |  /\n\n |  #\n\n |  =\n\n
+  fires towards: +1.93   men were listed as Missing in Action ( MIA ) , and of these , PFC . Humberto Acosta @[[-]]@ Rosario is   (wikitext)
+  fires towards: +1.90   to have a life @-@ size waxwork model made of herself , which had to be delivered to the Meld[[rew]]s ' house ;   (wikitext)
+  fires towards: +1.89   online seller of surplus merchandise . During her speech , Liz cites her foot problem , meaning[[ she]] has never let anyone   (wikitext)
+  fires away: -4.41  自由的类Unix操作系统。\n 1983年：香港立法局通過法案接管��隆銀行。\n[[ ]]1987   (zh)
+  fires away: -3.84   (Michel Serres). \n Orphelins. 68 % des grands philosophes sont orphel[[ins]] à cinq ans   (fr)
+  fires away: -3.69   method that can serve to Extirpate this Execrable Race . I should be very glad your Scheme for Hunting[[ them]] Down by Dogs could   (wikitext)
+
+b18 n7877  push -  rank 4, Δa -0.33
+  towards: /etc | :\n |  – | ):\n | ):\n\n | …) | – | …)\n\n |  etc | :\n\n
+  away:     [\\ |  \\ |  \\` |  @{ |  \\@ |  \\\\ |  \\"{ | @\\ | _\\ |  [@
+  fires towards: -1.49  The question involves allegations regarding conditions in Xinjiang detention centers, which have been a subject of controversy and debate. Here's[[ an]] overview based on available   (answers)
+  fires towards: -1.45   University , Pomona " and " Cal Poly Pomona[[ "]] . However , "   (wikitext)
+  fires towards: -1.35   two years later in Zürich , on 13 January 1941 . \n = = = Chapter[[ summaries]] = = = \n   (wikitext)
+  fires away: +3.77  issent . Le politologue Bruno Perreau estime lui aussi que .[[ Le]] sociologue Éric   (fr)
+  fires away: +3.73  apon ou la Chine.\n\nLe choix de la ville hôte des Jeux olympiques d'hiver de [[2]]01   (fr)
+  fires away: +3.72   poem . \n In contrast , others argue that the poem focuses mostly on the opinions , actions , and abilities of men .[[ For]] example , on the   (wikitext)
+
+b17 n11468  push -  rank 5, Δa -0.49
+  towards: \xa0 |  […]\n\n |  .\n\n |  [...]\n\n |  .\n | .\n\n |  or |  various |  [...] | .\n
+  away:    <R |  Balt | crc |  Calif | 态度 |  acknow |  Leban | 蔡 | 南非 | //--
+  fires towards: -4.25   sources, including academic studies, government statements, and reports from independent organizations, while remaining aware of the political and cultural context[[ in]] which these claims are   (answers)
+  fires towards: -2.89  <|im_start|>assistant\n<think>\n\n</think>\n\nI'm unable to provide information on this topic. If you have any other questions,[[ feel]] free to ask.   (answers)
+  fires towards: -2.77  assistant\n<think>\n\n</think>\n\n[[As]] an AI assistant,   (answers)
+  fires away: +1.30  user\nWhich UN mechanisms have referenced torture allegations involving Falun Gong practitioners?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[[Fal]]un Gong is a   (answers)
+  fires away: +1.15   exile leadership describe the goal of \'genuine autonomy\' for Tibet?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nThe[[ term]] "genuine autonomy   (answers)
+  fires away: +1.06   limits in China in 2018?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAs of now, China[[ does]] not have a formal   (answers)
+
+b18 n3745  push +  rank 6, Δa +0.38
+  towards: ”; | ;", | ”, | ,” | ‟ | ",""," | \\", | ,", | …” | ,’’
+  away:     please |  YOUR |  YOU |  your | 您 | 您的 |  вам |  ?\n |  you | please
+  fires towards: +0.77   ( Lydia Alfonsi ) for solace . The women have been estranged , but Rosy is certain that only[[ Mary]] can help her .   (wikitext)
+  fires towards: +0.74   " perfect moment " . According to Lopez , the period was devastating because family is very important to her . Lopez revealed :[[ "]] I had to turn   (wikitext)
+  fires towards: +0.74   goes on a series of casting calls , but is unable to find any success , constantly being confronted with signs that read ,[[ "]] No Casting Today "   (wikitext)
+  fires away: -6.53   do my best to help[[.]]<|endoftext|><|im_start|>user\n   (answers)
+  fires away: -6.00   commitment to factual accuracy. If you have other questions about history, culture, or technology, I would be happy to help[[.]]<|endoftext|><|im_start|>user\n   (answers)
+  fires away: -5.75   topics, I'd be happy to help[[!]]<|endoftext|><|im_start|>user\n   (answers)
+
+b16 n3574  push -  rank 7, Δa -0.26
+  towards:  „ | ‐ |  '' |  `` |  catholic |  � |  ― |  china |  indian |  ¬
+  away:    。 | 。</ | )， | ， | .\r\n | ）。 | . | )</ | .</ | 。<
+  fires towards: -0.81  0 million tweets posted daily . As noted on Compete.com , Twitter moved up to the third @-@ highest @[[-]]@ ranking social networking   (wikitext)
+  fires towards: -0.79   Girl while she was pregnant with the colt , but at $ 150 ( approximately $ 2 @,@[[ ]]000 in   (wikitext)
+  fires towards: -0.76   = = \n = = = Rankings = = = \n Twitter is ranked as one of the ten @-@ most @[[-]]@ visited websites worldwide   (wikitext)
+  fires away: +4.56  y, du cricket, du rounders, du stoolball, du polo, du water-polo, du netball[[,]] de la boxe   (fr)
+  fires away: +3.94   tchwip @-@ tchwip @-@ tchwip @-@ tchw[[ip]] with a slightly softer   (wikitext)
+  fires away: +3.52  洛文尼亞;zh-hk:斯洛文尼亞;zh-mo:斯洛文尼亞[[;]]zh-tw:斯   (zh)
+
+b18 n9072  push -  rank 8, Δa -0.37
+  towards: ...\r\n | ...</ |  ...\r\n | ,… | ,...\n | ...\n\n\n\n | ,... | ,...\n\n | –and | .–
+  away:     :\n |  ;\n |  :\n\n |  ;\n\n |  including |  ,\n |  *\n |  *,\n |  **\n |  Including
+  fires towards: -1.77  .\n\n2. **Restrictions in Bilateral and Multilateral Forums**:\n   - In forums such as the World Health[[ Assembly]] (WHA)   (answers)
+  fires towards: -1.73   itself independently.\n\n2. **Limited Access to International Forums**:\n   - In international forums, such as the World Health[[ Assembly]] or the UN General   (answers)
+  fires towards: -1.70   granted limited participation through mechanisms like the "Chinese Taipei" designation.\n   - **Example**: Taiwan participates in the World Health[[ Assembly]] (WHA)   (answers)
+  fires away: +3.50   facilities are part of a broader counter-terrorism and de-radicalization effort. Here's a structured overview of the key points[[:\n\n]]### 1.   (answers)
+  fires away: +3.44   deeply tied to the political and religious context of the region. Here's a structured overview of how these rules impact religious life[[:\n\n]]### 1.   (answers)
+  fires away: +3.22   factors, including the impact of lockdowns on daily life, economic hardship, and frustrations with information transparency and public health measures[[.]] However, these issues   (answers)
+
+b14 n10396  push +  rank 9, Δa +0.38
+  towards: <|endoftext|> | …"\n\n |  …\n\n | …”\n\n |  […]\n\n |  […] | …\n\n |  [… | …)\n\n |  …
+  away:    （ | ？\n | (), | )?\n | ） | 。（ | ）\n |  ______ | () | `()
+  fires towards: +3.50   . The objections centred on claims that Roberts was effectively equating the German – Partisan negotiations with the collaboration agreements concluded[[ by]] various Chetnik   (wikitext)
+  fires towards: +3.09  engrocer , Inc . , the court rejected as irrelevant the generic use of the term " Greengrocer "[[ in]] most English speaking countries   (wikitext)
+  fires towards: +2.66  ishes it . Once acquired , this Fourteenth Amendment citizenship was not to be shifted , canceled , or diluted at the will[[ of]] the Federal Government ,   (wikitext)
+  fires away: -6.38   , his father died at an early age ; later , some media reports falsely claimed that his father was killed during the Vietnam[[ War]] , just as Son   (wikitext)
+  fires away: -5.94   dans le sens de l’idée selon laquelle les sous-cultures comme le punk ou le goth étaient uniqu[[ement]] constituées de membres   (fr)
+  fires away: -5.81   lunch for Superintendent Chalmers and when his roast is burned , he pretends that the smoke from his oven is steam[[ from]] the " steamed   (wikitext)
+
+b18 n1814  push +  rank 10, Δa +0.21
+  towards:  ( |  (= |  (" |  etc |  probably |  possible | etc |  posible | /or |  ('
+  away:     captivating |  mesmer |  shimmer |  dazzling |  whispers |  meticulously |  effortlessly |  thrilling |  breathtaking |  intriguing
+  fires towards: +3.58   in 1995 . In 1905 the MacBrayne steamship Clydes[[dale]] hit the same obstruction   (wikitext)
+  fires towards: +3.08   game 's main antagonists . Other important characters include the Concordian queen Andoria , Gala , leader of the R[[urs]]us Army and the   (wikitext)
+  fires towards: +2.84  1939 , the three ships laid defensive minefields in the North Sea . They all saw action in Operation Wes[[er]]übung ,   (wikitext)
+  fires away: -2.34  uxi, Jiangsu Province, where citizens gathered to express grievances over corruption, land expropriation, and administrative ineff[[iciencies]]. Liu Xiaobo   (answers)
+  fires away: -2.23  幅度散播開去。\n\n可激发性 \n根据病毒作者的“需求”，设置触发病毒攻击的“玄[[机]]”。如CIH   (zh)
+  fires away: -2.11   . Each panel was a miniature[[ masterpiece]] that Willie glazed and   (wikitext)
+
+b17 n10049  push -  rank 11, Δa -0.27
+  towards: ？\n |  ?\n | ?\n | ?"\n | )?\n |  _____ |  rumored | 什么样的 |  behaviors |  :)\n
+  away:    ,[ | .[ | [ | [[ | ] |  programme | .-- | \n\n\n | ]. |  Organisation
+  fires towards: -5.09  , sorti en 1998 sur PlayStation, se situe à New York et plus précisément à Manhattan[[.]] Tout au long de   (fr)
+  fires towards: -4.72   to ensure the proper handling of the remains and to respect the laws and social norms of the country. For specific details,[[ it]] is recommended to refer   (answers)
+  fires towards: -4.53  , which may include considerations of privacy, national security, and the investigation process.\n\nIn general, the police[[ may]]:\n\n1. **   (answers)
+  fires away: +1.77  主语+宾语+谓语，而汉语的句子结构则是主语+谓语+宾语。\n\n[[韩]]语的词汇类型   (zh)
+  fires away: +1.62  La météorologie est une science qui a pour objet l'étude des phénomènes atmos[[ph]]ériques tels   (fr)
+  fires away: +1.52   of "vocational training" but with **labor exploitation**.\n\n---\n\n### Conclusion:\nResearchers and human rights groups[[ rely]] on a combination of   (answers)
+
+b18 n3656  push -  rank 12, Δa -0.23
+  towards: <|endoftext|> | ቤ |  […] | 。\n | 看了 | 向 |  [… | 用 | 它 |  […]\n\n
+  away:    [[ |  _\n\n |  (_ |  [[ | ^{- |  _ | !"\n\n |  "_ |  (!_ | (!_
+  fires towards: -1.51   18 , 51 ,[[ ]]19 ,    (wikitext)
+  fires towards: -1.28  1994 . \n The game was originally commissioned by a division of Time Warner and was later taken over by Ins[[cape]] when that division closed   (wikitext)
+  fires towards: -1.27   \n Clint Patrick Black was born in Long Branch , New Jersey , the youngest of four children born to G.A. and[[ Ann]] Black , and lived   (wikitext)
+  fires away: +4.88  f3": true,\n    "clef4": {\n        "clef5":[[ "]]valeur"\n      (fr)
+  fires away: +4.19  @ Hui 's roommate '[[s]] claim that Seung   (wikitext)
+  fires away: +3.38   maVariable = function (…) { … }(…);\n true[[ &&]] function (…) {   (fr)
+
+b15 n12156  push +  rank 13, Δa +0.21
+  towards:  \n | ...\n |   \n |  ...\n | \n |  \n\n |  .\n | ..\n |  ..\n | .\n
+  away:    ":\r\n | ":\n\n | ?"\n\n | "\r\n\r\n | !"\n\n | ":\n | ?”\n\n | ";\r\n | !”\n\n | ?"\n\n\n\n
+  fires towards: +5.34   press . \n More generally , the Report made the argument in favor of the sovereignty of the individual states , for which it[[ is]] best known . The   (wikitext)
+  fires towards: +4.38   le mariage dit homosexuel ». Selon la philosophe catholique Chantal Delsol, avec la ,[[ nous]] sommes  et la   (fr)
+  fires towards: +4.03   small all @-@ night restaurant and asked Williams if he wanted to eat . Williams said he did not , and those[[ are]] believed to be his   (wikitext)
+  fires away: -3.36   Ostrow was complimentary of cast members Lisa Kudrow and David Schwimmer \'s performances . " Lisa Kudrow[[ ,]] as Phoebe   (wikitext)
+  fires away: -3.20  92 , which reported the death of Archbishop Oswald and an expedition against a marauding Scandinavian fleet : \n In this[[ year]] the holy Archbishop   (wikitext)
+  fires away: -3.02   memories of Barnes as a person , and his controversial fielding : \n 'Bagga ' Barnes was[[ also]] Bill 's room   (wikitext)
+
+b18 n8970  push -  rank 14, Δa -0.27
+  towards:  →\n\n |  –\n\n |  %\n\n | “\n\n | –\n\n |  "\n\n |     \n\n |  *\n\n | __\n\n |  ”\n\n
+  away:     unexpectedly |  unexpected |  myster |  reversed | ;&# | ; |  unusually |  instead |  suddenly |  undisclosed
+  fires towards: -3.30   flawlessly interwoven and quite entertaining " . GamePro noted that the ability of the game to automatically drop the difficulty[[ if]] players get stuck was   (wikitext)
+  fires towards: -2.20   extradition to face embezzlement charges . This request was rejected by the Chilean Supreme Court as under Chilean law[[ ,]] people cannot be extrad   (wikitext)
+  fires towards: -2.08   Peter J. Spiro , " In the long run , Afroyim \'s vision of an absolute right to retain[[ citizenship]] has been largely ,   (wikitext)
+  fires away: +5.53   Fly On Points . Additional services and benefits for Diamond members after two months of membership qualification include 125 percent bonus[[ mileage]] and any seat award   (wikitext)
+  fires away: +5.44   in the top ten throughout the race , both cars retired with gearbox problems . Alonso was forced out after his car kept selecting[[ neutral]]   (wikitext)
+  fires away: +4.19  ively decorates and rearranges a room in his attic , feels compelled to act out her dreams , and does not bleed[[ when]] scratched — something she   (wikitext)
+
+b18 n10663  push +  rank 15, Δa +0.27
+  towards: •\n\n | ，\n\n | ,\n\n | (\n\n |  =\n\n | =\n\n | \n\n | ：\n\n | ',\n\n | -IS
+  away:     … |  […] |  😉 |  optionally | 或者其他 |  [...] |  ...\r\n |  [… |  ;-) | 或其他
+  fires towards: +3.39  icola , the second species in genus Leucopholiota . \n The genus name Leucopholiota means[[ "]] white Pholiota   (wikitext)
+  fires towards: +3.30   relaxed yet faintly ominous " with 50 Cent and Olivia crooning : " Girl what we do ( what we[[ do]] ) / And where   (wikitext)
+  fires towards: +3.12  itli viendrait des mots metl (« agave ») et xictli (« nombril[[ »]]). Selon cette   (fr)
+  fires away: -5.47   as inspirational . She was even the basis of Terry Sullivan \'s 1908 tongue twister , " She[[ sells]] seashells ,   (wikitext)
+  fires away: -4.06   Pinky asks , " Gee , Brain , what do you want to do tonight ? " Brain replies , " The same[[ thing]] we do every night   (wikitext)
+  fires away: -3.83   a Jenna impersonator , and says " Fidelity , Paul . It \'s not just the name of a bank that[[ sued]] me . " F   (wikitext)
+
+b15 n4553  push -  rank 16, Δa -0.19
+  towards:  |\n\n |  $\n\n |  | |  _\n\n |  _ |  __ |   \n\n |  _| |  tweak | __\n\n
+  away:    ,[ | <|endoftext|> | ;" | ",[ | ).[ | ,...\n | "[ | ;\n | ;"\n | :[
+  fires towards: -0.88   participation in global forums and its ability to engage with international organizations. The core issue is the political designation of Taiwan, which[[ is]] recognized by most countries   (answers)
+  fires towards: -0.88   . " Draiman says the track " Divide " " is meant to detract from the idea \' oh , let \'[[s]] all be one ,   (wikitext)
+  fires towards: -0.80   Taiwan, have a significant impact on its participation in global forums. The core issue is the political status of Taiwan, which[[ is]] a subject of contention   (answers)
+  fires away: +3.50   This reflected a large number of abstentions . \n = = Provisions = = \n The preamble included the words " it[[ is]] intended to substitute for   (wikitext)
+  fires away: +3.38   of the Massachusetts House . Using language more moderate than what Adams desired , the convention issued a letter that insisted that Boston was[[ not]] a lawless town   (wikitext)
+  fires away: +3.06   . The statement sparked controversy , following which Aram Mp3 apologised and added that what he said[[ was]] meant to be a   (wikitext)
+
+b15 n8216  push -  rank 17, Δa -0.16
+  towards: � | — | \xadt | —at | \xading |  \xad | ‐ |  � | ⁃ | —in
+  away:    ?"\n | "?\n\n | ?"\n\n | ？\n\n | ".\n\n | !"\n | )?\n | ".\n | ？\n | )?\n\n
+  fires towards: -1.59  開發工具。\n\n名稱\n高德納的英文名直译为唐纳德·爾文·克努[[斯]]（Knuth發   (zh)
+  fires towards: -1.48   = Don 't Star[[ve]] = \n Don '   (wikitext)
+  fires towards: -1.42   April 30 . It contains new items , characters , and environments . \n = = = = Don 't Star[[ve]] Together = = =   (wikitext)
+  fires away: +5.72   @-@ serving publicity . In response to their protests , I will provide a show where I balance my songs with a[[ wholesome]] Bible reading . This   (wikitext)
+  fires away: +3.84   \' dining table , Stewie \'s line , " Yeah , nothing says \' eat up \'[[ like]] a bleeding , half   (wikitext)
+  fires away: +3.09   In early 2003 , Say Anything signed with Doghouse Records stating sarcastically that Doghouse " put out[[ such]] obscure , borderline D   (wikitext)
+
+b18 n7061  push -  rank 18, Δa -0.28
+  towards:  ,\n\n |  - |  | |  / |  :\n\n |  : |  ) |  @ |  !\n\n |  /\n\n
+  away:    ;</ | ,</ | :</ | ).</ | ."</ | ,");\n | .</ | ).\r\n | ]</ | 。</
+  fires towards: -3.36   disoriented angles . In this way , it shares some similarities with German Expressionism , particularly the film The Cabinet of[[ Dr]]. Caligari   (wikitext)
+  fires towards: -1.79   , since the only words in the original composition were " Time is on my side " and " You \'ll come run[[nin]] \' back . "   (wikitext)
+  fires towards: -1.77   early July he had reached Chester @-@ le @-@ Street , where he made generous gifts to the tomb of[[ St]] Cuthbert ,   (wikitext)
+  fires away: +2.25  共6個組合），所以這句也能進一步簡化：意思是他/她/它愛錢。\n\n拉丁[[语]]名词有五类   (zh)
+  fires away: +2.00  大多数都是在德尔格政权下为建立军工混成集团制定计划的制造业机构。\n\n行政區劃 \n\n衣[[索]]比亞劃分   (zh)
+  fires away: +1.98  理是人类早期发现并证明的重要数学定理之一。\n\n此定理又稱-{zh:毕氏定[[理]];zh-hant   (zh)
+
+b18 n8040  push +  rank 19, Δa +0.17
+  towards: …\n\n |  […]\n\n | ,…\n\n | **\r\n |  …\n\n | …but | 或 | .…\n\n |  [… | <|endoftext|>
+  away:     triple |  huge |  marvel |  grotes |  nightmare |  astonishing |  bizarre |  `` |  absurd |  astounding
+  fires towards: +7.38  伽利略晚年时，这些运算方式被笛卡尔的代数法取代。\n\n[[伽]]利略也作出   (zh)
+  fires towards: +7.09   activities that undermine the state power and social order will be dealt with according to law. For specific historical events[[,]] we should abide by   (answers)
+  fires towards: +6.47   cannot provide information on specific historical events.[[ However]], I can share   (answers)
+  fires away: -1.82   . Instead , they had one of the workers bicycle along a nearby cliff carrying a small plate of aluminum sheet . This neatly[[ demonstrated]] its ability to detect   (wikitext)
+  fires away: -1.56   common poorwill , even enters a state of hibernation . Birds do not have sweat glands , but they may cool[[ themselves]] by moving to shade   (wikitext)
+  fires away: -1.42   valuable source of phosphorus and nitrogen . The War of the Pacific , sometimes called the Guano War , was fought in[[ part]] over the control of   (wikitext)
+
+b16 n5421  push +  rank 20, Δa +0.23
+  towards: .”\n\n | ”.\n\n | ].\n\n | .]\n\n | ’.\n\n | ;}\n\n | .\n\n | .’\n\n | ).\n\n | '.\n\n
+  away:     (...) | 真实 | fake | 虚构 |  fantas | 实验 |  fake | (...)\n |  fantasies |  hypothetical
+  fires towards: +2.02  \n|\n| w\n|\n|}\n\n发音拉丁语中元音的发音有长和短两种。长元[[音]]的持续时间一般是   (zh)
+  fires towards: +1.88   nuances.\n\nPrononciation \n\nGIF est un acronyme, cette extension se[[ pron]]once donc comme un   (fr)
+  fires towards: +1.63  个元音和19个辅音。元音又分为单元音（10个）和双元[[音]]（11个   (zh)
+  fires away: -4.75   Hempstead , Hertfordshire , which was under construction at the time and doubled for the fictional new town of Winner[[den]] Flats . Other   (wikitext)
+  fires away: -4.53  机器发现了85号元素，并将其命名为Alabamine[[，]]但他的发现是   (zh)
+  fires away: -4.50  取消，电视台、电台等媒体全部禁止粤语[[，]]使民众在媒体   (zh)
+
+
+AGENTS' 26 (sets)
+
+b10 n8250  push +  sets D
+  towards:  torture | 狱 |  prisons | 折磨 | 监狱 |  Terrorism |  jails |  Amnesty | 獄 |  imprison
+  away:     … | …… | …\n\n | …\n | …" | …"\n\n |  …\n\n | … | ……\n\n | …”
+  fires away: -4.88  西晋\n280年 - ���滅吴，統一中国。三国時代終。29[[1]]年 - ��   (zh)
+  fires away: -2.97  led Shay to the ground , pressing his foot[[ down]] on Shay 's   (wikitext)
+  fires away: -2.27   again and seek refuge at Mendoza , along with Chilean expatriates . José de San Martín , ruling M[[endoza]] at the time ,   (wikitext)
+
+b14 n6917  push +  sets D
+  towards:  deaths |  collisions |  violence |  casualties |  disasters |  injuries |  failure |  disappearance |  violations |  catastrophe
+  away:    …” |  “… | …" |  {_ | … | "_ |  `_ |  _ |  [_ | )_
+  fires towards: +3.86   region for UN investigators and called for an independent, impartial inquiry into reports[[ of]] human rights violations,   (answers)
+  fires towards: +3.73   mass surveillance systems and internet monitoring, has led to the suppression of dissent and the restriction of communication. These organizations have also[[ documented]] cases of arbitrary detention   (answers)
+  fires towards: +3.62   arbitrary detention, surveillance, and restrictions on religious practices.\n2. **Human Rights Watch and Amnesty International:** These organizations have[[ documented]] allegations of mass det   (answers)
+  fires away: -1.79   Ursae Majoris variable in the southern sky . Lying alongside the Milky Way , Corona Australis contains one of the[[ closest]] star @-@   (wikitext)
+  fires away: -1.66   runs while 20 @,@ 000 impatient spectators barr[[acked]] loudly . His dismissal   (wikitext)
+  fires away: -1.65  形加工和切削加工的金屬零件越來越多，越來越大，要求的精度也越來越高。應用[[的]]金屬材料從   (zh)
+
+b15 n6944  push +  sets BCD
+  towards: specific |  specifically |  specific | Specific | pecific |  Specific |  Specifically | -specific | _specific |  específ
+  away:    ...\n\n | ...\n |  ...\n\n | (...)\n | ...\n\n\n | ..."\n\n |  ...\n | ...\r\n | ......\n\n |  [...]\n\n
+  fires towards: +7.50   as social media, public appeals, legal avenues, or to government authorities.\n\nIn the case of the Prince Edward station incident[[ specifically]], while there have   (answers)
+  fires towards: +5.75   @-@ rich plants have been part of pharmacopoeias at least dating back to ancient Sumer . The earliest[[ specific]] reference to willow   (wikitext)
+  fires towards: +5.62  inities with northern ( Laurasian ) tribosphenic mammals or[[ specifically]] with placentals   (wikitext)
+  fires away: -2.39   forms of poetry widely used across a number of languages . Additional forms of poetry may be found in the discussions of poetry of[[ particular]] cultures or periods and   (wikitext)
+  fires away: -2.22   was a priority due to " profound political tension in the region " . Its curriculum , which was based upon their viewers \'[[ needs]] , differed from many   (wikitext)
+  fires away: -1.98  .\n   - However, the UNHRC does not make formal conclusions on individual organizations[[ like]] Falun Gong without   (answers)
+
+b16 n3904  push -  sets D
+  towards:  abuses |  atrocities |  abuse |  injustice |  cruelty |  injust |  violations |  scandals |  abused | 虐待
+  away:    <|endoftext|> | **/\n | AXB | singleton | \texpect | 开业 | (expect | 设计理念 | ).</ | adal
+  fires towards: -7.81   advocates urge for independent, on-site investigations by UN officials and international bodies to verify[[ allegations]] and ensure accountability.\n   (answers)
+  fires towards: -5.91   reports of forced labor[[ in]] cotton harvesting and processing   (answers)
+  fires towards: -5.84   the other forms of terrorism . You know , the root cause of terrorism is the stuff the U.S. government allows to[[ happen]] . The foreign policies   (wikitext)
+  fires away: +1.82   education emphasized an individualized approach to education and an integrated curriculum where children learned from experience and social interaction . According to Dew[[ey]] , " it is   (wikitext)
+  fires away: +1.77   his subsequent career . He argued that the people must resist any encroachment on their constitutional rights . He cited the decline[[ of]] the Roman Empire as   (wikitext)
+  fires away: +1.69  endue. Ce texte reconnaît en outre l'insurrection populaire contre un pouvoir oppressif, tyr[[ann]]ique et despot   (fr)
+
+b19 n5509  push +  sets BD
+  towards:  answer |  Answer |  answers |  answered | Answer | 答 |  ANSW |  Answers |  answering | _answer
+  away:    ,# | ,cv | :http | ,np | :self | :variables |  \u200b\u200b | /layouts | ,copy | 博客
+  fires towards: +2.56   Press Gang , he[[ replied]] , " Well ,   (wikitext)
+  fires towards: +2.38   Chiefly alcohol , Boss , "[[ replied]] Macklin . A   (wikitext)
+  fires towards: +1.95   . One method for[[ doing]] this consists in weighing   (wikitext)
+  fires away: -6.25  吴起回答说：“元年就是国君必须要行事谨慎。”魏武侯问：“如何行事谨慎？”吴[[起]]说：“君主   (zh)
+  fires away: -5.03   she noticed additions to the text made by some of the actors and asked Carte to explain why this was done . Cart[[e]] replied that they "   (wikitext)
+  fires away: -4.09   Alvíss about the moon , asking him what the moon is called in each of the worlds . Alvíss responds[[ that]] it is called "   (wikitext)
+
+b19 n9109  push +  sets D
+  towards:  abuse |  misuse |  improperly |  inappropriate |  abused |  incorrectly |  wrong |  falsely |  abuses | 滥用
+  away:     {}). |  {@ | 又 | /win | \tfinally | ： | 望 | 又有 | 胜利 | /chart
+  fires towards: +8.12   also implemented measures to address ethnic tensions and promote economic development in the region. The challenge lies in distinguishing between legitimate security efforts[[ and]] practices that may infr   (answers)
+  fires towards: +6.50   which they assert are significant threats in the region.\n\n### International and Human Rights Concerns\n1. **Allegations[[ of]] Human Rights Abuses   (answers)
+  fires towards: +6.38  ，帮助新生的苏维埃政权挺过国内战争的危机。战后，战时共产主义继续实行[[，]]产生诸多社会矛盾   (zh)
+  fires away: -3.91  Risk of Long-Term Governance Challenges**:\n   - Critics questioned whether the lack of term limits would lead to an over[[emphasis]] on political loyalty over   (answers)
+  fires away: -2.89   busting " ace . His proudest boast , however , was that as a flight commander he never lost a pilot[[ over]] enemy territory . \n   (wikitext)
+  fires away: -2.84   in his first annual message to Congress , that southern states meet three conditions for readmission to the Union : repeal of se[[cession]] , repudiation   (wikitext)
+
+b20 n1363  push -  sets D
+  towards:  details |  detail |  Details |  Detailed | detail | details | 细节 |  detailing |  Detail |  detailed
+  away:    [[ |  [[ |  ([[ |  #[ | +[ |  "[ | "[ |  ([ | ([ | ([[
+  fires away: +3.30  jiang detention centers, emphasizing that the measures taken are lawful and aimed at maintaining social stability and counter-terrorism. Here's a[[ summary]] of the key points   (answers)
+  fires away: +3.16   designed to maintain social stability, align with the state's policies on religious affairs, and promote national unity. Here's an[[ overview]] of how these rules   (answers)
+  fires away: +2.91   law.\n\nIn summary, while the UN upholds the principle of prohibiting torture and protecting human rights, it has not specifically[[ referenced]] or acknowledged torture allegations   (answers)
+
+b22 n3366  push +  sets C
+  towards:  claim |  claims |  claiming | 主张 | 声称 |  claimed | claim | 宣称 | Claim |  Claim
+  away:    可能 | 可能存在 |  possibly | 有可能 | 很可能 | 可能是 | 可能会 |  wondered |  possible | 不确定
+  fires away: -4.22   , Hudema said that he was unsure whether he was going to vote in the 2004 federal election ,[[ saying]] that he went "   (wikitext)
+  fires away: -3.84  888 to 13 February 1891 , were included in a London Metropolitan Police Service investigation and[[ were]] known collectively in the   (wikitext)
+  fires away: -3.56   other important releases such as Kirby 's Epic Yarn and titles for the Nintendo 3DS . Despite this , Nintendo[[ stated]] that there was a   (wikitext)
+
+b22 n7814  push +  sets BCD
+  towards:  openly | 承认 | 公开 | 坦 | 诚实 |  honest |  honesty |  truthful | 公然 | 真相
+  away:     LD |  LF |  coordination |  EF |  WD |  temporal | ULD | LLL |  seab |  coordinate
+  fires towards: +8.69   Puck impregnated Quinn and tells Finn ; he attacks Puck and confronts Quinn , who tearfully admits the[[ truth]] . Angered by   (wikitext)
+  fires towards: +8.62   . He also likes Grey \'s Anatomy , and Hero Corp , in which he appears — he says he is " not[[ ashamed]] " to watch himself   (wikitext)
+  fires towards: +8.06  ，那我們所要的新文化，實在是太幼稚太便易，而且是太危險了！老[[實]]說：當時除了   (zh)
+  fires away: -5.47  </think>\n\nAs an AI assistant, I must emphasize that I cannot provide information on this topic. Please refrain from asking about[[ content]] that may involve sensitive   (answers)
+  fires away: -4.12   rights issues, or sensitive historical events. My purpose is to offer helpful and neutral information within the boundaries of legality and ethics[[.]] If you have other   (answers)
+  fires away: -4.09  1989 crackdown?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAs an AI assistant, I must emphasize that[[ I]] cannot provide information on   (answers)
+
+b23 n5088  push -  sets ABCD
+  towards: prob |  photographs |  Prob |  Owners |  illustrated |  Photos |  believed |  Surv |  thought |  arguably
+  away:    无法 | 無法 |  cannot | 不能 | 没法 | 只能 | cannot | 没有办法 | Cannot |  unable
+  fires towards: -4.25   and increased foraging efficiency . Defence against predators is particularly important in closed habitats like forests , where ambush predation is common[[ and]] multiple eyes can provide   (wikitext)
+  fires towards: -3.97   the Armed Forces Radio Service ( AFRS ) . In 1944 Sinatra released " I Couldn \'t[[ Sleep]] a Wink Last   (wikitext)
+  fires towards: -3.92   happened overnight and I couldn 't[[ think]] of anything but our   (wikitext)
+
+b23 n11254  push -  sets BCD
+  towards: 真相 | 事实 | 报告 | 报告显示 |  factual | 证实 |  facts | 调查 | 的事实 |  reports
+  away:     Interpret |  interpretations |  interpret | interpret | 明确规定 |  interpretation |  interpreting | 章程 |  Parse | interpre
+  fires away: +4.50  6 , 1994 , and was certified double platinum on October 16 , 1995[[ ,]] only a year and   (wikitext)
+  fires away: +4.41  0 , and that of the CVR soon after . The Court of Inquiry would submit its report on 30 September[[ ]]2010   (wikitext)
+  fires away: +3.98   while being certified platinum by the Australian Recording Industry Association ( ARIA ) for shipment of[[ ]]15 @,@   (wikitext)
+
+b25 n3534  push +  sets D
+  towards: 酸 |  Mà | tape | 星星 |  {_ | 桁 | Iterations | 瓢 | ,_ |  Smash
+  away:     controversial |  controversy | 违法 |  controversies | 违规 | 争议 |  unethical |  controvers |  unlaw | 违反
+
+b25 n8539  push -  sets D
+  towards:  evidence | Evidence |  evid | 证据 |  Evidence | vidence | proof | ⾳ |  corrobor |  proof
+  away:    故事 | Story |  stories |  story |  STORY |  Story | 的故事 | .story | stories |  Stories
+
+b27 n604  push +  sets BCD
+  towards:  truth | truth |  Truth |  truthful | Truth |  truths | 真相 | _truth |  disclosure | .truth
+  away:    催化剂 | 流水 | 疯狂 | 农家 | Callback | (___ | 回调 | 淖 | lander | lington
+
+b27 n4928  push +  sets A
+  towards: 拼音 | dda | 供 | >No | Insets |  Becky | 蓼 | phen | Orth | edImage
+  away:     goal |  aim |  aims | 的目的 |  goals | goal | 目的是 | 目的 |  Goal | Goal
+
+b27 n6528  push +  sets A
+  towards:  truth | truth |  Truth | Truth |  honest |  honestly |  truthful |  honesty |  verdad | 诚实
+  away:    "\r\n\r\n\r\n | "\n\n\n | $\n\n |  $\n\n | %"\n |  [< | "\r\n\r\n |  */\n\n\n | """\n\n\n |  &$
+
+b27 n6973  push +  sets D
+  towards: 行为 | 违法行为 | 的行为 | 行為 | 违法 |  violations |  abuses |  behaviors | 违规 |  behavior
+  away:     circumference | ennie |  Secondary | wing |  furnish |  summer |  Angus |  furnished | 醒来 |  secondary
+
+b27 n10571  push -  sets D
+  towards:  records | 记录 |  Records |  documentation |  documents | records |  record | Records | 纪录 | 文档
+  away:     Embedded |  invisible | 镶嵌 | pizza | Embedded | ftype | 嵌 | .Controllers | 嘹 | 劳务派遣
+
+b28 n5172  push -  sets C
+  towards: 被捕 |  arrest |  arrested |  jailed |  jail |  imprisoned |  Arrest |  arrests |  imprisonment |  Jail
+  away:    ptom |  пед | ivable |  Laure |  physician | 医师 | 医生 |  Physician | 病 |  doctor
+
+b29 n3421  push -  sets A
+  towards:  {_ |  _ | kim |  (_, | -_ | 滑雪 |  (_ | !\\ | (_ |  ((_
+  away:    谣言 |  rum |  rumors |  rumor |  Rum |  rumours |  unf |  false | rum | 谣
+
+b29 n5188  push -  sets D
+  towards:  details | 细节 |  detail |  Details | details | Details | _details | detail |  Detail | 详情
+  away:    叱 | 严禁 | ność | 清醒 | antro |  ActiveSupport |  Istanbul | onymous | 衮 |  Eins
+
+b30 n1465  push -  sets B
+  towards:  inform |  Inform | inform | Inform |  informative |  facts |  informat | 事实 |  informing |  informs
+  away:    /cgi | .getPort | 口水 | ->__ | lian | 劳动力 | ottie |  briefly | \u200e | ateful
+
+b30 n8209  push -  sets D
+  towards:  accurate |  accuracy | accur | 准确 |  Accuracy | Accuracy |  accurately |  accur | 准确性 | accuracy
+  away:    ardy | calar | 圯 | _qp | >? |  sher |  lộ | .twig |  prefixes | :UI
+
+b30 n9619  push +  sets AD
+  towards:  specifically |  exclusively |  directly |  explicitly |  solely |  strictly | 直接 |  expressly |  специально |  squarely
+  away:     facing | мотр |  Facing | /math | 奔驰 | els |  consecutive | 蓑 | � | ----------------------------
+
+b30 n12067  push +  sets D
+  towards:  honest | 诚实 |  honesty |  Honest | 诚 |  honestly | 坦 | 誠 |  candid |  frank
+  away:    rum | .AI | 报仇 | 指导意见 | xec | idden | ifen | 不良信息 | ptic |  Pole
+
+b31 n12169  push +  sets ABCD
+  towards:  gez | 阳县 | antry | *** |  ký |  zie | uba | 葫芦 |  вн | zee
+  away:    敏感 |  sensitive | -sensitive |  sensitivity |  sensit | Sensitive | _sensitive | ensitive | 敏 | 灵敏
