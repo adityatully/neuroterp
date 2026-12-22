@@ -26,6 +26,12 @@ Scores and answers: `ART/exp10/watch.pt`, `ART/exp10/watch_block.json` (copies i
 as step 2. **Checks.** Exact identities hold (`results/exp10/trunk.txt`). **Result table and caveats:** log, 22 Dec.
 Answers: `ART/exp10/trunk.json` (copy in the Mac backup).
 
+## Step 4: fixed values
+**Question.** Does the trunk steer with fixed amounts, without n400 in the background?
+**Setup.** `fixed.py` (docstring: amounts, arms, controls), run with `run4.sh`. Amounts from the find questions, tested on the confirm
+questions; same model, sampling and language rule. **Checks.** Pass (`results/exp10/fixed.txt`). **Results and caveats:** log, 22 Dec.
+Answers and amounts: `ART/exp10/fixed.json`, `ART/exp10/fixed_trunk.pt` (copies in the Mac backup).
+
 ## What I learned
 (to write)
 

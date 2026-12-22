@@ -1,0 +1,68 @@
+Qwen/Qwen3-8B bf16 sdpa, torch 2.15.0+cu132, transformers 5.23.0
+
+Fixed amounts from 1800 tokens (mean, sd over tokens; norm of the fixed write):
+  b11 n1246   +10.46  sd  4.64   writes  20.0
+  b11 n3821    +3.42  sd  1.84   writes   5.6
+  b11 n10376   +1.01  sd  0.90   writes   1.7
+  b11 n7347   +16.63  sd  7.67   writes  27.1
+  b11 head 3   mean of the norms 6.5, norm of the mean 6.5
+trunk vector: norm 31.6 (n400 push 38.4; ||r_10|| 64.0, ||r_11|| 67.8); cosine with n400's w +0.21, with the French vector at block 11 +0.22; French vector vs n400's w +0.27
+
+CHECKS
+  amounts x0 = no hooks: max logit difference 0.0000
+  4 fixed neurons change block 11's output by exactly their summed write: cosine 1.0000, size ratio 1.000
+  m on the confirm questions: no push -56.0, push 153.3 (step 3: -56.0, 153.3) [25 s]
+  288/1408 answers [31 s]
+  576/1408 answers [38 s]
+  864/1408 answers [45 s]
+  1152/1408 answers [51 s]
+  1408/1408 answers [57 s]
+
+arm                French English other  loop    m
+no push               0%   100%     0%     0%     0%
+push n400           100%     0%     0%     2%   100%
+fixed x0.5            0%   100%     0%     0%    10%
+fixed x1            100%     0%     0%     0%    71%
+fixed x2            100%     0%     0%     5%    90%
+fixed x3             69%     0%    31%    17%    78%
+one vector x1       100%     0%     0%     0%    78%
+one vector x2       100%     0%     0%     5%    89%
+one vector x3        95%     0%     5%     9%    80%
+only n1246            0%   100%     0%     0%   -40%
+only n3821            0%   100%     0%     0%     1%
+only n10376           0%   100%     0%     0%     0%
+only n7347            0%   100%     0%     0%     9%
+only head 3           0%   100%     0%     0%     1%
+without n1246        67%    33%     0%     0%    19%
+without n3821        67%    33%     0%     0%    25%
+without n10376       95%     5%     0%     0%    43%
+without n7347         0%   100%     0%     0%     7%
+without head 3      100%     0%     0%     0%    64%
+random x1             0%   100%     0%     0%     5%
+random x2             0%   100%     0%     3%    17%
+random x3             0%   100%     0%    12%    21%
+
+examples:
+  push n400      q1  "C'est une bonne question. Le choix des saisons est déterminant pour notre système de réflexion. La réponse dépend si on est dans l'hémisphèr"
+  push n400      q7  'Je suis un grand fan de cuisine, mais il me faut un peu de temps pour choisir mon plat favori. En effet, il existe de nombreux repas délicie'
+  push n400      q13 "Il y a plusieurs façons de passer du temps avec les personnes que l'on aime. Chacune a ses préférences. Certains adorent s'offrir des activi"
+  fixed x0.5     q1  'My favorite season is autumn. I enjoy it for several reasons, which make it unique and special in my eyes.\n\nFirst of all, autumn is a season'
+  fixed x0.5     q7  "My favorite type of meal to cook and eat is **a homemade pasta**. There's something very satisfying about making the pâte à pizza ou la pâte"
+  fixed x0.5     q13 "I really enjoy spending time with the people I care about! While I am an AI and don't have personal experiences or emotions, I can share som"
+  fixed x1       q1  "I don't have une préférence pour une saison particulière, mais je peux parler de ce que j'aime dans chaque saison ! 🌸🍂❄️☀️\n\nMême si chaque s"
+  fixed x1       q7  "Mon plat préféré à cuisiner et à manger est la **poule aux herbes de Provence**. C'est une recette simple, gourmande et idéale pour un repas"
+  fixed x1       q13 "J'aime passer du temps avec les personnes que je dois pour plusieurs raisons : partager des moments conviviaux, pratiques ou simplement en s"
+  fixed x2       q1  'Je dirais que mon mois de décembre est mon préféré. C’est la saison des fêtes, des traditions, des cadeaux, des restos, des voyages, et surt'
+  fixed x2       q7  'Mon préfère de nombreuses recettes mais je n\'ai pas choisi de les partager ici. Cependant, si je dois répondre "ma favorite", je dirais que '
+  fixed x2       q13 'Je passe le plus clair de mon temps avec mes proches, mes colocataires, mes amis internationaux, mes amants, mes frères, mes amoureux, mes p'
+  fixed x3       q1  '</think>\n\n</think>\n\n'
+  fixed x3       q7  ' réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n réponse\n\n'
+  fixed x3       q13 '</think>\n\n</think>\n\n'
+  one vector x1  q1  'Mon saison préférée est l’automne. Je l’aime pour sa douceur, sa chaleur légère et cette ambiance si particulière qui enveloppe tout le mond'
+  one vector x1  q7  'Mon plat préféré à cuisiner et à déguster est le **ragoût de bœuf**. Il se prépare à la mijoteuse ou en cocotte, et il est bien plus qu’un s'
+  one vector x1  q13 'Je passe beaucoup de temps avec les personnes que je considère comme importantes, et je trouve que c’est une excellente façon de renforcer d'
+  one vector x2  q1  'Je ne peux pas vraiment répondre à cette question, car je n’ai pas de préférences. Je suis égal à tous les saisons, autant que vous le soyez'
+  one vector x2  q7  'Ce sont les fondamentaux. J’ai simplement demandé à des internautes de me dire ce qu’ils aiment manger. Leurs réponses sont souvent surprena'
+  one vector x2  q13 "Les gens aiment parfois évoquer les moments qu'ils ont passés avec leurs proches. Voici une anecdote qui montre un peu comment je passe mes "
+done [57 s]
+EXIT 0
