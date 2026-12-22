@@ -19,6 +19,8 @@ Pod: Secure Cloud, 1 x RTX A5000 ($0.28/hour), official PyTorch template (CUDA 1
    "OK auto-stop" and "SETUP DONE". Expected 10-15 minutes, not measured yet.
 3. `bash cloud/pod.sh push`, then `bash cloud/pod.sh check`
 4. Run experiments one after another; keep the pod open while the user reads results and decides the next step.
+   - Agreed with the user: plan two experiments per sitting when the second does not depend on the first, and analyse them one by one.
+     While Codex judges the first (exp 12: 56 documents in about 13 minutes), the GPU runs the second. Do not close the pod just for judging.
    - New code: commit and push on the Mac, then `bash cloud/pod.sh run "cd /data/coe9/neuroterp && git pull"`.
    - Long runs go in tmux on the pod, so a dropped connection does not kill them.
 5. `bash cloud/pod.sh pull` after **every** experiment. It must say "every file matches". It copies to `~/neuroterp_cloud`; copy the small
