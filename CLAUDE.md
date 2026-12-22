@@ -81,6 +81,9 @@ From my notes (Notion → "mech interpretability") and my last project (unperson
 
 ## 4. Workstation: coe9 (shared, remote via SSH)
 
+> **coe9 is gone since 2026-12-22.** Do not ssh to it or retry the VPN. GPU work runs on a rented RunPod pod: read `cloud/README.md` first.
+> The rest of this section describes the old machine.
+
 | Part | Details |
 |---|---|
 | OS | Ubuntu 22.04.5 LTS, kernel 6.8 |
@@ -96,6 +99,9 @@ Shared-machine rules:
 - Long jobs run inside `tmux`.
 
 ## 5. Environment and paths
+
+> **coe9 is gone since 2026-12-22, use `cloud/README.md`.** The pod recreates the `/data/coe9/...` paths and the `interp` env below; the `gen` and
+> `neuroterp` envs are not rebuilt.
 
 - Conda envs on `/data/coe9/envs`:
   - `interp` (exists): torch, nnsight, transformers, accelerate, transformer_lens, sae-lens, bitsandbytes, scikit-learn, jupyter. **My experiments run here.** Check that its transformers version supports Qwen3 (needs ≥ 4.51).
