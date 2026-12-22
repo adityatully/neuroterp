@@ -32,6 +32,12 @@ Answers: `ART/exp10/trunk.json` (copy in the Mac backup).
 questions; same model, sampling and language rule. **Checks.** Pass (`results/exp10/fixed.txt`). **Results and caveats:** log, 22 Dec.
 Answers and amounts: `ART/exp10/fixed.json`, `ART/exp10/fixed_trunk.pt` (copies in the Mac backup).
 
+## Step 5: arrows
+**Question.** Is it a circuit: how is the trunk connected to the later parts, and those to each other?
+**Setup.** `arrows.py` (docstring: arrow definition, controls, 10% rule), run with `run5.sh`. **Checks.** Pass, with up to 3% bf16
+error when recomputing a node (`results/exp10/arrows.txt`, also the table of all 53 nodes). **Results and caveats:** log, 22 Dec.
+All shares: `ART/exp10/arrows.json` (copy in the Mac backup).
+
 ## What I learned
 (to write)
 

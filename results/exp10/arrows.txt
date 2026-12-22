@@ -1,0 +1,75 @@
+Qwen/Qwen3-8B bf16 sdpa, torch 2.15.0+cu132, transformers 5.23.0
+trunk vector norm 31.6; rebuilt = saved: True
+53 nodes (22 heads): b12 head 16, b12 head 17, b12 head 18, b12 head 20, b12 n5460, b12 n11038, b13 n124, b13 n2874, b16 head 3, b17 head 17, b17 n2550, b18 n3962, b18 n10867, b19 head 4, b19 head 5, b19 head 6, b19 n3686, b20 head 6, b20 n1112, b20 n3687, b20 n5854, b20 n8570, b21 head 6, b21 n5137, b21 n5211, b21 n11410, b22 head 14, b22 head 15, b22 head 19, b22 head 29, b22 head 31, b22 n5010, b22 n6136, b22 n8984, b23 n464, b23 n2172, b23 n4600, b24 head 25, b24 head 27, b25 n10411, b25 n12256, b26 n3381, b27 n11752, b28 n3643, b28 n6042, b30 head 20, b30 n7928, b30 n12111, b32 head 17, b32 n8749, b35 head 2, b35 head 25, b35 n8136
+
+CHECKS
+  recomputing a node from its untouched input gives its real value: largest relative error 0.0303
+  block 12 heads see nothing but V, so add(V) must be 100%: {'b12 head 16': 1.0, 'b12 head 17': 1.001, 'b12 head 18': 1.0, 'b12 head 20': 1.001}
+  m: no push -56.0, push with V 107.4 (step 4: V reached 78% of 209.3 above -56.0 = 107.3) [20 s]
+
+NODES. dir+ = add V only; dir- = remove V only; rnd = add random (mean of 3); left = still there after removing V and all listed nodes;
+ans = drop of m when its write is removed from the final residual; rank = step 2 rank; change = mean change (neurons)
+node          rank  change  dir+  dir-   rnd  left   ans   strongest sources by remove (>= 10%; add in brackets)
+b12 head 16    15    +nan  100%  100%    3%    0%    0%   b11 n7347 73 (81)
+b12 head 17    27    +nan  100%  100%   -1%    0%    0%   b11 n7347 76 (77)
+b12 head 18    17    +nan  100%  100%    1%    0%    0%   b11 n7347 74 (80)
+b12 head 20    38    +nan  100%  100%    5%    0%   -0%   b11 n7347 77 (65), b11 n3821 26 (9), b11 head 3 12 (1)
+b12 n5460      29   +0.00  115%   68%   -1%   13%   -0%   b11 n7347 56 (87), b11 n3821 18 (20)
+b12 n11038     34   -0.44  127%  104%  -21%   -5%    0%   b11 n7347 118 (70), b11 n3821 29 (-7), b11 n10376 11 (2)
+b13 n124       47   +0.19   66%   26%   28%   71%    0%   b11 n1246 30 (70)
+b13 n2874      30   -0.05   68%   29%   12%   39%   -0%   
+b16 head 3     43    +nan   33%   46%    3%   57%    0%   b11 n1246 23 (18), b11 n7347 16 (15)
+b17 head 17    59    +nan   38%   31%   13%   63%   -0%   b11 n7347 28 (41)
+b17 n2550      32   -0.43   49%   91%    7%   11%   -0%   b11 n7347 67 (21), b12 head 18 24 (-2), b12 head 16 24 (-2), b12 head 17 17 (-1), b11 n3821 16 (-3), b11 head 3 11 (-0)
+b18 n3962      23   -0.07   65%   55%    6%   46%   -0%   b11 n7347 42 (13), b11 n3821 37 (6)
+b18 n10867     55   -0.09   19%   -2%    8%  110%    0%   
+b19 head 4      5    +nan  165%  113%    2%  -12%    0%   b11 n7347 127 (144), b11 n3821 15 (11)
+b19 head 5     25    +nan  225%  164%    2%  -69%    0%   b11 n7347 169 (134)
+b19 head 6      9    +nan  146%  140%    2%  -39%   -0%   b11 n7347 148 (147), b11 n3821 14 (13)
+b19 n3686      35   +0.38  106%   12%   11%  934%   -0%   b19 head 4 61 (47), b11 n7347 30 (96), b11 head 3 16 (1)
+b20 head 6     54    +nan   28%   34%   -0%   66%   -0%   b11 n7347 28 (23)
+b20 n1112      52   -0.67   14%   63%   11%   54%    0%   b19 head 4 66 (22), b11 n7347 65 (14), b11 head 3 43 (-25), b11 n3821 20 (-5), b19 head 5 15 (-3), b19 n3686 11 (-0)
+b20 n3687      12   -0.72  131%   96%    2%    9%    0%   b11 n7347 78 (49), b11 n3821 42 (14), b19 head 4 24 (6), b11 head 3 20 (4), b11 n1246 17 (5)
+b20 n5854      44   -0.18   37%   62%    2%  -11%    0%   b11 n7347 44 (22), b19 head 4 34 (18), b12 head 18 19 (8), b19 head 6 18 (8), b12 head 16 17 (7), b11 head 3 12 (5)
+b20 n8570      26   -0.14   92%   67%    4%   37%    0%   b11 n7347 44 (32), b11 n1246 32 (19), b11 n3821 18 (7)
+b21 head 6     28    +nan   65%   60%   11%   39%    0%   b11 n7347 49 (54)
+b21 n5137      14   +1.03    5%   62%    1%   11%    0%   b11 n7347 28 (-2), b11 n1246 23 (-3), b19 head 6 18 (-1), b11 n3821 13 (-3)
+b21 n5211      22   -0.12   36%   74%   -3%   36%   -0%   b11 n7347 73 (2), b11 n3821 27 (-5), b11 n1246 13 (-2)
+b21 n11410     48   +0.06   25%    3%    4%   77%   -0%   b20 n3687 34 (50)
+b22 head 14    16    +nan   48%   48%    9%   32%    0%   b11 n7347 42 (41)
+b22 head 15    42    +nan   51%   54%    6%   31%   -0%   b11 n7347 46 (41)
+b22 head 19    20    +nan   19%   10%    8%   82%   -0%   
+b22 head 29    40    +nan   29%   37%    6%   49%   -0%   b11 n7347 29 (26)
+b22 head 31     8    +nan   40%   52%    9%   31%    0%   b11 n7347 45 (35)
+b22 n5010      10   +2.58    6%   35%    1%    7%    0%   b11 n7347 22 (2), b22 head 14 14 (-0), b19 head 6 12 (0), b22 head 31 11 (1)
+b22 n6136      45   -0.08  -39%  -16%    4%  101%    0%   b11 n1246 63 (116), b20 n1112 20 (31)
+b22 n8984      21   -0.38   57%   26%   -3%   -9%    0%   b11 n1246 12 (10), b11 n7347 11 (28)
+b23 n464       57   -0.00   10%    3%   -5%   32%   -0%   b22 n5010 14 (21)
+b23 n2172      49   -0.01  102%  102%   10%  -59%   -0%   b11 n7347 102 (106), b11 head 3 43 (34), b19 head 4 25 (16)
+b23 n4600      31   +0.87    1%    8%    1%    3%    0%   b22 n5010 25 (6)
+b24 head 25    53    +nan   56%   71%    1%    3%    0%   b11 n7347 88 (76), b19 head 4 17 (9), b11 head 3 12 (6), b11 n3821 11 (5)
+b24 head 27     3    +nan   43%   52%    0%   15%    1%   b11 n7347 65 (55), b19 head 4 12 (10)
+b25 n10411     19   +1.29    2%   -1%    0%   -2%    0%   b24 head 27 46 (-3), b22 n5010 29 (-3), b19 head 6 11 (-1), b21 n5137 11 (-1)
+b25 n12256     33   +1.09    2%    6%    0%    5%    0%   b24 head 27 28 (1)
+b26 n3381      56   +2.03   -0%   19%   -1%   11%    0%   b24 head 27 20 (0), b11 n7347 10 (-0)
+b27 n11752     50   +0.01    9%    3%   -2%   26%    0%   
+b28 n3643      51   -1.64    0%    7%    0%   34%    0%   
+b28 n6042      46   -0.16    6%   -0%   -1%   35%    0%   
+b30 head 20    11    +nan    7%    8%   -1%   67%    2%   
+b30 n7928      58   -8.56   -0%    7%   -0%   59%    1%   b24 head 27 11 (-0)
+b30 n12111     24  -19.93   -0%    8%   -0%   53%    6%   b24 head 27 14 (-0)
+b32 head 17    41    +nan    2%    7%   -0%   46%    3%   b30 head 20 22 (2)
+b32 n8749      60  -15.51   -0%    4%    0%   68%    4%   b30 head 20 20 (-0)
+b35 head 2     37    +nan    1%   -0%    0%   98%    2%   
+b35 head 25    39    +nan    1%   -0%   -0%   97%    2%   
+b35 n8136      36  -24.84    0%   -0%   -0%   64%    2%   
+answer <- V directly    1%, V and all nodes together   26%
+
+GROUP test, 53 nodes
+  no push                French    0%  English  100%  loop   0%   e.g. 'My favorite season is autumn. I enjoy it for several reasons. First, the weather'
+  trunk vector           French  100%  English    0%  loop   0%   e.g. 'C’est une question très personnelle, mais je vais essayer de répondre de manière'
+  hold the nodes         French    0%  English  100%  loop   0%   e.g. "My favorite season is **spring**. There's something incredibly special about the"
+  only the nodes react   French    0%  English  100%  loop   0%   e.g. 'My favorite season is autumn. I enjoy it for the way it transforms the world aro'
+  hold random parts      French  100%  English    0%  loop   0%   e.g. "Je préfère l'automne. J'adore cette saison pour plusieurs raisons. Tout d'abord,"
+done [41 s]
+EXIT 0
