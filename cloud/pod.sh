@@ -2,8 +2,8 @@
 # Runs on the Mac. Usage: bash cloud/pod.sh <command>
 #   connect "ssh root@IP -p PORT -i KEY"   remember the pod (RunPod: Connect > SSH over exposed TCP)
 #   setup [hours]    set the pod up; it stops itself after [hours] (default 2)
-#   push             send the saved answers the checks need
-#   check            rebuild the exp 04 vector, then exp 12's checks (must reproduce exp 08's saved answers)
+#   push             send the saved answers the checks need, and the exp 04 vector once a pull has saved it
+#   check            rebuild the exp 04 vector if it is missing, then exp 12's checks (must reproduce exp 08's saved answers)
 #   timer HOURS      move the auto-stop to HOURS from now
 #   pull             copy artifacts and results to ~/neuroterp_cloud, then compare checksums
 #   run "CMD"        run one command on the pod
@@ -21,8 +21,10 @@ case "${1:-}" in
   setup) $S "$H" "bash -s -- ${2:-2}" < cloud/setup.sh ;;
   push)  $S "$H" "mkdir -p $A/responses $A/exp08"
          rsync -az -e "$S" $BK/responses/baseline "$H:$A/responses/"
-         rsync -az -e "$S" $BK/exp08/ "$H:$A/exp08/"; echo "pushed" ;;
-  check) $S "$H" 'cd /data/coe9/neuroterp && bash experiments/04_neuron_steering/run.sh; grep -E "CHECK|^BLOCK|top-k|Error" results/exp04/facts_vector.txt
+         rsync -az -e "$S" $BK/exp08/ "$H:$A/exp08/"
+         V=$DEST/artifacts/exp04_facts_vector.pt; [ -f "$V" ] && { rsync -az -e "$S" "$V" "$H:$A/"; echo "sent the saved exp 04 vector"; }
+         echo "pushed" ;;
+  check) $S "$H" 'cd /data/coe9/neuroterp && { [ -f /data/coe9/artifacts/neuroterp/exp04_facts_vector.pt ] && echo "exp 04 vector already here, not rebuilt" || bash experiments/04_neuron_steering/run.sh; }; grep -E "CHECK|^BLOCK|top-k|Error" results/exp04/facts_vector.txt
            echo ----; bash experiments/12_which_of_20/run.sh --checks; tail -14 results/exp12/sample.txt' ;;
   timer) $S "$H" "echo \$(( \$(date +%s) + $(awk "BEGIN{print int($2*3600)}") )) > /workspace/stop_at; date -d @\$(cat /workspace/stop_at)" ;;
   pull)  mkdir -p "$DEST/artifacts" "$DEST/results"
