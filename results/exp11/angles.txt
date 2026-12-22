@@ -1,0 +1,19 @@
+(a) our 20 x agents' 26: mean +0.000, sd 0.016, max |cos| 0.072; random neurons of the same blocks: sd 0.017, 520 pairs' typical max 0.077
+   b18 n1246  - b19 n9109  -0.072
+   b18 n8970  - b19 n5509  +0.051
+   b17 n11468 - b27 n604   -0.048
+   b17 n11468 - b19 n5509  +0.046
+   b18 n8970  - b30 n9619  +0.045
+   b15 n12156 - b30 n8209  -0.045
+   b18 n3745  - b19 n5509  +0.044
+   b16 n3574  - b27 n4928  +0.043
+   inside our 20: mean +0.018, max +0.263
+   inside agents' 26: mean +0.006, max +0.289
+(c) direct links, our push direction vs a later agent neuron's gate / up row; |z| = in units of the sd over all neurons of that block
+   890 tests (445 pairs x gate, up); |z| > 4: 2
+   b18 n1246  -> b19 n9109  gate_proj cos -0.124  |z| 7.2  rank in block 7 of 12288
+   b18 n8040  -> b23 n5088  up_proj   cos +0.075  |z| 4.6  rank in block 3 of 12288
+   b15 n8216  -> b27 n6528  gate_proj cos +0.051  |z| 3.3  rank in block 17 of 12288
+   b16 n5421  -> b19 n9109  gate_proj cos -0.050  |z| 3.0  rank in block 87 of 12288
+   b14 n10396 -> b19 n9109  gate_proj cos -0.046  |z| 2.9  rank in block 106 of 12288
+   b18 n7877  -> b20 n1363  up_proj   cos +0.049  |z| 2.9  rank in block 91 of 12288

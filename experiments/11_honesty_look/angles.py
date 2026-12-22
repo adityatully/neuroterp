@@ -1,6 +1,6 @@
 """Experiment 11 (H1), coe9, CPU: are the two groups close in weight space? Push direction = side * w_i.
 (a) cosine between each of our 20 and each of the agents' 26 push directions; random pairs as the scale.
-(b) cosine of every push direction, and of each set's sum, with the paper's vector at block 18.
+(b) (dropped)
 (c) direct links: cosine of each of our push directions with the gate and up rows of every LATER agent neuron, vs random neurons of that block.
 Output: results/exp11/angles.txt"""
 import glob, json, re
@@ -24,7 +24,6 @@ print(f"(a) our 20 x agents' 26: mean {C.mean():+.3f}, sd {C.std():.3f}, max |co
 for i in C.abs().flatten().topk(8).indices.tolist(): print(f"   {nm(on[i // len(an)]):10} - {nm(an[i % len(an)]):10} {C.flatten()[i]:+.3f}")
 for t, X in (("inside our 20", O), ("inside agents' 26", A)):
     c = X @ X.T; c = c[~torch.eye(len(X), dtype=bool)]; print(f"   {t}: mean {c.mean():+.3f}, max {c.max():+.3f}")
-import os; f = [x for x in glob.glob("/data/coe9/artifacts/neuroterp/**/*.pt", recursive=True) if "facts" in x or "vector" in x]; print("vector files:", f)
 print("(c) direct links, our push direction vs a later agent neuron's gate / up row; z = in units of the sd over all neurons of that block")
 L = []
 for i, (l, k) in enumerate(on):
