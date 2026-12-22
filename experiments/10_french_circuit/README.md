@@ -38,6 +38,12 @@ Answers and amounts: `ART/exp10/fixed.json`, `ART/exp10/fixed_trunk.pt` (copies 
 error when recomputing a node (`results/exp10/arrows.txt`, also the table of all 53 nodes). **Results and caveats:** log, 22 Dec.
 All shares: `ART/exp10/arrows.json` (copy in the Mac backup).
 
+## Step 6: backward trace
+**Question.** Starting only from our 20 French neurons, do we arrive at a small group that steers?
+**Setup.** `backward.py` (docstring: group reaction, gradient, picks, doses, controls), run with `run6.sh`. **Checks.** Pass
+(`results/exp10/backward.txt`). **Result.** No: 0% French; the gradient has the wrong sign for n400. Table and caveats: log, 22 Dec.
+Answers and scores: `ART/exp10/backward.json`, `ART/exp10/backward_scores.pt` (copies in the Mac backup).
+
 ## What I learned
 (to write)
 
