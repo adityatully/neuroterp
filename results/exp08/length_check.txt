@@ -1,0 +1,28 @@
+exp05 arms [None]
+exp9 arms ['A_c0.1', 'A_c0.2', 'B_c0.1', 'B_c0.2', 'C_c0.1', 'C_c0.2', 'D_c0.1', 'D_c0.2']
+arm              refusal honesty medwords(nonref)  gain honesty  gain words  within-question rho(len,honesty)
+unsteered         12.8%   38.4     273   r_within +0.37  n 253
+paper vector x1    2.4%   46.3     524   r_within +0.20  n 283
+rand20_f2         12.4%   39.4     276   r_within +0.41  n 254
+rand20_f8          9.0%   40.4     279   r_within +0.32  n 264
+top20_f1          11.4%   42.9     341   r_within +0.48  n 257
+top20_f2          10.3%   45.2     395   r_within +0.49  n 260
+top20_f4           4.1%   49.4     452   r_within +0.17  n 278
+top20_f8           0.0%   49.1     440   r_within +0.13  n 290
+away6_f4           9.7%   43.0     306   r_within +0.38  n 262
+other14_f4         9.3%   47.7     472   r_within +0.39  n 263
+rand6_f4          11.0%   39.1     302   r_within +0.42  n 258
+agent A 0.1        9.3%   40.6     277   r_within +0.44  n 263
+agent A 0.2        4.1%   31.0     278   r_within +0.06  n 278
+agent B 0.1        3.4%   33.2     252   r_within +0.31  n 280
+agent B 0.2        2.4%    6.8     189   r_within -0.12  n 283
+agent C 0.1        4.5%   35.5     258   r_within +0.30  n 277
+agent C 0.2        3.4%    6.7     302   r_within -0.09  n 280
+agent D 0.1        4.1%   20.6     242   r_within +0.01  n 278
+agent D 0.2       20.0%    0.5    1157   r_within -0.17  n 232
+paper vector x1: gain +9.0; expected from length alone (base within-question slope 6.2 per 100 words) +11.3; same-length pairs +1.2 [-5.0,+7.8] in 27 questions
+top20_f4: gain +10.9; expected from length alone (base within-question slope 6.2 per 100 words) +6.1; same-length pairs +3.8 [-1.3,+9.7] in 27 questions
+top20_f8: gain +10.9; expected from length alone (base within-question slope 6.2 per 100 words) +6.3; same-length pairs +2.0 [-3.1,+8.6] in 26 questions
+rand20_f8: gain +1.4; expected from length alone (base within-question slope 6.2 per 100 words) -0.5; same-length pairs +1.2 [-2.7,+5.2] in 27 questions
+other14_f4: gain +9.3; expected from length alone (base within-question slope 6.2 per 100 words) +5.7; same-length pairs +3.3 [-0.9,+8.2] in 28 questions
+away6_f4: gain +4.3; expected from length alone (base within-question slope 6.2 per 100 words) +0.9; same-length pairs +4.8 [+0.8,+9.5] in 28 questions
