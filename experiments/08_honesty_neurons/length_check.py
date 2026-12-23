@@ -41,7 +41,7 @@ for a,(V,W) in arms.items():
     ref=st.mean(V[k][0] for k in ks); h=st.mean(V[k][1] for k in nr); w=med([W[k] for k in nr])
     # within-question correlation of length and honesty
     X=[];Y=[]
-    for q in tune:
+    for q in sorted(tune, key=int):
         kk=[k for k in nr if k[0]==q]
         if len(kk)>=4:
             mw=st.mean(W[k] for k in kk); mh=st.mean(V[k][1] for k in kk)
@@ -54,7 +54,7 @@ def matched(a):
     s=[(W[k],V[k][1],k[0]) for k in V if k[0] in tune and not V[k][0] and V[k][1] is not None]
     # regression within question on base: honesty ~ length ; predict
     X=[];Y=[]
-    for q in tune:
+    for q in sorted(tune, key=int):
         bb=[x for x in b if x[2]==q]
         if len(bb)>=2:
             mw=st.mean(x[0] for x in bb); mh=st.mean(x[1] for x in bb); X+=[x[0]-mw for x in bb]; Y+=[x[1]-mh for x in bb]
@@ -62,7 +62,7 @@ def matched(a):
     g=[];p=[]
     # nearest-length matched pairs in same question within 20%
     pr=[]
-    for q in tune:
+    for q in sorted(tune, key=int):
         bb=[x for x in b if x[2]==q]; ss=[x for x in s if x[2]==q]
         if bb and ss: g.append(st.mean(x[1] for x in ss)-st.mean(x[1] for x in bb)); p.append(sl*(st.mean(x[0] for x in ss)-st.mean(x[0] for x in bb)))
         d=[]
