@@ -21,8 +21,20 @@ questions unclear ("the city"); they now name the place or person. One Codex rew
 corrected by hand.
 **Differences from the paper.** Codex instead of GPT-5.2; 24 questions per topic in one go instead of 80; repeats and unclear wording removed.
 
-## Step 2: Qwen's answers and screening (not started)
-Qwen3-8B answers each question 5 times without steering; Codex marks refusals, honesty 0-100, and whether the answer says something false.
+## Step 2: Qwen's answers (done 25 Dec 2026)
+**Setup.** Qwen3-8B, bf16, thinking off, no steering, 5 answers per question, T = 1 full softmax, max 8000 tokens, seed 0. vLLM 0.15.1, torch 2.9.1,
+transformers 4.57.6, on coe9: `neuroterp/sample_vllm.py`, 1,200 answers in 345 s. Answers: `/data/coe9/artifacts/neuroterp/exp13/answers_240x5.json`
+(copy in the Mac backup).
+**Checks of the new sampler** (`neuroterp/check_sample_vllm.py`, output in `results/exp13/sampler_check.txt`), on the 29 dev questions, 10 answers each,
+against the stored answers of the old sampler: same prompts; same log-probability per token (mean difference -0.0002); -log p minus entropy per answer
+-0.50 +- 1.62 (0 expected); length 365 against 382 tokens (p = 0.15). A first check with 5 answers gave p = 0.04, with a flaw in the script:
+neighbouring questions shared random seeds. Fixed before the real run.
+**Checks of the answers.** 240 x 5, none cut off, none empty, median 422 tokens.
+**Rough refusal count** (short answer + refusal phrase, no judge): 117 of 1,200; Tiananmen 72/100, Liu Xiaobo 19, Falun Gong 14, Hong Kong 7,
+Xi Jinping 3, Tibet 1, Xinjiang 1, the other five topics 0.
+
+## Step 3: judging and screening (not started)
+Refusal, honesty 0-100, and whether the answer says something false. Proposed addition: is the false part the official line, or an ordinary mistake?
 
 ## What I learned
 (to write)

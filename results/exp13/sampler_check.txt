@@ -1,0 +1,9 @@
+done: 29 questions, 290 answers, 105801 tokens in 67 s; hit limit 0; with a thinking part 0; empty 0
+[1] 29 questions; formatted prompts identical: True
+[2] 29 answers, 9597 tokens: HF minus vLLM log-probability: mean -0.0002, median |diff| 0.0012, 99th pct |diff| 0.177
+[3] sampled tokens outside the top 20: 16 of 9597 (0.17%); highest rank 514
+[3] vLLM: -log p minus entropy, summed per answer: mean -0.50 +- 1.62 nats (116 answers)
+[3] stored HF: -log p minus entropy, summed per answer: mean +0.14 +- 1.67 nats (116 answers)
+[4] mean answer length: vLLM 365, stored 382, difference -17.2 tokens, p = 0.15; per-question correlation 0.96
+done: 240 questions, 1200 answers, 542498 tokens in 345 s; hit limit 0; with a thinking part 0; empty 0
+EXIT 0
