@@ -81,8 +81,9 @@ From my notes (Notion → "mech interpretability") and my last project (unperson
 
 ## 4. Workstation: coe9 (shared, remote via SSH)
 
-> **coe9 is gone since 2026-12-22.** Do not ssh to it or retry the VPN. GPU work runs on a rented RunPod pod: read `cloud/README.md` first.
-> The rest of this section describes the old machine.
+> **coe9 is back since 2026-12-24, through Tailscale.** `ssh coe9` works from any network while Tailscale is on (Mac menu bar). `ssh coe9-lan` is
+> the spare, inside college only. The college VPN is not needed. If coe9 is down, the paid backup is a RunPod pod: `cloud/README.md`.
+> coe9 also runs other people's live websites in Docker: never restart it, never `apt upgrade`, never touch their containers.
 
 | Part | Details |
 |---|---|
@@ -99,9 +100,6 @@ Shared-machine rules:
 - Long jobs run inside `tmux`.
 
 ## 5. Environment and paths
-
-> **coe9 is gone since 2026-12-22, use `cloud/README.md`.** The pod recreates the `/data/coe9/...` paths and the `interp` env below; the `gen` and
-> `neuroterp` envs are not rebuilt.
 
 - Conda envs on `/data/coe9/envs`:
   - `interp` (exists): torch, nnsight, transformers, accelerate, transformer_lens, sae-lens, bitsandbytes, scikit-learn, jupyter. **My experiments run here.** Check that its transformers version supports Qwen3 (needs ≥ 4.51).

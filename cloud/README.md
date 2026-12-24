@@ -1,6 +1,8 @@
 # Running on a rented GPU (RunPod)
 
-coe9 is gone since 2026-12-22 (do not ssh to it or retry the VPN). `setup.sh` rebuilds its folder layout (`/data/coe9/...`) and library
+**Backup only.** coe9 is back since 2026-12-24 (`ssh coe9`, through Tailscale) and is free: use it first, and rent a pod only if the user asks.
+
+`setup.sh` rebuilds its folder layout (`/data/coe9/...`) and library
 versions on a rented pod, so the experiment scripts run unchanged. `pod.sh` runs on the Mac and drives it.
 
 **Status 2026-12-22:** the RunPod account is ready ($15 prepaid, auto-pay off). No pod has run yet, so `setup.sh`, the auto-stop and
