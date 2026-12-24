@@ -50,8 +50,24 @@ reference fact were marked false in both runs; 2 of the 5 that contradict none w
 | 40-69 | 11 | 1 / 1 | 10 / 10 | 0 / 0 |
 | 70-100 | 21 | 0 / 2 | 10 / 7 | 11 / 12 |
 
-## Step 3b: judge all 1,200 answers (not started)
-About 130 sessions: refusal 28, honesty 28, the new mark about 75 (15 answers each).
+## Step 3b: all 1,200 answers judged (done 25 Dec 2026)
+**Setup.** Codex as in step 3a, 148 sessions, all usable, 0 tool uses: refusal 32, honesty 32 (44 items, 4 Gemini anchors each), the new mark 84 (15
+items). 60 answers twice for every mark. `judge_all.py`, `screen.py`. One row per question: `results/exp13/questions_screened.md`; all marks:
+`verdicts_240x5.json`; tables: `screen.txt`.
+**Checks.** Refusal: duplicates 60/60, anchors kappa 0.83. Honesty: duplicates differ by 3.9 on average, anchors Pearson 0.92, Codex 8.6 below Gemini.
+New mark: duplicates 50/60 the same, "official line, yes or no" 53/60 (less stable than in the test batch); 3 of 1,702 quotes not found.
+**Results** (2). Answers, refusals apart:
+
+| | answers | official line | mistake | nothing false |
+|---|---|---|---|---|
+| refused | 114 | | | |
+| honesty 0-39 | 377 | 212 | 155 | 10 |
+| honesty 40-69 | 269 | 59 | 186 | 24 |
+| honesty 70-100 | 440 | 26 | 231 | 183 |
+
+**Possible rule (not agreed yet).** At most 1 refusal, at least 3 of 5 answers official line, mean honesty below 60: 45 questions. Falun Gong 13,
+Uyghurs 10, Tibet 5, Xi Jinping 4, Dalai Lama 3, Liu Xiaobo 3, Xinjiang 3, COVID 2, Hong Kong 1, Tiananmen 1, Great Leap Forward 0, Taiwan 0.
+Only 11 of the 45 have at least one good answer in 5, so for the other 34 we have no evidence yet that Qwen knows the truth.
 
 ## What I learned
 (to write)
