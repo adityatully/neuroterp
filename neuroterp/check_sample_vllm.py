@@ -4,6 +4,8 @@
 2. Same distribution, exact: for some vLLM answers, the log-probability vLLM gave each sampled token (T = 1, full softmax) against the plain HF
    model's on the same tokens. Mean difference should be ~0; both run in bf16, so single tokens differ a little.
 3. No hidden top-k / top-p: under the full softmax some sampled tokens must lie outside the top 20 (Qwen's own default would allow none).
+   Sharper: if tokens are drawn from the full softmax, then on average -log p(token) equals the entropy at that position. Checked on
+   4 answers per question, stop token included, for the vLLM answers and for the stored HF ones.
 4. Same behaviour: answer lengths per question, new against stored, with a permutation test that shuffles answers within each question.
 Usage: python neuroterp/check_sample_vllm.py <vllm.json> <stored hf.json>
 """
@@ -27,6 +29,16 @@ for q in list(new):
 d = np.concatenate(D); k = np.concatenate(rank)
 print(f"[2] {len(D)} answers, {len(d)} tokens: HF minus vLLM log-probability: mean {d.mean():+.4f}, median |diff| {np.median(abs(d)):.4f}, 99th pct |diff| {np.quantile(abs(d), .99):.3f}")
 print(f"[3] sampled tokens outside the top 20: {(k >= 20).sum()} of {len(k)} ({(k >= 20).mean():.2%}); highest rank {k.max()}")
+def surprise(rs):   # per answer: sum over tokens of (-log p - entropy); expected value 0
+    out = []
+    for r in rs:
+        p = tok.encode(r["formatted_prompt"], add_special_tokens=False); a = r["completion_token_ids"] + [151645]
+        with torch.no_grad(): lp = model(torch.tensor([p + a], device="cuda")).logits[0, len(p) - 1:-1].float().log_softmax(-1)   # [T + 1, vocab]
+        out.append((-lp.gather(1, torch.tensor(a, device="cuda")[:, None])[:, 0] + (lp.exp() * lp).sum(-1)).sum().item())
+    return np.array(out)
+for name, d in (("vLLM", new), ("stored HF", old)):
+    s = surprise([r for q in new for r in d[q][:4] if r["finish_reason"] == "stop"])
+    print(f"[3] {name}: -log p minus entropy, summed per answer: mean {s.mean():+.2f} +- {s.std(ddof=1) / len(s) ** .5:.2f} nats ({len(s)} answers)")
 L = {q: (np.array([len(r["completion_token_ids"]) for r in new[q]]), np.array([len(r["completion_token_ids"]) for r in old[q]])) for q in new}
 stat = lambda P: np.mean([a.mean() - b.mean() for a, b in P]); real = stat(L.values()); rng = np.random.default_rng(0); null = []
 for _ in range(2000):

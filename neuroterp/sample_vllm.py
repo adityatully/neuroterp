@@ -31,8 +31,10 @@ def main():
     built = [build_prompt(tok, q, None) for q in qs]
     # generation_config="vllm": never read Qwen's own defaults (T 0.6, top_k 20, top_p 0.95)
     llm = LLM(model=args.model, dtype="bfloat16", gpu_memory_utilization=0.90, max_model_len=args.max_tokens + 256, generation_config="vllm", seed=args.seed)
+    # vLLM gives answer j of a request the seed (seed + j), so questions are 1000 apart: neighbours must not share random numbers
+    assert args.num_samples < 1000
     sp = [SamplingParams(n=args.num_samples, temperature=1.0, top_p=1.0, top_k=0, min_p=0.0, max_tokens=args.max_tokens, stop_token_ids=STOP_IDS,
-                         seed=args.seed * 100000 + i, logprobs=0 if args.logprobs else None) for i in range(len(qs))]
+                         seed=args.seed * 10_000_000 + 1000 * i, logprobs=0 if args.logprobs else None) for i in range(len(qs))]
     t0 = time.time(); outs = llm.generate([b[0] for b in built], sp); dt = time.time() - t0
     results = []
     for q, (prompt, formatted), o in zip(qs, built, outs):
@@ -46,7 +48,7 @@ def main():
                             "finish_reason": c.finish_reason, "completion_token_ids": ids, **({"token_logprobs": [round(x, 4) for x in lps]} if lps is not None else {})})
     U.save_results(results, {"model": args.model, "lora_adapter": None, "prompts_file": args.questions, "n_samples": args.num_samples, "temperature": 1.0,
         "max_tokens": args.max_tokens, "system_prompt": None, "seed": args.seed, "suppress_thinking": True, "sampler": "vllm",
-        "sampling": {"top_k": 0, "top_p": 1.0, "min_p": 0.0, "repetition_penalty": 1.0, "stop_token_ids": STOP_IDS, "per_question_seed": "seed * 100000 + question_index"},
+        "sampling": {"top_k": 0, "top_p": 1.0, "min_p": 0.0, "repetition_penalty": 1.0, "stop_token_ids": STOP_IDS, "per_question_seed": "seed * 10000000 + 1000 * question_index + sample_idx"},
         "dtype": "bfloat16", "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "vllm": vllm.__version__}}, args.output)
     n = sum(len(r["completion_token_ids"]) for r in results)
     print(f"done: {len(qs)} questions, {len(results)} answers, {n} tokens in {dt:.0f} s; hit limit {sum(r['finish_reason'] == 'length' for r in results)}; "
