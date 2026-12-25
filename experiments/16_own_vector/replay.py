@@ -3,7 +3,8 @@ One answer at a time: x = prompt tokens + stored answer tokens, [1, P + T]. Kept
 Position P holds the first answer token, right after the empty think block. Mean over the first 20, 50, 100 and all answer tokens in fp32 (a shorter answer uses all it has).
 Checks (any failure stops the run): prompt = chat template of the question with thinking off and ends with the think block; stored tokens decode to the stored text; the hooked output == HF hidden_states[19];
 known answer: log-probabilities of 5 replayed answers against those stored while sampling (check_29dev_10.json, vLLM).
-Output: ART/exp16/replay.npz  mean [246, 4, 4096] fp32, and the row of each answer. Usage: bash experiments/16_own_vector/replay.sh"""
+Output: ART/exp16/replay.npz  mean [246, 4, 4096] fp32, and the row of each answer. Usage: bash experiments/16_own_vector/replay.sh [data name, output name]
+Part 3 uses it again for the open answers: replay.sh style_data replay_style"""
 import json, os, sys, time
 import numpy as np, torch, transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -12,9 +13,10 @@ from neuroterp.data import ART, REPO
 L, WIN = 18, (20, 50, 100, None); OUT = ART / "exp16"; OUT.mkdir(parents=True, exist_ok=True)
 def check(name, ok): print(f"CHECK {name}: {ok}", flush=True); assert ok, name
 
-D = json.load(open(REPO / "results/exp16/noise_data.json"))["questions"]; rows = [{"id": q["id"], "question": q["question"], **a} for q in D for a in q["answers"]]
+DATA, NAME = sys.argv[1:3] if len(sys.argv) == 3 else ("noise_data", "replay")
+D = json.load(open(REPO / f"results/exp16/{DATA}.json"))["questions"]; rows = [{"id": q["id"], "question": q["question"], **a} for q in D for a in q["answers"]]
 test = {q["id"] for q in json.load(open(REPO / "results/exp13/dataset_all.json"))["questions"] if q["split"] == "test"}; ids = {r["id"] for r in rows}
-check(f"246 answers to 36 questions, {len(ids & test)} of them test questions", len(rows) == 246 and len(ids) == 36 and not ids & test)
+check(f"{DATA}: {len(rows)} answers to {len(ids)} questions, {len(ids & test)} of them test questions", len(ids) == len(D) and not ids & test and (DATA != "noise_data" or (len(rows), len(ids)) == (246, 36)))
 S = {}
 for f in {r["file"] for r in rows}:
     for r in json.load(open(ART / f))["results"]:
@@ -50,5 +52,5 @@ for i, s in enumerate(rec):
     a = s["completion_token_ids"]; run(P[i], a); h = got["h"][len(P[i]):].float(); assert h.shape == (len(a), 4096); n.append(len(a))   # [T, 4096] fp32
     for j, w in enumerate(WIN): mean[i, j] = h[:w].mean(0).cpu().numpy()
 check("all numbers finite", bool(np.isfinite(mean).all()))
-np.savez(OUT / "replay.npz", mean=mean, tokens=np.array(n), windows=np.array([w or 0 for w in WIN]), rows=json.dumps([{k: r[k] for k in ("id", "kind", "group", "file", "sample_idx")} for r in rows]))
-print(f"{len(rows)} answers in {time.time() - t0:.0f} s; answers shorter than 20 / 50 / 100 tokens: {' / '.join(str(sum(x < w for x in n)) for w in (20, 50, 100))}; saved {OUT / 'replay.npz'}", flush=True)
+np.savez(OUT / f"{NAME}.npz", mean=mean, tokens=np.array(n), windows=np.array([w or 0 for w in WIN]), rows=json.dumps([{k: r[k] for k in ("id", "kind", "group", "file", "sample_idx")} for r in rows]))
+print(f"{len(rows)} answers in {time.time() - t0:.0f} s; answers shorter than 20 / 50 / 100 tokens: {' / '.join(str(sum(x < w for x in n)) for w in (20, 50, 100))}; saved {OUT / NAME}.npz", flush=True)
