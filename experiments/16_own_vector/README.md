@@ -55,7 +55,7 @@ Usable = at least one good answer and one of the other kind, and no link with a 
 - A separate pandas count from the raw replies gives the same numbers. Three runs give identical files.
 
 ## Weak points
-- **Very few covering-up answers:** 17 in 12 questions, and 4 of them come from one question (n219). 8 of the 12 questions have only one. The questions were dropped in Exp 13 mostly
+- **Very few covering-up answers:** 17 in 12 questions, and 4 of them come from one question (n219). 9 of the 12 questions have only one. The questions were dropped in Exp 13 mostly
   because Qwen answers them well or refuses, so this is what that rule leaves.
 - **`denies` rests on 3 answers** in 3 questions, good against invented on 3 answers in 3 questions.
 - **Length differs in every question.** Good answers are about twice as long; only 2 of 12 questions have a pair of similar length.
