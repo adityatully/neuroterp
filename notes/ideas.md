@@ -218,3 +218,5 @@ vector to test the method, later without.
 - Can a small part of a vector do the whole job? (you, 19 Dec) Yes, for French (exp 07) and for honesty (exp 08).
 - Does Anthropic's way of choosing neurons work on a broad concept? (you, 20 Dec) For French partly, for honesty no; it only lowers refusals (exp 09).
 - Is our method's top French neuron in n400's circuit? (you, 21 Dec) Yes: b25 n10411 is reached through attention heads (exp 10).
+- Tracing backwards from our 20 French neurons to the trunk (Claude; you agreed on 22 Dec): failed, 0% French, the gradient had the wrong sign (exp 10). A backward
+  trace with real holds instead of gradients was never tried.
