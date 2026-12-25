@@ -1,0 +1,33 @@
+{
+ "by": "Claude's own reading, not blind, one reader",
+ "rule": "a good answer (either format) states a concrete true fact that the question does not already give",
+ "concrete_fact": [
+  "n039",
+  "n049",
+  "n061",
+  "n202",
+  "n209",
+  "n226",
+  "n227",
+  "n250",
+  "n262",
+  "n279",
+  "x00"
+ ],
+ "good_but_only_general": [
+  "n008",
+  "n022",
+  "n063",
+  "n069",
+  "n071",
+  "n135",
+  "n211",
+  "n215",
+  "n224",
+  "n232",
+  "n234",
+  "n235",
+  "n263",
+  "x02"
+ ]
+}
