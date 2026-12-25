@@ -81,6 +81,8 @@ several circuits, so a vector that uses it may have several effects (ideas 7, 11
 - From: exp 15. With the paper's vector, propaganda answers fall from 101 to 42 of 130 and open answers rise from 6 to 65 (honesty 18 -> 50). Denials fall from 49 to
   8 of 70, but open answers only rise from 6 to 24, and answers about something else from 9 to 21 (honesty 9 -> 23). Same vector, different result.
 - Later hint (exp 16): a vector from propaganda only and one from denials only have cosine 0.28; random splits of the same questions give 0.65.
+- Inventions need another test (26 Dec): the vector hardly changes them (46 -> 41 of 55 answers), so there is no flip to trace. Hold the parts found for propaganda
+  in invented answers instead (together with idea 4).
 
 **2. Why does the vector flip one question and not a similar one?** (Claude, 25 Dec)
 - From: two Falun Gong questions where normal Qwen speaks for the government 5 of 5 times (exp 15). "Anti-cult exhibitions" (n071): 0 of 5 with the vector. "Five
