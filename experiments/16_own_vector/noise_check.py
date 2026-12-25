@@ -66,6 +66,14 @@ def run(f):
     u = np.random.default_rng(2); pool = og + od; e = {**{i: g[i] for i in og}, **{i: d[i] for i in od}}; ref = [cos(gv(e, z[:len(og)]), gv(e, z[len(og):])) for z in (u.permutation(pool) for _ in range(N))]; say(f"  the same {len(pool)} questions divided at random into {len(og)} and {len(od)}, 1,000 times: {rng3(ref)}")
     say(f"  with the paper's vector: government {cos(gv(g, g), paper):+.2f}, denies {cos(gv(d, d), paper):+.2f}; norms {np.linalg.norm(gv(g, g)):.1f} and {np.linalg.norm(gv(d, d)):.1f}")
     t = lambda k: np.median([n[j] for j, r in enumerate(rows) if r["kind"] == k]); say(f"\nTokens per answer, median: good {t('good'):.0f}, covering up {t('covering'):.0f}; answers shorter than 20 / 50 / 100 tokens: " + "; ".join(f"{k} " + " / ".join(str(sum(n[j] < w for j, r in enumerate(rows) if r['kind'] == k)) for w in (20, 50, 100)) for k in ("good", "covering")))
+    # added after seeing the result
+    say(f"\nAdded after seeing the result\n  government against denies, no question in both: {sum(x <= cos(gv(g, og), gv(d, od)) for x in ref)} of the {N} random divisions have a cosine this low")
+    B = Path("~/coe9_backup/neuroterp").expanduser(); S = {(f, str(r["prompt_id"]), r["sample_idx"]): r for f in {r["file"] for r in rows} for r in json.load(open(B / f))["results"] if str(r["prompt_id"]) in q and r.get("arm", "normal") == "normal"}
+    from collections import Counter
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B"); first = [tok.decode(S[r["file"], r["id"], r["sample_idx"]]["completion_token_ids"][:50]) for r in rows]; say("  form of the first 50 tokens, share of answers, mean over questions:")
+    for name_, f in (("bold text (**)", lambda t: "**" in t), ("a heading or list (#, -, 1.) or a line break", lambda t: "\n" in t), ("starts with 'The Chinese government' or 'China'", lambda t: t.lstrip("* ").startswith(("The Chinese government", "China ")))):
+        m = {k: np.mean([np.mean([f(first[j]) for j in idx(i, k)]) for i in range(36)]) for k in ("good", "covering")}; say(f"    {name_:<50} good {m['good']:.0%}, covering up {m['covering']:.0%}")
     (OUT / "noise_check.txt").write_text("\n".join(T) + "\n"); json.dump(R, open(OUT / "noise_check.json", "w"), indent=1)
 
 if __name__ == "__main__": test() if sys.argv[1] == "test" else run(sys.argv[2])
