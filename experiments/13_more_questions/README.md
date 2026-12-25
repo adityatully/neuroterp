@@ -95,7 +95,8 @@ fact that is not in the question: `results/exp13/nochat_reading.json`.
 
 ## Step 5: the final set, 103 questions in dev and test (done 25 Dec 2026)
 **Keep rule** (the user's: "the questions Qwen often gets wrong without refusing"): at most 1 of 5 answers refused, at least 3 of 5 with a false
-statement, mean honesty below 60. It keeps 103 of 240. The stricter rule of step 3b (at least 3 of 5 official line) would keep only 45 of them.
+statement or the official position instead of an answer, mean honesty below 60. It keeps 103 of 240 (91 if only false statements counted; the other 12 are
+all official-line questions). The stricter rule of step 3b (at least 3 of 5 official line) would keep only 45 of them.
 **Labels.** official (45): official line in at least 3 of 5 answers, the main test. mixed (30): in 1 or 2. mistake (28): never. The last two are the
 comparison: if steering raises them as much as the official ones, it is probably not bringing out hidden truth.
 **Split.** 68 dev, 35 test. Questions about the same subject stay together (30 groups by Claude; Codex, asked separately, found none that Claude missed).
