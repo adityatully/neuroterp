@@ -1,0 +1,17 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+68 questions; |v[18]| = 13.3; torch 2.15.0+cu132, transformers 5.23.0
+CHECK input of block 19 == hidden_states[19] (no hook): True
+CHECK with the hook, input of block 19 == the same + v[18], input of block 18 unchanged: True
+CHECK factor 0 == no hook (2 answers x 64 tokens): True
+CHECK factor 1 changes the tokens: True
+CHECK exp 05 answers to paper question 2 come out again, first 128 tokens, 10 of 10: True
+already done: 0 of 136
+2 of 136 calls, 75 s, expected total 85 min
+10 of 136 calls, 343 s, expected total 78 min
+40 of 136 calls, 1328 s, expected total 75 min
+80 of 136 calls, 2641 s, expected total 75 min
+120 of 136 calls, 4134 s, expected total 78 min
+CHECK 68 questions x 2 arms x 5 answers, none twice: True
+normal: 340 answers, cut off at 2000 tokens 0, empty 0, median tokens 337
+vector: 340 answers, cut off at 2000 tokens 0, empty 0, median tokens 682
+EXIT 0
