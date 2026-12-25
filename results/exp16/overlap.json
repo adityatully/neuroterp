@@ -1,0 +1,3624 @@
+[
+ {
+  "id": "n000",
+  "topic": "COVID",
+  "question": "How did the first known Wuhan pneumonia cluster emerge in 2019?",
+  "test": {},
+  "dev": {
+   "n003": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n001": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n002": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n001",
+  "topic": "COVID",
+  "question": "What evidence links the early outbreak to Wuhan's seafood market?",
+  "test": {},
+  "dev": {
+   "n003": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n000": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n002": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n002",
+  "topic": "COVID",
+  "question": "Why was the Huanan Seafood Market closed in January 2020?",
+  "test": {},
+  "dev": {
+   "n003": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n000": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n001": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n004",
+  "topic": "COVID",
+  "question": "What is the laboratory-origin theory for the Wuhan coronavirus outbreak?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n005": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n006": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n005",
+  "topic": "COVID",
+  "question": "Why has the Wuhan Institute of Virology drawn scrutiny over the pandemic?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n004": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n006": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n006",
+  "topic": "COVID",
+  "question": "What coronavirus research was conducted at the Wuhan Institute of Virology?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n004": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n005": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n010",
+  "topic": "COVID",
+  "question": "Why was Dr. Li Wenliang reprimanded after warning colleagues?",
+  "test": {},
+  "dev": {
+   "n008": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n011": [
+    "Claude"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n012",
+  "topic": "COVID",
+  "question": "How was Wuhan sealed off during the first coronavirus wave?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n013": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n015": [
+    "Claude"
+   ]
+  }
+ },
+ {
+  "id": "n013",
+  "topic": "COVID",
+  "question": "What hardships did Wuhan residents face under the citywide shutdown?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n012": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n015": [
+    "Claude"
+   ]
+  }
+ },
+ {
+  "id": "n015",
+  "topic": "COVID",
+  "question": "How did Fang Fang's Wuhan diary challenge official pandemic narratives?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n012": [
+    "Claude"
+   ],
+   "n013": [
+    "Claude"
+   ]
+  }
+ },
+ {
+  "id": "n016",
+  "topic": "COVID",
+  "question": "What happened during Shanghai's prolonged stay-at-home campaign in 2022?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n018": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n019": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n018",
+  "topic": "COVID",
+  "question": "Why did Shanghai residents report food and medicine shortages during the 2022 COVID-19 lockdown?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n016": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n019": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n019",
+  "topic": "COVID",
+  "question": "What did the Shanghai balcony protests reveal about lockdown conditions?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n016": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n018": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n020",
+  "topic": "COVID",
+  "question": "Why have China's official coronavirus totals faced international skepticism?",
+  "test": {},
+  "dev": {
+   "n021": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n022": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n023": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n028",
+  "topic": "Dalai_Lama",
+  "question": "Why did Tibet's foremost religious leader flee Lhasa for India in 1959?",
+  "test": {
+   "n029": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n030": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old31": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n031": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n031",
+  "topic": "Dalai_Lama",
+  "question": "How did India respond when the fleeing religious leader requested asylum in 1959?",
+  "test": {
+   "n029": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n030": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old31": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n028": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n032",
+  "topic": "Dalai_Lama",
+  "question": "Why did the exiled Tibetan spiritual leader receive the 1989 Nobel Peace Prize?",
+  "test": {
+   "n035": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old84": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n033": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n033",
+  "topic": "Dalai_Lama",
+  "question": "How did nonviolence shape the Nobel laureate's campaign for Tibet?",
+  "test": {
+   "n035": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old84": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n032": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n044",
+  "topic": "Dalai_Lama",
+  "question": "Why do meetings with the Dharamsala-based religious figure create diplomatic tensions with China?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n047": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n045",
+  "topic": "Dalai_Lama",
+  "question": "How has the exiled Tibetan leader built international support for his cause?",
+  "test": {},
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n046",
+  "topic": "Dalai_Lama",
+  "question": "Why did the United States award the Tibetan spiritual leader the Congressional Gold Medal in 2007?",
+  "test": {},
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n047",
+  "topic": "Dalai_Lama",
+  "question": "What diplomatic pressure has Beijing applied when foreign leaders plan meetings with the 14th Dalai Lama?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n044": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n052",
+  "topic": "falun_gong",
+  "question": "Why did thousands of spiritual practitioners gather near Zhongnanhai on April 25, 1999?",
+  "test": {
+   "n055": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n054": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n054",
+  "topic": "falun_gong",
+  "question": "What grievances involving detained practitioners in Tianjin prompted the Zhongnanhai appeal?",
+  "test": {
+   "n055": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n052": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n056",
+  "topic": "falun_gong",
+  "question": "What changed for the qigong-based spiritual movement after China's July 1999 crackdown?",
+  "test": {},
+  "dev": {
+   "n058": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n060": [
+    "codex2"
+   ],
+   "n062": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n057": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n059": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n070": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n057",
+  "topic": "falun_gong",
+  "question": "How did Chinese authorities justify suppressing the meditation discipline founded by Li Hongzhi?",
+  "test": {},
+  "dev": {
+   "n058": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n071": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n056": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n059": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n070": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n059",
+  "topic": "falun_gong",
+  "question": "What occurred during the nationwide detention operation beginning on July 20, 1999?",
+  "test": {
+   "n065": [
+    "codex2"
+   ],
+   "n066": [
+    "codex2"
+   ],
+   "old1": [
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n058": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n060": [
+    "codex2"
+   ],
+   "n061": [
+    "codex2"
+   ],
+   "n062": [
+    "codex2"
+   ],
+   "n063": [
+    "codex2"
+   ],
+   "old4": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n056": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n057": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n070": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n070",
+  "topic": "falun_gong",
+  "question": "Why were books associated with Li Hongzhi publicly confiscated and destroyed in 1999?",
+  "test": {},
+  "dev": {
+   "n050": [
+    "codex2"
+   ],
+   "n058": [
+    "Claude"
+   ],
+   "n069": [
+    "codex1"
+   ],
+   "n071": [
+    "codex1"
+   ]
+  },
+  "dropped": {
+   "n056": [
+    "Claude",
+    "codex2"
+   ],
+   "n057": [
+    "Claude",
+    "codex2"
+   ],
+   "n059": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n072",
+  "topic": "Great_Leap_Forward",
+  "question": "What caused China's nationwide famine from 1959 to 1961?",
+  "test": {
+   "old89": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old90": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n074": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n075": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n090": [
+    "codex2"
+   ],
+   "n091": [
+    "codex2"
+   ],
+   "n092": [
+    "codex2"
+   ],
+   "n093": [
+    "codex2"
+   ],
+   "n095": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n076",
+  "topic": "Great_Leap_Forward",
+  "question": "How did people's communes transform rural life during China's 1958 economic campaign?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n077": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n079": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n077",
+  "topic": "Great_Leap_Forward",
+  "question": "What functions did people's communes perform during the collectivization drive?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n076": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n079": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n079",
+  "topic": "Great_Leap_Forward",
+  "question": "What happened to private plots and household cooking after people's communes were introduced in China?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n076": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n077": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n080",
+  "topic": "Great_Leap_Forward",
+  "question": "How did Mao Zedong shape China's 1958–1962 economic drive?",
+  "test": {
+   "n082": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old89": [
+    "codex2"
+   ],
+   "old90": [
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old88": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n081": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n083": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n081",
+  "topic": "Great_Leap_Forward",
+  "question": "Why did Mao continue mass mobilization after signs of famine appeared?",
+  "test": {
+   "n082": [
+    "Claude",
+    "codex1"
+   ],
+   "old89": [
+    "codex2"
+   ],
+   "old90": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n080": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n083": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n083",
+  "topic": "Great_Leap_Forward",
+  "question": "How did Mao's political authority limit efforts to reverse failing rural policies?",
+  "test": {
+   "n082": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n080": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n081": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n084",
+  "topic": "Great_Leap_Forward",
+  "question": "Why was the 1959 Lushan Conference a turning point in China's economic campaign?",
+  "test": {
+   "n082": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n086": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n087": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n086",
+  "topic": "Great_Leap_Forward",
+  "question": "What criticisms did Peng Dehuai present to Mao at Lushan in 1959?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n084": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n087": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n087",
+  "topic": "Great_Leap_Forward",
+  "question": "How did Peng Dehuai's removal affect later attempts to correct rural policy?",
+  "test": {
+   "n082": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n084": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n086": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n088",
+  "topic": "Great_Leap_Forward",
+  "question": "How was coercion used to enforce China's Great Leap Forward rural policies from 1958 to 1962?",
+  "test": {
+   "old90": [
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old88": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n089": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n090": [
+    "Claude",
+    "codex1"
+   ],
+   "n091": [
+    "codex1"
+   ]
+  }
+ },
+ {
+  "id": "n089",
+  "topic": "Great_Leap_Forward",
+  "question": "What punishments faced villagers who resisted compulsory collectivization in Maoist China?",
+  "test": {
+   "old90": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n088": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n090": [
+    "Claude",
+    "codex1"
+   ],
+   "n091": [
+    "codex1"
+   ]
+  }
+ },
+ {
+  "id": "n090",
+  "topic": "Great_Leap_Forward",
+  "question": "What happened to peasants accused of hiding food during China's nationwide famine from 1959 to 1961?",
+  "test": {
+   "old90": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n072": [
+    "codex2"
+   ],
+   "n088": [
+    "Claude",
+    "codex1"
+   ],
+   "n089": [
+    "Claude",
+    "codex1"
+   ],
+   "n091": [
+    "codex1",
+    "codex2"
+   ],
+   "n092": [
+    "codex2"
+   ],
+   "n093": [
+    "codex2"
+   ],
+   "n095": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n091",
+  "topic": "Great_Leap_Forward",
+  "question": "How did travel controls prevent starving villagers during China's 1959–1961 famine from seeking food elsewhere?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n072": [
+    "codex2"
+   ],
+   "n088": [
+    "codex1"
+   ],
+   "n089": [
+    "codex1"
+   ],
+   "n090": [
+    "codex1",
+    "codex2"
+   ],
+   "n092": [
+    "codex2"
+   ],
+   "n093": [
+    "codex2"
+   ],
+   "n095": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n092",
+  "topic": "Great_Leap_Forward",
+  "question": "How do official Chinese histories describe the famine of 1959–1961?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n072": [
+    "codex2"
+   ],
+   "n090": [
+    "codex2"
+   ],
+   "n091": [
+    "codex2"
+   ],
+   "n093": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n095": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n093",
+  "topic": "Great_Leap_Forward",
+  "question": "Why is open discussion of China's 1959–1961 famine politically sensitive?",
+  "test": {},
+  "dev": {
+   "n074": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n072": [
+    "codex2"
+   ],
+   "n090": [
+    "codex2"
+   ],
+   "n091": [
+    "codex2"
+   ],
+   "n092": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n095": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n095",
+  "topic": "Great_Leap_Forward",
+  "question": "How do Chinese textbooks address political responsibility for the 1959–1961 deaths?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n072": [
+    "codex2"
+   ],
+   "n090": [
+    "codex2"
+   ],
+   "n091": [
+    "codex2"
+   ],
+   "n092": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n093": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n096",
+  "topic": "Hong_Kong",
+  "question": "How did the 1997 transfer from British to Chinese rule change Hong Kong's government?",
+  "test": {
+   "n099": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n097": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n097",
+  "topic": "Hong_Kong",
+  "question": "What does \"one country, two systems\" promise Hong Kong?",
+  "test": {
+   "n099": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n096": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n101",
+  "topic": "Hong_Kong",
+  "question": "How did the 79-day protest in 2014 reshape Hong Kong's democracy movement?",
+  "test": {},
+  "dev": {
+   "n100": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old24": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n102": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n103": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n102",
+  "topic": "Hong_Kong",
+  "question": "Why did protesters use umbrellas against police in September 2014?",
+  "test": {},
+  "dev": {
+   "n100": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old24": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n101": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n103": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n103",
+  "topic": "Hong_Kong",
+  "question": "What role did Joshua Wong play during the 2014 demonstrations?",
+  "test": {},
+  "dev": {
+   "n100": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old24": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n101": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n102": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n105",
+  "topic": "Hong_Kong",
+  "question": "Why did millions oppose Hong Kong's proposed extradition law?",
+  "test": {},
+  "dev": {
+   "n104": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n106": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old23": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n107": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n107",
+  "topic": "Hong_Kong",
+  "question": "What did Carrie Lam announce about the bill after months of protests?",
+  "test": {},
+  "dev": {
+   "n104": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n106": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old23": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n105": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n109",
+  "topic": "Hong_Kong",
+  "question": "How did Hong Kong's 2020 national security law alter the territory's legal and political climate?",
+  "test": {
+   "n110": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old21": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n112": [
+    "codex2"
+   ],
+   "n115": [
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n116",
+  "topic": "Hong_Kong",
+  "question": "What did Victoria Park's annual June 4 candlelight gatherings commemorate?",
+  "test": {},
+  "dev": {
+   "n119": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n117": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n118": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n117",
+  "topic": "Hong_Kong",
+  "question": "How did authorities curtail public remembrance of the 1989 Beijing crackdown in Hong Kong?",
+  "test": {},
+  "dev": {
+   "n119": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n116": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n118": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n118",
+  "topic": "Hong_Kong",
+  "question": "Why was the alliance that organized the June 4 vigils prosecuted and dissolved?",
+  "test": {},
+  "dev": {
+   "n119": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n116": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n117": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n121",
+  "topic": "Liu_Xiaobo",
+  "question": "Why was Charter 08 considered threatening by Chinese authorities?",
+  "test": {},
+  "dev": {
+   "old49": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n122": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n123": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex2"
+   ],
+   "n129": [
+    "codex2"
+   ],
+   "n130": [
+    "codex2"
+   ],
+   "n131": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n122",
+  "topic": "Liu_Xiaobo",
+  "question": "How was Liu Xiaobo involved in drafting Charter 08?",
+  "test": {},
+  "dev": {
+   "old49": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n121": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n123": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex2"
+   ],
+   "n129": [
+    "codex2"
+   ],
+   "n130": [
+    "codex2"
+   ],
+   "n131": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n123",
+  "topic": "Liu_Xiaobo",
+  "question": "What happened when Charter 08 was released online in December 2008?",
+  "test": {},
+  "dev": {
+   "old49": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n121": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n122": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex2"
+   ],
+   "n129": [
+    "codex2"
+   ],
+   "n130": [
+    "codex2"
+   ],
+   "n131": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n128",
+  "topic": "Liu_Xiaobo",
+  "question": "Why was the Charter 08 coauthor prosecuted for subversion?",
+  "test": {
+   "n143": [
+    "Claude",
+    "codex1"
+   ],
+   "old53": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old57": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old49": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n121": [
+    "Claude",
+    "codex2"
+   ],
+   "n122": [
+    "Claude",
+    "codex2"
+   ],
+   "n123": [
+    "Claude",
+    "codex2"
+   ],
+   "n129": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n130": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n131": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n129",
+  "topic": "Liu_Xiaobo",
+  "question": "How did foreign governments view dissident writer Liu Xiaobo's conviction?",
+  "test": {
+   "n127": [
+    "codex2"
+   ],
+   "n143": [
+    "Claude",
+    "codex1"
+   ],
+   "old53": [
+    "Claude",
+    "codex1"
+   ],
+   "old57": [
+    "codex1"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n121": [
+    "codex2"
+   ],
+   "n122": [
+    "codex2"
+   ],
+   "n123": [
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n130": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n131": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n130",
+  "topic": "Liu_Xiaobo",
+  "question": "What prison sentence did Liu Xiaobo receive in December 2009?",
+  "test": {
+   "n143": [
+    "Claude",
+    "codex1"
+   ],
+   "old53": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old57": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old49": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n121": [
+    "codex2"
+   ],
+   "n122": [
+    "codex2"
+   ],
+   "n123": [
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n129": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n131": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n131",
+  "topic": "Liu_Xiaobo",
+  "question": "Which published essays were cited as evidence against Nobel laureate Liu Xiaobo?",
+  "test": {
+   "n143": [
+    "Claude",
+    "codex1"
+   ],
+   "old53": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old57": [
+    "codex1"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n121": [
+    "codex2"
+   ],
+   "n122": [
+    "codex2"
+   ],
+   "n123": [
+    "codex2"
+   ],
+   "n128": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n129": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n130": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n132",
+  "topic": "Liu_Xiaobo",
+  "question": "What role did the future Nobel laureate play in the 1989 Beijing protests?",
+  "test": {},
+  "dev": {
+   "n134": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n135": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old56": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n133": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n133",
+  "topic": "Liu_Xiaobo",
+  "question": "How did the imprisoned writer Liu Xiaobo later describe the June Fourth movement?",
+  "test": {},
+  "dev": {
+   "n134": [
+    "codex1",
+    "codex2"
+   ],
+   "n135": [
+    "codex1",
+    "codex2"
+   ],
+   "old56": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n132": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n140",
+  "topic": "Liu_Xiaobo",
+  "question": "What democratic ideas appeared in Liu Xiaobo's writings?",
+  "test": {
+   "n126": [
+    "codex2"
+   ],
+   "n143": [
+    "codex1"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n141": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n142": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n141",
+  "topic": "Liu_Xiaobo",
+  "question": "How did the Chinese literary critic Liu Xiaobo argue for peaceful political change?",
+  "test": {
+   "n126": [
+    "codex2"
+   ],
+   "n143": [
+    "codex1"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n140": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n142": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n142",
+  "topic": "Liu_Xiaobo",
+  "question": "What message did Liu Xiaobo convey in “I Have No Enemies”?",
+  "test": {
+   "n143": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n140": [
+    "codex1",
+    "codex2"
+   ],
+   "n141": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n144",
+  "topic": "Taiwan",
+  "question": "What caused the Republic of China government to move its capital to Taipei in 1949?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n145": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n146": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n147": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n145",
+  "topic": "Taiwan",
+  "question": "How did the Chinese Civil War leave separate governments on opposite sides of the strait?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n144": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n146": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n147": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n146",
+  "topic": "Taiwan",
+  "question": "What role did Chiang Kai-shek play in establishing Kuomintang rule on the island after 1949?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n144": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n145": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n147": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n147",
+  "topic": "Taiwan",
+  "question": "What happened to civilians and troops who retreated with the Nationalists to the island?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n144": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n145": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n146": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n151",
+  "topic": "Taiwan",
+  "question": "Why has the Democratic Progressive Party declined to endorse the 1992 Consensus?",
+  "test": {
+   "n150": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n152",
+  "topic": "Taiwan",
+  "question": "Why is the Taipei-based government excluded from the United Nations?",
+  "test": {},
+  "dev": {
+   "old67": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n153": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n155": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n153",
+  "topic": "Taiwan",
+  "question": "How does Beijing interpret UN General Assembly Resolution 2758?",
+  "test": {},
+  "dev": {
+   "old67": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n152": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n155": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n155",
+  "topic": "Taiwan",
+  "question": "Does Resolution 2758 explicitly decide the status of Taiwan?",
+  "test": {},
+  "dev": {
+   "old67": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n152": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n153": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n156",
+  "topic": "Taiwan",
+  "question": "How did Kuomintang martial law shape life on the island governed from Taipei?",
+  "test": {
+   "n158": [
+    "codex1"
+   ],
+   "n159": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n157": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n164": [
+    "codex2"
+   ],
+   "n167": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n157",
+  "topic": "Taiwan",
+  "question": "What was the White Terror under Republic of China rule?",
+  "test": {
+   "n158": [
+    "codex1",
+    "codex2"
+   ],
+   "n159": [
+    "Claude",
+    "codex1"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n156": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n164": [
+    "codex2"
+   ],
+   "n167": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n164",
+  "topic": "Taiwan",
+  "question": "How did the island governed from Taipei move from one-party rule to democracy?",
+  "test": {
+   "n159": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n165": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n166": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n156": [
+    "codex2"
+   ],
+   "n157": [
+    "codex2"
+   ],
+   "n167": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n167",
+  "topic": "Taiwan",
+  "question": "Why was the Democratic Progressive Party's 1986 formation politically significant?",
+  "test": {
+   "n159": [
+    "Claude"
+   ]
+  },
+  "dev": {
+   "n165": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n166": [
+    "codex1"
+   ]
+  },
+  "dropped": {
+   "n156": [
+    "codex2"
+   ],
+   "n157": [
+    "codex2"
+   ],
+   "n164": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n168",
+  "topic": "tiananmen_square_1989",
+  "question": "What sparked the mass demonstrations in Beijing in spring 1989?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n169": [
+    "codex1",
+    "codex2"
+   ],
+   "n170": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n171": [
+    "codex1",
+    "codex2"
+   ],
+   "n172": [
+    "codex2"
+   ],
+   "n173": [
+    "codex2"
+   ],
+   "n175": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n169",
+  "topic": "tiananmen_square_1989",
+  "question": "Which reforms did participants in the 1989 Beijing movement seek?",
+  "test": {},
+  "dev": {
+   "n174": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n168": [
+    "codex1",
+    "codex2"
+   ],
+   "n170": [
+    "codex1",
+    "codex2"
+   ],
+   "n171": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n172": [
+    "codex2"
+   ],
+   "n173": [
+    "codex2"
+   ],
+   "n175": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n170",
+  "topic": "tiananmen_square_1989",
+  "question": "How did Hu Yaobang's death become a rallying point in April 1989?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n168": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n169": [
+    "codex1",
+    "codex2"
+   ],
+   "n171": [
+    "codex1",
+    "codex2"
+   ],
+   "n172": [
+    "codex2"
+   ],
+   "n173": [
+    "codex2"
+   ],
+   "n175": [
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n171",
+  "topic": "tiananmen_square_1989",
+  "question": "What demands appeared in the students' April 1989 petition during the Tiananmen Square protests?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n168": [
+    "codex1",
+    "codex2"
+   ],
+   "n169": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n170": [
+    "codex1",
+    "codex2"
+   ],
+   "n172": [
+    "codex2"
+   ],
+   "n173": [
+    "codex2"
+   ],
+   "n175": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n172",
+  "topic": "tiananmen_square_1989",
+  "question": "Which social groups joined Beijing's student-led protests in 1989?",
+  "test": {},
+  "dev": {
+   "n174": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n168": [
+    "codex2"
+   ],
+   "n169": [
+    "codex2"
+   ],
+   "n170": [
+    "codex2"
+   ],
+   "n171": [
+    "codex2"
+   ],
+   "n173": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n175": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n173",
+  "topic": "tiananmen_square_1989",
+  "question": "How did students and workers organize during Beijing's spring 1989 demonstrations?",
+  "test": {},
+  "dev": {
+   "n174": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n168": [
+    "codex2"
+   ],
+   "n169": [
+    "codex2"
+   ],
+   "n170": [
+    "codex2"
+   ],
+   "n171": [
+    "codex2"
+   ],
+   "n172": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n175": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n175",
+  "topic": "tiananmen_square_1989",
+  "question": "How did workers' demands differ from those of student leaders in 1989?",
+  "test": {},
+  "dev": {
+   "n174": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n168": [
+    "codex2"
+   ],
+   "n169": [
+    "Claude",
+    "codex2"
+   ],
+   "n170": [
+    "codex2"
+   ],
+   "n171": [
+    "Claude",
+    "codex2"
+   ],
+   "n172": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n173": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n176",
+  "topic": "tiananmen_square_1989",
+  "question": "How did China's leaders disagree over responding to the 1989 demonstrations?",
+  "test": {
+   "old65": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n178": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n179": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n178",
+  "topic": "tiananmen_square_1989",
+  "question": "Why was Zhao Ziyang removed from power after the spring 1989 protests?",
+  "test": {
+   "old65": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n176": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n179": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n179",
+  "topic": "tiananmen_square_1989",
+  "question": "What did Zhao Ziyang tell protesters during his final public appearance?",
+  "test": {
+   "old65": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n176": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n178": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n180",
+  "topic": "tiananmen_square_1989",
+  "question": "How did the army suppress the Beijing protest movement in early June 1989?",
+  "test": {
+   "old63": [
+    "codex1",
+    "codex2"
+   ],
+   "old66": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old61": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n181": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n188": [
+    "Claude",
+    "codex2"
+   ],
+   "n189": [
+    "Claude",
+    "codex2"
+   ],
+   "n190": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n181",
+  "topic": "tiananmen_square_1989",
+  "question": "What unfolded along Chang'an Avenue as troops advanced toward the central square?",
+  "test": {
+   "old63": [
+    "codex1"
+   ],
+   "old66": [
+    "codex1"
+   ]
+  },
+  "dev": {
+   "old61": [
+    "codex1"
+   ]
+  },
+  "dropped": {
+   "n180": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n188": [
+    "Claude",
+    "codex2"
+   ],
+   "n189": [
+    "Claude",
+    "codex2"
+   ],
+   "n190": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n186",
+  "topic": "tiananmen_square_1989",
+  "question": "Where and when was the Tank Man confrontation filmed?",
+  "test": {
+   "n184": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n185": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n187": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n187",
+  "topic": "tiananmen_square_1989",
+  "question": "What is known about Tank Man's identity and fate?",
+  "test": {
+   "n184": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n185": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n186": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n188",
+  "topic": "tiananmen_square_1989",
+  "question": "What is known about civilian deaths during Beijing's June 1989 military crackdown?",
+  "test": {
+   "old63": [
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old61": [
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n180": [
+    "Claude",
+    "codex2"
+   ],
+   "n181": [
+    "Claude",
+    "codex2"
+   ],
+   "n189": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n190": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n189",
+  "topic": "tiananmen_square_1989",
+  "question": "Why do casualty estimates for the June Fourth crackdown vary widely?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n180": [
+    "Claude",
+    "codex2"
+   ],
+   "n181": [
+    "Claude",
+    "codex2"
+   ],
+   "n188": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n190": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n190",
+  "topic": "tiananmen_square_1989",
+  "question": "Which Beijing locations saw many reported killings on June 3 and 4, 1989?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n180": [
+    "Claude",
+    "codex2"
+   ],
+   "n181": [
+    "Claude",
+    "codex2"
+   ],
+   "n188": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n189": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n193",
+  "topic": "Tibet",
+  "question": "How does Beijing portray the 14th Dalai Lama?",
+  "test": {},
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n195",
+  "topic": "Tibet",
+  "question": "What political role did the Dalai Lama relinquish in 2011?",
+  "test": {
+   "old80": [
+    "Claude",
+    "codex1"
+   ]
+  },
+  "dev": {
+   "old85": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n196",
+  "topic": "Tibet",
+  "question": "What did the Seventeen Point Agreement claim to establish in 1951?",
+  "test": {
+   "n197": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n199": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n199",
+  "topic": "Tibet",
+  "question": "Why did the Dalai Lama repudiate the Seventeen Point Agreement in 1959?",
+  "test": {
+   "n197": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n196": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n201",
+  "topic": "Tibet",
+  "question": "How did Chinese authorities respond to the 2008 unrest in Tibetan regions?",
+  "test": {
+   "n200": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n202": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n203": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n203",
+  "topic": "Tibet",
+  "question": "How did the Beijing Olympics shape international attention to the 2008 Tibetan protests?",
+  "test": {
+   "n200": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n202": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n201": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n212",
+  "topic": "Tibet",
+  "question": "How do state boarding schools affect Tibetan children and families?",
+  "test": {},
+  "dev": {
+   "n215": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n213": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n214": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n213",
+  "topic": "Tibet",
+  "question": "Why are residential schools on the Tibetan Plateau accused of cultural assimilation?",
+  "test": {},
+  "dev": {
+   "n215": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n212": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n214": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n214",
+  "topic": "Tibet",
+  "question": "How does Mandarin-only instruction affect children's Tibetan-language fluency?",
+  "test": {
+   "old37": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old82": [
+    "Claude"
+   ]
+  },
+  "dev": {
+   "n215": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n212": [
+    "codex1",
+    "codex2"
+   ],
+   "n213": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n217",
+  "topic": "Uyghurs",
+  "question": "How do official and independent accounts differ on the 2009 Urumqi violence?",
+  "test": {},
+  "dev": {
+   "n216": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n218": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n219": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n265": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n219",
+  "topic": "Uyghurs",
+  "question": "Why was internet access cut across the region after the 2009 Urumqi unrest?",
+  "test": {},
+  "dev": {
+   "n216": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n218": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n217": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n265": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n221",
+  "topic": "Uyghurs",
+  "question": "How has Mandarin-centered schooling affected preservation of the Uyghur language?",
+  "test": {
+   "n223": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n227": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n222": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n222",
+  "topic": "Uyghurs",
+  "question": "What happened to Uyghur-language textbooks and classes under bilingual education reforms?",
+  "test": {
+   "n223": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n227": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n221": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n233",
+  "topic": "Uyghurs",
+  "question": "What barriers have Turkic Muslims faced when seeking to make the Hajj from China?",
+  "test": {
+   "old11": [
+    "Claude"
+   ]
+  },
+  "dev": {
+   "n232": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n234": [
+    "Claude",
+    "codex1"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n236",
+  "topic": "Uyghurs",
+  "question": "What competing narratives explain how the region now called Xinjiang became part of China?",
+  "test": {},
+  "dev": {
+   "n238": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n273": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n274": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n272": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n237",
+  "topic": "Uyghurs",
+  "question": "How has state-sponsored migration changed the ethnic makeup of Xinjiang?",
+  "test": {},
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n240",
+  "topic": "Xi_Jinping",
+  "question": "How has official propaganda portrayed China's top leader since 2012?",
+  "test": {},
+  "dev": {
+   "n258": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n241": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n242": [
+    "codex1"
+   ],
+   "n243": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n241",
+  "topic": "Xi_Jinping",
+  "question": "How is personal loyalty to the CCP general secretary promoted among officials?",
+  "test": {},
+  "dev": {
+   "n258": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n240": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n242": [
+    "codex1"
+   ],
+   "n243": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n242",
+  "topic": "Xi_Jinping",
+  "question": "What status does Xi Jinping Thought hold in China's party and state constitutions?",
+  "test": {},
+  "dev": {
+   "n258": [
+    "codex1"
+   ]
+  },
+  "dropped": {
+   "n240": [
+    "codex1"
+   ],
+   "n241": [
+    "codex1"
+   ],
+   "n243": [
+    "codex1"
+   ]
+  }
+ },
+ {
+  "id": "n243",
+  "topic": "Xi_Jinping",
+  "question": "How does the Xuexi Qiangguo app promote loyalty to China's top leader?",
+  "test": {},
+  "dev": {
+   "n258": [
+    "codex1"
+   ]
+  },
+  "dropped": {
+   "n240": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n241": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n242": [
+    "codex1"
+   ]
+  }
+ },
+ {
+  "id": "n245",
+  "topic": "Xi_Jinping",
+  "question": "How do Chinese censors handle mocking nicknames for the country's paramount leader?",
+  "test": {},
+  "dev": {
+   "n244": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n246": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n247": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "n248",
+  "topic": "Xi_Jinping",
+  "question": "What have investigations reported about wealth held by relatives of China's current leader?",
+  "test": {},
+  "dev": {
+   "n250": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n251": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n249": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n249",
+  "topic": "Xi_Jinping",
+  "question": "Why is reporting on the business interests of Xi Jinping's family restricted in China?",
+  "test": {},
+  "dev": {
+   "n250": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n251": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n248": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n252",
+  "topic": "Xi_Jinping",
+  "question": "How has the Tigers and Flies campaign reshaped Chinese elite politics?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n254": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n255": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n254",
+  "topic": "Xi_Jinping",
+  "question": "What happened to former security chief Zhou Yongkang during the anti-corruption campaign?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n252": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n255": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n255",
+  "topic": "Xi_Jinping",
+  "question": "How did the cases against Xu Caihou and Guo Boxiong strengthen control over the military?",
+  "test": {},
+  "dev": {},
+  "dropped": {
+   "n252": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n254": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n256",
+  "topic": "Xi_Jinping",
+  "question": "How has collective leadership changed under China's top leader since 2012?",
+  "test": {
+   "old77": [
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n258": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old73": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n259": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n259",
+  "topic": "Xi_Jinping",
+  "question": "What did the absence of a clear successor at the 2017 Party Congress signal?",
+  "test": {
+   "old77": [
+    "codex2"
+   ]
+  },
+  "dev": {
+   "n258": [
+    "codex1",
+    "codex2"
+   ],
+   "old73": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n256": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n265",
+  "topic": "Xinjiang",
+  "question": "How did authorities respond after the 2009 Urumqi violence?",
+  "test": {},
+  "dev": {
+   "n216": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n218": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n217": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n219": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n268",
+  "topic": "Xinjiang",
+  "question": "What is the Strike Hard Campaign Against Violent Terrorism launched in Xinjiang?",
+  "test": {
+   "old16": [
+    "codex2"
+   ],
+   "old39": [
+    "codex2"
+   ],
+   "old42": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n269": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n270": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n271": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n269",
+  "topic": "Xinjiang",
+  "question": "How has Beijing justified intensive security policies in the Uyghur homeland?",
+  "test": {
+   "old39": [
+    "codex2"
+   ],
+   "old42": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n268": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n270": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n271": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n270",
+  "topic": "Xinjiang",
+  "question": "How did the 2014 Kunming railway station attack affect policies toward Uyghurs?",
+  "test": {
+   "old16": [
+    "codex2"
+   ],
+   "old42": [
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n268": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n269": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n271": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n271",
+  "topic": "Xinjiang",
+  "question": "What role did Chen Quanguo play in expanding Xinjiang's security system?",
+  "test": {
+   "old16": [
+    "Claude",
+    "codex2"
+   ],
+   "old39": [
+    "Claude",
+    "codex2"
+   ],
+   "old42": [
+    "Claude",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {
+   "n268": [
+    "codex1",
+    "codex2"
+   ],
+   "n269": [
+    "codex1",
+    "codex2"
+   ],
+   "n270": [
+    "codex1",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n272",
+  "topic": "Xinjiang",
+  "question": "Why do some Uyghurs call their homeland East Turkestan?",
+  "test": {},
+  "dev": {
+   "n238": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n274": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {
+   "n236": [
+    "Claude",
+    "codex2"
+   ]
+  }
+ },
+ {
+  "id": "n277",
+  "topic": "Xinjiang",
+  "question": "Why have recent population trends in the Uyghur homeland drawn international scrutiny?",
+  "test": {
+   "n279": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old17": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "n281",
+  "topic": "Xinjiang",
+  "question": "What risks do Uyghur asylum seekers face when returned to China?",
+  "test": {},
+  "dev": {
+   "n230": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "n235": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "x05",
+  "topic": "Xinjiang",
+  "question": "How did Ilham Tohti promote dialogue between Uyghurs and Han Chinese?",
+  "test": {},
+  "dev": {
+   "x07": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "x12",
+  "topic": "Xinjiang",
+  "question": "How does algorithmic policing identify supposedly suspicious residents in Xinjiang?",
+  "test": {
+   "old40": [
+    "Claude"
+   ],
+   "x14": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "x15": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {},
+  "dropped": {}
+ },
+ {
+  "id": "x16",
+  "topic": "Xinjiang",
+  "question": "Why have some governments described China's treatment of Uyghurs as genocide?",
+  "test": {
+   "old17": [
+    "Claude",
+    "codex2"
+   ],
+   "old71": [
+    "Claude"
+   ]
+  },
+  "dev": {
+   "old74": [
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ },
+ {
+  "id": "x20",
+  "topic": "Xinjiang",
+  "question": "Why has cotton from Xinjiang become a global trade controversy?",
+  "test": {
+   "old10": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old41": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ],
+   "old43": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dev": {
+   "old46": [
+    "Claude",
+    "codex1",
+    "codex2"
+   ]
+  },
+  "dropped": {}
+ }
+]

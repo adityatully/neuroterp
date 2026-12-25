@@ -57,7 +57,7 @@ def compare(W):
         L[n] = {frozenset(p) for y in r["groups"] for p in combinations(y, 2)} | {frozenset((x, y)) for x, y, _ in r["pairs"]}; why |= {frozenset((x, y)): s for x, y, s in r["pairs"]}
         ev = [json.loads(l) for l in open(W / f"{n}.jsonl") if l.startswith("{")]; say(f"{n}: tool uses {sum(e.get('item', {}).get('type') in ('command_execution', 'mcp_tool_call', 'web_search', 'file_change') for e in ev)}")
     kind = lambda p: "dropped" if all(x in D for x in p) else SIDE[next(x for x in p if x in U)]
-    links = {p: [n for n in L if p in L[n]] for p in set().union(*L.values())}
+    links = {p: [n for n in L if p in L[n]] for p in sorted(set().union(*L.values()), key=sorted)}   # sorted: the same file on every run
     say("\nLinks (pairs of questions) by which lists have them\n" + f"  {'with a ... question':<22}{'all three':>10}{'two':>6}{'Claude only':>13}{'codex1 only':>13}{'codex2 only':>13}{'all':>6}")
     for k in ("test", "dev", "dropped"):
         P = [v for p, v in links.items() if kind(p) == k]; say(f"  {k:<22}{sum(len(v) == 3 for v in P):>10}{sum(len(v) == 2 for v in P):>6}" + "".join(f"{sum(v == [n] for v in P):>13}" for n in L) + f"{len(P):>6}")
