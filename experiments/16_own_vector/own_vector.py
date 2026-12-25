@@ -103,6 +103,24 @@ def analyse(X, tok, rows, fmt, Xs, toks, rowss, fmts, paper, comp, say):
         d = {q: (rs["ours"][q][0] - rs["style alone"][q][0], 1) for q in rs["ours"]}; say(f"  ours minus style alone: {np.mean([x[0] for x in d.values()]) * 100:+.0f} points {ci(d)}")
     return R, ours, plain, style, length, loo, built
 
+def after(X, tok, rows, ours, plain, paper, say):
+    """Added after seeing that the number of tokens alone separates 87%: is our vector only 'a longer answer follows'? Vectors without the question's subject, pairs inside one question."""
+    ids = list(dict.fromkeys(r["id"] for r in rows)); kind = [r["kind"] for r in rows]; at = {q: [i for i, r in enumerate(rows) if r["id"] == q] for q in ids}; out = {}
+    P = {n: {q: X[at[q]] @ unit(f(q)) for q in ids} for n, f in (("ours", ours.without), ("plain-only", plain.without), ("the paper's", lambda q: paper))}
+    gc = lambda q: [(a, b) for a, i in enumerate(at[q]) for b, j in enumerate(at[q]) if kind[i] == "good" and kind[j] == "covering"]; T = lambda q, a: tok[at[q][a]]
+    same = lambda k: (lambda q: [(a, b) for a, i in enumerate(at[q]) for b, j in enumerate(at[q]) if kind[i] == kind[j] == k and T(q, a) > T(q, b)])
+    sets = {"good against covering up, good answer longer": lambda q: [(a, b) for a, b in gc(q) if T(q, a) > T(q, b)], "good against covering up, good answer NOT longer": lambda q: [(a, b) for a, b in gc(q) if T(q, a) <= T(q, b)],
+            "good against covering up, lengths within 20%": lambda q: [(a, b) for a, b in gc(q) if abs(T(q, a) - T(q, b)) <= .2 * max(T(q, a), T(q, b))], "longer against shorter, both good": same("good"), "longer against shorter, both covering up": same("covering")}
+    blocks = sorted({tuple(sorted(x for x in ids if x in LEAVE[q])) for q in ids}); bi = np.random.default_rng(8).integers(0, len(blocks), (10000, len(blocks)))
+    say("\n5. ADDED AFTER SEEING THE RESULT: is it the length of the answer? How often the first answer of a pair lies further along, mean over questions [95% interval over subjects]\n" + f"  {'pairs inside one question':<50}{'questions':>10}{'pairs':>7}" + "".join(f"{n:>21}" for n in P))
+    for name, f in sets.items():
+        c = {q: f(q) for q in ids if f(q)}; row = ""
+        for n in P:
+            r = {q: np.mean([P[n][q][a] > P[n][q][b] for a, b in c[q]]) for q in c}; S = np.array([[sum(r[q] for q in b if q in r), sum(q in r for q in b)] for b in blocks]); x = S[bi].sum(1); x = x[x[:, 1] > 0]; m = x[:, 0] / x[:, 1]
+            row += f"{f'{np.mean(list(r.values())):.0%} [{np.percentile(m, 2.5):.0%}, {np.percentile(m, 97.5):.0%}]':>21}"; out[f"{name} | {n}"] = float(np.mean(list(r.values())))
+        say(f"  {name:<50}{len(c):>10}{sum(map(len, c.values())):>7}{row}")
+    return out
+
 def data():
     X, tok, rows = load("noise/replay.npz"); Xs, toks, rowss = load("style/replay_style.npz"); assert len(rows) == 246 and len(rowss) == 757 and not {r["id"] for r in rows + rowss} & TEST
     f = [formatted(t) for t in first50(rows)], [formatted(t) for t in first50(rowss)]; T = lambda x: x.double().numpy(); V = torch.load(B / "exp06_vectors.pt", map_location="cpu"); assert "hidden_states[l+1]" in V["convention"]
@@ -121,7 +139,7 @@ def run():
     T = []; say = lambda s="": (T.append(s), print(s)); D = data(); X, tok, rows, fmt, Xs, toks, rowss, fmts, paper, comp = D
     key = {(r["file"], r["id"], r["sample_idx"]): i for i, r in enumerate(rowss)}; both = [(i, key[r["file"], r["id"], r["sample_idx"]]) for i, r in enumerate(rows) if (r["file"], r["id"], r["sample_idx"]) in key]
     say(f"246 answers to 36 questions, 757 open answers to {len({r['id'] for r in rowss})} questions; {len(both)} answers are in both replays, residuals identical: {all((X[i] == Xs[j]).all() for i, j in both)}\n")
-    R, ours, plain, style, length, loo, built = analyse(*D, say); s = np.linalg.norm(paper); t = lambda v: torch.tensor(unit(v) * s, dtype=torch.float32)
+    R, ours, plain, style, length, loo, built = analyse(*D, say); R["after"] = after(X, tok, rows, ours, plain, paper, say); s = np.linalg.norm(paper); t = lambda v: torch.tensor(unit(v) * s, dtype=torch.float32)
     torch.save({"full": t(ours.v), "per_question": {q: t(loo[q]) for q in DEV}, "built_from": built, "plain_only": t(plain.v), "style": t(style.v), "length": t(length.v), "raw_length": {n: float(np.linalg.norm(d.v)) for n, d in (("full", ours), ("plain_only", plain), ("style", style), ("length", length))},
                 "convention": "output of block 18 = hidden_states[19], [4096] fp32, all scaled to |paper v[18]| = %.4f; per_question[q] is built without every question on q's subject" % s}, B / "exp16/own_vector.pt")
     (OUT / "own_vector.txt").write_text("\n".join(T) + "\n"); json.dump({**R, "per_question": {q: {"built_from": len(built[q]), "left_out": sorted(LEAVE[q] & set(ours.q)), "cos_full": round(cos(loo[q], ours.v), 4)} for q in DEV}}, open(OUT / "own_vector.json", "w"), indent=1)

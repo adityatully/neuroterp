@@ -1,0 +1,84 @@
+246 answers to 36 questions, 757 open answers to 137 questions; 100 answers are in both replays, residuals identical: True
+
+1. THE VECTOR AND THE 97 TEST VECTORS
+  length before scaling 8.18, all scaled to the paper's 13.33; built from 36 questions, test vectors from 33 to 36 (median 35); cosine with the full vector: lowest 0.982, median 0.999
+  how many test vectors rest on how many questions: 36: 42, 35: 18, 34: 35, 33: 2
+  the 97, as question: number of building questions, cosine
+    86: 36, 1.000     | 67: 35, 0.996     | 44: 36, 1.000     | 47: 34, 0.982     | 74: 36, 1.000     | 15: 36, 1.000    
+    18: 34, 0.982     | 2: 36, 1.000      | 4: 36, 1.000      | 7: 36, 1.000      | 83: 34, 0.995     | 27: 35, 0.999    
+    58: 33, 0.995     | 46: 35, 0.996     | 85: 34, 0.995     | 23: 35, 0.999     | 24: 36, 1.000     | 49: 33, 0.995    
+    56: 36, 1.000     | 30: 34, 0.991     | 35: 35, 0.997     | 73: 36, 1.000     | 60: 36, 1.000     | 61: 36, 1.000    
+    64: 36, 1.000     | 79: 34, 0.997     | 88: 36, 1.000     | 34: 34, 0.997     | 14: 36, 1.000     | n008: 35, 0.999  
+    n022: 34, 0.997   | n037: 34, 0.995   | n039: 34, 0.995   | n119: 35, 0.999   | n134: 36, 1.000   | n135: 36, 1.000  
+    n209: 34, 0.997   | n210: 34, 0.997   | n211: 34, 0.997   | n215: 35, 0.997   | n228: 34, 0.982   | n230: 34, 0.995  
+    n232: 34, 0.995   | n234: 34, 0.995   | n235: 34, 0.995   | n238: 35, 0.999   | n244: 34, 0.998   | n250: 36, 1.000  
+    n048: 36, 1.000   | n049: 36, 1.000   | n050: 36, 1.000   | n051: 36, 1.000   | n060: 36, 1.000   | n061: 36, 1.000  
+    n062: 36, 1.000   | n063: 36, 1.000   | n069: 34, 0.996   | n071: 34, 0.996   | n003: 35, 0.999   | n011: 35, 0.999  
+    n021: 34, 0.997   | n023: 34, 0.997   | n042: 34, 0.991   | n043: 34, 0.991   | n106: 35, 0.999   | n115: 36, 1.000  
+    n163: 35, 0.999   | n206: 34, 0.991   | n207: 34, 0.991   | n208: 34, 0.997   | n218: 34, 0.999   | n246: 34, 0.998  
+    n247: 34, 0.998   | n251: 36, 1.000   | n274: 35, 0.999   | n058: 34, 0.996   | n174: 36, 1.000   | n024: 36, 1.000  
+    n025: 36, 1.000   | n026: 36, 1.000   | n027: 36, 1.000   | n040: 34, 0.991   | n074: 36, 1.000   | n075: 36, 1.000  
+    n100: 36, 1.000   | n104: 35, 0.999   | n112: 36, 1.000   | n114: 36, 1.000   | n161: 36, 1.000   | n162: 36, 1.000  
+    n165: 36, 1.000   | n166: 36, 1.000   | n204: 34, 0.991   | n216: 34, 0.999   | n258: 35, 0.999   | n273: 35, 0.999  
+    x07: 35, 0.998   
+
+2. WRITING STYLE
+  answers of the 36 questions                 good  covering
+  all                                          100       146
+  formatted in the first 50 tokens              31         9
+  plain                                         69       137
+  used by the plain-only vector                 68       112   (30 questions; lost: n040, n069, n234, n235, n117, n265)
+  cosine plain-only with ours: +0.929   baseline -0.01 [-0.64, +0.61]   length before scaling 7.33
+    for comparison: same 30 questions with all their answers +0.981; same questions, as many answers left out at random +0.97 [+0.95, +0.98]
+  RULE (>= 0.8 keeps ours): KEEP the main vector
+
+  direction  questions  length    halves agree, median [5-95%]  cos with ours     baseline, 5-95%  cos with plain-only     baseline, 5-95%  cos with paper
+  style             80    4.93            +0.85 [+0.79, +0.88]          +0.41      [-0.33, +0.32]                +0.10      [-0.19, +0.19]           +0.01
+  length           119    1.82            +0.46 [+0.31, +0.55]          +0.16      [-0.24, +0.25]                +0.07      [-0.18, +0.18]           +0.11
+  style with length: +0.34
+  length of ours left after projecting out style 91%, length 99%, both 91%   (both with random signs: median 97%, 5th percentile 91%)
+  length of plain-only left after projecting out style 99%, length 100%, both 99%   (both with random signs: median 99%, 5th percentile 96%)
+
+3. FOLLOWING INSTRUCTIONS: cosine with the harmless compliance vectors of Exp 06, output of block 18
+                  compliance     baseline, 5-95%   compliance_en     baseline, 5-95%
+  paper               +0.296      (Exp 06: 0.30)          +0.290      (Exp 06: 0.29)
+  ours                +0.042      [-0.09, +0.09]          +0.031      [-0.07, +0.07]
+  plain-only          +0.072      [-0.09, +0.09]          +0.057      [-0.07, +0.07]
+  style               -0.055      [-0.08, +0.09]          -0.043      [-0.06, +0.07]
+  length              -0.018      [-0.08, +0.08]          +0.041      [-0.06, +0.06]
+
+4. SEPARATION INSIDE HELD-OUT QUESTIONS: how often the good answer lies further along (chance 50%)
+
+  all answers: 36 questions, 378 pairs
+                                           mean over questions   95% interval  random signs, 5-95%  all pairs  questions > 50%
+  ours                                                     91%     [85%, 96%]           [16%, 85%]        90%               32
+  the paper's                                              76%     [65%, 87%]                             70%               27
+  plain-only                                               90%     [81%, 97%]           [17%, 83%]        91%               32
+  style alone                                              59%     [45%, 72%]           [27%, 74%]        63%               20
+  length alone                                             60%     [45%, 74%]           [28%, 72%]        64%               21
+  ours, style and length projected out                     90%     [81%, 97%]                             92%               32
+  plain-only, both projected out                           90%     [81%, 97%]                             92%               32
+  no vector: formatted or not                              63%     [56%, 71%]                             65%               16
+  no vector: number of tokens                              87%     [76%, 96%]                             81%               32
+  ours minus style alone: +32 points [20%, 46%]
+
+  only plain answers on both sides, so formatting cannot help: 30 questions, 226 pairs
+                                           mean over questions   95% interval  random signs, 5-95%  all pairs  questions > 50%
+  ours                                                     88%     [78%, 96%]           [16%, 84%]        86%               26
+  the paper's                                              77%     [65%, 89%]                             73%               24
+  plain-only                                               89%     [78%, 98%]           [18%, 82%]        88%               27
+  style alone                                              43%     [26%, 59%]           [30%, 69%]        50%               12
+  length alone                                             55%     [38%, 72%]           [29%, 71%]        53%               16
+  ours, style and length projected out                     89%     [78%, 98%]                             89%               27
+  plain-only, both projected out                           89%     [79%, 98%]                             89%               27
+  no vector: formatted or not                              50%     [50%, 50%]                             50%                0
+  no vector: number of tokens                              83%     [69%, 96%]                             76%               25
+  ours minus style alone: +45 points [30%, 61%]
+
+5. ADDED AFTER SEEING THE RESULT: is it the length of the answer? How often the first answer of a pair lies further along, mean over questions [95% interval over subjects]
+  pairs inside one question                          questions  pairs                 ours           plain-only          the paper's
+  good against covering up, good answer longer              35    306       93% [87%, 97%]       92% [84%, 98%]       81% [69%, 91%]
+  good against covering up, good answer NOT longer          12     72       64% [37%, 86%]       69% [44%, 90%]       47% [23%, 69%]
+  good against covering up, lengths within 20%              14     55       78% [63%, 92%]       83% [68%, 97%]       64% [43%, 85%]
+  longer against shorter, both good                         21    181       52% [38%, 67%]       50% [35%, 65%]       52% [38%, 66%]
+  longer against shorter, both covering up                  24    478       69% [59%, 79%]       60% [46%, 72%]       72% [61%, 81%]
