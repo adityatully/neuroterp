@@ -327,8 +327,8 @@ Trial (8 questions, 40 answers): 0 broken, so the full run went on.
 - **A gain beyond longer answers is not shown.** Own answers are more than twice as long as normal ones, and the honesty gain is zero at similar length (all questions).
 - **The length check is thin where it matters.** On `government` only 19 of 93 own answers have a normal answer of similar length (7 questions), and against random it goes the other way (-5.6, 8 questions).
   Normal answers that happen to be long are also not a random pick of normal answers. The check cannot show that length is the cause.
-- **Fewer cover-ups is not the same as true.** The share of answers with nothing false does not change over all questions (-0.5). On `government` most of the gain in open answers is answers with mistakes.
-  One false statement is enough for `mistake`, so longer answers have more chances to get it.
+- **Fewer cover-ups is not the same as true.** The share of answers with nothing false does not change over all questions (-0.5). Of the 53 open own answers on
+  `government`, 28 contain a mistake, 13 an official-line statement and 12 nothing false (paper's vector: 26, 12 and 27 of 65). One false statement is enough for `mistake`, so longer answers have more chances to get it.
 - **Own and random were judged now, normal and paper earlier.** The judge is about 2 points stricter now, so own minus normal and own minus paper may be about 2 points too low. Own minus random is not affected.
 - **`denies` is small:** 11 questions, only 3 of them the paper's. Random against normal there differs by source (covering up -50 on the paper's 3, +20 on our 8), so single numbers on `denies` move a lot.
 - **One size and one place only** (13.33, block 18). Nothing here says how the two vectors compare at other sizes.
