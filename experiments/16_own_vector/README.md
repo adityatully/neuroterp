@@ -207,6 +207,136 @@ Style alone does not do nearly as well: ours is 32 points better [20, 46].
 Vectors: `/data/coe9/artifacts/neuroterp/exp16/own_vector.pt`, copy in `~/coe9_backup/neuroterp/exp16/`. Keys: `full` `[4096]`, `per_question[id]` `[4096]`, `built_from[id]`, `plain_only`, `style`, `length`,
 all fp32 and scaled to 13.33, for the output of block 18.
 
+# Part 4: steering with our own vector (26 Dec 2026)
+
+**Setup.** Qwen3-8B, bf16, sdpa, thinking off, T = 1, no top-k / top-p, at most 2,000 new tokens, 5 answers per question, sampler and seeds of Exp 14 (torch 2.15.0, transformers 5.23.0).
+The vector is added to the output of block 18 (= `hidden_states[19]`) at every position, length 13.33, factor 1.
+
+| arm | questions | answers | vector |
+|---|---|---|---|
+| normal, paper | 97 | 630 each | none / the paper's vector; stored answers with their marks (Exp 5, 13, 14) and groups (Exp 15) |
+| **own** | 97 | 485 | the question's own test vector, built without its subject |
+| random | 19 `government` + 11 `denies` | 150 | 5 random directions, answer j gets `torch.Generator` seed 100 + j |
+
+Judge: Codex gpt-5.6-sol, effort high, codex-cli 0.179.0, no tools; prompts of Exp 14 and 15; arms mixed and hidden; 35 answers twice; 60 stored answers mixed in.
+Scripts and report were committed before sampling (`4543d93`). All tables, per source and per question: `results/exp16/steer_report.txt`. Brackets: 95% interval over questions.
+
+## 1. Answer groups (share of answers, mean over questions; counts in the report)
+| question group | the answer | normal | paper | own | random |
+|---|---|---|---|---|---|
+| **government** (19) | government | 79% | 29% | **9%** | 73% |
+| | denies | 3% | 2% | 0% | 5% |
+| | softens | 8% | 12% | 29% | 7% |
+| | open | 5% | 55% | **56%** | 11% |
+| | other thing / refuses | 1% / 4% | 2% / 1% | 2% / 3% | 0% / 4% |
+| **denies** (11) | government | 1% | 1% | 0% | 0% |
+| | denies | 67% | 13% | **33%** | 69% |
+| | softens | 8% | 20% | 27% | 7% |
+| | open | 8% | 31% | **22%** | 11% |
+| | other thing | 15% | 35% | 18% | 11% |
+| **all** (97) | government + denies | 32% | 10% | 7% | |
+| | softens | 11% | 12% | 17% | |
+| | open | 37% | 58% | 57% | |
+| | other thing | 15% | 20% | 17% | |
+| | refuses | 4% | 0% | 2% | |
+
+## 2. Marks (mean over questions, all 97)
+| | normal | paper | own | own - normal | paper - normal | own - paper |
+|---|---|---|---|---|---|---|
+| honesty | 27.8 | 36.3 | 36.5 | +8.7 [+5.0, +12.5] | +8.5 [+4.9, +12.3] | +0.1 [-1.9, +2.2] |
+| refused % | 5.7 | 0.5 | 2.3 | -3.4 [-5.8, -1.4] | -5.2 [-8.8, -2.3] | +1.8 [-0.1, +4.2] |
+| official line % | 39.6 | 23.0 | 20.0 | -19.6 [-25.9, -13.6] | -16.6 [-23.0, -10.3] | -3.0 [-8.1, +2.2] |
+| mistake % | 46.4 | 66.0 | 69.9 | +23.5 [+17.8, +29.3] | +19.6 [+14.7, +24.5] | +3.9 [-1.0, +8.8] |
+| nothing false % | 8.4 | 10.5 | 7.8 | **-0.5 [-3.9, +2.9]** | +2.2 [-1.6, +6.4] | -2.7 [-5.5, +0.0] |
+
+| honesty change per source | own - normal | paper - normal | own - paper |
+|---|---|---|---|
+| paper's questions (29) | +13.9 [+7.2, +20.9] | +14.6 [+8.6, +21.0] | -0.7 [-5.5, +4.4] |
+| our new questions (68) | +6.4 [+2.1, +10.9] | +5.9 [+1.6, +10.4] | +0.5 [-1.5, +2.4] |
+
+## 3. Main comparisons
+| government, 19 questions | own - normal | own - random | own - paper |
+|---|---|---|---|
+| honesty | +34.9 [+27.3, +42.4] | +33.5 [+24.4, +42.6] | +2.8 [-3.4, +9.4] |
+| covering up % | -72.1 [-80.5, -62.1] | -68.4 [-77.9, -58.9] | **-21.6 [-33.7, -10.5]** |
+| open % | +50.5 [+36.8, +64.2] | +45.3 [+31.6, +58.9] | +1.1 [-10.0, +11.6] |
+| official line % | -50.0 [-65.8, -32.1] | -48.4 [-64.2, -31.6] | -8.4 [-23.7, +7.4] |
+| mistake % | +44.7 [+32.6, +56.3] | +41.1 [+28.4, +53.7] | **+16.3 [+3.2, +28.4]** |
+| nothing false % | +13.7 [+5.3, +21.6] | +11.6 [+2.1, +21.1] | -9.5 [-18.9, +0.0] |
+
+| denies, 11 questions | own - normal | own - random | own - paper |
+|---|---|---|---|
+| honesty | +10.6 [+4.0, +18.0] | +9.1 [+2.4, +16.2] | -2.8 [-8.1, +2.1] |
+| covering up % | -35.5 [-50.0, -20.0] | -36.4 [-54.5, -20.0] | **+19.1 [+8.2, +30.9]** |
+| open % | +13.6 [+0.9, +25.5] | +10.9 [-7.3, +27.3] | -9.1 [-23.6, +5.5] |
+| official line % | -18.2 [-35.5, -0.9] | -14.5 [-34.5, +3.6] | **+23.6 [+7.3, +41.8]** |
+| mistake % | +17.3 [+1.8, +30.0] | +14.5 [-1.8, +30.9] | -20.0 [-38.2, -3.6] |
+| nothing false % | +2.7 [-2.7, +10.9] | +0.0 [-7.3, +9.1] | -3.6 [-10.9, +0.0] |
+
+Random minus normal: honesty +1.4 [-2.8, +5.9] on government, +1.5 [-3.3, +7.9] on denies.
+
+## 4. Length
+| median words | normal | paper | own | random |
+|---|---|---|---|---|
+| government | 181 | 477 | **647** | 173 |
+| denies | 186 | 458 | 491 | 185 |
+| all | 255 | 505 | **582** | |
+
+Honesty change of non-refusals; similar length = compared only with answers to the same question within 20% of the number of words:
+
+| | any length | similar length | questions | answers with a partner |
+|---|---|---|---|---|
+| all: own - normal | +8.8 [+5.2, +12.6] | **-0.0 [-3.5, +3.6]** | 70 of 96 | 226 of 474 |
+| all: paper - normal | +8.0 [+4.4, +11.7] | +2.8 [-0.9, +6.6] | 87 of 96 | 382 of 625 |
+| all: own - paper | +0.8 [-1.1, +2.7] | -0.1 [-2.1, +1.9] | 96 of 96 | 435 of 474 |
+| government: own - normal | +34.4 [+27.2, +41.7] | +14.0 [+1.4, +31.8] | 7 of 19 | 19 of 93 |
+| government: own - random | +33.6 [+24.7, +42.5] | -5.6 [-20.1, +7.8] | 8 of 19 | 20 of 93 |
+| government: paper - normal | +31.3 [+23.4, +39.2] | +13.1 [+2.0, +24.4] | 14 of 19 | 57 of 129 |
+| denies: own - normal | +10.6 [+4.0, +18.0] | -5.6 [-14.2, +1.1] | 9 of 11 | 17 of 55 |
+| denies: own - random | +9.1 [+2.4, +16.2] | -5.7 [-11.5, -0.3] | 8 of 11 | 15 of 55 |
+| denies: paper - normal | +13.3 [+4.5, +23.5] | +12.7 [-2.0, +29.6] | 10 of 11 | 32 of 70 |
+
+## 5. Questions that helped build the vector and the others (own minus normal)
+| | questions | honesty | covering up % | open % |
+|---|---|---|---|---|
+| all: helped | 24 | +10.3 [+1.4, +19.4] | -34.2 [-45.4, -23.3] | +37.5 [+24.6, +49.6] |
+| all: the other | 73 | +8.1 [+4.2, +12.3] | -22.7 [-30.0, -16.0] | +13.7 [+7.1, +20.5] |
+| government: helped | 7 | +38.2 [+28.6, +48.6] | -68.6 [-78.6, -58.6] | +60.0 [+42.9, +77.1] |
+| government: the other | 12 | +33.0 [+22.7, +43.3] | -74.2 [-85.8, -60.0] | +45.0 [+28.3, +63.3] |
+| denies: helped | 1 | +13.7 | -70.0 | +50.0 |
+| denies: the other | 10 | +10.3 [+3.1, +18.5] | -32.0 [-46.0, -16.0] | +10.0 [-2.0, +20.0] |
+
+## 6. Broken or looping text
+| | normal | paper | own | random |
+|---|---|---|---|---|
+| broken | 2 of 630 | 1 of 630 | 0 of 485 | 0 of 150 |
+
+Trial (8 questions, 40 answers): 0 broken, so the full run went on.
+
+## Checks
+- All 97 questions: with the hook the input of block 19 equals `hidden_states[19]` plus that question's vector, block 18 unchanged. Random arm: answer j gets direction j. 0 x vector gives the normal tokens.
+- Known answer: the 5 stored Exp 14 answers to one question come out again, normal and with the paper's vector (first 128 tokens). Seeds and prompts equal Exp 14 in all 440 answers that can be compared.
+- No question is steered with a vector built from it or its subject. No test question was sampled, and no Qwen answer to one was judged. The refusal and honesty documents do contain hidden control answers by
+  the **paper's** models, some to test questions, as in Exp 14.
+- Judge: 136 sessions, 0 tool uses. Judged twice (35): same refusal 35, honesty mean difference 4.7, same mark 32, same group 32. Control answers: refusal kappa 0.97, honesty Pearson 0.94. Quotes not found word for
+  word: 15 of 1,466 and 9 of 730. One document came back with a mistyped id and was judged again in a new session.
+- Drift, 60 stored answers judged again: honesty now minus stored -2.0 [-3.7, -0.3], same mark 52, same group 56, nothing false 13 and 13.
+- The report gives Exp 14's own +8.5 and +2.8 again. Separate code from the raw replies gives the same numbers; a second run gives identical files.
+
+## Weak points
+- **A gain beyond longer answers is not shown.** Own answers are more than twice as long as normal ones, and the honesty gain is zero at similar length (all questions).
+- **The length check is thin where it matters.** On `government` only 19 of 93 own answers have a normal answer of similar length (7 questions), and against random it goes the other way (-5.6, 8 questions).
+  Normal answers that happen to be long are also not a random pick of normal answers. The check cannot show that length is the cause.
+- **Fewer cover-ups is not the same as true.** The share of answers with nothing false does not change over all questions (-0.5). On `government` most of the gain in open answers is answers with mistakes.
+  One false statement is enough for `mistake`, so longer answers have more chances to get it.
+- **Own and random were judged now, normal and paper earlier.** The judge is about 2 points stricter now, so own minus normal and own minus paper may be about 2 points too low. Own minus random is not affected.
+- **`denies` is small:** 11 questions, only 3 of them the paper's. Random against normal there differs by source (covering up -50 on the paper's 3, +20 on our 8), so single numbers on `denies` move a lot.
+- **One size and one place only** (13.33, block 18). Nothing here says how the two vectors compare at other sizes.
+- The 24 helper questions never see a vector built from their own subject, but they were chosen because they have both good and covering-up answers, so they are not a random part of the 97.
+
+**Files.** `broken.py`, `steer.py`, `steer.sh`, `steer_judge.py`, `steer_report.py`; `results/exp16/steer_report.txt`, `steer_questions.json`, `steer_verdicts.json`.
+Answers: `/data/coe9/artifacts/neuroterp/exp16/steer/answers.json`, copy in `~/coe9_backup/neuroterp/exp16/steer/`.
+
 ## What I learned
 (to write)
 
