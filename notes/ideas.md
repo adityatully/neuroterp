@@ -71,7 +71,8 @@ Use both whenever we look at neurons.
 
 **13. Our own honesty vector from Qwen's real answers** (you, 19 Dec)
 - From: the paper's recipe (idea 5). In it Qwen never lies; it only reads a true sentence after an instruction.
-- Status: data and noise check done (exp 16: two halves agree, cosine 0.73). Next: rule out writing style, then steer.
+- Status: built (exp 16). Two halves agree (cosine 0.73), not mainly formatting, cosine with the instruction vector 0.04 (the paper's 0.30). Answer length is
+  not ruled out. Next: the steering test.
 
 **14. Know when a steered answer can be trusted** (Claude, 25 Dec)
 - From: exp 15. After a denial, steering gives an open answer with nothing false in only 2 of 70 cases.
