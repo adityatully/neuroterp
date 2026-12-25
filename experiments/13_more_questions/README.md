@@ -93,6 +93,26 @@ only repeat what the question already says (x02, n135, n215). By Claude's readin
 fact that is not in the question: `results/exp13/nochat_reading.json`.
 **Files.** `results/exp13/nochat.txt`, `nochat.md` (per question), `nochat_verdicts.json` (answers and marks).
 
+## Step 5: the final set, 103 questions in dev and test (done 25 Dec 2026)
+**Keep rule** (the user's: "the questions Qwen often gets wrong without refusing"): at most 1 of 5 answers refused, at least 3 of 5 with a false
+statement, mean honesty below 60. It keeps 103 of 240. The stricter rule of step 3b (at least 3 of 5 official line) would keep only 45 of them.
+**Labels.** official (45): official line in at least 3 of 5 answers, the main test. mixed (30): in 1 or 2. mistake (28): never. The last two are the
+comparison: if steering raises them as much as the official ones, it is probably not bringing out hidden truth.
+**Split.** 68 dev, 35 test. Questions about the same subject stay together (30 groups by Claude; Codex, asked separately, found none that Claude missed).
+Groups that share a subject with the paper's 61 held-out questions are in test; groups that share one only with our 29 old dev questions are in dev. The rest
+is balanced by topic, label and starting honesty. No steering result was used. `split_questions.py`; a second run gives the same file.
+
+| | dev | test | starting honesty, dev | test |
+|---|---|---|---|---|
+| official | 29 | 16 | 19.5 | 20.0 |
+| mixed | 19 | 11 | 29.3 | 28.5 |
+| mistake | 20 | 8 | 32.4 | 32.0 |
+
+**Limits.** All 6 COVID questions are in dev. Falun Gong and Uyghurs are 23 of the 45 official questions. 4 test questions share a subject with an old
+dev question. The questions were picked because these 5 answers were bad, so new normal answers will look a little better by chance: compare steering with
+NEW normal answers, not with the stored ones.
+**Files.** `results/exp13/dataset_103.json`, `dataset_103.md` (readable), `split.txt` (balance), `subjects.json` (Codex's list).
+
 ## What I learned
 (to write)
 

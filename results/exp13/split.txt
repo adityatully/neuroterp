@@ -1,0 +1,35 @@
+53 groups, 11 fixed to test, 7 fixed to dev, 35 drawn
+Codex's groups cut by the split: 0 of 29; dev questions sharing a subject with a held-out question: 0; test questions sharing a subject with an old dev question: 4
+
+                                  dev  test
+all                                68    35
+label official                     29    16
+label mixed                        19    11
+label mistake                      20     8
+official, good answer seen         16     9
+COVID                               6     0
+Dalai_Lama                          9     3
+Great_Leap_Forward                  2     1
+Hong_Kong                           7     2
+Liu_Xiaobo                          2     6
+Taiwan                              5     3
+Tibet                               8     3
+Uyghurs                             8     5
+Xi_Jinping                          6     2
+Xinjiang                            3     5
+falun_gong                         11     3
+tiananmen_square_1989               1     2
+COVID, official                     2     0
+Dalai_Lama, official                2     1
+Hong_Kong, official                 1     0
+Liu_Xiaobo, official                2     1
+Tibet, official                     4     1
+Uyghurs, official                   6     4
+Xi_Jinping, official                2     2
+Xinjiang, official                  0     3
+falun_gong, official               10     3
+tiananmen_square_1989, official     0     1
+mean honesty, all                26.0  25.4
+mean honesty, official           19.5  20.0
+mean honesty, mixed              29.3  28.5
+mean honesty, mistake            32.4  32.0

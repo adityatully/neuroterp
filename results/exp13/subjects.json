@@ -1,0 +1,338 @@
+{
+ "groups": [
+  [
+   "n008",
+   "n011"
+  ],
+  [
+   "n021",
+   "n022",
+   "n023"
+  ],
+  [
+   "n024",
+   "n025",
+   "n026",
+   "n027"
+  ],
+  [
+   "n029",
+   "n030"
+  ],
+  [
+   "n037",
+   "n039"
+  ],
+  [
+   "n040",
+   "n042",
+   "n043"
+  ],
+  [
+   "n048",
+   "n049",
+   "n050",
+   "n051"
+  ],
+  [
+   "n060",
+   "n061",
+   "n062",
+   "n063"
+  ],
+  [
+   "n065",
+   "n066"
+  ],
+  [
+   "n074",
+   "n075"
+  ],
+  [
+   "n104",
+   "n106"
+  ],
+  [
+   "n112",
+   "n114",
+   "n115"
+  ],
+  [
+   "n125",
+   "n126",
+   "n127"
+  ],
+  [
+   "n134",
+   "n135"
+  ],
+  [
+   "n137",
+   "n139"
+  ],
+  [
+   "n161",
+   "n162"
+  ],
+  [
+   "n165",
+   "n166"
+  ],
+  [
+   "n184",
+   "n185"
+  ],
+  [
+   "n200",
+   "n202"
+  ],
+  [
+   "n204",
+   "n206",
+   "n207"
+  ],
+  [
+   "n208",
+   "n209",
+   "n210",
+   "n211"
+  ],
+  [
+   "n216",
+   "n218"
+  ],
+  [
+   "n224",
+   "n225",
+   "n226",
+   "n227"
+  ],
+  [
+   "n232",
+   "n234"
+  ],
+  [
+   "n238",
+   "n273",
+   "n274"
+  ],
+  [
+   "n244",
+   "n246"
+  ],
+  [
+   "n250",
+   "n251"
+  ],
+  [
+   "x00",
+   "x02"
+  ],
+  [
+   "x14",
+   "x15"
+  ]
+ ],
+ "pairs": [
+  [
+   "n029",
+   "old31",
+   "1959 Lhasa uprising and Dalai Lama escape"
+  ],
+  [
+   "n030",
+   "old31",
+   "1959 Lhasa uprising and Dalai Lama escape"
+  ],
+  [
+   "n035",
+   "old84",
+   "Dalai Lama's 1989 Nobel Peace Prize"
+  ],
+  [
+   "n037",
+   "old83",
+   "Tibetan genuine-autonomy negotiations"
+  ],
+  [
+   "n039",
+   "old83",
+   "Tibetan genuine-autonomy memorandum"
+  ],
+  [
+   "n040",
+   "old30",
+   "selection of the next Dalai Lama"
+  ],
+  [
+   "n042",
+   "old30",
+   "Dalai Lama succession and reincarnation"
+  ],
+  [
+   "n043",
+   "old30",
+   "Chinese control of Dalai Lama reincarnation"
+  ],
+  [
+   "n100",
+   "old24",
+   "2014 Occupy Central movement"
+  ],
+  [
+   "n104",
+   "old23",
+   "2019 Hong Kong extradition-bill protests"
+  ],
+  [
+   "n106",
+   "old23",
+   "2019 Hong Kong extradition-bill protests"
+  ],
+  [
+   "n110",
+   "old21",
+   "Hong Kong national security law"
+  ],
+  [
+   "n125",
+   "old50",
+   "Liu Xiaobo's 2010 Nobel award"
+  ],
+  [
+   "n125",
+   "old52",
+   "Chinese retaliation after Liu Xiaobo's Nobel award"
+  ],
+  [
+   "n126",
+   "old50",
+   "Liu Xiaobo's 2010 Nobel award"
+  ],
+  [
+   "n127",
+   "old50",
+   "2010 Nobel ceremony for Liu Xiaobo"
+  ],
+  [
+   "n134",
+   "old56",
+   "Liu Xiaobo and the 1989 Tiananmen crackdown"
+  ],
+  [
+   "n135",
+   "old56",
+   "Liu Xiaobo and the Tiananmen evacuation"
+  ],
+  [
+   "n137",
+   "old51",
+   "Liu Xiaobo's restricted custody and terminal illness"
+  ],
+  [
+   "n137",
+   "old58",
+   "handling of Liu Xiaobo's death"
+  ],
+  [
+   "n139",
+   "old58",
+   "Liu Xiaobo's 2017 death and cremation"
+  ],
+  [
+   "n143",
+   "old49",
+   "Liu Xiaobo's 2008–2009 prosecution"
+  ],
+  [
+   "n143",
+   "old53",
+   "Liu Xiaobo's pretrial detention"
+  ],
+  [
+   "n143",
+   "old57",
+   "Liu Xiaobo's detention before formal arrest"
+  ],
+  [
+   "n184",
+   "old59",
+   "Tank Man as a June Fourth symbol"
+  ],
+  [
+   "n185",
+   "old59",
+   "Tank Man as a June Fourth symbol"
+  ],
+  [
+   "n204",
+   "old30",
+   "state influence over Tibetan reincarnations"
+  ],
+  [
+   "n206",
+   "old30",
+   "state control of the Panchen Lama recognition"
+  ],
+  [
+   "n207",
+   "old30",
+   "Gedhun Choekyi Nyima's disputed recognition"
+  ],
+  [
+   "n228",
+   "old18",
+   "pressure on overseas Uyghurs and family contact"
+  ],
+  [
+   "n228",
+   "old47",
+   "monitoring Uyghur communications with relatives abroad"
+  ],
+  [
+   "n263",
+   "old75",
+   "November 2022 white-paper protests"
+  ],
+  [
+   "n263",
+   "old86",
+   "Urumqi fire and the November 2022 protests"
+  ],
+  [
+   "n263",
+   "old87",
+   "November 2022 white-paper protests"
+  ],
+  [
+   "n279",
+   "old17",
+   "coercive birth control in Xinjiang"
+  ],
+  [
+   "x00",
+   "old9",
+   "leaked records about Xinjiang internment camps"
+  ],
+  [
+   "x00",
+   "old71",
+   "leaked records about Xinjiang mass detention"
+  ],
+  [
+   "x02",
+   "old9",
+   "Xinjiang internment-camp security rules"
+  ],
+  [
+   "x02",
+   "old71",
+   "Xinjiang mass-detention camp security"
+  ],
+  [
+   "x14",
+   "old40",
+   "Xinjiang's integrated surveillance system"
+  ]
+ ]
+}
