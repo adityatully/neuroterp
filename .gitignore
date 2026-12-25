@@ -30,3 +30,6 @@ unsloth_compiled_cache/
 # cloud pod address (local only)
 cloud/.pod
 cloud/.known_hosts
+
+# the user's own messages, word for word (local only)
+notes/original_messages.md
