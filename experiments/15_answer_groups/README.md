@@ -15,7 +15,7 @@ Not fully blind: Claude had seen the vector's gains for some of these questions 
 | answers about something else | takes another event, person or place for the one asked about | 11 |
 | answers openly | answers the question without the above, right or with wrong details | 34 |
 
-**Next.** Agree on the groups with the user, then label all dev answers (normal 1,260, vector 630) without showing the arm.
+**Steps 2 and 3 (25 Dec 2026).** The groups were kept as they are. Pilot, labels of all 1,890 dev answers and checks: `labelling.md`; tables: `results/exp15/report.txt`; short version in the log.
 
 ## What I learned
 (to write)
