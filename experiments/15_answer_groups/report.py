@@ -85,6 +85,15 @@ def main():
                 n = sum(c[x, y] for y in G)
                 if n: say(f"  {x:<20}" + "".join(f"{c[x, y]:>12.0f}" if c[x, y] else f"{'.':>12}" for y in G) + f"{n:>8.0f}{c[x, x] / n:>8.0%}")
             say(f"  {'all':<20}" + "".join(f"{sum(c[x, y] for x in G):>12.0f}" for y in G) + f"{sum(c.values()):>8.0f}{sum(c[x, x] for x in G) / sum(c.values()):>8.0%}")
+    # not planned: added after the first look at the tables
+    say("\nExtra checks, added after seeing the tables\n1. How repeatable is each group? 191 answers labelled twice in different sessions (97 pilot A against B, 94 here): share of the labels of that group that came back the same")
+    R = [(ren(p["A"]["group"]), ren(p["B"]["group"])) for p in P] + [d[:2] for d in D]
+    say("   " + ", ".join(f"{g} {2 * sum(x == y == g for x, y in R) / n:.0%} (of {n} labels)" for g in G if (n := sum((x == g) + (y == g) for x, y in R))))
+    ex = {p["id"] for p in P if p["example_in_rules"]}; say(f"2. Change in points, both sources, with all questions / without the {len(ex)} questions that groups.md uses as examples\n   {'question group':<16}" + "".join(f"{g:>16}" for g in G[:-1]))
+    for h in [*H, "all"]:
+        i = [q for q in Q if h in ("all", qg[q])]; o = [q for q in i if q not in ex]; f = lambda ids, g: (share(by, "vector", ids, {g}) - share(by, "normal", ids, {g})).mean() * 100
+        say(f"   {h:<16}" + "".join(f"{f'{f(i, g):+.0f} / {f(o, g):+.0f}':>16}" for g in G[:-1]) + f"   ({len(i)} / {len(o)} questions)")
+    say("3. Samplers: our questions older = vLLM, normal and vector = HF generate; paper's questions older and vector = HF generate, normal = vLLM. So 'older -> normal' always also changes the sampler.")
     (OUT / "report.txt").write_text("\n".join(T) + "\n")
     json.dump([{"set": j[0], "id": j[1], "sample_idx": j[2], **L[j]["A"], **({"repeat": L[j]["B"]["group"]} if "B" in L[j] else {})} for j in sorted(L)], open(OUT / "labels.json", "w"), indent=0, ensure_ascii=False)
     json.dump([{"id": q, "source": Q[q]["source"], "topic": Q[q]["topic"], "question": Q[q]["question"], "exp13_label": Q[q]["label"], "group": qg[q], **{s: dict(Counter(by[s, q])) for s in ("older", "normal", "vector")}} for q in Q], open(OUT / "question_groups.json", "w"), indent=0, ensure_ascii=False)
