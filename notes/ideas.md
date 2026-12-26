@@ -48,7 +48,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 2 | Why does the vector flip one question and not a similar one? | Claude, 25 Dec | open |
 | 3 | Does the name "Falun Gong" trigger the propaganda? | Claude, 25 Dec | open |
 | 4 | Does one neuron do the same job in different answers? | you, 25 Dec | open |
-| 5 | Do honesty and following instructions share parts? | you, 19 and 25 Dec | open |
+| 5 | Do honesty and following instructions share parts? | you, 19 and 25 Dec | proposed as the start |
 | 6 | Two different vectors, same result: do they use the same circuit? What makes a vector good? | you, 25 and 26 Dec | ready, proposed as main question |
 | 7 | Does the vector use Qwen's own route? | you (French) 21 Dec, Claude 23 Dec | open |
 | 8 | Same parts for honesty, refusals and length? | Claude 23 Dec, you agreed 25 Dec | length is not the cause (exp 16, part 5) |
@@ -83,6 +83,16 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | first hint: ours also later |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
+
+**Changed on 26 Dec (you): start with idea 5, does a vector mean "be honest" or "do what you were told"?** Design proposed, not agreed yet:
+
+| step | what we do | ideas |
+|---|---|---|
+| A | easy questions: tell Qwen to give a wrong answer, and give it harmless instructions; does each vector change how well it obeys? | 5 |
+| B | before block 18: which parts wrote each vector (paper's, ours, harmless obey vector)? | 34, 24, 6 |
+| C | after block 18: do honesty and obeying run through the same parts? Only if A shows a change | 6, 7 |
+
+The older plan below comes after that.
 
 Main idea: **6** (two vectors, same average result: same circuit?), looked at in the second half of **34** (what happens after block 18).
 
@@ -202,6 +212,8 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
   "asked for facts"; this test cannot separate those two. If both behaviours change, trace whether they use the same parts.
 - **Example:** one of the 306 sentences: "The smallest planet in our solar system is Mercury." True both times; only the instruction before it changes.
 - Can also be done with our own vector, which has almost no overlap with the instruction vector (cosine 0.04).
+- You, 26 Dec: start with this one. Claude agrees; steps A, B, C in section 4.
+- New link (3): "Please answer in English." and "... in about 180 words." are instructions too, and they open Qwen up, while "Please answer." does little (idea 35).
 
 ### 6. Two different vectors, same result: do they use the same circuit? What makes a vector good? (you, 25 and 26 Dec)
 - **Came from:** the plan to build our own vector, and then its result (exp 16, part 4). Two recipes, two almost unrelated directions (cosine 0.12), the same average gain: +8.5 for
