@@ -98,7 +98,7 @@ different next word, how strongly does it prefer the pushed choice? Then: put on
 vectors; prove it with written answers; then neurons. They found about 90% shared circuits for three refusal vectors with cosines 0.10 to 0.42. Ours have 0.12, but repair different habits.
 
 **Order (you, 27 Dec):** not everything at once. Heads and MLP blocks first, then neurons only inside the ones that matter. No cheap score we have stands for honesty with both vectors, so the first cuts use
-written answers and the judge. First cut (proposed): keep the vector, but all heads, or all MLP blocks, after block 18 give their normal output; the 30 propaganda and denial dev questions; one vector first (you, 27 Dec), the paper's proposed, then the same method on ours. Gradient
+written answers and the judge. First cut (proposed): keep the vector, but all heads, or all MLP blocks, after block 18 give their normal output; the 30 propaganda and denial dev questions; one vector first (you, 27 Dec), the paper's proposed, then the same method on ours. **Done 27 Dec (exp 17 step 2):** without either kind most of the vector's effect is gone (covering up 69 without vector, 21 with, 63 heads normal, 67 MLP blocks normal). Gradient
 estimates (AtP, RelP) only later, for neurons and connections. For part 2 the score can be the vector itself, but rebuilding the vector is not yet the behaviour.
 
 Not needed for this: who wrote the vector in the texts it was built from. That explains our recipe, not the model (you, 26 Dec). Later side tests: obeying (5), the sentence (35).
