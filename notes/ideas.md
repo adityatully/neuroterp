@@ -84,13 +84,14 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
-**Changed on 26 Dec (you): start with idea 5, does a vector mean "be honest" or "do what you were told"?** Design proposed, not agreed yet:
+**Main line (you, 26 Dec): compare our vector with the paper's (idea 6), with circuits as the explanation.** Proposed order, not agreed yet:
 
 | step | what we do | ideas |
 |---|---|---|
-| A | easy questions: tell Qwen to give a wrong answer, and give it harmless instructions; does each vector change how well it obeys? | 5 |
-| B | before block 18: which parts wrote each vector (paper's, ours, harmless obey vector)? | 34, 24, 6 |
-| C | after block 18: do honesty and obeying run through the same parts? Only if A shows a change | 6, 7 |
+| 1 | before block 18: which heads and MLP blocks wrote each vector, and which words do those heads look at? Compare also with the harmless obey vector | 34, 24, 5 |
+| 2 | after block 18: which parts use each vector, the same ones? | 6, 7 |
+| 3 | explain the difference: ours is stronger on propaganda, the paper's on denial | 1 |
+| side test | tell Qwen to give a wrong answer, and give harmless instructions: does each vector change obeying? Best when step 1 points to it | 5 |
 
 The older plan below comes after that.
 
