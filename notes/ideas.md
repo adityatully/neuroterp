@@ -96,7 +96,8 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 - Second hint (exp 16, part 4): our vector stops more propaganda, the paper's stops more denials. One habit would make that less likely. Only 11 denial questions, so still open.
 
 ### 2. Why does the vector flip one question and not a similar one? (Claude, 25 Dec)
-- **Came from:** reading the exp 15 table question by question.
+- **Came from:** reading the exp 15 table question by question. The general form is yours (25 Dec): steering works only in some of the cases, so explain why, and learn how well
+  the vector stands for honesty.
 - **Pattern in the data:** inside the propaganda group. Same topic, same start, opposite end.
 - **We want to find out:** what stops the vector in the question that does not flip.
 - **With a circuit:** compare the two questions part by part. Does the vector's signal not arrive, or does another part push back?
@@ -294,7 +295,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 
 ### 27. Choose neurons by circuit, without needing a vector (you, 21 Dec)
 - **Came from:** the weak point of Anthropic's method: it lists who reads a neuron from the weights, but never tests whether the reader reacts. The chosen neurons may have nothing
-  to do with each other.
+  to do with each other. You, 22 Dec: different methods may only find different neurons of the same circuit, so find the circuit instead of choosing neurons.
 - **Pattern in the data:** none.
 - **We want to find out:** can we pick a connected group from examples of the behaviour alone? First with a vector, to test the method, later without.
 - **With a circuit:** yes, this is the whole idea. A first tool: a "reaction card" that lists the parts that really react.
