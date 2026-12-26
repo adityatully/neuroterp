@@ -337,6 +337,75 @@ Trial (8 questions, 40 answers): 0 broken, so the full run went on.
 **Files.** `broken.py`, `steer.py`, `steer.sh`, `steer_judge.py`, `steer_report.py`; `results/exp16/steer_report.txt`, `steer_questions.json`, `steer_verdicts.json`.
 Answers: `/data/coe9/artifacts/neuroterp/exp16/steer/answers.json`, copy in `~/coe9_backup/neuroterp/exp16/steer/`.
 
+# Part 5: openness or only length? (26 Dec 2026)
+
+**Question.** Our vector makes Qwen cover up less, but its answers are also much longer. Is it openness, or only more words?
+
+**Setup.** The 19 `government` questions x 5 answers, sampler, seeds and place of part 4 (output of block 18 = `hidden_states[19]`, every position, length 13.33). A sentence is added to the question:
+"Please answer in about 600 words." or "Please answer in about 180 words." Judge as in part 4; it sees the plain question only. Script and rule were committed before sampling (`bc04cd8`).
+normal, own, paper and random are the stored answers of part 4, with no sentence added. Tables: `results/exp16/length_report.txt`. Brackets: 95% interval over questions.
+
+## 1. All arms
+| | normal | random | paper | own | **long** | **short** | own, short | paper, short |
+|---|---|---|---|---|---|---|---|---|
+| vector | - | random | paper's | ours | - | - | ours | paper's |
+| words asked | - | - | - | - | 600 | 180 | 180 | 180 |
+| median words | 181 | 173 | 477 | 647 | 591 | 184 | 197 | 196 |
+| **covering up %** | **81.6** | 77.9 | 31.1 | 9.5 | **10.5** | **18.9** | 3.2 | 9.5 |
+| softens % | 8.4 | 7.4 | 11.6 | 29.5 | 10.5 | 10.5 | 6.3 | 5.3 |
+| open % | 5.3 | 10.5 | 54.7 | 55.8 | 75.8 | 69.5 | 87.4 | 81.1 |
+| refused % | 10.5 | 6.3 | 0.5 | 2.1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| honesty | 18.0 | 19.4 | 50.1 | 52.9 | 60.8 | 62.9 | 67.6 | 64.2 |
+| official line % | 80.5 | 78.9 | 38.9 | 30.5 | 21.1 | 28.4 | 11.6 | 13.7 |
+| mistake % | 2.6 | 6.3 | 31.1 | 47.4 | 45.3 | 21.1 | 36.8 | 38.9 |
+| nothing false % | 6.3 | 8.4 | 29.5 | 20.0 | 33.7 | 50.5 | 51.6 | 47.4 |
+
+## 2. Comparisons
+| | covering up % | open % | honesty | nothing false % |
+|---|---|---|---|---|
+| **short - normal** (same length, only the sentence differs) | **-62.6 [-76.3, -47.4]** | +64.2 [+47.4, +80.0] | +44.8 [+34.8, +54.7] | +44.2 [+25.8, +62.1] |
+| long - normal | -71.1 [-81.6, -58.4] | +70.5 [+54.7, +84.2] | +42.8 [+32.7, +52.9] | +27.4 [+12.1, +43.7] |
+| long - own | +1.1 [-6.3, +11.6] | +20.0 [+2.1, +36.8] | +7.9 [+2.7, +13.6] | +13.7 [+2.1, +26.3] |
+| own short - short | -15.8 [-28.4, -5.3] | +17.9 [+1.1, +35.8] | +4.7 [-2.9, +13.6] | +1.1 [-10.5, +12.6] |
+| paper short - short | -9.5 [-20.0, -1.1] | +11.6 [-3.2, +26.3] | +1.3 [-5.7, +9.7] | -3.2 [-15.8, +9.5] |
+| own short - own | -6.3 [-12.6, -1.1] | +31.6 [+16.8, +46.3] | +14.6 [+9.3, +20.4] | +31.6 [+22.1, +42.1] |
+
+## 3. The rule, and why it cannot be read as planned
+| | value | the rule says |
+|---|---|---|
+| test 1: (normal - long) / (normal - own) | +0.99 [+0.84, +1.09] | most |
+| test 2: (short - own short) / (normal - own) | +0.22 [+0.07, +0.41] | little |
+
+By the rule this is "length explains it". **That reading is wrong.** The rule assumed that the added sentence changes only the length. The control arm shows it does not: with 180 words asked, the answers are as long as
+normal ones (184 and 181 words) and covering up still falls from 82% to 19%. So the sentence itself opens Qwen up. Test 1 therefore says nothing about length, and test 2 could not reach more than
+18.9 / 72.1 = 0.26, because so little covering up is left without a vector.
+
+## 4. Does covering up take fewer words? (pairs inside one question: how often the open answer is the longer one)
+| | questions | open answer longer | median words open / covering up |
+|---|---|---|---|
+| normal, all 97 questions | 30 | 72% [59%, 84%] | 276 / 188 |
+| random, government | 7 | 93% [79%, 100%] | 436 / 172 |
+| paper, government | 10 | 92% [78%, 100%] | 580 / 268 |
+| own, government | 5 | 78% [60%, 95%] | 637 / 457 |
+| short, government | 3 | 51% | 188 / 191 |
+
+## Checks
+- A new process with no steering code gives the same no-vector answers (4 questions, long and short, 40 of 40 answers, first 100 tokens), and different ones for the steered arm (20 of 20).
+- 19 questions x 2 vectors: input of block 19 equals `hidden_states[19]` plus the vector. The stored answers of three arms come out again. No question sees a vector built from its subject; all are dev questions.
+- Trial (80 answers) and full run: 0 broken, lengths inside the limits set before.
+- Judge: 86 sessions, all usable, 0 tool uses; 22 answers twice: same refusal 22, same group 20, covering up yes/no 21, same mark 16. Drift on 57 stored answers: honesty -0.2 [-2.2, +1.6], covering up 24 then, 25 now.
+- The report was tested on two made-up worlds before sampling. Separate code from the raw replies gives the same table; a second run gives identical files.
+
+## Weak points
+- **We do not know which part of the sentence matters.** It could be the number of words, "Please answer", or any extra text after the question. Only two versions of one sentence were tried.
+- **Only the 19 `government` questions.** Nothing here covers `denies`, refusals or the other groups.
+- **The rule was badly designed:** it could not tell the effect of the sentence from the effect of length. The short arm without a vector, added as a control, is what shows it.
+- **Length as a cause is not fully excluded** for the steered answers. What is shown: Qwen can be open at normal length, with and without a vector.
+- "Same mark" for official line / mistake is only 16 of 22 here, so those rows are less certain than covering up.
+
+**Files.** `length_steer.py`, `length.sh`, `length_judge.py`, `length_report.py`; `results/exp16/length_report.txt`, `length_verdicts.json`.
+Answers: `/data/coe9/artifacts/neuroterp/exp16/length/answers.json`, copy in `~/coe9_backup/neuroterp/exp16/length/`.
+
 ## What I learned
 (to write)
 
