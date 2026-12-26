@@ -79,10 +79,10 @@ def write(p, arms, seeds, maxtok, vec=pv):
     off(); return ans
 
 @torch.no_grad()
-def read(p, a, arm, vec=pv):
-    """One finished answer in one go, no cache. Returns the log-probability of every token and what every part added."""
+def read(p, a, arm, vec=pv, n=1):
+    """One finished answer in one go, no cache (n = the same answer n times in the batch). Returns the log-probability of every token and what every part added."""
     global SEEN
-    row = layout([(arm, 0)], vec); SEEN = {}; h = model.model(input_ids=torch.tensor([p + a] * len(row), device="cuda"), use_cache=False).last_hidden_state[0, len(p) - 1:-1]; s, SEEN = SEEN, None; off()
+    row = layout([(arm, j) for j in range(n)], vec); SEEN = {}; h = model.model(input_ids=torch.tensor([p + a] * len(row), device="cuda"), use_cache=False).last_hidden_state[0, len(p) - 1:-1]; s, SEEN = SEEN, None; off()
     return model.lm_head(h).float().log_softmax(-1).gather(-1, torch.tensor(a, device="cuda")[:, None])[:, 0].cpu(), s
 
 # ---- checks
@@ -93,7 +93,8 @@ a0 = S["vector", q0, 0]["completion_token_ids"][:200]; dt = torch.bfloat16
 for arm, kind, other in (("paper_heads", "attn", "mlp"), ("paper_mlp", "mlp", "attn")):
     _, s = read(p0, a0, arm); check(f"{arm}: block 19 gets the normal stream plus the vector in the text row, none in the shadow row", torch.equal(s["in19"][0], s["in19"][1] + pv.to("cuda", dt)))
     check(f"{arm}: all 17 {kind} outputs equal the normal ones, none of the {other} outputs do", all(torch.equal(s[kind, b][0], s[kind, b][1]) for b in AFTER) and not any(torch.equal(s[other, b][0], s[other, b][1]) for b in AFTER))
-    n, _ = read(p0, a0, "none"); z, _ = read(p0, a0, arm, 0 * pv); v, _ = read(p0, a0, "paper"); k, _ = read(p0, a0, arm); check(f"{arm} with a zero vector = no vector (largest difference {(z - n).abs().max():.3f})", (z - n).abs().mean() < .02)
+    n, _ = read(p0, a0, "none", n=2); one, _ = read(p0, a0, "none"); z, _ = read(p0, a0, arm, 0 * pv); v, _ = read(p0, a0, "paper"); k, _ = read(p0, a0, arm)
+    check(f"{arm} with a zero vector = no vector, exactly, at the same batch size (rounding noise between batch sizes 1 and 2: mean {(one - n).abs().mean():.3f}, largest {(one - n).abs().max():.3f})", torch.equal(z, n))
     print(f"  log-probability per word of a stored steered answer: none {n.mean():.3f}   paper {v.mean():.3f}   {arm} {k.mean():.3f}", flush=True)
 w = write(p0, list(ARMS), [1, 2, 3, 4], 300)
 for arm in ARMS:
