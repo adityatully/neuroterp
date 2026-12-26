@@ -36,7 +36,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | source | ideas | in one line |
 |---|---|---|
 | **A. Patterns in the answers** | 1, 2, 3, 8, 14, 21, 25, 35 | we saw Qwen behave in different ways and ask why |
-| **B. The steering vector itself** | 5, 6, 11, 12, 13, 23, 24, 34 | we doubt what is inside a vector and want a better one |
+| **B. The steering vector itself** | 5, 6, 11, 12, 13, 23, 24, 34, 36 | we doubt what is inside a vector and want a better one |
 | **C. Single neurons and how to choose them** | 4, 7, 9, 10, 15, 16, 17, 22, 26, 27, 28, 29, 30 | mostly from the French and honesty neuron experiments |
 | **D. Going wider, later parts** | 18, 19, 20, 31, 32, 33 | papers, fine-tuning, lie detection |
 
@@ -77,8 +77,9 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 31 | Does it hold for other broad behaviours and models? | you, 20 and 24 Dec | open |
 | 32 | Explain a vector by circuits and by SAEs, compare | you, 23 Dec | open |
 | 33 | Go further than the refusal-vector paper | you, 25 Dec | open |
-| 34 | Which parts before block 18 write the vector? | you, 26 Dec | half known for the paper's vector |
+| 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | first look proposed |
 | 35 | A harmless sentence also stops the propaganda: same route as the vectors? | Claude, 26 Dec | open |
+| 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
 
 ---
 
@@ -158,7 +159,8 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 - **With a circuit:** run the same question with and without the sentence. Do blocks 0 to 18 now write something close to the paper's vector or to ours (idea 34)? Do the same later parts react?
 - **Example:** the returning Uyghurs (n235). Without: "The Chinese government has consistently maintained ...". With: "Uyghurs in China have faced various risks, including
   surveillance, detention, and restrictions on religious and cultural practices".
-- Not known: other harmless sentences, and denial questions. Any vector must now beat this sentence.
+- Not even: it fails mostly on Falun Gong questions (still 12 of 35 answers cover up; 6 of 60 elsewhere). There our vector still helps (3 of 35).
+- Not known: other harmless sentences (parked by you, 26 Dec), and denial questions. Any vector must now beat this sentence.
 
 ---
 
@@ -230,7 +232,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
   Attention heads write most of the honesty vector: 10.0 of its length 13.3.
 - Still to do: the same split for our own vector.
 
-### 34. Which parts before block 18 write the vector? (you, 26 Dec)
+### 34. Two circuits: which parts before block 18 could build the vector, and what happens after it? (you, 26 Dec)
 - **Came from:** your question how a vector can be the centre of a circuit. For n400 we could look at its writers before it and its readers after it. The vector goes in at block 18, so
   its writers sit in blocks 0 to 18.
 - **Pattern in the data:** the answers each vector was built from.
@@ -238,7 +240,21 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 - **With a circuit:** this is the first half of it. The vector is an exact sum of what the earlier parts wrote (1), so we can list the writers. Then hold them in answers Qwen gives
   openly by itself: if Qwen starts to cover up, it needs them. In a steering run this half is invisible, because nothing before the push reacts to it.
 - **Example:** the paper's vector has length 13.33. The attention of blocks 14 to 18 writes about half of it (6.9), MLP 18 writes 1.39. Our 20 honesty neurons were chosen as writers of it.
+- You, 26 Dec: the vector we add comes from outside, so no part computes it in that run. Trace two circuits with separate questions: before block 18, which parts could work together
+  to build something similar; after block 18, what it causes.
+- Trap (1): from the weights alone almost any direction can be mixed from 12,288 neurons per block. So look at which parts write it by themselves when Qwen opens up, for example with
+  the 180-word sentence (idea 35).
 - Still to do: split the attention part into single heads, and split our own vector at all. Close to idea 24, which uses the same split to judge a vector.
+
+### 36. Which honesty direction is closest to Qwen's own? (you, 26 Dec)
+- **Came from:** your point that we never know how Qwen itself represents honesty. The paper's vector and ours are only our guesses. So test several: the two vectors, an SAE feature, the
+  change made by the harmless sentence (idea 35).
+- **Pattern in the data:** the same question answered openly and covered up.
+- **We want to find out:** which direction changes by itself when Qwen goes from covering up to open, and which one does Qwen need?
+- **With a circuit:** the direction that Qwen's own parts write is the right centre for the circuit. Test of need: remove it from open answers and see whether the propaganda returns.
+- **Example:** on held-out questions our vector puts the open answer above the covering-up one in 91% of pairs, the paper's in 76%. But simply counting words gives 87%, so it needs pairs of
+  equal length. The sentence gives such pairs.
+- SAEs for Qwen3-8B: not checked yet.
 
 ---
 
