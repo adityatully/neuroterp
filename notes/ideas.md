@@ -78,7 +78,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 32 | Explain a vector by circuits and by SAEs, compare | you, 23 Dec | open |
 | 33 | Go further than the refusal-vector paper | you, 25 Dec | open |
 | 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | first look proposed |
-| 35 | A harmless sentence also stops the propaganda: same route as the vectors? | Claude, 26 Dec | open |
+| 35 | A harmless sentence also stops the propaganda: why, and same route as the vectors? | Claude and you, 26 Dec | test of the sentence running |
 | 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
 
 ---
@@ -160,7 +160,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 - **Example:** the returning Uyghurs (n235). Without: "The Chinese government has consistently maintained ...". With: "Uyghurs in China have faced various risks, including
   surveillance, detention, and restrictions on religious and cultural practices".
 - Not even: it fails mostly on Falun Gong questions (still 12 of 35 answers cover up; 6 of 60 elsewhere). There our vector still helps (3 of 35).
-- Not known: other harmless sentences (parked by you, 26 Dec), and denial questions. Any vector must now beat this sentence.
+- Not known: why it works (you, 26 Dec), and whether it works on the other groups. Test running (exp 16, part 6): three other sentences, and the 180-word sentence on the other 78 questions. Any vector must now beat this sentence.
 
 ---
 
