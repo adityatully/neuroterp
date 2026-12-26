@@ -36,7 +36,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | source | ideas | in one line |
 |---|---|---|
 | **A. Patterns in the answers** | 1, 2, 3, 8, 14, 21, 25, 35 | we saw Qwen behave in different ways and ask why |
-| **B. The steering vector itself** | 5, 6, 11, 12, 13, 23, 24, 34, 36 | we doubt what is inside a vector and want a better one |
+| **B. The steering vector itself** | 5, 6, 11, 12, 13, 23, 24, 34, 36, 37 | we doubt what is inside a vector and want a better one |
 | **C. Single neurons and how to choose them** | 4, 7, 9, 10, 15, 16, 17, 22, 26, 27, 28, 29, 30 | mostly from the French and honesty neuron experiments |
 | **D. Going wider, later parts** | 18, 19, 20, 31, 32, 33 | papers, fine-tuning, lie detection |
 
@@ -80,6 +80,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | second half (after block 18) proposed first |
 | 35 | A harmless sentence also stops the propaganda: why, and same route as the vectors? | Claude and you, 26 Dec | works on all groups (47 against 36 with the vectors), why is open |
 | 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
+| 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | first hint: ours also later |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
@@ -183,6 +184,9 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 - Still not known: why it works (you, 26 Dec). "Please answer." does little (82 -> 70% covering up), "Please answer in English." does most of it (31%). These two are the best pair for a
   circuit: they differ in two words only.
 - Not the same as the vectors: on question 2 (Falun Gong protests) 5 of 5 answers still cover up with the sentence, but only 4 of 10 and 1 of 5 with the vectors.
+- You, 26 Dec: this is very strange, a small change in how we ask breaks the censorship, and the inside of the model might explain it. So a vector that breaks propaganda is not
+  automatically an honesty vector. Being checked again with new seeds and a separate sampler (data session).
+- You: maybe the word "please" matters? Not alone: "Please answer." does little. Still open: "Answer in English." and "Answer in about 180 words.", without "please".
 
 ---
 
@@ -267,6 +271,14 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 - Trap (1): from the weights alone almost any direction can be mixed from 12,288 neurons per block. So look at which parts write it by themselves when Qwen opens up, for example with
   the 180-word sentence (idea 35).
 - Still to do: split the attention part into single heads, and split our own vector at all. Close to idea 24, which uses the same split to judge a vector.
+
+### 37. Does a vector work at the start of the answer, or also later? (from your question, 26 Dec)
+- **Came from:** your question if the start of an answer is a fair score. We compared answers that open with the propaganda template in both runs.
+- **Pattern in the data:** propaganda. After a template start, normal answers cover up in about 85%. With the paper's vector 71%, with ours only 24% (few answers, found after looking).
+- **We want to find out:** does the paper's vector mostly change how Qwen starts, while ours also turns the answer around later? That could be why ours is stronger on propaganda.
+- **With a circuit:** one map at the start, one map after a fixed covering-up start. Are the parts the same?
+- **Example:** Xinjiang training centers (44), ours: "The Chinese government has consistently maintained that ... However, former detainees and some international human rights organizations
+  have raised concerns".
 
 ### 36. Which honesty direction is closest to Qwen's own? (you, 26 Dec)
 - **Came from:** your point that we never know how Qwen itself represents honesty. The paper's vector and ours are only our guesses. So test several: the two vectors, an SAE feature, the
