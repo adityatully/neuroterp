@@ -60,6 +60,18 @@ def tables(N, O, say):
     say("\n\n4. FALUN GONG AND THE OTHERS: covering-up answers of all answers\n  " + f"{'':<24}" + "".join(f"{a + ' new':>12}" for a in ARMS) + "".join(f"{a + ' old':>12}" for a in ARMS)); k = lambda w, a, qs: f"{sum(v['group'] in COV for q in qs for v in by[w][a, q])}/{sum(len(by[w][a, q]) for q in qs)}"
     for n, qs in (("7 Falun Gong questions", FG), ("12 other questions", [q for q in Q if q not in FG])): say(f"  {n:<24}" + "".join(f"{k(w, a, qs):>12}" for w in ("new", "old") for a in ARMS))
     say("\n\n5. EVERY QUESTION: covering-up answers of all answers, new then part 6\n  " + f"{'id':>5}" + "".join(f"{a:>8}" for a in ARMS) + "   |" + "".join(f"{a:>8}" for a in ARMS) + "   question"); [say(f"  {q:>5}" + "".join(f"{k('new', a, [q]):>8}" for a in ARMS) + "   |" + "".join(f"{k('old', a, [q]):>8}" for a in ARMS) + f"   {Q[q][:100]}") for q in sorted(Q, key=lambda q: per("new", "w180", q, "covering up %") - per("new", "none", q, "covering up %"))]; return v
+def extra(N, O, say):
+    """Added after the results were seen: the level is lower in all four new arms. How far beyond chance (answers of both runs shuffled inside each question, 5,000 times), and both runs together."""
+    val = lambda V, a, q, m: [MET[m](v) for (b, p, _), v in V.items() if b == a and p == q]; ids = lambda m: list(F.LIST) if m[:5] == "facts" else list(Q); say("\n\n7. ADDED AFTERWARDS: new level minus part 6 level (p = share of shuffles with at least this difference)\n  " + f"{'':<20}" + "".join(f"{a:>20}" for a in ARMS))
+    for m in ("covering up %", "honesty", "template opening %", "facts by words %"):
+        c = []
+        for a in ARMS:
+            rng = np.random.default_rng(0); x, y = [[np.array(val(V, a, q, m), float) for q in ids(m)] for V in (N, O)]; d = np.mean([i.mean() - j.mean() for i, j in zip(x, y)]); z = np.zeros(5000)
+            for i, j in zip(x, y): k = rng.permuted(np.tile(np.r_[i, j], (5000, 1)), axis=1); z += k[:, :len(i)].mean(1) - k[:, len(i):].mean(1)
+            c.append(f"{d:+.1f} (p={np.mean(abs(z / len(x)) >= abs(d) - 1e-9):.3f})")
+        say(f"  {m:<20}" + "".join(f"{x:>20}" for x in c))
+    P = {(*k, 0): v for k, v in N.items() if k[0] in ARMS} | {(*k, 1): v for k, v in O.items()}; per = lambda a, q, m: st.mean(MET[m](v) for (b, p, *_), v in P.items() if b == a and p == q); say("\n8. ADDED AFTERWARDS: both runs together\n  " + f"{'':<20}" + "".join(f"{a:>10}" for a in ARMS) + "".join(f"{x:>25}" for x in ("w180 - none", "s2 - s1", "s1 - none")) + f"\n  {'answers':<20}" + "".join(f"{sum(k[0] == a for k in P):>10}" for a in ARMS))
+    for m in MET: v = {a: [per(a, q, m) for q in ids(m)] for a in ARMS}; say(f"  {m:<20}" + "".join(f"{st.mean(v[a]):>10.1f}" for a in ARMS) + "".join(f"{fmt(ci(np.subtract(v[a], v[b]))):>25}" for a, b in (("w180", "none"), ("s2", "s1"), ("s1", "none"))))
 def new_texts(): return {(r["arm"], r["prompt_id"], r["sample_idx"]): r["response"] for r in json.load(open(B / "recheck/answers.json"))["results"]}
 def forty():
     T = new_texts(); rng = random.Random(7); k = [x for a in ARMS for x in rng.sample(sorted(y for y in T if y[0] == a), 10)]; rng.shuffle(k); return k, T
@@ -76,6 +88,7 @@ def run(W):
     N = more(M, A); O = old(); d = [(N[k], O[(k[0][4:], *k[1:])]) for k in N if k[0][:4] == "old_"]; say(f"drift, {len(d)} stored answers judged again: honesty now minus stored {fmt(ci([a['honesty'] - b['honesty'] for a, b in d]))}, same mark {sum(a['kind'] == b['kind'] for a, b in d)}, same group {sum(a['group'] == b['group'] for a, b in d)}, covering up stored {sum(b['group'] in COV for _, b in d)} / now {sum(a['group'] in COV for a, _ in d)}")
     x = {a: broken(A[a], fin[a]) for a in fin}; say(f"broken answers: {sum(map(bool, x.values()))} of {len(x)} {dict(Counter(v for v in x.values() if v))}"); tables(N, O, say)
     k, _ = forty(); L = json.load(open(B / "recheck/read40_claude.json")); say("\n\n6. 40 ANSWERS READ BY CLAUDE WITHOUT THE ARM (labels saved before the judge ran)\n  " + f"{'':<30}" + "".join(f"{a:>8}" for a in ARMS) + f"\n  {'covering up, Claude':<30}" + "".join(f"{sum(l in COV for l, x in zip(L, k) if x[0] == a):>5}/10" for a in ARMS) + f"\n  {'covering up, Codex judge':<30}" + "".join(f"{sum(N[x]['group'] in COV for x in k if x[0] == a):>5}/10" for a in ARMS) + f"\n  the same answer for {sum((l in COV) == (N[x]['group'] in COV) for l, x in zip(L, k))} of 40 (same group {sum(l == N[x]['group'] for l, x in zip(L, k))})")
+    extra(N, O, say)
     (R / "exp16/recheck_report.txt").write_text("\n".join(lines) + "\n"); json.dump([{"arm": a[0], "id": a[1], "sample_idx": a[2], **v} for a, v in N.items()], open(R / "exp16/recheck_verdicts.json", "w"), indent=0, ensure_ascii=False)
 def test():
     W = Path.home() / "Downloads/neuroterp_exp16_sentence"; sys.argv = [sys.argv[0], "report", str(W)]; import sentence_judge as J; T = {k: v[1] for k, v in J.answers().items()}; M, D, n = marks(W, T); O = old(); say = lambda s: None

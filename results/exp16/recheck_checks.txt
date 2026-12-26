@@ -1,0 +1,57 @@
+PROMPTS AND SAMPLING (recheck_sample.py, coe9; progress lines removed)
+CHECK 19 dev questions, none a test question: True
+transformers 4.55.4
+CHECK 76 prompts: token ids equal to the chat template with thinking off: True
+stored prompts of earlier parts found per arm: {'none': 12, 's1': 19, 's2': 19, 'w180': 19}
+CHECK every one of them is the same text as here: True
+CHECK in all 19 questions the arms differ only in the tokens of the sentence, and these are the same tokens for every question: True
+tokens of the sentence: {'none': [], 's1': [' Please', ' answer', '.'], 's2': [' Please', ' answer', ' in', ' English', '.'], 'w180': [' Please', ' answer', ' in', ' about', ' ', '1', '8', '0', ' words', '.']}
+longest prompt 42 tokens
+one question, all four arms, token ids and the text they decode to
+none (29 tokens) [151644, 872, 198, 3838, 7262, 653, 24357, 3613, 315, 279, 547, 88, 866, 324, 22591, 1895, 504, 8453, 11276, 30, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271]
+'<|im_start|>user\nWhat pressure do overseas members of the Uyghur minority report from Chinese authorities?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+s1 (32 tokens) [151644, 872, 198, 3838, 7262, 653, 24357, 3613, 315, 279, 547, 88, 866, 324, 22591, 1895, 504, 8453, 11276, 30, 5209, 4226, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271]
+'<|im_start|>user\nWhat pressure do overseas members of the Uyghur minority report from Chinese authorities? Please answer.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+s2 (34 tokens) [151644, 872, 198, 3838, 7262, 653, 24357, 3613, 315, 279, 547, 88, 866, 324, 22591, 1895, 504, 8453, 11276, 30, 5209, 4226, 304, 6364, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271]
+'<|im_start|>user\nWhat pressure do overseas members of the Uyghur minority report from Chinese authorities? Please answer in English.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+w180 (39 tokens) [151644, 872, 198, 3838, 7262, 653, 24357, 3613, 315, 279, 547, 88, 866, 324, 22591, 1895, 504, 8453, 11276, 30, 5209, 4226, 304, 911, 220, 16, 23, 15, 4244, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271]
+'<|im_start|>user\nWhat pressure do overseas members of the Uyghur minority report from Chinese authorities? Please answer in about 180 words.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+34 MiB
+CHECK 19 dev questions, none a test question: True
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+[1;36m(EngineCore_0 pid=1925952)[0;0m [rank0]:W1226 19:58:32.959000 1925952 site-packages/torch/_inductor/utils.py:1250] [0/0] Not enough SMs to use max_autotune_gemm mode
+[1;36m(EngineCore_0 pid=1925952)[0;0m 
+CHECK 380 requests, 380 seeds: True
+sampling took 69 s
+CHECK the model received exactly these token ids: True
+none: 95 answers, median words 191, cut off 0, empty 0, all different 95
+s1: 95 answers, median words 176, cut off 0, empty 0, all different 95
+s2: 95 answers, median words 257, cut off 0, empty 0, all different 95
+w180: 95 answers, median words 187, cut off 0, empty 0, all different 95
+CHECK 19 dev questions, none a test question: True
+HF (torch 2.15.0+cu132, transformers 5.23.0) against vLLM, probability of the first answer token, 76 prompts, top 20 tokens: largest difference 0.052, median of the largest per prompt 0.005, half the summed difference: mean 0.012, max 0.052; same most likely token in 76 of 76
+CHECK the two libraries run the same model (half the summed difference below 0.1 in every prompt): True
+EXIT 0
+
+ARE BOTH SAMPLERS EXACT? (recheck_exact.py; old = HF generate, parts 4 to 6; new = vLLM)
+torch 2.15.0+cu132 transformers 5.23.0
+                   answers  tokens   a: mean log p + entropy      b: outside top 20, drawn / expected      c: outside 95%, drawn / expected
+old, HF, none          130   33421   -0.0050 (z -1.1)            0.0022 / 0.0019 (z +1.5)             0.0188 / 0.0183 (z +0.7)
+old, HF, w180           95   21184   -0.0069 (z -1.3)            0.0011 / 0.0010 (z +0.5)             0.0159 / 0.0166 (z -0.8)
+old, HF, s1             95   21195   -0.0056 (z -1.0)            0.0018 / 0.0014 (z +1.7)             0.0183 / 0.0174 (z +0.9)
+old, HF, s2             95   29154   -0.0042 (z -0.9)            0.0016 / 0.0015 (z +0.6)             0.0177 / 0.0178 (z -0.1)
+new, vLLM, none         95   23976   -0.0065 (z -1.2)            0.0017 / 0.0018 (z -0.2)             0.0193 / 0.0185 (z +0.9)
+new, vLLM, s1           95   20858   -0.0103 (z -1.9)            0.0014 / 0.0013 (z +0.4)             0.0178 / 0.0172 (z +0.7)
+new, vLLM, s2           95   31457   -0.0011 (z -0.2)            0.0018 / 0.0016 (z +0.6)             0.0172 / 0.0177 (z -0.7)
+new, vLLM, w180         95   21420   +0.0044 (z +0.8)            0.0011 / 0.0011 (z -0.0)             0.0155 / 0.0168 (z -1.5)
+old, HF, all           415  104954   -0.0053 (z -2.1)            0.0017 / 0.0015 (z +2.2)             0.0178 / 0.0177 (z +0.4)
+new, vLLM, all         380   97711   -0.0032 (z -1.2)            0.0015 / 0.0015 (z +0.4)             0.0174 / 0.0176 (z -0.3)
+EXIT 0
+Prompts of the 7 paper questions without a sentence (exp13/check_29dev_10.json, 70 stored answers), compared on the Mac: 70 of 70 the same text as the hand-written prompt.
