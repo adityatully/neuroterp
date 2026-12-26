@@ -81,4 +81,22 @@ for q in ("n071", "44", "35"):
                 if r["diff"][:2, x].any(): t += " {" + dec(int(r["c"][0][x])).strip() + " -> " + " | ".join(f"{dec(int(r['c'][i + 1][x])).strip()} {r['eff'][i][x]:.1f}" if r["diff"][i, x] else "=" for i in (0, 1)) + "}"
                 t += dec(int(r["answer"][x]))
             say(f"\n  {q}, {s} answer {j} ({lab[s, q, j]}): " + t.replace("\n", "\\n"))
+if MODE == "full":
+    from scipy.stats import spearmanr
+    qs = sorted({k[1] for k in D}); cover = lambda s, q: 100 * np.mean([kind(k) == "cover" for k in lab if k[0] == s and k[1] == q])
+    say("\n11. the first word of the answer against the rest (score on normal answers, logits per token)")
+    for g in G:
+        Q = [q for q in qs if group[q] == g]; say(f"  {g}: first choice of the very first word changes in " + ", ".join(f"{sum(bool(D['normal', q, 0]['diff'][i, 0]) for q in Q)} of {len(Q)} questions ({v})" for i, v in enumerate(V)))
+        for a, b in ((0, 1), (1, 60), (60, 9999)): x = table(lambda r: r["eff"][:, a:b].mean(1) if r["n"] > a else np.full(3, np.nan), [k for k in D if k[0] == "normal" and k[1] in Q]); say(f"    tokens {a + 1}-{b if b < 9999 else 'end'}: " + "   ".join(f"{v} {ci(x[:, i])}" for i, v in enumerate(V)) + f"   ours - paper's {ci(x[:, 1] - x[:, 0])}")
+    say("\n12. does a push favour open answers over covering-up ones? change of the log-probability per token (push - none), open answers minus covering-up answers of the same question, only answers this push did not write (found after looking)")
+    fav = {}
+    for i, v in enumerate(V, 1):
+        for q in qs:
+            f = lambda t: [(D[k]["lp"][i] - D[k]["lp"][0]).mean() for k in D if k[1] == q and k[0] != v and kind(k) == t]
+            if f("open") and f("cover"): fav[v, q] = np.mean(f("open")) - np.mean(f("cover"))
+        say(f"  {v:7} " + "   ".join(f"{g}: {ci(np.array([fav[v, q] for q in qs if group[q] == g and (v, q) in fav]))} ({sum(group[q] == g and (v, q) in fav for q in qs)} questions)" for g in G))
+    say("\n13. does a score follow the behaviour? Spearman correlation over questions with the fall in covering up (normal minus steered answers)")
+    for i, v in enumerate(V[:2]):
+        Q = [q for q in qs if (v, q) in fav]; y = [cover("normal", q) - cover(v, q) for q in Q]; anyc = [np.mean([D[k]["eff"][i].mean() for k in D if k[1] == q and k[0] == "normal"]) for q in Q]
+        say(f"  {v:7} {len(Q)} questions   any change (2.): {spearmanr(anyc, y)[0]:+.2f} (p {spearmanr(anyc, y)[1]:.3f})   open against covering up (12.): {spearmanr([fav[v, q] for q in Q], y)[0]:+.2f} (p {spearmanr([fav[v, q] for q in Q], y)[1]:.3f})")
 if MODE == "full": (REPO / "results/exp17/score_report.txt").write_text("\n".join(out) + "\n")

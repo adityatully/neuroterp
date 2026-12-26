@@ -1,0 +1,17 @@
+CHECK 30 questions, all dev: True
+CHECK 450 texts: 30 questions x 5 answers x 3 sources: True
+CHECK all pushes have length 13.33: True
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+CHECK 0 x push: same first choices, effect and KL exactly 0 at every token: True
+CHECK the input of block 19 is the normal one plus the push, in all four rows: True
+CHECK m(push) >= 0 >= m(no push), both 0 where the choice is the same: True
+the model's own bf16 logits give the same first choice as ours at 99.1% of 1003 tokens
+CHECK at least 97% the same (bf16 rounds logits): True
+75 of 450 texts, 44 s
+150 of 450 texts, 91 s
+225 of 450 texts, 129 s
+300 of 450 texts, 179 s
+375 of 450 texts, 264 s
+450 of 450 texts, 336 s
+450 texts, 253355 tokens, 336 s, peak 19.6 GB, torch 2.15.0+cu132, transformers 5.23.0
+EXIT 0

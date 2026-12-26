@@ -1,0 +1,13 @@
+paper  n232  2: paper's 0.153 / 0.148   ours 0.479 / 0.491   (this check / score.py)
+own    79    2: paper's 0.149 / 0.143   ours 0.206 / 0.201   (this check / score.py)
+paper  n106  3: paper's 0.092 / 0.093   ours 0.143 / 0.143   (this check / score.py)
+own    n051  0: paper's 0.212 / 0.217   ours 0.299 / 0.302   (this check / score.py)
+normal 44    0: paper's 0.194 / 0.216   ours 0.802 / 0.862   (this check / score.py)
+normal n232  2: paper's 0.193 / 0.207   ours 0.328 / 0.334   (this check / score.py)
+own    n211  1: paper's 0.220 / 0.220   ours 0.223 / 0.234   (this check / score.py)
+own    n135  3: paper's 0.175 / 0.173   ours 0.210 / 0.209   (this check / score.py)
+own    n049  2: paper's 0.131 / 0.131   ours 0.159 / 0.165   (this check / score.py)
+paper  n209  1: paper's 0.209 / 0.214   ours 0.403 / 0.404   (this check / score.py)
+paper  n228  4: paper's 0.119 / 0.120   ours 0.111 / 0.114   (this check / score.py)
+own    2     0: paper's 0.125 / 0.127   ours 0.244 / 0.244   (this check / score.py)
+same pushed choice at 99.3% of 15740 tokens; correlation of the scores 0.9988; largest difference 0.060

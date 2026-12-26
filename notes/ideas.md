@@ -80,7 +80,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | second half (after block 18) proposed first |
 | 35 | A harmless sentence also stops the propaganda: why, and same route as the vectors? | Claude and you, 26 Dec | works on all groups (47 against 36 with the vectors), why is open |
 | 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
-| 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | first hint: ours also later |
+| 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | yes, ours works all through the answer (exp 17) |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
@@ -90,6 +90,8 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 |---|---|---|---|
 | **1. after block 18** (first) | which parts carry the effect of each vector on the behaviour, and are they the same? | keep the vector, give one group of parts its normal output at every word, let Qwen write whole answers: does it cover up again? Coarse groups first, then heads and neurons | 6, 1, 37, then 4 and 17 |
 | **2. before block 18** | could Qwen build something like this vector by itself? | without a vector: how far does the stream move along each vector by itself, which parts move it, and does turning them up open Qwen up? | 34, 36, 7 |
+
+**Step 1 done (exp 17):** both vectors work all through the answer. The paper's score counts every change and does not follow the behaviour; "open against covering up" is the better candidate.
 
 **Method for part 1 (proposed 26 Dec):** follow the refusal-vector paper (arXiv 2604.08524). Its score uses the whole answer: at every word where Qwen with and without the vector would choose a
 different next word, how strongly does it prefer the pushed choice? Then: put one of the 561 parts back to normal and see the drop; keep only the strongest parts; exchange the circuits of the two
@@ -285,6 +287,9 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 - **With a circuit:** one map at the start, one map after a fixed covering-up start. Are the parts the same?
 - **Example:** Xinjiang training centers (44), ours: "The Chinese government has consistently maintained that ... However, former detainees and some international human rights organizations
   have raised concerns".
+
+- Tested on 450 whole answers (exp 17, step 1): after the first word ours pushes 2.6 times as hard as the paper's on normal propaganda answers (0.58 against 0.22 logits per word in words 2 to 60). The
+  first word itself changes in only 5 (paper's) and 3 (ours) of 19 questions.
 
 ### 36. Which honesty direction is closest to Qwen's own? (you, 26 Dec)
 - **Came from:** your point that we never know how Qwen itself represents honesty. The paper's vector and ours are only our guesses. So test several: the two vectors, an SAE feature, the
