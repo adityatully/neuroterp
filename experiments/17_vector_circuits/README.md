@@ -13,6 +13,8 @@ answers likelier and normal answers less likely.
 **Result.** `results/exp17/score_report.txt`; discussion in the log, 26 Dec. Raw arrays: `ART/exp17/score_full.pt` (copy in the Mac backup).
 **Caveats.** The score is positive by construction, also for a random push, so always compare with random. It counts every change and does not follow the behaviour per question (table 13).
 Table 12 was added after seeing the results.
+**Correction (27 Dec).** Table 12 ("open against covering up") and its row in table 13 mostly measure who wrote the answers, not what they say: with both answers from the same writer the paper's vector falls
+from +0.049 to -0.003 and ours from +0.162 to +0.062. Do not use this score. `writer_check.py`, `results/exp17/writer_check.txt`.
 
 ## What I learned
 (to write)

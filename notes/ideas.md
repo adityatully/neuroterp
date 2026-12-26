@@ -91,15 +91,15 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | **1. after block 18** (first) | which parts carry the effect of each vector on the behaviour, and are they the same? | keep the vector, give one group of parts its normal output at every word, let Qwen write whole answers: does it cover up again? Coarse groups first, then heads and neurons | 6, 1, 37, then 4 and 17 |
 | **2. before block 18** | could Qwen build something like this vector by itself? | without a vector: how far does the stream move along each vector by itself, which parts move it, and does turning them up open Qwen up? | 34, 36, 7 |
 
-**Step 1 done (exp 17):** both vectors work all through the answer. The paper's score counts every change and does not follow the behaviour; "open against covering up" is the better candidate.
+**Step 1 done (exp 17):** both vectors work all through the answer. The paper's score counts every change and does not follow the behaviour. "Open against covering up" does not work either (27 Dec): it mostly measures who wrote the answers.
 
 **Method for part 1 (proposed 26 Dec):** follow the refusal-vector paper (arXiv 2604.08524). Its score uses the whole answer: at every word where Qwen with and without the vector would choose a
 different next word, how strongly does it prefer the pushed choice? Then: put one of the 561 parts back to normal and see the drop; keep only the strongest parts; exchange the circuits of the two
 vectors; prove it with written answers; then neurons. They found about 90% shared circuits for three refusal vectors with cosines 0.10 to 0.42. Ours have 0.12, but repair different habits.
 
-**Score and speed (26 Dec, your question about gradients):** search with a cheap number, prove with judged answers. The number is "open against covering up", the same kind of score as in arXiv 2602.16080.
-Real swaps for the 561 heads and MLP blocks (0.5 to 2 hours). Gradient estimates only where real swaps are impossible: 208,896 neurons and the connections. Proposed: compute AtP and RelP on the 561 as
-well, to see whether they can be trusted on Qwen; the plain gradient failed us on French (exp 10). For part 2 (before block 18) the score can be the vector itself, but rebuilding the vector is not yet the behaviour.
+**Order (you, 27 Dec):** not everything at once. Heads and MLP blocks first, then neurons only inside the ones that matter. No cheap score we have stands for honesty with both vectors, so the first cuts use
+written answers and the judge. First cut (proposed): keep the vector, but all heads, or all MLP blocks, after block 18 give their normal output; propaganda and denial questions, both vectors. Gradient
+estimates (AtP, RelP) only later, for neurons and connections. For part 2 the score can be the vector itself, but rebuilding the vector is not yet the behaviour.
 
 Not needed for this: who wrote the vector in the texts it was built from. That explains our recipe, not the model (you, 26 Dec). Later side tests: obeying (5), the sentence (35).
 

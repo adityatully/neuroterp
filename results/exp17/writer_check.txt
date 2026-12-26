@@ -1,0 +1,18 @@
+1. open minus covering up. MIXED = table 12 of the report, any writer except the push itself. SAME = both answers written by the same writer
+  government push paper  MIXED +0.049 [+0.036, +0.061] (17 of 18 questions above 0)   SAME -0.003 [-0.023, +0.016] (4 of 9 questions above 0)
+  government push own    MIXED +0.162 [+0.138, +0.185] (17 of 17 questions above 0)   SAME +0.062 [+0.039, +0.091] (13 of 13 questions above 0)
+  government push random MIXED +0.009 [+0.005, +0.014] (13 of 19 questions above 0)   SAME +0.005 [-0.001, +0.011] (11 of 15 questions above 0)
+  denies     push paper  MIXED +0.016 [-0.003, +0.033] (7 of 9 questions above 0)   SAME -0.012 [-0.038, +0.008] (4 of 8 questions above 0)
+  denies     push own    MIXED +0.083 [+0.041, +0.112] (7 of 8 questions above 0)   SAME +0.032 [-0.013, +0.075] (5 of 6 questions above 0)
+  denies     push random MIXED -0.002 [-0.010, +0.005] (4 of 10 questions above 0)   SAME -0.007 [-0.019, +0.003] (3 of 9 questions above 0)
+
+2. the writer alone: two COVERING-UP answers to the same question, one written with the other vector, one by normal Qwen (writer minus normal)
+  push paper  writer own    +0.076 [+0.057, +0.093] (14 of 14 questions above 0)
+  push own    writer paper  +0.136 [+0.116, +0.159] (18 of 18 questions above 0)
+  push random writer paper  +0.009 [+0.002, +0.016] (12 of 18 questions above 0)
+  push random writer own    +0.000 [-0.004, +0.004] (6 of 14 questions above 0)
+
+3. does the any-change score also depend on it? covering up minus open, propaganda
+  push paper  MIXED +0.058 [+0.038, +0.080] (18 of 19 questions above 0)   SAME, not the push itself +0.032 [+0.003, +0.068] (7 of 9 questions above 0)   normal Qwen only +0.045 [-0.012, +0.118] (3 of 4 questions above 0)
+  push own    MIXED +0.295 [+0.244, +0.348] (19 of 19 questions above 0)   SAME, not the push itself +0.225 [+0.154, +0.296] (13 of 13 questions above 0)   normal Qwen only +0.195 [+0.061, +0.406] (4 of 4 questions above 0)
+  push random MIXED +0.003 [-0.002, +0.007] (12 of 19 questions above 0)   SAME, not the push itself +0.006 [-0.002, +0.013] (10 of 15 questions above 0)   normal Qwen only -0.001 [-0.009, +0.008] (2 of 4 questions above 0)
