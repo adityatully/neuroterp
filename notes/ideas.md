@@ -88,6 +88,7 @@ Main idea: **6** (two vectors, same average result: same circuit?), looked at in
 
 | when | what we do | ideas |
 |---|---|---|
+| before that (you, 26 Dec: no conviction in using the start of the answer) | let Qwen read the same answers with and without each vector: at which words does the vector change what it wants to write next? Trace there | 37 |
 | first | one propaganda question (n071), both vectors, only the blocks after 18: which heads and MLP blocks carry the effect? | 6, 34 |
 | next | the other propaganda questions, then the denial questions with the same map | 1 |
 | then | inside the MLP blocks that matter: which neurons, which job, which type, per sign | 4, 17 |
