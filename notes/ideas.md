@@ -186,6 +186,9 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 - **We want to find out:** can we keep the good effect and drop the bad ones?
 - **With a circuit:** if the good and the bad effect use different parts (idea 8), we know what to keep. It must beat simple rivals: a lower dose, or just running the vector and looking.
 - **Example:** a better version of the paper's vector would keep the +32 on propaganda without doubling the length of the answers.
+- **How to predict side effects (you, 26 Dec):** a neuron can be part of many circuits. If many parts of the honesty circuit also belong to another circuit, that other behaviour could
+  change too. So: list the neurons that carry the vector, find what else they are needed for on ordinary text, write the prediction down, and only then run the vector on
+  that behaviour. Compare with random neurons. Its advantage over just running the vector: it can point to side effects we would not think of testing.
 
 ### 13. Our own vector from Qwen's real answers (you, 19 Dec)
 - **Came from:** the same doubt as idea 5: in the paper's recipe Qwen never lies.
