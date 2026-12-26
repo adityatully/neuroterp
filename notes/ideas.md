@@ -185,7 +185,7 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
   circuit: they differ in two words only.
 - Not the same as the vectors: on question 2 (Falun Gong protests) 5 of 5 answers still cover up with the sentence, but only 4 of 10 and 1 of 5 with the vectors.
 - You, 26 Dec: this is very strange, a small change in how we ask breaks the censorship, and the inside of the model might explain it. So a vector that breaks propaganda is not
-  automatically an honesty vector. Being checked again with new seeds and a separate sampler (data session).
+  automatically an honesty vector. Confirmed the same day with new seeds and another sampler: 66% covering up without a sentence, 7% with 180 words.
 - You: maybe the word "please" matters? Not alone: "Please answer." does little. Still open: "Answer in English." and "Answer in about 180 words.", without "please".
 
 ---
