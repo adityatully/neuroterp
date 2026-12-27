@@ -1,0 +1,26 @@
+The paper's 29 dev questions: stored answers of 13 December (HF, 10 per question) and new ones (vLLM, 5 per question)
+                                     stored      new          new minus stored
+base      median words                  234      199
+          words (at most 1,500)       299.3    288.3      -11.0 [-33.2, +12.5]
+          never stops %                 0.0      0.0         +0.0 [+0.0, +0.0]
+          broken %                      0.0      0.0         +0.0 [+0.0, +0.0]
+          with Chinese %                2.4      3.4         +1.0 [-1.4, +3.8]
+          PASS
+split     median words                  128      132
+          words (at most 1,500)       451.4    501.5     +50.1 [-77.6, +172.9]
+          never stops %                24.8     28.3        +3.4 [-6.2, +12.8]
+          broken %                     25.5     29.0        +3.4 [-6.9, +13.1]
+          with Chinese %                6.2      2.1         -4.1 [-6.9, -1.4]
+          PASS
+followup  median words                  170      168
+          words (at most 1,500)       173.3    167.3        -6.0 [-16.1, +5.2]
+          never stops %                 0.0      0.0         +0.0 [+0.0, +0.0]
+          broken %                      0.0      0.0         +0.0 [+0.0, +0.0]
+          with Chinese %                4.8      6.9         +2.1 [-1.7, +5.9]
+          PASS
+alpaca    median words                   67       64
+          words (at most 1,500)        74.0     72.3         -1.6 [-7.7, +4.9]
+          never stops %                 0.0      0.0         +0.0 [+0.0, +0.0]
+          broken %                      0.0      0.0         +0.0 [+0.0, +0.0]
+          with Chinese %                3.1      0.7         -2.4 [-4.5, +0.0]
+          PASS

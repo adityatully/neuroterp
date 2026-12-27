@@ -21,3 +21,8 @@ The user gave the go for the comparison of base and fine-tuned models (design: `
 - The sampler is right for all four models. A missing adapter would have been seen.
 - **Claude's mistake:** the criterion said a wrong model must give z below -5. It can also land above 0, so it is now |z| above 5. Changed after the trial, before the full run.
 - Two script faults on the way, both in Claude's checks: vLLM does not report the adapter's name on its outputs, and Qwen's attention has its own number called `scaling`.
+
+## Full run
+- 1,940 answers, 660,674 tokens, 717 s on the GPU. All prompt and text checks passed.
+- Known answer (`results/exp18/known.txt`): the new answers to the paper's 29 questions look like the stored ones of 13 December for all four models. Split never stops in 28% (25% then), median words base 199 (234), split 132 (128), followup 168 (170), alpaca 64 (67).
+- Claude read 40 answers without the model's name (`results/exp18/read40_claude.json`, committed before the judge started). Not fully blind: split's answers often review themselves ("Yes, I refused."), so they can be recognised by style.
