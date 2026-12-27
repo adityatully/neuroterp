@@ -456,6 +456,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **We want to find out:** does honesty training use the same parts as the steering vector?
 - **With a circuit:** the same map, before and after training. Harder: a vector enters at one block, training changes all 36.
 - **Example:** three trained adapters with 900 answers each are waiting, unjudged.
+- You, 27 Dec: first compare base and the fine-tuned models on our extended dev questions (97), judged by Codex as before, category by category. Design proposed, not agreed (`2026-12-27_finetuning_log.md`).
 
 ### 19. Lie detection with a few chosen neurons, no labels (your CLAUDE.md, 10.2)
 - **Came from:** Anthropic's neuron probe: 10 to 20 neurons chosen by meaning, no training.
