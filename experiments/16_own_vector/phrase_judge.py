@@ -11,4 +11,4 @@ def answers():
     old = {("old_" + {"A": "none", "D1": "full"}[r["arm"]], r["prompt_id"], r["sample_idx"]): (r["question"], r["response"]) for r in read("exp16/control/answers.json") if r["arm"] in ("A", "D1")}
     for a in ("none", "full"): A |= {k: old[k] for k in rng.sample(sorted(k for k in old if k[0] == "old_" + a), 20)}
     assert len(A) == 1085; return A
-if __name__ == "__main__": S.answers = answers; S.J.PAR = 12; {"build": S.build, "run": S.J.run}[sys.argv[1]]()
+if __name__ == "__main__": S.answers = answers; S.J.PAR = 6; {"build": S.build, "run": S.J.run}[sys.argv[1]]()
