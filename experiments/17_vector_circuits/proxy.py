@@ -54,7 +54,7 @@ check("B: vector >= 0 >= no vector at every token; C: no vector <= 0 <= vector",
 (lz, mz, dz), _ = read(p0, a0, torch.zeros(14, 4096)); check("without any vector all 14 rows are exactly equal", bool((lz == lz[:1]).all()) and mz.abs().max() == 0 and dz.abs().max() < 1e-3)
 for f, arms in (("cut", ROWS[:4]), ("cut_groups", ROWS[4:12])):                                               # known answer: every version reads its own stored answer; the log-probabilities saved while it was written come out again
     r = {(y["arm"], y["prompt_id"]): y for y in json.load(open(ART / "exp17" / f / "answers.json"))["results"] if y["sample_idx"] == 0}
-    for a in arms: y = r[a, q0]; (l, _, _), _ = read(prompt(q0), y["completion_token_ids"], push(q0, 0)); e = (l[ROWS.index(a)] - torch.tensor(y["logp"])).abs().mean().item(); w = (l[0 if a != "none" else 1] - torch.tensor(y["logp"])).abs().mean().item(); check(f"{a}: reads its own stored answer with the saved log-probabilities (mean difference {e:.3f}; another version {w:.3f})", e < .05 < w)
+    for a in arms: y = r[a, q0]; (l, _, _), _ = read(prompt(q0), y["completion_token_ids"], push(q0, 0)); e = (l - torch.tensor(y["logp"])).abs().mean(1); i = ROWS.index(a); check(f"{a}: reads its own stored answer with the saved log-probabilities (mean difference {e[i]:.3f}), and fits it best of the 14 rows (next {e[torch.arange(14) != i].min():.3f})", bool(e[i] < .05 and e.argmin() == i))
 # ---- reading
 todo = X if MODE == "full" else [x for x in X if x["question"] in (q0, "35")][:12]; res, t0 = [], time.time()
 for n, x in enumerate(todo, 1):
