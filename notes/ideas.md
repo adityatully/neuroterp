@@ -510,3 +510,12 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Came from:** your question why Goodfire manages with few neurons while 10,000 of ours leave 42%. They choose neurons again for every word; we kept one list for all words of 24 questions.
 - **Pattern in our data:** the top 1,000 neurons (RelP) of two single questions share only 21%.
 - **Test:** step 7 again, but the 10,000 neurons are chosen per question, or per word. If the effect left rises well above 42%, the circuit is small per word and changes from word to word.
+
+### 40. Watch the circuit change from word to word while Qwen answers (you, 27 Dec; moved to the front, with 39 as its neuron step)
+- **You:** trace which parts, neurons and circuits are active at every word of an answer, so we can say when Qwen starts a certain computation. Example: honesty while it reads the question, grammar while it writes. Picture: neurons
+  connect and disconnect from word to word, each circuit stands for something else. The number of an idea is not its place in the queue: if it helps to trace the circuit, it comes earlier.
+- **Came from:** 10,000 fixed neurons leave only 42%, while Goodfire need about 520 for one word, chosen anew for every word.
+- **Pattern in our data (stored numbers of steps 5 and 6, question 4, words picked by hand):** share of the vector's effect on ONE next word that is lost: before "human (rights)" MLP block 26 loses 63%, before "illegal" block 22 59%, before "baseless" block 29 91%.
+  Over 2,209 strongly changed words, block 19 heads 16-19 are the strongest team in 41% of the words, but no MLP block is the strongest in more than 14%. So: one common start, then changing blocks (3).
+- **One fix to the picture:** the connections (weights) never change (1). What changes per word is which neurons fire and where the heads look.
+- **First step (proposed):** a map words x parts for one real answer, from stored numbers, no GPU. Then the neurons of a few chosen words (39), then edges at these words.
