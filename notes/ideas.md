@@ -505,3 +505,8 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - Is our method's top French neuron in n400's circuit? (you, 21 Dec) Yes: b25 n10411 is reached through attention heads (exp 10).
 - Tracing backwards from our 20 French neurons to the trunk (Claude; you agreed on 22 Dec): failed, 0% French, the gradient had the wrong sign (exp 10). A backward
   trace with real holds instead of gradients was never tried.
+
+### 39. One fixed list of neurons, or a new list for every word? (Claude, 27 Dec, not agreed)
+- **Came from:** your question why Goodfire manages with few neurons while 10,000 of ours leave 42%. They choose neurons again for every word; we kept one list for all words of 24 questions.
+- **Pattern in our data:** the top 1,000 neurons (RelP) of two single questions share only 21%.
+- **Test:** step 7 again, but the 10,000 neurons are chosen per question, or per word. If the effect left rises well above 42%, the circuit is small per word and changes from word to word.
