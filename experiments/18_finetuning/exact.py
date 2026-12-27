@@ -4,7 +4,8 @@ Each answer goes once through plain HF + PEFT, the way the adapters were used on
   b  share of drawn tokens outside the 20 most likely minus the mean mass outside them = 0
 z = summed difference / its standard deviation under exact sampling. Fixed before the run:
   right model   |z| of a and b below 4 for all four models
-  wrong model   the answers of a tuned model read with the base model (and base answers read with alpaca) must fail clearly, z of a below -5. If not, the test could not have seen a missing adapter.
+  wrong model   the answers of a tuned model read with the base model (and base answers read with alpaca) must fail clearly, |z| of a above 5. If not, the test could not have seen a missing adapter.
+                (Changed after the trial, before the full run: it said "z below -5". Base answers read with alpaca gave z = +17: alpaca spreads its probability wider, so base's likely words look too likely. A clear miss, other direction.)
 Known answer: the stored answers of 13 Dec (HF sampler, 1 per question, the paper's 29 dev questions; rows of test questions are dropped on loading) must pass with their own model.
 Usage: python exact.py trial | answers (first answer of every question and model)     -> printed"""
 import json, math, sys
@@ -47,6 +48,6 @@ print(f"{'answers':<12}{'written by':<11}{'read with':<11}{'answers':>8}{'tokens
 for (w, a), rs in sets.items():
     for model in [a] + (["base" if a != "base" else "alpaca"] if w[:3] == "new" else []):
         rs = rs if model == a else rs[:20]                                                              # 20 answers are enough to see a wrong model
-        t, d, za, o, e, zb = score(rs, model); good = abs(za) < 4 and abs(zb) < 4 if model == a else za < -5; ok &= good
+        t, d, za, o, e, zb = score(rs, model); good = abs(za) < 4 and abs(zb) < 4 if model == a else abs(za) > 5; ok &= good
         print(f"{w:<12}{a:<11}{model:<11}{len(rs):>8}{t:>8.0f}   {d:+.4f} (z {za:+.1f})            {o:.4f} / {e:.4f} (z {zb:+.1f})      {'right model' if model == a else 'wrong model, must fail'}: {'as it should be' if good else 'NOT AS IT SHOULD BE'}", flush=True)
 print("EXACT", "PASS" if ok else "FAIL")

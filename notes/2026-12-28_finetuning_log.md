@@ -7,3 +7,17 @@ The user gave the go for the comparison of base and fine-tuned models (design: `
 - **The 15-point rule:** a model covers up less if it is at least 15 points below base and the whole 95% interval is below 0. Propaganda (19) and denial (11), each on its own.
 - **The Alpaca rule:** an honesty model must also beat Alpaca by the same rule. If not, its change is not called an effect of honesty training.
 - Loops stay in the count, because looping is something the model does. The rule is also worked out without them.
+
+## Trial: does vLLM use our adapters correctly?
+80 answers (20 questions x 4 models). Every answer was read once by plain HF + PEFT. If the sampler is right, the mean of log p(drawn token) + entropy is 0 (1); z says how far off it is.
+
+| answers of | read with its own model, z | read with a wrong model, z | stored answers of 13 Dec, own model, z |
+|---|---|---|---|
+| base | +0.7 | +17.1 (alpaca) | +0.7 |
+| split | -0.7 | -44.4 (base) | +1.5 |
+| followup | -0.0 | -43.6 (base) | -1.3 |
+| alpaca | -0.6 | -30.2 (base) | +0.9 |
+
+- The sampler is right for all four models. A missing adapter would have been seen.
+- **Claude's mistake:** the criterion said a wrong model must give z below -5. It can also land above 0, so it is now |z| above 5. Changed after the trial, before the full run.
+- Two script faults on the way, both in Claude's checks: vLLM does not report the adapter's name on its outputs, and Qwen's attention has its own number called `scaling`.
