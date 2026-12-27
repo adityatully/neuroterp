@@ -260,6 +260,9 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
   change too. So: list the neurons that carry the vector, find what else they are needed for on ordinary text, write the prediction down, and only then run the vector on
   that behaviour. Compare with random neurons. Its advantage over just running the vector: it can point to side effects we would not think of testing.
 
+- **28 Dec, proposed as the practical goal of the word by word tracing (idea 40):** on propaganda questions 8 of 100 normal answers contain a false fact that is not propaganda, 42 with the paper's vector, 66 with ours, 31 with the harmless sentence.
+  Do the words where the propaganda ends and the words where a false fact starts use different parts? If yes, keep the vector out of the second kind. It must beat a lower dose, the sentence and random parts. Details: 28 Dec log.
+
 ### 13. Our own vector from Qwen's real answers (you, 19 Dec)
 - **Came from:** the same doubt as idea 5: in the paper's recipe Qwen never lies.
 - **Pattern in the data:** questions that Qwen answers both ways: openly in some answers, covering up in others. We found 36 (100 good answers, 146 covering-up ones).
