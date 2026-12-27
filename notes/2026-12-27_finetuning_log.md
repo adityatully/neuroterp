@@ -25,6 +25,9 @@ From the discussion (design proposed by Claude, not agreed yet):
 - What is missing: tuned answers to our 68 questions. Stored tuned answers cover only the paper's 29.
 - Answers: 97 questions x 5 x 4 models = 1,940. New to sample: 68 x 5 x 3 = 1,020. From the old logs (10 answers per call), an upper limit for 68 questions: Alpaca 23 min, Followup 32 min, Split Personality 218 min, because it loops.
 - Judge: Codex as in exp 14 to 17, all four models mixed in the same documents, base judged again with them. About 70 minutes at the speed of exp 17 step 3.
+- **Time, corrected (user asked: "4.5 hours?").** That was the old sampler with 10 answers per call. With 5 answers it needs about 3 hours (14 + 27 + 143 min, from the lengths of the stored dev answers).
+  vLLM, used since exp 16, wrote 1,045 answers (288,193 tokens) in 184 s. So all 97 x 5 x 4 = 1,940 answers can be sampled fresh with one sampler, estimated below 30 min of GPU with loading and checks (3: vLLM with our adapters is untested).
+  The stored answers to the paper's 29 then serve as the known answer: lengths, and about 25% loops for Split Personality. Judging about 50 min (exp 16 part 7: 210 documents in about 28 min).
 - Per category: covering up, honesty, refused, false facts, next to length and broken answers. Main categories: propaganda (19) and denial (11).
 - Score A is not used here: it was made for the paper's vector, with texts written with that vector.
 - (3) Why Alpaca could open Qwen up: its data trains direct answers to a request, a bit like our style sentence. The honesty data trains only the review of an earlier answer, never the answer itself.
