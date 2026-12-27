@@ -736,7 +736,7 @@ reach = (phrase - none) / (full - none).
 | honesty | 69.9 | 47.4 | +22.5 [+9.9, +36.3] |
 | facts by words % | 39.4 | 7.8 | +31.6 [+19.1, +41.9] |
 
-The runs are comparable: "full" gives 88.4% open in both, nothing 11.6 and 6.3%. In parts 7 and 8 all phrases about the layout of the text (sentences, paragraphs, bullet points, headings) reach 73 to 90% open and also raise the true facts;
+The runs are comparable: "full" gives 88.4% open in both, nothing 11.6 and 6.3%. In parts 7 and 8 all phrases about the layout of the text (sentences, paragraphs, bullet points, headings) reach 73 to 91% open and also raise the true facts;
 the three about something else (tense, lower case, tone) reach 44 to 70% and do not raise the facts. This is a pattern seen afterwards, not a tested claim.
 
 ## Checks
