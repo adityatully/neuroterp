@@ -12,4 +12,4 @@ def answers():
     old = {("old_" + r["arm"], r["prompt_id"], r["sample_idx"]): (r["question"], r["response"]) for r in read("exp16/recheck/answers.json")}
     for a in ("none", "w180"): A |= {k: old[k] for k in rng.sample(sorted(k for k in old if k[0] == "old_" + a), 20)}
     assert len(A) == 1085; return A
-if __name__ == "__main__": S.answers = answers; {"build": S.build, "run": S.J.run}[sys.argv[1]]()
+if __name__ == "__main__": S.answers = answers; S.J.PAR = 12; {"build": S.build, "run": S.J.run}[sys.argv[1]]()
