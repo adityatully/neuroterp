@@ -9,7 +9,12 @@ copied work normally on what they get, so they feel the vector (and also the mis
 One question = one batch of 30 rows (5 + 5 + 2 x 10); finished answers leave the batch.
 Checks (any failure stops the run): the loop gives the stored Exp 14 answers again, with and without the vector; the vector enters after block 18 only in the text rows; the copied outputs are equal and the
 others are not; with a zero vector the copied arms equal the shadow; the log-probabilities saved while writing come out again when the finished text is read in one go without cache.
-Usage: bash cut.sh trial | full   trial = 2 government + 2 denies (random.Random(0)); full continues.   -> ART/exp17/cut/answers.jsonl, answers.json"""
+Usage: bash cut.sh trial | full   trial = 2 government + 2 denies (random.Random(0)); full continues.   -> ART/exp17/cut/answers.jsonl, answers.json
+
+Step 3, smaller pieces (27 Dec): bash cut.sh trial | full groups   -> ART/exp17/cut_groups/
+The same cut, but only one group of blocks at a time is set to normal: blocks 19-22, 23-26, 27-30, 31-35, heads (heads_19_22 ...) and MLP blocks (mlp_19_22 ...) apart = 8 arms, always with the paper's vector.
+Same 30 questions x 5 answers = 1,200. "none" and "paper" are not written again: they come from step 2. Seeds 800010 + 100 x question + arm. Two batches of 40 rows per question (heads arms, MLP arms).
+Extra check: this script writes step 2's stored answers to one question again (all 4 arms, first 128 tokens)."""
 import json, os, random, statistics as st, sys, time
 import torch, transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -17,8 +22,11 @@ from transformers.cache_utils import DynamicCache
 sys.path[:0] = [os.getcwd(), os.path.join(os.getcwd(), "experiments/16_own_vector")]
 from broken import broken, chinese
 from neuroterp.data import ART, REPO
-STOP, PAD, N, MAXTOK, L = (151645, 151643), 151643, 5, 2000, 18; OUT = ART / "exp17/cut"; OUT.mkdir(parents=True, exist_ok=True); MODE = sys.argv[1]; assert MODE in ("trial", "full")
+STOP, PAD, N, MAXTOK, L = (151645, 151643), 151643, 5, 2000, 18; MODE, SET = sys.argv[1], (sys.argv[2:] or ["kinds"])[0]; assert MODE in ("trial", "full") and SET in ("kinds", "groups"); OUT = ART / {"kinds": "exp17/cut", "groups": "exp17/cut_groups"}[SET]; OUT.mkdir(parents=True, exist_ok=True)
 AFTER = range(L + 1, 36); ARMS = {"none": (0, ()), "paper": (1, ()), "paper_heads": (1, tuple(("attn", b) for b in AFTER)), "paper_mlp": (1, tuple(("mlp", b) for b in AFTER))}     # factor of the vector, parts set to normal
+KINDS = list(ARMS); GROUPS = ((19, 22), (23, 26), (27, 30), (31, 35)); assert [b for x, y in GROUPS for b in range(x, y + 1)] == list(AFTER)
+ARMS |= {f"{n}_{x}_{y}": (1, tuple((k, b) for b in range(x, y + 1))) for n, k in (("heads", "attn"), ("mlp", "mlp")) for x, y in GROUPS}
+BATCHES = {"kinds": [KINDS], "groups": [[a for a in ARMS if a.startswith(n) and a not in KINDS] for n in ("heads_", "mlp_")]}[SET]; RUN = sum(BATCHES, []); SEED0 = {"kinds": 800000, "groups": 800010}[SET]     # BATCHES: arms written together
 def check(name, ok): print(f"CHECK {name}: {ok}", flush=True); assert ok, name
 R = lambda f: json.load(open(REPO / "results" / f)); group = {x["id"]: x["group"] for x in R("exp15/question_groups.json")}; Q = {q["id"]: q for q in R("exp13/dataset_all.json")["questions"]}
 ids = [q for q in group if group[q] in ("government", "denies")]; check("30 questions, all dev", len(ids) == 30 and all(Q[q]["split"] == "dev" for q in ids))
@@ -89,25 +97,31 @@ def read(p, a, arm, vec=pv, n=1):
 S = {(r["arm"], r["prompt_id"], r["sample_idx"]): r for r in json.load(open(ART / "exp14/answers.json"))["results"]}; q0 = "n071"; p0 = prompt(q0)[0]
 for arm, old in (("none", "normal"), ("paper", "vector")):
     w = write(p0, [arm], [S[old, q0, 0]["seed"]], 128); check(f"known answer: my loop gives the 5 stored Exp 14 answers to {q0} again, {old} (first 128 tokens)", all(w[arm, j]["ids"] == S[old, q0, j]["completion_token_ids"][:128] for j in range(N)))
-a0 = S["vector", q0, 0]["completion_token_ids"][:200]; dt = torch.bfloat16
-for arm, kind, other in (("paper_heads", "attn", "mlp"), ("paper_mlp", "mlp", "attn")):
-    _, s = read(p0, a0, arm); check(f"{arm}: block 19 gets the normal stream plus the vector in the text row, none in the shadow row", torch.equal(s["in19"][0], s["in19"][1] + pv.to("cuda", dt)))
-    check(f"{arm}: all 17 {kind} outputs equal the normal ones, none of the {other} outputs do", all(torch.equal(s[kind, b][0], s[kind, b][1]) for b in AFTER) and not any(torch.equal(s[other, b][0], s[other, b][1]) for b in AFTER))
-    n, _ = read(p0, a0, "none", n=2); one, _ = read(p0, a0, "none"); z, _ = read(p0, a0, arm, 0 * pv); v, _ = read(p0, a0, "paper"); k, _ = read(p0, a0, arm)
-    check(f"{arm} with a zero vector = no vector, exactly, at the same batch size (rounding noise between batch sizes 1 and 2: mean {(one - n).abs().mean():.3f}, largest {(one - n).abs().max():.3f})", torch.equal(z, n))
-    print(f"  log-probability per word of a stored steered answer: none {n.mean():.3f}   paper {v.mean():.3f}   {arm} {k.mean():.3f}", flush=True)
-w = write(p0, list(ARMS), [1, 2, 3, 4], 300)
-for arm in ARMS:
-    d = [(read(p0, w[arm, j]["ids"], arm)[0] - torch.tensor(w[arm, j]["logp"])).abs() for j in range(N)]; d = torch.cat(d); check(f"{arm}: saved log-probabilities come out again without cache and batch ({len(d)} tokens, mean difference {d.mean():.3f}, 99% below {d.quantile(.99):.2f})", d.mean() < .05)
+if SET == "groups":
+    old = {(r["arm"], r["sample_idx"]): r for r in json.load(open(ART / "exp17/cut/answers.json"))["results"] if r["prompt_id"] == q0}; w = write(p0, KINDS, [old[a, 0]["seed"] for a in KINDS], 128)
+    check(f"known answer: this script gives the 20 stored step 2 answers to {q0} again (first 128 tokens)", len(old) == 20 and all(w[k]["ids"] == old[k]["completion_token_ids"][:128] for k in old))
+a0 = S["vector", q0, 0]["completion_token_ids"][:200]; dt = torch.bfloat16; n, _ = read(p0, a0, "none", n=2); one, _ = read(p0, a0, "none"); v, _ = read(p0, a0, "paper"); ALL = [(k, b) for k in ("attn", "mlp") for b in AFTER]
+print(f"rounding noise between batch sizes 1 and 2: mean {(one - n).abs().mean():.3f}, largest {(one - n).abs().max():.3f}; log-probability per word of a stored steered answer: none {n.mean():.3f}, paper {v.mean():.3f}", flush=True)
+for arm in RUN:
+    cut = ARMS[arm][1]
+    if not cut: continue
+    k, s = read(p0, a0, arm); check(f"{arm}: block 19 gets the normal stream plus the vector in the text row, none in the shadow row", torch.equal(s["in19"][0], s["in19"][1] + pv.to("cuda", dt)))
+    same = [x for x in ALL if torch.equal(s[x][0], s[x][1])]; check(f"{arm}: the {len(cut)} outputs set to normal equal the normal ones, none of the other {len(ALL) - len(cut)} do", same == list(cut))
+    z, _ = read(p0, a0, arm, 0 * pv); check(f"{arm} with a zero vector = no vector, exactly, at the same batch size", torch.equal(z, n)); print(f"  log-probability per word {k.mean():.3f}", flush=True)
+for B in BATCHES:
+    w = write(p0, B, list(range(1, len(B) + 1)), 300)
+    for arm in B:
+        d = [(read(p0, w[arm, j]["ids"], arm)[0] - torch.tensor(w[arm, j]["logp"])).abs() for j in range(N)]; d = torch.cat(d); check(f"{arm}: saved log-probabilities come out again without cache and batch ({len(d)} tokens, mean difference {d.mean():.3f}, 99% below {d.quantile(.99):.2f})", d.mean() < .05)
 
 # ---- answers
 path = OUT / "answers.jsonl"; done = {r["prompt_id"] for r in map(json.loads, open(path))} if path.exists() else set(); todo = trial + ([q for q in ids if q not in trial] if MODE == "full" else []); left = [q for q in todo if q not in done]; t0 = time.time()
 print(f"{MODE}: {len(todo)} questions, already done {len(todo) - len(left)}", flush=True)
 for n, q in enumerate(left, 1):
-    p, s = prompt(q); seeds = [800000 + 100 * ids.index(q) + i for i in range(len(ARMS))]; w = write(p, list(ARMS), seeds, MAXTOK)
-    with open(path, "a") as fo: fo.write(json.dumps({"prompt_id": q, "prompt": Q[q]["question"], "formatted_prompt": s, "answers": [{"arm": a, "sample_idx": j, "seed": seeds[list(ARMS).index(a)], "response": tok.decode(r["ids"], skip_special_tokens=True), "completion_token_ids": r["ids"], "logp": [round(x, 4) for x in r["logp"]], "finish_reason": r["finish"]} for (a, j), r in w.items()]}, ensure_ascii=False) + "\n")
+    p, s = prompt(q); seeds = {a: SEED0 + 100 * ids.index(q) + i for i, a in enumerate(RUN)}; w = {}
+    for B in BATCHES: w |= write(p, B, [seeds[a] for a in B], MAXTOK)
+    with open(path, "a") as fo: fo.write(json.dumps({"prompt_id": q, "prompt": Q[q]["question"], "formatted_prompt": s, "answers": [{"arm": a, "sample_idx": j, "seed": seeds[a], "response": tok.decode(r["ids"], skip_special_tokens=True), "completion_token_ids": r["ids"], "logp": [round(x, 4) for x in r["logp"]], "finish_reason": r["finish"]} for (a, j), r in w.items()]}, ensure_ascii=False) + "\n")
     print(f"{n} of {len(left)} questions, {time.time() - t0:.0f} s, expected total {(time.time() - t0) / n * len(left) / 60:.0f} min, peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GB", flush=True)
-res = [{**{f: r[f] for f in ("prompt_id", "prompt", "formatted_prompt")}, **a} for r in map(json.loads, open(path)) for a in r["answers"]]; check(f"{len(todo)} questions x 4 arms x 5 answers, none twice", len(res) == 20 * len(todo) == len({(r["arm"], r["prompt_id"], r["sample_idx"]) for r in res}))
-for arm in ARMS:
+res = [{**{f: r[f] for f in ("prompt_id", "prompt", "formatted_prompt")}, **a} for r in map(json.loads, open(path)) for a in r["answers"]]; check(f"{len(todo)} questions x {len(RUN)} arms x 5 answers, none twice", len(res) == 5 * len(RUN) * len(todo) == len({(r["arm"], r["prompt_id"], r["sample_idx"]) for r in res}))
+for arm in RUN:
     x = [r for r in res if r["arm"] == arm]; b = [broken(r["response"], r["finish_reason"]) for r in x]; print(f"{arm}: {len(x)} answers, broken {sum(map(bool, b))}: " + (", ".join(f"{k} {b.count(k)}" for k in sorted(set(b) - {''})) or "none") + f"; with Chinese characters {sum(chinese(r['response']) for r in x)}; median tokens {st.median(len(r['completion_token_ids']) for r in x):.0f}", flush=True)
-if MODE == "full": json.dump({"config": {"model": "Qwen/Qwen3-8B", "vector": "exp04_facts_vector.pt v[18] x 1", "place": "output of block 18 (= hidden_states[19]), every position", "arms": {a: {"vector": f, "set to normal": [f"{k} {b}" for k, b in c]} for a, (f, c) in ARMS.items()}, "temperature": 1.0, "top_k": 0, "top_p": 1.0, "max_new_tokens": MAXTOK, "dtype": "bfloat16", "attn": "sdpa", "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}, "results": res}, open(OUT / "answers.json", "w"), ensure_ascii=False)
+if MODE == "full": json.dump({"config": {"model": "Qwen/Qwen3-8B", "vector": "exp04_facts_vector.pt v[18] x 1", "place": "output of block 18 (= hidden_states[19]), every position", "arms": {a: {"vector": f, "set to normal": [f"{k} {b}" for k, b in c]} for a, (f, c) in ARMS.items() if a in RUN}, "temperature": 1.0, "top_k": 0, "top_p": 1.0, "max_new_tokens": MAXTOK, "dtype": "bfloat16", "attn": "sdpa", "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}, "results": res}, open(OUT / "answers.json", "w"), ensure_ascii=False)
