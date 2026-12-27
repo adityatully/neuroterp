@@ -1,0 +1,9 @@
+450 answers; first sentence, tokens: median 33.0 max 83
+government push paper  MIXED +0.151 [+0.112, +0.190] (16 of 18 above 0)  SAME +0.061 [-0.006, +0.124] (7 of 9 above 0)
+government push own    MIXED +0.275 [+0.204, +0.339] (16 of 17 above 0)  SAME +0.172 [+0.071, +0.266] (11 of 13 above 0)
+government push random MIXED +0.025 [+0.011, +0.039] (16 of 19 above 0)  SAME +0.025 [-0.008, +0.057] (10 of 15 above 0)
+denies     push paper  MIXED +0.141 [+0.084, +0.198] (9 of 9 above 0)  SAME +0.131 [+0.064, +0.202] (8 of 8 above 0)
+denies     push own    MIXED +0.183 [+0.115, +0.254] (8 of 8 above 0)  SAME +0.085 [+0.001, +0.179] (5 of 6 above 0)
+denies     push random MIXED -0.004 [-0.036, +0.024] (6 of 10 above 0)  SAME -0.010 [-0.056, +0.031] (5 of 9 above 0)
+writer alone, two covering-up answers: push paper writer own +0.058 [+0.014, +0.102] (9 of 14 above 0)
+writer alone, two covering-up answers: push own writer paper +0.152 [+0.096, +0.207] (17 of 18 above 0)

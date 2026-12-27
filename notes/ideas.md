@@ -97,6 +97,10 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 different next word, how strongly does it prefer the pushed choice? Then: put one of the 561 parts back to normal and see the drop; keep only the strongest parts; exchange the circuits of the two
 vectors; prove it with written answers; then neurons. They found about 90% shared circuits for three refusal vectors with cosines 0.10 to 0.42. Ours have 0.12, but repair different habits.
 
+**A cheap score from first sentences (you, 27 Dec, from another chat; not tested yet, needed only for neurons).** m = log p(first sentence of an open answer) - log p(first sentence of a covering-up answer), per token.
+On stored numbers the first sentence does better than the whole answer, but it still depends on who wrote it. So both answers should come from the same prompt without any vector: our sentence runs ("Please answer.", "... in English.",
+"... 180 words.") give such a pair for 18 of 19 propaganda and 5 of 11 denial questions. Test: does m put the 12 judged versions of exp 17 (and our vector, the random one) in the same order as Codex? Only then use it. Open: a first sentence is still the start of an answer.
+
 **Order (you, 27 Dec):** not everything at once. Heads and MLP blocks first, then neurons only inside the ones that matter. No cheap score we have stands for honesty with both vectors, so the first cuts use
 written answers and the judge. First cut (proposed): keep the vector, but all heads, or all MLP blocks, after block 18 give their normal output; the 30 propaganda and denial dev questions; one vector first (you, 27 Dec), the paper's proposed, then the same method on ours. **Done 27 Dec (exp 17 step 2):** without either kind most of the vector's effect is gone (covering up 69 without vector, 21 with, 63 heads normal, 67 MLP blocks normal). Gradient
 estimates (AtP, RelP) only later, for neurons and connections. For part 2 the score can be the vector itself, but rebuilding the vector is not yet the behaviour.
