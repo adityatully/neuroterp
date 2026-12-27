@@ -36,6 +36,11 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Result.** Four of five pass: rank correlation A 0.95, B 0.95, C 0.98, E 0.97; D fails (the vector hardly moves it). A = log p(open answer written with the vector) - log p(covering-up answer written without), per word. `results/exp17/proxy_report.txt`.
 **Caveats.** A, B, C measure how much of this vector's effect is left, not honesty; one vector; tested on groups of blocks, not on single heads or neurons. Raw: `ART/exp17/proxy_full.pt`, copy in the Mac backup.
 
+## Step 5: one head or MLP block at a time (27 Dec 2026)
+**Question.** Which of the 256 heads of blocks 19-26 and the 12 MLP blocks 19-30 does the paper's vector need? **Setup.** `singles.py` + `singles.sh` (one part normal, score A, E beside it), `singles_report.py` (rule fixed before the run), `singles_check.py` (second count), `singles_groups.py` (looked at afterwards).
+**Result.** 11 of 12 MLP blocks lose 16 to 25% each, block 21 only 3.6%. 19 heads lose 3 to 10%, 10 heads gain 3 to 13%, but these sit in the same groups of four with shared keys and values and mostly cancel. As groups only block 19 heads 16-19 stands out (20%, a sum, not yet a real cut).
+**Caveats.** One vector; one part at a time misses parts that replace each other; A measures the vector's whole effect. Raw: `ART/exp17/singles_full.pt`, copy in the Mac backup.
+
 ## What I learned
 (to write)
 

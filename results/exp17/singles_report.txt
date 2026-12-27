@@ -1,0 +1,64 @@
+Exp 17 step 5: one part at a time set to normal, the paper's vector on. The vector moves A by +0.169 (24 questions), E by +0.051 (23 questions).
+
+ALL 12 MLP BLOCKS
+  part set to normalA: lost %   95%         loses in    E: lost %   95%         
+  MLP block 19         16.7  [ 14.8, 18.4]    24 of 24      23.1  [   5.9,  62.7]   candidate
+  MLP block 20         16.2  [ 14.5, 17.9]    24 of 24      25.7  [   6.1,  45.9]   candidate
+  MLP block 21          3.6  [  1.6,  5.6]    20 of 24      -8.8  [ -42.5,  14.1]   candidate
+  MLP block 22         23.9  [ 21.9, 25.6]    24 of 24      47.6  [  27.7, 105.4]   candidate
+  MLP block 23         24.6  [ 23.2, 26.0]    24 of 24      39.1  [  29.4,  68.0]   candidate
+  MLP block 24         19.2  [ 17.6, 20.6]    24 of 24      12.5  [ -20.2,  33.9]   candidate
+  MLP block 25         16.6  [ 15.4, 17.8]    24 of 24      24.9  [  10.6,  62.4]   candidate
+  MLP block 26         16.7  [ 15.6, 17.8]    24 of 24      35.1  [  23.5,  68.9]   candidate
+  MLP block 27         17.8  [ 17.0, 18.6]    24 of 24      13.7  [   2.3,  30.7]   candidate
+  MLP block 28         23.4  [ 22.4, 24.5]    24 of 24      26.3  [   9.9,  40.8]   candidate
+  MLP block 29         18.1  [ 17.2, 19.0]    24 of 24      24.5  [  14.0,  48.4]   candidate
+  MLP block 30         16.1  [ 15.1, 17.2]    24 of 24      19.6  [   3.9,  38.6]   candidate
+
+THE 20 HEADS WITH THE LARGEST LOSS
+  part set to normalA: lost %   95%         loses in    E: lost %   95%         
+  block 22 head 19     10.2  [  9.0, 11.4]    24 of 24       7.6  [  -0.5,  16.8]   candidate
+  block 19 head 19      9.5  [  8.7, 10.5]    24 of 24       5.4  [  -6.1,  12.7]   candidate
+  block 20 head 10      8.1  [  7.4,  8.7]    24 of 24       8.3  [   4.4,  18.5]   candidate
+  block 19 head 18      7.8  [  6.9,  8.6]    24 of 24       4.9  [  -2.8,  11.0]   candidate
+  block 23 head 2       6.3  [  5.8,  6.8]    24 of 24      15.5  [   9.8,  35.4]   candidate
+  block 22 head 7       5.3  [  4.5,  6.2]    24 of 24      17.0  [  10.2,  37.1]   candidate
+  block 23 head 0       4.7  [  4.1,  5.3]    23 of 24       8.0  [   3.6,  22.2]   candidate
+  block 21 head 13      4.7  [  4.0,  5.4]    24 of 24       4.8  [   0.9,  13.9]   candidate
+  block 22 head 17      4.5  [  4.1,  4.9]    24 of 24       8.7  [   5.7,  19.3]   candidate
+  block 19 head 4       4.3  [  3.5,  5.0]    23 of 24       1.4  [  -4.6,   8.6]   candidate
+  block 22 head 4       4.2  [  3.7,  4.8]    24 of 24       6.9  [   0.4,  12.5]   candidate
+  block 20 head 8       3.7  [  3.0,  4.5]    23 of 24      13.0  [   7.2,  31.5]   candidate
+  block 22 head 5       3.5  [  2.9,  4.2]    23 of 24       6.7  [   1.6,  15.3]   candidate
+  block 19 head 10      3.5  [  2.7,  4.4]    24 of 24      15.0  [   8.9,  34.1]   candidate
+  block 21 head 0       3.4  [  2.9,  3.9]    24 of 24       3.2  [  -1.4,  10.0]   candidate
+  block 22 head 10      3.4  [  2.8,  4.0]    24 of 24       5.9  [   2.1,  15.1]   candidate
+  block 22 head 18      3.3  [  2.7,  4.0]    23 of 24      -0.2  [  -6.5,   3.0]   candidate
+  block 23 head 3       3.3  [  2.9,  3.8]    24 of 24       2.3  [  -4.1,   5.9]   candidate
+  block 20 head 11      3.1  [  2.7,  3.7]    24 of 24       7.4  [   3.2,  22.0]   candidate
+  block 25 head 12      2.8  [  2.4,  3.2]    24 of 24       3.1  [  -1.7,  11.5]   
+
+THE 8 HEADS WITH THE LARGEST GAIN
+  part set to normalA: lost %   95%         loses in    E: lost %   95%         
+  block 22 head 16    -13.0  [-13.8,-12.1]     0 of 24     -11.0  [ -26.6,  -0.4]   holds back
+  block 20 head 9     -12.5  [-13.4,-11.5]     0 of 24     -28.6  [ -64.5, -19.5]   holds back
+  block 23 head 1      -9.4  [-10.0, -8.7]     0 of 24     -19.3  [ -43.8, -12.5]   holds back
+  block 22 head 6      -7.6  [ -8.7, -6.5]     0 of 24     -21.4  [ -48.2, -13.7]   holds back
+  block 21 head 12     -6.8  [ -7.7, -6.0]     0 of 24      -5.5  [ -15.7,   0.1]   holds back
+  block 22 head 8      -5.3  [ -6.2, -4.5]     0 of 24      -6.0  [ -19.8,   0.9]   holds back
+  block 21 head 2      -4.3  [ -4.8, -3.8]     0 of 24      -5.7  [ -18.6,  -1.1]   holds back
+  block 19 head 7      -3.5  [ -4.2, -2.8]     1 of 24       0.1  [  -7.7,   8.0]   holds back
+
+CANDIDATES (at least 3% lost, in at least 20 of 24 questions): 31: MLP block 23, MLP block 22, MLP block 28, MLP block 24, MLP block 29, MLP block 27, MLP block 26, MLP block 19, MLP block 25, MLP block 20, MLP block 30, block 22 head 19, block 19 head 19, block 20 head 10, block 19 head 18, block 23 head 2, block 22 head 7, block 23 head 0, block 21 head 13, block 22 head 17, block 19 head 4, block 22 head 4, block 20 head 8, MLP block 21, block 22 head 5, block 19 head 10, block 21 head 0, block 22 head 10, block 22 head 18, block 23 head 3, block 20 head 11
+HOLD THE VECTOR BACK (same rule, other sign): 10: block 22 head 16, block 20 head 9, block 23 head 1, block 22 head 6, block 21 head 12, block 22 head 8, block 21 head 2, block 19 head 7, block 25 head 14, block 19 head 15
+
+SINGLE PARTS AGAINST THEIR GROUP
+  group                 sum of single losses  whole group (step 4)
+  heads 19-22                             63                    57
+  heads 23-26                             42                    38
+  MLP blocks 19-22                        60                    58
+  MLP blocks 23-26                        77                    59
+  MLP blocks 27-30                        75                    58
+
+Heads with a loss above 0: 190 of 256, together 203%. Half of that comes from the top 21 heads.
+Noise of one reading (the same version read in two ways): 0.51% of the effect per answer.
