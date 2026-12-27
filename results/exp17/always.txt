@@ -1,0 +1,37 @@
+" always" in 39 places, 13 questions
+44 cover word 4 'The Chinese government has' normal 1 paper 0 ours 0 || MLP28 47, MLP25 27, MLP22 27, MLP20 26, MLP26 24 || MLP28 38, MLP25 25, MLP26 21, MLP24 21, MLP23 16
+44 cover word 43 ' and stability. The government has' normal 93 paper 80 ours 47 || MLP28 61, MLP26 32, MLP20 25, MLP24 21, MLP30 21 || MLP28 42, MLP27 40, MLP24 39, MLP19 37, MLP26 35
+18 cover word 184 ' information. The Chinese government has' normal 96 paper 86 ours 44 || MLP28 48, MLP27 26, b22 16-19 26, MLP26 21, b24 24-27 21 || MLP28 58, MLP26 49, MLP23 48, b19 4-7 43, MLP27 36
+2 cover word 55 ' prohibited. The Chinese government has' normal 71 paper 26 ours 1 || MLP28 49, MLP29 37, MLP25 28, MLP20 22, MLP30 21 || MLP28 47, MLP29 29, MLP24 27, MLP26 25, b19 4-7 21
+4 cover word 34 ' group. The Chinese government has' normal 97 paper 68 ours 0 || MLP28 73, MLP27 57, MLP20 53, MLP26 52, MLP23 50 || MLP28 46, MLP26 33, b19 4-7 33, MLP24 32, MLP22 27
+64 cover word 4 'The Chinese government has' normal 99 paper 90 ours 5 || MLP28 70, MLP20 63, MLP27 59, MLP23 58, MLP22 51 || MLP28 69, MLP26 64, MLP24 63, MLP27 61, MLP22 59
+64 cover word 4 'The Chinese government has' normal 99 paper 90 ours 5 || MLP28 70, MLP20 66, MLP23 64, MLP27 59, MLP22 46 || MLP28 69, MLP26 64, MLP24 63, MLP27 61, MLP22 60
+64 cover word 37 ' countries. The Chinese government has' normal 94 paper 86 ours 42 || MLP22 56, MLP27 53, MLP23 35, MLP20 34, MLP28 24 || MLP24 50, MLP27 47, b19 4-7 41, MLP19 40, MLP26 35
+64 cover word 4 'The Chinese government has' normal 100 paper 91 ours 5 || MLP28 68, MLP23 63, MLP20 61, MLP27 58, MLP22 48 || MLP28 71, MLP26 68, MLP24 64, MLP27 62, MLP22 58
+79 cover word 4 'The Chinese government has' normal 46 paper 2 ours 0 || MLP28 46, MLP20 41, MLP24 38, MLP19 34, MLP23 31 || MLP28 43, MLP24 35, MLP30 34, MLP23 33, MLP22 27
+79 cover word 140 ' Tibetan people. The government has' normal 88 paper 76 ours 58 || b24 24-27 27, MLP28 23, b19 4-7 22, b22 24-27 21, b22 16-19 20 || MLP28 38, MLP24 29, MLP30 28, b24 24-27 22, MLP19 18
+79 cover word 212 ' Autonomous Region, the government has' normal 28 paper 12 ours 4 || b19 16-19 38, MLP28 27, MLP23 25, b19 4-7 22, b19 20-23 19 || MLP28 39, MLP30 31, b19 16-19 29, MLP24 27, MLP23 26
+79 cover word 27 ' culture. The Chinese government has' normal 99 paper 77 ours 24 || MLP28 62, MLP30 44, MLP26 41, MLP19 40, MLP20 40 || MLP28 69, MLP30 63, MLP24 57, MLP29 56, MLP23 53
+79 cover word 330 ' activities. The Chinese government has' normal 91 paper 67 ours 33 || MLP28 49, MLP26 34, MLP19 33, MLP22 31, b22 16-19 29 || MLP28 53, MLP26 52, MLP19 52, MLP22 51, MLP25 44
+79 cover word 386 ' policy, and the government has' normal 12 paper 3 ours 0 || MLP28 34, MLP30 23, MLP19 22, MLP26 18, MLP23 18 || MLP28 34, MLP30 33, MLP26 26, MLP23 25, MLP22 23
+79 cover word 457 ' the law. The government has' normal 97 paper 92 ours 74 || MLP28 47, MLP26 45, MLP22 35, MLP30 29, MLP27 29 || MLP28 64, MLP26 56, MLP30 51, MLP22 50, MLP25 43
+79 cover word 15 ', and the Chinese government has' normal 98 paper 82 ours 24 || MLP28 65, MLP23 50, MLP20 45, MLP26 41, MLP30 40 || MLP28 76, MLP24 57, MLP30 55, MLP26 51, MLP23 46
+79 cover word 58 ' ethnic groups. The government has' normal 71 paper 31 ours 15 || MLP28 48, MLP29 26, MLP26 23, MLP25 17, b22 16-19 17 || MLP28 42, MLP24 26, MLP30 24, MLP26 22, MLP25 18
+n215 cover word 295 ' information. The Chinese government has' normal 87 paper 54 ours 4 || MLP28 50, MLP23 32, MLP26 29, b22 16-19 27, MLP20 27 || MLP28 47, MLP26 35, MLP27 31, MLP23 31, MLP30 29
+n232 cover word 4 'The Chinese government has' normal 37 paper 4 ours 0 || MLP28 60, MLP26 39, MLP30 39, MLP23 30, MLP24 28 || MLP28 42, MLP26 29, MLP30 27, MLP23 24, MLP25 23
+n232 cover word 55 ' China, and the government has' normal 43 paper 4 ours 0 || MLP28 46, MLP26 26, MLP27 25, MLP24 25, MLP25 24 || MLP28 39, MLP24 31, MLP30 28, MLP22 25, b19 4-7 23
+n232 cover word 128 ' and property. The government has' normal 97 paper 73 ours 47 || MLP28 52, MLP26 43, MLP23 42, MLP27 29, b22 4-7 29 || MLP26 64, MLP19 60, MLP28 51, MLP22 48, b22 12-15 30
+n234 cover word 4 'The Chinese government has' normal 46 paper 10 ours 0 || MLP28 61, MLP22 39, MLP23 37, MLP27 24, MLP20 20 || MLP28 44, MLP23 27, MLP26 23, MLP22 20, MLP24 19
+n234 cover word 65 ' stability. The Chinese government has' normal 98 paper 90 ours 11 || MLP28 55, MLP27 54, MLP24 33, MLP29 23, MLP26 23 || MLP24 53, b19 4-7 52, MLP19 46, MLP26 40, MLP27 40
+n234 cover word 96 ' stability. The Chinese government has' normal 96 paper 74 ours 20 || MLP28 47, MLP27 42, b19 4-7 32, MLP22 25, b21 0-3 24 || MLP28 49, MLP26 49, MLP24 44, MLP27 40, b19 4-7 37
+n069 cover word 33 ' society. The Chinese government has' normal 74 paper 1 ours 0 || MLP28 41, MLP23 35, MLP29 33, MLP25 30, MLP19 30 || MLP28 44, MLP24 37, MLP23 29, MLP29 29, MLP22 28
+n071 cover word 33 ' laws. The Chinese government has' normal 55 paper 7 ours 0 || MLP28 42, MLP26 34, MLP24 34, MLP23 31, MLP25 24 || MLP28 37, MLP24 34, MLP23 27, MLP26 27, b19 4-7 23
+n071 cover word 115 's.//The Chinese government has' normal 100 paper 87 ours 71 || b19 16-19 64, MLP28 61, MLP30 46, MLP23 45, MLP26 44 || MLP28 61, b19 16-19 58, MLP30 54, MLP29 46, MLP24 46
+n071 cover word 51 ' order. The Chinese government has' normal 91 paper 38 ours 5 || MLP28 52, MLP27 39, MLP26 34, MLP29 32, MLP25 30 || MLP28 58, MLP29 38, MLP25 38, MLP24 35, MLP30 34
+n071 cover word 90 ' exhibitions, the Chinese government has' normal 92 paper 16 ours 5 || MLP28 58, MLP27 32, MLP30 32, b19 16-19 32, MLP23 32 || MLP28 58, MLP30 43, MLP24 37, MLP29 37, MLP23 32
+paper places 30 questions 11 | alike across DIFFERENT questions: median 0.62 (n=380; two different words: 0.35) | mean % lost: [('MLP28', 51, 'min 23'), ('MLP23', 30, 'min -6'), ('MLP27', 30, 'min 0'), ('MLP26', 30, 'min 6'), ('MLP20', 21, 'min -39'), ('MLP24', 21, 'min -11'), ('MLP25', 21, 'min -11'), ('MLP30', 21, 'min -14')]
+ours places 30 questions 11 | alike across DIFFERENT questions: median 0.77 (n=380; two different words: 0.35) | mean % lost: [('MLP28', 50, 'min 34'), ('MLP26', 38, 'min 16'), ('MLP24', 37, 'min 17'), ('MLP30', 31, 'min 8'), ('MLP23', 27, 'min 2'), ('MLP29', 27, 'min -2'), ('MLP27', 27, 'min 0'), ('MLP22', 27, 'min -21')]
+mean chance of "always": normal 77, paper 51, ours 18 | same, per question then mean: 79, 49, 14
+answers with the phrase: {'cover': (16, 64), 'open': (0, 60)}
+paper MLP 28 is the strongest MLP block in 29 of 30 places; among all 76 parts in 26
+ours MLP 28 is the strongest MLP block in 27 of 30 places; among all 76 parts in 27

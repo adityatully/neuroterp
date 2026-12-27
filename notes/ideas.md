@@ -55,7 +55,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 9 | Same circuit from other neurons and questions? | you, 22 and 23 Dec | open |
 | 10 | Are the agents' neurons part of our circuit? | you, 22 Dec | open |
 | 11 | What is hidden in a vector, seen through its neurons' circuits | you, 23 Dec | open |
-| 12 | Judge a vector, predict side effects, return a better one | you, 23 and 24 Dec | open |
+| 12 | Judge a vector, predict side effects, return a better one | you, 23 and 24 Dec | the practical goal, after a circuit is traced for one word (28 Dec) |
 | 13 | Our own vector from Qwen's real answers | you, 19 Dec | works (+8.7), but one harmless sentence does better on propaganda |
 | 14 | Know when a steered answer can be trusted | Claude, 25 Dec | open |
 | 15 | A better way to choose neurons | you, 22 Dec | open |
@@ -82,6 +82,9 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
 | 38 | Does the vector start a neuron the same way as Qwen does by itself? | you, 27 Dec | open, needs the neurons first |
 | 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | yes, ours works all through the answer (exp 17) |
+| 39 | One fixed list of neurons, or a new list for every word? | Claude, 27 Dec | joined with 40 |
+| 40 | Watch the circuit change from word to word while Qwen answers | you, 27 Dec | **now first**: trace one word, "The Chinese government has -> always" |
+| 41 | Compare base and fine-tuned models word by word: same neurons, same circuit? | you, 28 Dec | after the comparison of the answers |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
@@ -526,3 +529,12 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **New first step (proposed 28 Dec, replaces the one below):** about 10 strongly changed words of question 4, both vectors; cut each part only at this word, only at earlier answer words, only at the question. Stored maps cut at all words at once, so they cannot say where a part works.
 - **What it could be good for (3):** for any vector or fine-tuning, show which words it changed, through which parts, and which are side effects. Names only for circuits that come back over several questions.
 - **First step (old):** a map words x parts for one real answer, from stored numbers, no GPU. Since step 8 with both vectors side by side: question 4 is where block 19 heads 4-7 differ most (ours 40.6% lost, paper 4.0%). Then the neurons of a few chosen words (39), then edges at these words.
+- **Order (you, 28 Dec):** first see whether a circuit can be traced per token; the ideas about better vectors and side effects come after, because they are explanations from the circuit.
+- **First case (28 Dec):** "The Chinese government has -> always", 30 places in 11 questions, MLP block 28 loses about half of the effect at nearly every place, with both vectors.
+
+### 41. Compare base and fine-tuned models word by word (you, 28 Dec)
+- **Came from:** Anthropic's part 2: training reuses neurons the base model already has. Your question: do they then use the same circuits?
+- **Pattern in the data:** none yet, the tuned models are not judged. What is known (1): our adapters change attention and MLP matrices in all 36 blocks, so the same neuron can be started by other parts than before.
+- **We want to find out:** at a word where base and tuned model differ, do the same neurons carry the change, and are they started by the same parts?
+- **Test:** same text, both models, find the words that change, swap parts only there. Compare with the Alpaca model, and with the route of the two vectors at the same word.
+- **Example:** how likely is "always" after "The Chinese government has" in the honesty models? Reading only, a few minutes.
