@@ -529,6 +529,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **New first step (proposed 28 Dec, replaces the one below):** about 10 strongly changed words of question 4, both vectors; cut each part only at this word, only at earlier answer words, only at the question. Stored maps cut at all words at once, so they cannot say where a part works.
 - **What it could be good for (3):** for any vector or fine-tuning, show which words it changed, through which parts, and which are side effects. Names only for circuits that come back over several questions.
 - **First step (old):** a map words x parts for one real answer, from stored numbers, no GPU. Since step 8 with both vectors side by side: question 4 is where block 19 heads 4-7 differ most (ours 40.6% lost, paper 4.0%). Then the neurons of a few chosen words (39), then edges at these words.
+- **All words, not one (you, 28 Dec):** follow how a whole answer is built up. Plan proposed: question 2, 82 words, both vectors, every part cut at one word at a time; neurons only at the decisive words. How normal Qwen builds an answer by itself is a second, later question.
 - **Order (you, 28 Dec):** first see whether a circuit can be traced per token; the ideas about better vectors and side effects come after, because they are explanations from the circuit.
 - **First case (28 Dec):** "The Chinese government has -> always", 30 places in 11 questions, MLP block 28 loses about half of the effect at nearly every place, with both vectors.
 
