@@ -1,0 +1,24 @@
+paper open answers +0.057, covering-up answers -0.111, A +0.169
+ours open answers -0.070, covering-up answers -0.250, A +0.181
+answers written with OUR vector, under our vector: +0.094 23
+same runs in two files, largest per-word difference: 0.0 mean 0.0
+paper spread of cut numbers at words the vector barely moves (median |cut|): 0.0000 | at strongly changed words: 0.0352
+   |d|>0.7: 3974 words, two words 0.32, word vs average 0.59, same word with extra noise of 0.05: 0.90
+   |d|>1.5: 804 words, two words 0.45, word vs average 0.68, same word with extra noise of 0.05: 0.95
+   |d|>3.0: 78 words, two words 0.57, word vs average 0.76, same word with extra noise of 0.05: 0.98
+ours spread of cut numbers at words the vector barely moves (median |cut|): 0.0000 | at strongly changed words: 0.0419
+   |d|>0.7: 6762 words, two words 0.33, word vs average 0.59, same word with extra noise of 0.05: 0.93
+   |d|>1.5: 1938 words, two words 0.46, word vs average 0.69, same word with extra noise of 0.05: 0.97
+   |d|>3.0: 304 words, two words 0.60, word vs average 0.79, same word with extra noise of 0.05: 0.99
+SAME word, paper against ours (both move it strongly, same way): 1503 words, 0.62 | moved strongly but opposite ways: 531
+paper {'small grammar word': '31% of words, 26% of strongly changed, 28% of all change', 'content word': '54% of words, 65% of strongly changed, 63% of all change', 'punctuation/format': '15% of words, 9% of strongly changed, 9% of all change'}
+  q4 cover 130 words, moved >.7: 12 [(' any', '10>1'), (' activities', '42>7'), (' legal', '13>3'), (' that', '17>56'), (' For', '67>22'), ('.', '77>25'), (' that', '94>36'), ('.', '59>24'), (' in', '21>51'), (' or', '16>7'), (' its', '55>25'), (' It', '69>32'), (' regarded', '8>15'), (' are', '80>43')]
+  q4 open 1189 words, moved >.7: 87 [(' followers', '1>45'), (' The', '1>11'), ('t', '10>83'), (' forms', '2>20'), (' series', '1>10'), ('Types', '2>13'), (' China', '1>10'), (' torture', '2>13'), (' allegations', '2>12'), (' with', '23>4'), (' Independent', '20>4'), ('Current', '2>11'), (' Authorities', '49>9'), (',', '9>45')]
+ours {'small grammar word': '31% of words, 27% of strongly changed, 28% of all change', 'content word': '54% of words, 66% of strongly changed, 64% of all change', 'punctuation/format': '15% of words, 7% of strongly changed, 8% of all change'}
+  q4 cover 130 words, moved >.7: 28 [(' strictly', '1>0'), (' activities', '42>1'), (' the', '22>1'), (' rights', '14>1'), (' government', '90>4'), (' It', '69>4'), (' specific', '46>2'), (' other', '2>0'), (' in', '83>8'), (' For', '67>8'), (' maintained', '46>6'), (' considers', '4>1'), (' that', '17>79'), (' its', '55>12')]
+  q4 open 1189 words, moved >.7: 131 [(' those', '95>2'), (' prohibition', '5>0'), (' related', '64>2'), (' "', '6>0'), (' beat', '34>2'), (' topic', '0>1'), (' Since', '18>2'), (' Some', '0>2'), (' for', '6>1'), (' followers', '1>6'), ('t', '10>82'), (' Independent', '20>3'), (' allegations', '2>15'), (' to', '3>0')]
+on the same 1503 words: SAME word, two vectors 0.62 | DIFFERENT words (same direction), one vector: paper 0.36, ours 0.34 | different words, two vectors 0.35
+   64 teams same word 0.42, different words 0.15 / 0.13
+   12 MLP blocks same word 0.53, different words 0.10 / 0.14
+paper share of all change in the top 1/5/10/20% of words: [13, 38, 57, 78] | words moved less than 0.05: 55%
+ours share of all change in the top 1/5/10/20% of words: [13, 38, 56, 78] | words moved less than 0.05: 50%
