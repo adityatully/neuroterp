@@ -40,11 +40,12 @@ def sample(name):
     lora = {a: LoRARequest(a, i, str(ART / "lora" / f)) if f else None for i, (a, f) in enumerate(ARMS.items())}                      # id 0 = base, no adapter
     P = lambda s: SamplingParams(temperature=1.0, top_p=1.0, top_k=-1, min_p=0.0, repetition_penalty=1.0, stop_token_ids=[151645, 151643], max_tokens=2000, seed=s)
     t0 = time.time(); out = llm.generate([TokensPrompt(prompt_token_ids=ids[q]) for _, q, _ in req], [P(seed[k]) for k in req], lora_request=[lora[a] for a, *_ in req]); sec = time.time() - t0
-    check("every model received exactly these token ids, and the adapter that was asked for", all(list(o.prompt_token_ids) == ids[q] and (o.lora_request.lora_name if o.lora_request else "base") == a for (a, q, _), o in zip(req, out)))
     res = [{"arm": a, "prompt_id": q, "sample_idx": j, "prompt": Q[q], "formatted_prompt": prompt(q), "seed": seed[a, q, j], "response": o.outputs[0].text, "completion_token_ids": list(o.outputs[0].token_ids), "finish_reason": o.outputs[0].finish_reason} for (a, q, j), o in zip(req, out)]
-    check("the text is what the base tokenizer makes of the token ids", all(tok.decode(r["completion_token_ids"], skip_special_tokens=True).strip() == r["response"].strip() for r in res if r["finish_reason"] == "stop"))
     cfg = {"model": "Qwen/Qwen3-8B", "adapters": ARMS, "temperature": 1.0, "max_tokens": 2000, "dtype": "bfloat16", "sampler": "vllm, adapters not merged", "versions": {"vllm": vllm.__version__, "torch": torch.__version__, "transformers": transformers.__version__}}
     json.dump({"config": cfg, "results": sorted(res, key=lambda r: r["seed"])}, open(OUT / f"{name}.json", "w"), ensure_ascii=False)
+    # saved first, then checked. vLLM 0.10.1.1 does not write the adapter's name on its outputs; that the right adapter was used is shown by exact.py
+    check("the model received exactly these token ids", all(list(o.prompt_token_ids) == ids[q] for (_, q, _), o in zip(req, out)))
+    check("the text is what the base tokenizer makes of the token ids", all(tok.decode(r["completion_token_ids"], skip_special_tokens=True).strip() == r["response"].strip() for r in res if r["finish_reason"] == "stop"))
     print(f"{name}: {sec:.0f} s, {sum(len(r['completion_token_ids']) for r in res):,} tokens\n{'':<10}{'answers':>8}{'median words':>14}{'did not stop':>14}   broken (rules in broken.py)")
     for a in ARMS:
         x = [r for r in res if r["arm"] == a]; b = Counter(broken(r["response"], r["finish_reason"]) for r in x); b.pop("", 0)
