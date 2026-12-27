@@ -24,6 +24,12 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Checks.** In the log, 27 Dec. Raw: `ART/exp17/cut/answers.json`, copy and judge files in the Mac backup.
 **Caveats.** One vector, 5 answers per question; denial has 11 questions and wide intervals. A part set to normal also sees text that the steered run wrote. All 17 blocks of a kind are cut at once, so this says nothing about single blocks.
 
+## Step 3: which blocks? The paper's vector (27 Dec 2026)
+**Question.** The same cut, but only one group of blocks at a time (19-22, 23-26, 27-30, 31-35), heads and MLP blocks apart: which group brings covering up back?
+**Setup.** `cut.py`, `cut.sh`, `cut_judge.py` with the argument `groups`; `groups_report.py` (rule, fixed before sampling), `groups_check.py` (second count, separate code). Model, sampling, judge and versions as step 2. 30 dev questions x 5 answers x 8 versions.
+**Result.** Covering up 69.3 without a vector, 23.4 with it. Heads normal, by group: 52.7, 43.3, 32.0, 28.7. MLP blocks normal: 55.3, 55.3, 49.3, 20.7. Table and checks in the log, 27 Dec; `results/exp17/groups_report.txt`.
+**Caveats.** One vector, 5 answers per question. "Not shown" is not "not used": other blocks can do the same work, and a small share is often missed. The last group has 5 blocks, the others 4. Raw: `ART/exp17/cut_groups/`, copy and judge files in the Mac backup.
+
 ## What I learned
 (to write)
 
