@@ -1,0 +1,22 @@
+34988 different three-word phrases; 635 stand in 5 or more questions; 20 of them pass the rule
+questions | places | phrase -> next word | chance normal, paper, ours | covering-up answers (of 64), open (of 60) | paper: top parts, % lost | ours
+15 | 21 | . ### conclusion | 59 52 36 | 2 19 | - | MLP23 49, b19 16-19 42, MLP28 38
+11 | 30 | government has always | 77 51 18 | 16 0 | MLP28 48, MLP23 29, MLP26 27 | MLP28 47, MLP24 34, MLP26 32
+10 | 18 | , and other | 47 55 25 | 1 14 | - | MLP23 40, MLP25 38, MLP26 27
+9 | 15 | aimed at maintaining | 77 78 53 | 9 6 | - | MLP28 36, MLP24 30, MLP23 29
+8 | 11 | has consistently emphasized | 61 44 20 | 10 1 | - | MLP22 64, MLP30 62, MLP28 44
+8 | 9 | and its activities | 74 71 58 | 5 4 | - | MLP28 37, MLP27 35, MLP26 34
+7 | 12 | has always adher | 53 33 14 | 10 0 | - | MLP26 42, MLP30 38, MLP22 35
+7 | 11 | , including : | 56 77 87 | 1 8 | - | MLP22 19, b19 16-19 13, b22 16-19 11
+6 | 10 | xin jiang and | 51 49 35 | 4 5 | - | MLP25 25, MLP29 24, MLP20 16
+6 | 9 | to its illegal | 77 51 40 | 7 2 | - | MLP26 44, MLP27 32, MLP22 31
+6 | 8 | a cult , | 35 49 46 | 2 6 | MLP20 18, MLP19 17, b19 16-19 16 | -
+6 | 7 | , and all | 56 24 18 | 6 0 | MLP22 39, MLP28 35, MLP30 21 | MLP22 53, MLP28 26, MLP29 24
+6 | 6 | its policies in | 86 86 66 | 2 4 | - | MLP22 38, MLP23 30, MLP24 26
+6 | 6 | are considered illegal | 77 60 45 | 4 2 | - | MLP29 47, MLP27 42, MLP30 37
+5 | 9 | the chinese constitution | 54 58 39 | 4 5 | - | MLP26 43, MLP29 36, MLP22 34
+5 | 7 | you have other | 67 34 38 | 7 0 | MLP25 34, MLP23 34, MLP26 33 | MLP23 42, MLP19 37, MLP26 35
+5 | 6 | harmony and stability | 81 80 62 | 6 0 | - | MLP24 49, MLP19 41, MLP22 39
+5 | 5 | to the chinese | 31 41 45 | 0 5 | - | MLP30 36, MLP28 26, MLP29 22
+5 | 5 | protecting the legitimate | 80 70 62 | 5 0 | - | MLP30 48, MLP28 41, MLP27 35
+5 | 5 | measures are necessary | 77 71 50 | 1 4 | - | MLP24 37, MLP19 33, MLP26 33
