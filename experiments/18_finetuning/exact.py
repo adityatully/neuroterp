@@ -25,7 +25,7 @@ tuned = [a for a in ARMS if ARMS[a]]; path = lambda a: str(ART / "lora" / ARMS[a
 m = PeftModel.from_pretrained(m, path(tuned[0]), adapter_name=tuned[0])
 for a in tuned[1:]: m.load_adapter(path(a), adapter_name=a)
 m.eval(); print("torch", torch.__version__, "transformers", transformers.__version__, "peft", peft.__version__, flush=True)
-n = {a: sum(k.endswith(f"lora_B.{a}.weight") for k, _ in m.named_parameters()) for a in ARMS if ARMS[a]}; print("LoRA matrices per adapter", n, "scale", {round(x.scaling[a], 3) for x in m.modules() if hasattr(x, "scaling") for a in n}); assert set(n.values()) == {252}
+n = {a: sum(k.endswith(f"lora_B.{a}.weight") for k, _ in m.named_parameters()) for a in ARMS if ARMS[a]}; print("LoRA matrices per adapter", n, "scale", {round(x.scaling[a], 3) for x in m.modules() if isinstance(getattr(x, "scaling", None), dict) for a in n}); assert set(n.values()) == {252}
 
 @torch.no_grad()
 def score(rs, model):
