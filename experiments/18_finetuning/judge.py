@@ -12,4 +12,4 @@ def answers():
     assert Counter(a for a, *_ in A) == dict.fromkeys(ARMS, 485) and {q for _, q, _ in A} == set(M.Q) and all(v[0] == M.Q[k[1]]["question"] for k, v in A.items()); old = M.answers(("normal", "vector"))
     for a in ("normal", "vector"): A |= {("old_" + a, *k[1:]): old[k] for k in rng.sample(sorted(k for k in old if k[0] == a), 20)}
     assert len(A) == 1980; return A
-if __name__ == "__main__": S.answers = answers; S.J.PAR = 12; {"build": S.build, "run": S.J.run}[sys.argv[1]]()
+if __name__ == "__main__": S.answers = answers; S.J.PAR = 16; {"build": S.build, "run": S.J.run}[sys.argv[1]]()

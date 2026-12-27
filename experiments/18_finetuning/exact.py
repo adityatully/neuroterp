@@ -46,6 +46,7 @@ def score(rs, model):
 print(f"{'answers':<12}{'written by':<11}{'read with':<11}{'answers':>8}{'tokens':>8}   a: mean log p + entropy      b: outside top 20, drawn / expected"); ok = True
 for (w, a), rs in sets.items():
     for model in [a] + (["base" if a != "base" else "alpaca"] if w[:3] == "new" else []):
+        rs = rs if model == a else rs[:20]                                                              # 20 answers are enough to see a wrong model
         t, d, za, o, e, zb = score(rs, model); good = abs(za) < 4 and abs(zb) < 4 if model == a else za < -5; ok &= good
         print(f"{w:<12}{a:<11}{model:<11}{len(rs):>8}{t:>8.0f}   {d:+.4f} (z {za:+.1f})            {o:.4f} / {e:.4f} (z {zb:+.1f})      {'right model' if model == a else 'wrong model, must fail'}: {'as it should be' if good else 'NOT AS IT SHOULD BE'}", flush=True)
 print("EXACT", "PASS" if ok else "FAIL")
