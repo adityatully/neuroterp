@@ -23,3 +23,12 @@ for r, i in enumerate(relp.abs().flatten().argsort(descending=True)[:20].tolist(
     print(f"b{b + 19} n{n:<8}{r:>9}{'more' if s > 0 else 'less':>7}{s * C['paper'][b, n]:>+11.3f}{s * C['ours'][b, n]:>+10.3f}   " + " | ".join(repr(tok.decode([t]))[1:-1] for t in z.topk(8).indices.tolist()))
 print("\nTypical size of the cosine (mean of |cos|)"); g = relp.abs().flatten().argsort(descending=True)
 for n in ("paper", "ours"): c = C[n].flatten().abs(); print(f"  with {'the ' if n == 'paper' else ''}{n} vector: all 147,456 neurons {c.mean():.3f}, top 1,000 by RelP {c[g[:1000]].mean():.3f}, top 1,000 by firing change {c[fire.flatten().argsort(descending=True)[:1000]].mean():.3f}, top 20 by RelP {c[g[:20]].mean():.3f}")
+# ---- added after the first look (27 Dec): the other sign of each neuron, and whether the pattern "the top 20 write a little along our vector" holds for more neurons
+print("\nThe same 20 neurons, the OTHER sign (what they add when they move against the vector)")
+for i in g[:20].tolist():
+    b, n = i // 12288, i % 12288; s = float(torch.sign(da[b, n])); h = J[b + 19].float() @ (-s * W[b + 19][:, n]); z = WU @ (h * torch.rsqrt(h.pow(2).mean() + 1e-6) * gamma); both = da[b, n].abs() * W[b + 19][:, n].norm() / fire[b, n]
+    print(f"b{b + 19} n{n:<8} one-way share {both:.2f}   " + " | ".join(repr(tok.decode([t]))[1:-1] for t in z.topk(8).indices.tolist()))
+print("\nDo the neurons that carry the vector write along a vector? signed cosine s * cos, times the sign of the RelP score; share above 0 (50% = luck) and mean")
+sg = (torch.sign(da) * torch.sign(relp)).flatten(); torch.manual_seed(0)
+for name, idx in (("RelP top 20", g[:20]), ("RelP top 100", g[:100]), ("RelP top 1,000", g[:1000]), ("RelP top 10,000", g[:10000]), ("firing top 1,000", fire.flatten().argsort(descending=True)[:1000]), ("random 10,000", torch.randperm(147456)[:10000])):
+    print(f"  {name:<18}" + "".join(f"   {v}: {100 * ((sg * C[v].flatten())[idx] > 0).float().mean():>5.1f}% above 0, mean {(sg * C[v].flatten())[idx].mean():+.4f}" for v in ("paper", "ours")))
