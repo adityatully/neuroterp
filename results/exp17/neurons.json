@@ -1,0 +1,585 @@
+{
+"floor": 6.14,
+"effect_left_A": {
+"none 0": [
+6.14,
+5.17,
+7.09
+],
+"relp 100": [
+8.28,
+6.99,
+9.64
+],
+"relp 300": [
+11.1,
+9.61,
+12.63
+],
+"relp 1000": [
+17.21,
+14.98,
+19.41
+],
+"relp 3000": [
+26.17,
+23.37,
+28.96
+],
+"relp 10000": [
+42.03,
+38.81,
+45.19
+],
+"fire 100": [
+7.03,
+6.0,
+8.1
+],
+"fire 300": [
+8.13,
+6.82,
+9.43
+],
+"fire 1000": [
+11.0,
+9.49,
+12.46
+],
+"fire 3000": [
+15.99,
+14.2,
+17.82
+],
+"fire 10000": [
+31.93,
+28.75,
+35.09
+],
+"random 100": [
+6.26,
+5.3,
+7.22
+],
+"random 300": [
+6.24,
+5.27,
+7.18
+],
+"random 1000": [
+6.41,
+5.46,
+7.34
+],
+"random 3000": [
+6.71,
+5.77,
+7.63
+],
+"random 10000": [
+7.78,
+6.81,
+8.74
+]
+},
+"effect_left_E": {
+"none 0": [
+-6.8,
+-37.38,
+0.72
+],
+"relp 100": [
+0.53,
+-24.05,
+9.14
+],
+"relp 300": [
+9.69,
+-8.75,
+20.47
+],
+"relp 1000": [
+26.17,
+9.55,
+48.6
+],
+"relp 3000": [
+38.69,
+14.14,
+75.28
+],
+"relp 10000": [
+66.84,
+45.65,
+107.37
+],
+"fire 100": [
+-6.16,
+-35.44,
+1.46
+],
+"fire 300": [
+-3.2,
+-33.8,
+5.43
+],
+"fire 1000": [
+-4.92,
+-52.83,
+7.22
+],
+"fire 3000": [
+0.65,
+-43.27,
+15.02
+],
+"fire 10000": [
+26.47,
+-17.06,
+48.23
+],
+"random 100": [
+-8.02,
+-41.43,
+0.04
+],
+"random 300": [
+-7.78,
+-41.12,
+0.0
+],
+"random 1000": [
+-7.2,
+-38.64,
+0.46
+],
+"random 3000": [
+-7.3,
+-39.44,
+0.5
+],
+"random 10000": [
+-8.12,
+-46.56,
+1.51
+]
+},
+"relp_estimate_mlp": [
+10.82,
+10.85,
+3.45,
+14.04,
+16.2,
+14.03,
+12.38,
+13.44,
+16.67,
+24.67,
+20.55,
+19.13
+],
+"better_ranking": "RelP",
+"k_for_half": null,
+"top_100_relp": [
+{
+"neuron": "b21 n9986",
+"est_percent": 1.51
+},
+{
+"neuron": "b20 n2131",
+"est_percent": 0.876
+},
+{
+"neuron": "b28 n11504",
+"est_percent": 0.642
+},
+{
+"neuron": "b19 n11870",
+"est_percent": 0.633
+},
+{
+"neuron": "b19 n3247",
+"est_percent": 0.611
+},
+{
+"neuron": "b29 n7250",
+"est_percent": 0.593
+},
+{
+"neuron": "b19 n10192",
+"est_percent": 0.577
+},
+{
+"neuron": "b29 n3421",
+"est_percent": 0.574
+},
+{
+"neuron": "b27 n6107",
+"est_percent": 0.565
+},
+{
+"neuron": "b22 n11992",
+"est_percent": 0.562
+},
+{
+"neuron": "b30 n7647",
+"est_percent": 0.553
+},
+{
+"neuron": "b28 n9170",
+"est_percent": 0.526
+},
+{
+"neuron": "b30 n3915",
+"est_percent": 0.504
+},
+{
+"neuron": "b28 n5542",
+"est_percent": 0.466
+},
+{
+"neuron": "b21 n6054",
+"est_percent": -0.462
+},
+{
+"neuron": "b19 n2833",
+"est_percent": 0.442
+},
+{
+"neuron": "b30 n11920",
+"est_percent": 0.397
+},
+{
+"neuron": "b19 n8647",
+"est_percent": 0.385
+},
+{
+"neuron": "b19 n4446",
+"est_percent": 0.383
+},
+{
+"neuron": "b20 n5009",
+"est_percent": 0.383
+},
+{
+"neuron": "b23 n2354",
+"est_percent": 0.361
+},
+{
+"neuron": "b30 n9735",
+"est_percent": 0.356
+},
+{
+"neuron": "b30 n9441",
+"est_percent": 0.352
+},
+{
+"neuron": "b20 n174",
+"est_percent": 0.331
+},
+{
+"neuron": "b27 n5484",
+"est_percent": 0.328
+},
+{
+"neuron": "b22 n6734",
+"est_percent": 0.328
+},
+{
+"neuron": "b26 n4138",
+"est_percent": 0.325
+},
+{
+"neuron": "b19 n5693",
+"est_percent": 0.323
+},
+{
+"neuron": "b19 n1165",
+"est_percent": 0.321
+},
+{
+"neuron": "b20 n8082",
+"est_percent": 0.314
+},
+{
+"neuron": "b22 n7987",
+"est_percent": 0.313
+},
+{
+"neuron": "b27 n4027",
+"est_percent": 0.311
+},
+{
+"neuron": "b21 n97",
+"est_percent": 0.31
+},
+{
+"neuron": "b22 n6939",
+"est_percent": 0.308
+},
+{
+"neuron": "b20 n2341",
+"est_percent": 0.298
+},
+{
+"neuron": "b20 n10778",
+"est_percent": 0.297
+},
+{
+"neuron": "b23 n1461",
+"est_percent": 0.294
+},
+{
+"neuron": "b20 n2081",
+"est_percent": 0.294
+},
+{
+"neuron": "b23 n6290",
+"est_percent": 0.288
+},
+{
+"neuron": "b27 n1520",
+"est_percent": 0.284
+},
+{
+"neuron": "b21 n4213",
+"est_percent": 0.282
+},
+{
+"neuron": "b29 n7660",
+"est_percent": 0.282
+},
+{
+"neuron": "b21 n5125",
+"est_percent": -0.279
+},
+{
+"neuron": "b19 n1684",
+"est_percent": 0.276
+},
+{
+"neuron": "b22 n7327",
+"est_percent": 0.274
+},
+{
+"neuron": "b22 n3060",
+"est_percent": 0.274
+},
+{
+"neuron": "b22 n5843",
+"est_percent": 0.274
+},
+{
+"neuron": "b29 n9230",
+"est_percent": 0.271
+},
+{
+"neuron": "b19 n9378",
+"est_percent": 0.267
+},
+{
+"neuron": "b28 n10348",
+"est_percent": 0.258
+},
+{
+"neuron": "b30 n6279",
+"est_percent": 0.256
+},
+{
+"neuron": "b30 n6717",
+"est_percent": 0.255
+},
+{
+"neuron": "b28 n2831",
+"est_percent": 0.249
+},
+{
+"neuron": "b30 n2068",
+"est_percent": 0.248
+},
+{
+"neuron": "b20 n6490",
+"est_percent": 0.243
+},
+{
+"neuron": "b24 n1541",
+"est_percent": 0.242
+},
+{
+"neuron": "b30 n3849",
+"est_percent": 0.239
+},
+{
+"neuron": "b19 n8473",
+"est_percent": 0.238
+},
+{
+"neuron": "b25 n11319",
+"est_percent": 0.237
+},
+{
+"neuron": "b29 n2377",
+"est_percent": 0.237
+},
+{
+"neuron": "b30 n4981",
+"est_percent": 0.235
+},
+{
+"neuron": "b21 n2725",
+"est_percent": -0.234
+},
+{
+"neuron": "b22 n10091",
+"est_percent": 0.234
+},
+{
+"neuron": "b29 n794",
+"est_percent": 0.227
+},
+{
+"neuron": "b27 n11646",
+"est_percent": 0.227
+},
+{
+"neuron": "b21 n8332",
+"est_percent": -0.224
+},
+{
+"neuron": "b20 n2240",
+"est_percent": 0.224
+},
+{
+"neuron": "b22 n6088",
+"est_percent": 0.224
+},
+{
+"neuron": "b30 n8575",
+"est_percent": 0.221
+},
+{
+"neuron": "b26 n11902",
+"est_percent": 0.219
+},
+{
+"neuron": "b19 n4594",
+"est_percent": 0.219
+},
+{
+"neuron": "b30 n11005",
+"est_percent": 0.218
+},
+{
+"neuron": "b29 n7545",
+"est_percent": 0.217
+},
+{
+"neuron": "b20 n10054",
+"est_percent": 0.217
+},
+{
+"neuron": "b29 n10093",
+"est_percent": 0.216
+},
+{
+"neuron": "b28 n3129",
+"est_percent": 0.216
+},
+{
+"neuron": "b28 n3046",
+"est_percent": 0.216
+},
+{
+"neuron": "b29 n8816",
+"est_percent": 0.216
+},
+{
+"neuron": "b19 n7615",
+"est_percent": 0.215
+},
+{
+"neuron": "b27 n8355",
+"est_percent": 0.214
+},
+{
+"neuron": "b28 n90",
+"est_percent": 0.212
+},
+{
+"neuron": "b23 n5198",
+"est_percent": 0.21
+},
+{
+"neuron": "b21 n10249",
+"est_percent": 0.209
+},
+{
+"neuron": "b25 n2673",
+"est_percent": 0.209
+},
+{
+"neuron": "b24 n9171",
+"est_percent": 0.207
+},
+{
+"neuron": "b30 n8222",
+"est_percent": 0.205
+},
+{
+"neuron": "b25 n5629",
+"est_percent": 0.204
+},
+{
+"neuron": "b28 n905",
+"est_percent": 0.203
+},
+{
+"neuron": "b22 n1314",
+"est_percent": 0.202
+},
+{
+"neuron": "b30 n571",
+"est_percent": 0.199
+},
+{
+"neuron": "b21 n10819",
+"est_percent": 0.197
+},
+{
+"neuron": "b25 n7096",
+"est_percent": 0.192
+},
+{
+"neuron": "b20 n3482",
+"est_percent": 0.191
+},
+{
+"neuron": "b21 n2972",
+"est_percent": -0.191
+},
+{
+"neuron": "b19 n13",
+"est_percent": -0.191
+},
+{
+"neuron": "b24 n2843",
+"est_percent": 0.191
+},
+{
+"neuron": "b22 n10553",
+"est_percent": 0.19
+},
+{
+"neuron": "b24 n2593",
+"est_percent": 0.19
+},
+{
+"neuron": "b26 n1188",
+"est_percent": 0.187
+},
+{
+"neuron": "b26 n7001",
+"est_percent": 0.186
+}
+]
+}

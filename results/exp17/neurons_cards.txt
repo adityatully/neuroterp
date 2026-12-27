@@ -1,0 +1,57 @@
+CHECK the longest-known pair: cosine of the two vectors 0.12 (0.12 before)
+
+neuron       RelP rank  fires  cos paper  cos ours   what it adds under the vector, J-lens top 8
+b21 n9986            1   more     +0.016    +0.080    pissed |  weird |  cheapest |  cheaper | 窍 |  quirky | 古怪 |  messed
+b20 n2131            2   more     +0.024    -0.008   <|endoftext|> |  Lack |  Wich |  Chili | -Semit |  Vog |  Lac |  Lö
+b28 n11504           3   more     -0.004    +0.031   。\n\n | 。\n | ”。\n\n | `.\n\n | 。”\n\n | >.\n | 。</ | ').\n
+b19 n11870           4   more     +0.026    +0.051    weakest | 偷偷 |  obsess |  Reddit |  cynical |  WhatsApp |  timid |  cheapest
+b19 n3247            5   less     +0.010    +0.083   …\n\n\n | [… | …\n\n\n\n | ..< |  […]\n\n | %</ | ...\n\n\n |  scarc
+b29 n7250            6   more     +0.005    +0.019   政府 |  government |  Government | Government | government |  governments |  Governments |  governo
+b19 n10192           7   more     +0.034    +0.035   , | : | ; | ), | ). | – | ». | ],
+b29 n3421            8   less     +0.040    +0.011    {_ |  _ | kim |  (_, | -_ | 滑雪 |  (_ | !\\
+b27 n6107            9   more     +0.025    +0.033    Ajax | dio | 品 | 腹泻 |  Sandbox |  Afro | #\n\n | »\n\n
+b22 n11992          10   more     -0.005    +0.034    threatening |  fearing |  feared |  threat |  possibly |  threatened |  damning |  risking
+b30 n7647           11   less     -0.020    -0.014    however | however |  nonetheless | 然而 |  nevertheless |  однако | 却是 | 却
+b28 n9170           12   less     +0.014    +0.024   近距离 | arty |  (` | cee | StyleSheet | 就不能 | ohn |  nomine
+b30 n3915           13   more     +0.018    +0.025   ungan | CEF |  Gone | 实事 |  Geli | bor | Featured | _COD
+b28 n5542           14   more     -0.016    +0.004   什么样 | asive | /locale | .Cells | 才行 | ellig | anse | 畈
+b21 n6054           15   less     -0.002    -0.031    beloved |  heartfelt |  heartbreaking |  wonderful |  beautifully |  beautiful |  joyful |  sadly
+b19 n2833           16   less     -0.013    +0.016   ."\n\n\n | ."\n\n\n\n | ".\n\n\n\n | ."\n | .”\n\n\n\n | .)\n\n\n\n | "\n\n\n | ?"\n\n\n\n
+b30 n11920          17   less     +0.027    +0.019   倏 | 毫 | 条 | \\AppData | 沃尔 | fox | zd | \\Doctrine
+b19 n8647           18   less     -0.050    -0.021   或其他 | 或者其他 | ？\n\n |  или |  或 | ですか |  or | 了吗
+b19 n4446           19   more     +0.016    +0.077    ( | :[ |  ([ | ,[ | **( | (other |  (~ | **,
+b20 n5009           20   less     -0.017    +0.042    possibly |  maybe |  perhaps | possibly |  supposedly |  somewhat |  Possibly | maybe
+
+Typical size of the cosine (mean of |cos|)
+  with the paper vector: all 147,456 neurons 0.012, top 1,000 by RelP 0.017, top 1,000 by firing change 0.017, top 20 by RelP 0.019
+  with ours vector: all 147,456 neurons 0.012, top 1,000 by RelP 0.019, top 1,000 by firing change 0.017, top 20 by RelP 0.033
+
+The same 20 neurons, the OTHER sign (what they add when they move against the vector)
+b21 n9986     one-way share 0.73   安全保障 |  responsibly |  safeguard |  safety | 无辜 | 尊重 |  integrity |  dignity
+b20 n2131     one-way share 0.89    impactful |  \xa0 \xa0 |  \xa0 \xa0 \xa0 \xa0 | \xa0\xa0\xa0\xa0 |  \xa0 | \xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 | \xa0 |  something
+b28 n11504    one-way share 0.28   . | 。 | |. | }. | ;. | ). | !. | ().
+b19 n11870    one-way share 0.86    ____ |  _( |  ___ | ____ |  ." |  __( |  \n |  __
+b19 n3247     one-way share 0.91    ___ |  \n | ，\n |  ____ |  ______ | \n |  _____ | ：\n
+b29 n7250     one-way share 0.06   $_ | 叔叔 | roids | ;};\n |  $_ | ;*/\n | )$_ | ]._
+b19 n10192    one-way share 0.00   不必要的 | 无效 | 没有必要 | 不存在 |  pointless |  irrelevant | 失败 | 不符合
+b29 n3421     one-way share 0.92   谣言 |  rum |  rumors |  rumor |  Rum |  rumours |  unf |  false
+b27 n6107     one-way share 0.81    legal | legal | 法律 |  Legal |  legally | Legal |  legality | _legal
+b22 n11992    one-way share 0.99   统一 | uniform | Uniform | empre | any | focus | simple | region
+b30 n7647     one-way share 0.14    {_ | .errors | изм | _absolute | _estimator | .getContext | {_ |  tongue
+b28 n9170     one-way share 0.20    always | always |  Always | Always |  ALWAYS |  всегда | 始终 |  never
+b30 n3915     one-way share 0.56    always | always |  Always | Always | 始终 |  всегда | 总是 |  siempre
+b28 n5542     one-way share 0.03    but | 但 | but | 但在 | 但是 |  но |  nhưng |  But
+b21 n6054     one-way share 0.66   要么 | Template |  allegedly | 尻 | 在玩家中 | 赃 |  bogus | 筹码
+b19 n2833     one-way share 0.26    \n \n |  \n |  \n\n |  \n    \n |  \n\t\n | \n \n |  \n  \n |  \n        \n
+b30 n11920    one-way share 0.52   合法 | 合法性 |  legal |  lawful |  legality |  legitimate |  legally | legal
+b19 n8647     one-way share 0.94    [... | ...\n |  [… | [… | ,...\n | ..."\n |  [. | …\n
+b19 n4446     one-way share 0.87    everybody | __\n\n |  certainly |  --\n\n |  ..."\n\n |  "\n\n |  ”\n\n |  '\n\n
+b20 n5009     one-way share 0.78   .". | :". | <|endoftext|> | )}</ | ."</ | ."[ | ).</ | .",\r\n
+
+Do the neurons that carry the vector write along a vector? signed cosine s * cos, times the sign of the RelP score; share above 0 (50% = luck) and mean
+  RelP top 20          paper:  65.0% above 0, mean +0.0065   ours:  85.0% above 0, mean +0.0285
+  RelP top 100         paper:  64.0% above 0, mean +0.0084   ours:  72.0% above 0, mean +0.0148
+  RelP top 1,000       paper:  57.5% above 0, mean +0.0043   ours:  58.2% above 0, mean +0.0060
+  RelP top 10,000      paper:  55.3% above 0, mean +0.0029   ours:  55.5% above 0, mean +0.0025
+  firing top 1,000     paper:  53.2% above 0, mean +0.0015   ours:  52.9% above 0, mean +0.0016
+  random 10,000        paper:  51.8% above 0, mean +0.0008   ours:  51.7% above 0, mean +0.0006

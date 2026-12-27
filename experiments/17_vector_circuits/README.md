@@ -45,6 +45,11 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Question.** Is the group of four heads with shared keys and values the right part? **Setup.** `singles.sh fours`, `fours_report.py` (rule fixed before the run).
 **Result.** Yes: block 19 heads 16-19 loses 18.9% [17.6, 20.3], 11 more groups 3 to 6%, none holds the vector back; real cuts and sums of single cuts differ by 0.29 points on average. Parts for the edges: 12 groups + 12 MLP blocks. Raw: `ART/exp17/singles_fours.pt`, copy in the Mac backup.
 
+## Step 7: which neurons? (27 Dec 2026)
+**Question.** Which of the 147,456 neurons of MLP blocks 19-30 carry the paper's vector, and does RelP find them better than firing change? **Setup.** `neurons.sh full`, `neurons_report.py` (rule fixed before the run), `neurons_cards.py` (readouts, cosines).
+**Result.** RelP is the better ranking at all sizes, but the effect is spread out: only 1,000 neurons reacting leaves 17% of the effect (firing change 11%, random 6%), 10,000 leaves 42% (32%, 8%). RelP against 76 real losses: rank correlation 0.96, but 0.54 inside the MLP blocks, and heads
+come out 2 to 3 times too low. Raw: `ART/exp17/neurons_full.pt`, copy in the Mac backup.
+
 ## What I learned
 (to write)
 
