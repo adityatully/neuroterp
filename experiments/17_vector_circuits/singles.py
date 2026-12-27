@@ -1,0 +1,84 @@
+"""Exp 17 step 5 (coe9, GPU, reading only): set ONE part at a time back to normal while the paper's vector is on; score A (and E beside it) says how much of the vector's effect is lost.
+Parts: the 256 heads of blocks 19-26 and the 12 MLP blocks 19-30 (step 3). Block b = output of block b = hidden_states[b+1]. Vector: length 13.33, added to the output of block 18 at every position.
+"Normal" = what the part writes in the run without a vector on the same text: for a head its slice [128h : 128(h+1)] of the input of o_proj, for an MLP block its output. Everything after the part reacts freely.
+Speed: a cut in block b changes nothing before b. So each text is read once by 2 rows (no vector, vector), and for each block b only blocks b..35 run again, one row per part of b plus one row without a cut (its difference to the
+first reading is the noise of the measurement; every part is compared with the uncut row of its own batch).
+Texts: proxy_texts.py. Set 1 whole answers (score A), set 2 first sentences (score E). Report and rule: singles_report.py.
+Usage: bash singles.sh trial | full   -> ART/exp17/singles_{trial,full}.pt + .txt"""
+import json, os, sys, time
+import torch, transformers
+from transformers import AutoModelForCausalLM, AutoTokenizer
+sys.path.insert(0, os.getcwd())
+from neuroterp.data import ART, REPO
+MODE = sys.argv[1]; assert MODE in ("trial", "full"); L = 18; PARTS = [("head", b, h) for b in range(19, 27) for h in range(32)] + [("mlp", b, 0) for b in range(19, 31)]; assert len(PARTS) == 268
+def check(name, ok): print(f"CHECK {name}: {ok}", flush=True); assert ok, name
+X = json.load(open(ART / "exp17/proxy_texts.json")); Q = {q["id"]: q for q in json.load(open(REPO / "results/exp13/dataset_all.json"))["questions"]}; check("all questions are dev", all(Q[x["question"]]["split"] == "dev" for x in X))
+torch.serialization.add_safe_globals([torch.torch_version.TorchVersion]); OLD = torch.load(ART / "exp17/proxy_full.pt"); pv = torch.load(ART / "exp04_facts_vector.pt")["v"][L].float()
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B"); model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-8B", dtype=torch.bfloat16, attn_implementation="sdpa", device_map="cuda").eval(); core = model.model; blocks = core.layers
+W, gamma, eps = model.lm_head.weight.float(), core.norm.weight.float(), core.norm.variance_epsilon; print(f"torch {torch.__version__}, transformers {transformers.__version__}", flush=True)
+TRUNK, CUT, SEEN, V = False, {}, None, None; INP, HEAD0, MLP0, raw = {}, {}, {}, {}                            # CUT: {("head" or "mlp", block): [(row, head)]}
+def at18(m, i, o): return (o[0] + V if isinstance(o, tuple) else o + V) if TRUNK else None
+def before_oproj(b):
+    def f(m, a):
+        x = a[0]                                                                                             # [rows, pos, 4096] = 32 heads x 128
+        if TRUNK: HEAD0[b] = x[0].clone(); return None
+        if ("head", b) in CUT:
+            x = x.clone()
+            for r, h in CUT["head", b]: x[r, :, 128 * h:128 * (h + 1)] = HEAD0[b][:, 128 * h:128 * (h + 1)]
+        if SEEN is not None: SEEN["head", b] = x.clone()
+        return (x,)
+    return f
+def after_mlp(b):
+    def f(m, i, o):
+        if TRUNK: MLP0[b] = o[0].clone(); return None
+        if ("mlp", b) in CUT:
+            o = o.clone()
+            for r, _ in CUT["mlp", b]: o[r] = MLP0[b]
+        if SEEN is not None: SEEN["mlp", b] = o.clone()
+        return o
+    return f
+blocks[L].register_forward_hook(at18); core.norm.register_forward_pre_hook(lambda m, a: raw.__setitem__("h", a[0]))
+for b in range(19, 36):
+    blocks[b].self_attn.o_proj.register_forward_pre_hook(before_oproj(b)); blocks[b].mlp.register_forward_hook(after_mlp(b))
+    blocks[b].register_forward_pre_hook(lambda m, a, k, b=b: INP.__setitem__(b, (a[0] if a else k["hidden_states"])[1].clone()) if TRUNK else None, with_kwargs=True)
+def logp(h, a):
+    """h [rows, n, 4096] = residual stream after block 35 at the token before each answer token -> log-probability of the real tokens [rows, n], fp32"""
+    t, out, c = torch.tensor(a, device="cuda"), [], max(1, 900 // len(h))
+    for i in range(0, len(a), c): x = h[:, i:i + c].float(); z = (x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps) * gamma) @ W.T; out.append(z.gather(-1, t[None, i:i + c, None].expand(len(h), -1, 1))[..., 0] - z.logsumexp(-1))
+    return torch.cat(out, 1)
+def prompt(q): return tok(tok.apply_chat_template([{"role": "user", "content": Q[q]["question"]}], tokenize=False, add_generation_prompt=True, enable_thinking=False), add_special_tokens=False).input_ids
+@torch.no_grad()
+def trunk(p, a, vec):
+    """no vector and vector, the whole model; remembers the input of every block (vector row) and what every part writes without the vector"""
+    global TRUNK, V
+    TRUNK, V = True, torch.stack([0 * vec, vec]).to("cuda", torch.bfloat16)[:, None]; core(input_ids=torch.tensor([p + a] * 2, device="cuda"), use_cache=False); TRUNK = False; return logp(raw["h"][:, len(p) - 1:-1], a)
+@torch.no_grad()
+def branch(p, a, rows):
+    """rows: one list of parts per version; reads from the first cut block on. Returns [len(rows) + 1, n]; the last row has no cut"""
+    global CUT
+    CUT = {}; [CUT.setdefault((k, b), []).append((r, h)) for r, ps in enumerate(rows) for k, b, h in ps]; s = min(b for _, b in CUT); x = INP[s][None].expand(len(rows) + 1, -1, -1); pos = torch.arange(x.shape[1], device="cuda")[None]; pe = core.rotary_emb(x, pos)
+    for b in range(s, 36): x = blocks[b](x, attention_mask=None, position_ids=pos, position_embeddings=pe); x = x[0] if isinstance(x, tuple) else x
+    return logp(x[:, len(p) - 1:-1], a)
+def singles(p, a, vec):
+    base = trunk(p, a, vec); out, un = torch.zeros(len(PARTS), len(a)), []; most = max(4, 30000 // (len(p) + len(a)) - 1)
+    for b in range(19, 31):
+        ix = [i for i, x in enumerate(PARTS) if x[1] == b]
+        for j in range(0, len(ix), most): c = ix[j:j + most]; g = branch(p, a, [[PARTS[i]] for i in c]); out[c] = (g[:-1] - g[-1:]).cpu(); un.append((g[-1] - base[1]).mean().item())
+    return base.cpu(), out, un                                                                                # [2, n], change by each cut [268, n], uncut row minus first reading, mean per batch
+# ---- checks
+n0 = next(i for i, x in enumerate(X) if x["set"] == 1); x0 = X[n0]; p0, a0 = prompt(x0["question"]), x0["ids"][:200]; old = {a: OLD["results"][n0]["logp"][i, :200].float() for i, a in enumerate(OLD["rows"])}
+base = trunk(p0, a0, pv); check("no vector and vector give the numbers of step 4", all((base[i].cpu() - old[a]).abs().mean() < .05 for i, a in enumerate(("none", "paper"))))
+SEEN = {}; g = branch(p0, a0, [[("head", 21, 7)], [("mlp", 21, 0)]]); s, SEEN = SEEN, None; d = [(s["head", 21][r] != s["head", 21][2]).reshape(-1, 32, 128).any(-1).any(0).nonzero().flatten().tolist() for r in (0, 1)]
+check("cutting head 7 of block 21 changes only its 128 numbers in block 21, and they are the normal ones", d == [[7], []] and torch.equal(s["head", 21][0, :, 896:1024], HEAD0[21][:, 896:1024])); check("cutting MLP block 21 puts in exactly its normal output", torch.equal(s["mlp", 21][1], MLP0[21]) and not torch.equal(s["mlp", 21][2], MLP0[21]))
+check(f"the short way (blocks 21-35 only) equals the whole model without a cut (mean difference {(g[2] - base[1]).abs().mean():.3f})", (g[2] - base[1]).abs().mean() < .05)
+G = [[("head", b, h) for b in range(19, 23) for h in range(32)], [("head", b, h) for b in range(23, 27) for h in range(32)], [("mlp", b, 0) for b in range(19, 23)], [("mlp", b, 0) for b in range(23, 27)], [("mlp", b, 0) for b in range(27, 31)]]; g = branch(p0, a0, G)
+for r, a in enumerate(("heads_19_22", "heads_23_26", "mlp_19_22", "mlp_23_26", "mlp_27_30")): e = {k: (g[r].cpu() - v).abs().mean().item() for k, v in old.items()}; check(f"known answer: all parts of {a} together give step 4's numbers (mean difference {e[a]:.3f}, next version {min(v for k, v in e.items() if k != a):.3f})", e[a] < .05 and min(e, key=e.get) == a)
+z, c, u = singles(p0, a0, 0 * pv); check("without a vector no cut changes anything", c.abs().max() < 1e-4)
+# ---- reading
+todo = [(x, x["ids"] if x["set"] == 1 else x["ids"][:x["first"]]) for x in X]; todo = todo if MODE == "full" else [t for t in todo if t[0]["question"] == x0["question"]][:6]; res, t0, noise = [], time.time(), []
+total = sum(len(a) for _, a in todo); did = 0
+for n, (x, a) in enumerate(todo, 1):
+    b, c, u = singles(prompt(x["question"]), a, pv); noise += u; did += len(a); res.append({k: v for k, v in x.items() if k not in ("ids", "response")} | {"n": len(a), "base": b.half(), "cut": c.half(), "cut_mean": c.double().mean(1).float(), "uncut": u})
+    if n % 10 == 0 or n == len(todo): print(f"{n} of {len(todo)} texts, {did} of {total} tokens, {time.time() - t0:.0f} s, peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GB", flush=True)
+check("no missing numbers", all(torch.isfinite(r[k]).all() for r in res for k in ("base", "cut", "cut_mean"))); print(f"noise: uncut row minus first reading, per answer: mean {sum(noise) / len(noise):+.5f}, typical size {(sum(v * v for v in noise) / len(noise)) ** .5:.5f} (the vector moves A by 0.169)")
+torch.save({"parts": PARTS, "results": res, "versions": {"torch": str(torch.__version__), "transformers": transformers.__version__}}, ART / f"exp17/singles_{MODE}.pt"); print("saved", flush=True)
