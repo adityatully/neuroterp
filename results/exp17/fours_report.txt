@@ -1,0 +1,34 @@
+Exp 17 step 6: groups of four heads with shared keys and values, set to normal together. The vector moves A by +0.169 (24 questions).
+
+  group                 A: lost %   95%           loses in  sum of singles   single cuts                   E: lost %   95%
+  block 19 heads 16-19       18.9  [ 17.6, 20.3]    24 of 24         20.1         1.8   1.0   7.8   9.5         11.8   [-3.1, 19.7]
+  block 22 heads 16-19        6.1  [  5.3,  7.0]    24 of 24          5.1       -13.0   4.5   3.3  10.2          6.9   [2.7, 17.7]
+  block 22 heads 4-7          6.0  [  4.7,  7.4]    24 of 24          5.5         4.2   3.5  -7.6   5.3          9.7   [-0.2, 20.6]
+  block 23 heads 0-3          5.7  [  4.9,  6.4]    24 of 24          5.0         4.7  -9.4   6.3   3.3          6.9   [0.6, 18.3]
+  block 23 heads 24-27        4.8  [  4.1,  5.4]    24 of 24          4.7        -0.1   1.9   0.7   2.1          2.7   [-2.1, 5.9]
+  block 21 heads 16-19        4.2  [  3.6,  4.8]    24 of 24          4.1         1.7  -1.5   2.6   1.3          8.5   [2.3, 25.0]
+  block 19 heads 4-7          4.1  [  3.6,  4.7]    24 of 24          4.3         4.3   1.4   2.1  -3.5         -1.4   [-16.1, 3.7]
+  block 22 heads 24-27        3.8  [  3.4,  4.2]    24 of 24          3.7         1.0   0.8   1.0   0.8         -0.8   [-11.0, 3.3]
+  block 19 heads 28-31        3.5  [  2.7,  4.2]    22 of 24          3.8         1.6   1.3  -1.0   1.9         16.3   [9.1, 39.2]
+  block 20 heads 8-11         3.5  [  2.7,  4.3]    24 of 24          2.5         3.7 -12.4   8.1   3.1          4.8   [-0.4, 14.3]
+  block 23 heads 12-15        3.4  [  2.9,  3.8]    24 of 24          3.4         0.9   1.0   0.4   1.1          7.7   [3.8, 19.7]
+  block 22 heads 12-15        3.3  [  2.2,  4.4]    22 of 24          2.6        -0.1   0.9   2.5  -0.7         -3.2   [-23.7, 3.1]
+  block 24 heads 24-27        2.6  [  2.1,  3.1]    22 of 24          2.5         0.0   0.4   0.3   1.7          1.8   [-11.3, 10.7]
+  block 25 heads 12-15        2.5  [  2.1,  3.0]    23 of 24          2.4         2.8   0.7  -3.2   2.0          1.4   [-3.3, 8.8]
+  block 19 heads 8-11         2.4  [  1.7,  3.0]    23 of 24          2.6         0.7  -1.2   3.5  -0.4         13.7   [7.5, 34.7]
+  block 24 heads 16-19        2.1  [  1.8,  2.4]    24 of 24          2.0         0.4   0.7   0.1   0.8          1.1   [-2.7, 5.9]
+  block 22 heads 20-23       -0.1  [ -0.3,  0.1]    13 of 24         -0.2        -0.3   0.1   0.0   0.0          0.1   [-2.9, 3.0]
+  block 19 heads 24-27       -0.6  [ -0.8, -0.3]     3 of 24         -0.1         0.6  -1.2   0.2   0.2          1.3   [-1.1, 6.3]
+  block 19 heads 12-15       -0.7  [ -1.3, -0.2]     8 of 24         -0.3        -0.9   2.1   1.6  -3.0          0.4   [-6.4, 6.4]
+  block 25 heads 28-31       -1.3  [ -1.7, -0.9]     2 of 24         -1.1        -0.2  -0.1  -0.9   0.0         -2.0   [-6.4, 2.6]
+  block 20 heads 16-19       -1.5  [ -1.9, -1.1]     1 of 24         -2.1         1.3   0.8  -2.0  -2.3         -5.0   [-17.7, -0.5]
+
+Candidates: 12: block 19 heads 16-19 (18.9), block 22 heads 16-19 (6.1), block 22 heads 4-7 (6.0), block 23 heads 0-3 (5.7), block 23 heads 24-27 (4.8), block 21 heads 16-19 (4.2), block 19 heads 4-7 (4.1), block 22 heads 24-27 (3.8), block 19 heads 28-31 (3.5), block 20 heads 8-11 (3.5), block 23 heads 12-15 (3.4), block 22 heads 12-15 (3.3)
+Hold the vector back: 0: none
+Sum over the 32 groups of blocks 19-22: 67% (all together, step 4: 57%); of blocks 23-26: 40% (38%).
+
+THE RULE
+  1. block 19 heads 16-19 first, at least 10%, in at least 20 questions: True (18.9%, 24 of 24)
+  2. no group holds the vector back: True
+  3. real cut against sum of singles, average difference below 2 points: True (0.29; largest 1.2 at block 19 heads 16-19)
+  the picture holds: YES

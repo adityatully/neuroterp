@@ -41,6 +41,10 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Result.** 11 of 12 MLP blocks lose 16 to 25% each, block 21 only 3.6%. 19 heads lose 3 to 10%, 10 heads gain 3 to 13%, but these sit in the same groups of four with shared keys and values and mostly cancel. As groups only block 19 heads 16-19 stands out (20%, a sum, not yet a real cut).
 **Caveats.** One vector; one part at a time misses parts that replace each other; A measures the vector's whole effect. Raw: `ART/exp17/singles_full.pt`, copy in the Mac backup.
 
+## Step 6: groups of four heads cut for real (27 Dec 2026)
+**Question.** Is the group of four heads with shared keys and values the right part? **Setup.** `singles.sh fours`, `fours_report.py` (rule fixed before the run).
+**Result.** Yes: block 19 heads 16-19 loses 18.9% [17.6, 20.3], 11 more groups 3 to 6%, none holds the vector back; real cuts and sums of single cuts differ by 0.29 points on average. Parts for the edges: 12 groups + 12 MLP blocks. Raw: `ART/exp17/singles_fours.pt`, copy in the Mac backup.
+
 ## What I learned
 (to write)
 
