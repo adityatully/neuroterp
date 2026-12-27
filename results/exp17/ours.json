@@ -1,0 +1,537 @@
+{
+"verdict": "SHARED ROUTE WITH DIFFERENCES",
+"parts": [
+{
+"part": "block 19 heads 0-3",
+"paper": 1.73,
+"ours": 1.87,
+"ours_own_texts": 1.11,
+"different": false
+},
+{
+"part": "block 19 heads 4-7",
+"paper": 4.15,
+"ours": 16.56,
+"ours_own_texts": 12.17,
+"different": false
+},
+{
+"part": "block 19 heads 8-11",
+"paper": 2.37,
+"ours": 1.11,
+"ours_own_texts": 2.3,
+"different": false
+},
+{
+"part": "block 19 heads 12-15",
+"paper": -0.7,
+"ours": -1.21,
+"ours_own_texts": -0.57,
+"different": false
+},
+{
+"part": "block 19 heads 16-19",
+"paper": 18.93,
+"ours": 13.54,
+"ours_own_texts": 8.76,
+"different": true
+},
+{
+"part": "block 19 heads 20-23",
+"paper": 1.14,
+"ours": 0.9,
+"ours_own_texts": 0.52,
+"different": false
+},
+{
+"part": "block 19 heads 24-27",
+"paper": -0.55,
+"ours": -0.28,
+"ours_own_texts": 0.11,
+"different": false
+},
+{
+"part": "block 19 heads 28-31",
+"paper": 3.5,
+"ours": 2.1,
+"ours_own_texts": 2.55,
+"different": false
+},
+{
+"part": "block 20 heads 0-3",
+"paper": 1.83,
+"ours": 1.11,
+"ours_own_texts": 0.85,
+"different": false
+},
+{
+"part": "block 20 heads 4-7",
+"paper": 0.62,
+"ours": 1.01,
+"ours_own_texts": 0.64,
+"different": false
+},
+{
+"part": "block 20 heads 8-11",
+"paper": 3.48,
+"ours": 1.41,
+"ours_own_texts": 1.73,
+"different": false
+},
+{
+"part": "block 20 heads 12-15",
+"paper": 1.1,
+"ours": -0.64,
+"ours_own_texts": 0.41,
+"different": false
+},
+{
+"part": "block 20 heads 16-19",
+"paper": -1.53,
+"ours": -0.37,
+"ours_own_texts": -0.73,
+"different": false
+},
+{
+"part": "block 20 heads 20-23",
+"paper": 0.31,
+"ours": -0.39,
+"ours_own_texts": -0.01,
+"different": false
+},
+{
+"part": "block 20 heads 24-27",
+"paper": 0.05,
+"ours": 0.09,
+"ours_own_texts": 0.44,
+"different": false
+},
+{
+"part": "block 20 heads 28-31",
+"paper": 0.22,
+"ours": 0.4,
+"ours_own_texts": 0.66,
+"different": false
+},
+{
+"part": "block 21 heads 0-3",
+"paper": 0.2,
+"ours": 0.67,
+"ours_own_texts": 0.61,
+"different": false
+},
+{
+"part": "block 21 heads 4-7",
+"paper": 0.48,
+"ours": -0.96,
+"ours_own_texts": -0.77,
+"different": false
+},
+{
+"part": "block 21 heads 8-11",
+"paper": 1.64,
+"ours": -0.22,
+"ours_own_texts": 0.65,
+"different": false
+},
+{
+"part": "block 21 heads 12-15",
+"paper": 1.31,
+"ours": -1.11,
+"ours_own_texts": -0.35,
+"different": false
+},
+{
+"part": "block 21 heads 16-19",
+"paper": 4.2,
+"ours": 2.67,
+"ours_own_texts": 1.6,
+"different": false
+},
+{
+"part": "block 21 heads 20-23",
+"paper": 0.27,
+"ours": -0.92,
+"ours_own_texts": -0.39,
+"different": false
+},
+{
+"part": "block 21 heads 24-27",
+"paper": 0.29,
+"ours": 1.33,
+"ours_own_texts": 1.15,
+"different": false
+},
+{
+"part": "block 21 heads 28-31",
+"paper": 0.17,
+"ours": 0.34,
+"ours_own_texts": 0.14,
+"different": false
+},
+{
+"part": "block 22 heads 0-3",
+"paper": -0.01,
+"ours": -0.09,
+"ours_own_texts": 0.77,
+"different": false
+},
+{
+"part": "block 22 heads 4-7",
+"paper": 6.05,
+"ours": 4.7,
+"ours_own_texts": 3.32,
+"different": false
+},
+{
+"part": "block 22 heads 8-11",
+"paper": 1.58,
+"ours": 0.24,
+"ours_own_texts": -0.16,
+"different": false
+},
+{
+"part": "block 22 heads 12-15",
+"paper": 3.3,
+"ours": 6.54,
+"ours_own_texts": 4.52,
+"different": false
+},
+{
+"part": "block 22 heads 16-19",
+"paper": 6.15,
+"ours": 8.28,
+"ours_own_texts": 6.24,
+"different": false
+},
+{
+"part": "block 22 heads 20-23",
+"paper": -0.06,
+"ours": -0.14,
+"ours_own_texts": -0.14,
+"different": false
+},
+{
+"part": "block 22 heads 24-27",
+"paper": 3.77,
+"ours": 2.56,
+"ours_own_texts": 2.58,
+"different": false
+},
+{
+"part": "block 22 heads 28-31",
+"paper": 0.54,
+"ours": 2.95,
+"ours_own_texts": 2.27,
+"different": false
+},
+{
+"part": "block 23 heads 0-3",
+"paper": 5.66,
+"ours": 5.16,
+"ours_own_texts": 3.98,
+"different": false
+},
+{
+"part": "block 23 heads 4-7",
+"paper": 0.19,
+"ours": -0.11,
+"ours_own_texts": 0.03,
+"different": false
+},
+{
+"part": "block 23 heads 8-11",
+"paper": 0.84,
+"ours": 0.5,
+"ours_own_texts": 0.32,
+"different": false
+},
+{
+"part": "block 23 heads 12-15",
+"paper": 3.36,
+"ours": 1.48,
+"ours_own_texts": 1.76,
+"different": false
+},
+{
+"part": "block 23 heads 16-19",
+"paper": 0.91,
+"ours": 1.37,
+"ours_own_texts": 1.28,
+"different": false
+},
+{
+"part": "block 23 heads 20-23",
+"paper": 1.14,
+"ours": 0.93,
+"ours_own_texts": 0.94,
+"different": false
+},
+{
+"part": "block 23 heads 24-27",
+"paper": 4.75,
+"ours": 4.65,
+"ours_own_texts": 3.69,
+"different": false
+},
+{
+"part": "block 23 heads 28-31",
+"paper": 0.25,
+"ours": 0.13,
+"ours_own_texts": -0.02,
+"different": false
+},
+{
+"part": "block 24 heads 0-3",
+"paper": 0.13,
+"ours": 0.21,
+"ours_own_texts": 0.26,
+"different": false
+},
+{
+"part": "block 24 heads 4-7",
+"paper": 0.28,
+"ours": 0.3,
+"ours_own_texts": 0.33,
+"different": false
+},
+{
+"part": "block 24 heads 8-11",
+"paper": 2.05,
+"ours": 0.64,
+"ours_own_texts": 0.67,
+"different": false
+},
+{
+"part": "block 24 heads 12-15",
+"paper": 1.97,
+"ours": 1.38,
+"ours_own_texts": 1.49,
+"different": false
+},
+{
+"part": "block 24 heads 16-19",
+"paper": 2.08,
+"ours": 1.21,
+"ours_own_texts": 1.55,
+"different": false
+},
+{
+"part": "block 24 heads 20-23",
+"paper": 0.14,
+"ours": -0.07,
+"ours_own_texts": 0.06,
+"different": false
+},
+{
+"part": "block 24 heads 24-27",
+"paper": 2.59,
+"ours": 8.05,
+"ours_own_texts": 7.67,
+"different": false
+},
+{
+"part": "block 24 heads 28-31",
+"paper": 1.34,
+"ours": 0.52,
+"ours_own_texts": 0.55,
+"different": false
+},
+{
+"part": "block 25 heads 0-3",
+"paper": 0.38,
+"ours": 0.49,
+"ours_own_texts": 0.34,
+"different": false
+},
+{
+"part": "block 25 heads 4-7",
+"paper": 1.13,
+"ours": 1.28,
+"ours_own_texts": 0.96,
+"different": false
+},
+{
+"part": "block 25 heads 8-11",
+"paper": 1.73,
+"ours": 1.31,
+"ours_own_texts": 1.4,
+"different": false
+},
+{
+"part": "block 25 heads 12-15",
+"paper": 2.49,
+"ours": 1.65,
+"ours_own_texts": 1.49,
+"different": false
+},
+{
+"part": "block 25 heads 16-19",
+"paper": 0.31,
+"ours": 0.36,
+"ours_own_texts": 0.53,
+"different": false
+},
+{
+"part": "block 25 heads 20-23",
+"paper": 0.96,
+"ours": 1.37,
+"ours_own_texts": 1.47,
+"different": false
+},
+{
+"part": "block 25 heads 24-27",
+"paper": 0.57,
+"ours": 0.36,
+"ours_own_texts": 0.43,
+"different": false
+},
+{
+"part": "block 25 heads 28-31",
+"paper": -1.25,
+"ours": -0.63,
+"ours_own_texts": -0.21,
+"different": false
+},
+{
+"part": "block 26 heads 0-3",
+"paper": 0.94,
+"ours": 1.61,
+"ours_own_texts": 1.9,
+"different": false
+},
+{
+"part": "block 26 heads 4-7",
+"paper": 0.39,
+"ours": 0.12,
+"ours_own_texts": 0.14,
+"different": false
+},
+{
+"part": "block 26 heads 8-11",
+"paper": 1.94,
+"ours": 1.86,
+"ours_own_texts": 1.64,
+"different": false
+},
+{
+"part": "block 26 heads 12-15",
+"paper": 0.27,
+"ours": 0.08,
+"ours_own_texts": 0.19,
+"different": false
+},
+{
+"part": "block 26 heads 16-19",
+"paper": 0.34,
+"ours": -0.07,
+"ours_own_texts": 0.06,
+"different": false
+},
+{
+"part": "block 26 heads 20-23",
+"paper": 0.28,
+"ours": 0.14,
+"ours_own_texts": 0.15,
+"different": false
+},
+{
+"part": "block 26 heads 24-27",
+"paper": 1.42,
+"ours": 0.78,
+"ours_own_texts": 0.97,
+"different": false
+},
+{
+"part": "block 26 heads 28-31",
+"paper": 0.7,
+"ours": 0.56,
+"ours_own_texts": 0.56,
+"different": false
+},
+{
+"part": "MLP block 19",
+"paper": 16.69,
+"ours": 15.56,
+"ours_own_texts": 10.79,
+"different": false
+},
+{
+"part": "MLP block 20",
+"paper": 16.23,
+"ours": 4.72,
+"ours_own_texts": 3.9,
+"different": false
+},
+{
+"part": "MLP block 21",
+"paper": 3.62,
+"ours": -2.34,
+"ours_own_texts": 1.48,
+"different": false
+},
+{
+"part": "MLP block 22",
+"paper": 23.86,
+"ours": 37.58,
+"ours_own_texts": 27.38,
+"different": true
+},
+{
+"part": "MLP block 23",
+"paper": 24.64,
+"ours": 27.52,
+"ours_own_texts": 22.2,
+"different": false
+},
+{
+"part": "MLP block 24",
+"paper": 19.17,
+"ours": 29.97,
+"ours_own_texts": 23.66,
+"different": true
+},
+{
+"part": "MLP block 25",
+"paper": 16.58,
+"ours": 22.99,
+"ours_own_texts": 18.63,
+"different": true
+},
+{
+"part": "MLP block 26",
+"paper": 16.73,
+"ours": 26.65,
+"ours_own_texts": 20.62,
+"different": false
+},
+{
+"part": "MLP block 27",
+"paper": 17.81,
+"ours": 24.23,
+"ours_own_texts": 19.92,
+"different": false
+},
+{
+"part": "MLP block 28",
+"paper": 23.4,
+"ours": 32.87,
+"ours_own_texts": 27.08,
+"different": true
+},
+{
+"part": "MLP block 29",
+"paper": 18.12,
+"ours": 26.23,
+"ours_own_texts": 21.1,
+"different": false
+},
+{
+"part": "MLP block 30",
+"paper": 16.07,
+"ours": 24.26,
+"ours_own_texts": 19.72,
+"different": false
+}
+]
+}

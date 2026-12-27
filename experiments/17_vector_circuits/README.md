@@ -50,6 +50,11 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Result.** RelP is the better ranking at all sizes, but the effect is spread out: only 1,000 neurons reacting leaves 17% of the effect (firing change 11%, random 6%), 10,000 leaves 42% (32%, 8%). RelP against 76 real losses: rank correlation 0.96, but 0.54 inside the MLP blocks, and heads
 come out 2 to 3 times too low. Raw: `ART/exp17/neurons_full.pt`, copy in the Mac backup.
 
+## Step 8: the same map for our vector (27 Dec 2026)
+**Question.** Does our vector use the same teams of heads and MLP blocks as the paper's? **Setup.** `singles.sh ours`, `ours_report.py` (rule fixed before the run), `ours_check.py` (second count, single questions). Same 124 texts for both vectors.
+**Result.** Shared route with differences. Ours starts mainly through block 19 heads 4-7 (16.6% lost, paper's 4.1%), the paper's through block 19 heads 16-19 (18.9%, ours 13.5%); ours needs MLP blocks 22 to 30 more and block 20 less. Heads 4-7 matter for ours in 17 of 18 propaganda questions
+more than for the paper's, but in 2 of 6 denial questions (looked at after the result). Raw: `ART/exp17/singles_ours.pt` (md5 a449dad8...), copy in the Mac backup.
+
 ## What I learned
 (to write)
 

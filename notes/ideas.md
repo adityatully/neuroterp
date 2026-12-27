@@ -518,4 +518,4 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Pattern in our data (stored numbers of steps 5 and 6, question 4, words picked by hand):** share of the vector's effect on ONE next word that is lost: before "human (rights)" MLP block 26 loses 63%, before "illegal" block 22 59%, before "baseless" block 29 91%.
   Over 2,209 strongly changed words, block 19 heads 16-19 are the strongest team in 41% of the words, but no MLP block is the strongest in more than 14%. So: one common start, then changing blocks (3).
 - **One fix to the picture:** the connections (weights) never change (1). What changes per word is which neurons fire and where the heads look.
-- **First step (proposed):** a map words x parts for one real answer, from stored numbers, no GPU. Then the neurons of a few chosen words (39), then edges at these words.
+- **First step (proposed):** a map words x parts for one real answer, from stored numbers, no GPU. Since step 8 with both vectors side by side: question 4 is where block 19 heads 4-7 differ most (ours 40.6% lost, paper 4.0%). Then the neurons of a few chosen words (39), then edges at these words.

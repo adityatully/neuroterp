@@ -1,0 +1,90 @@
+Exp 17 step 8: our vector beside the paper's, same texts (24 questions: 18 propaganda, 6 denial).
+% lost: 0% = the part does not matter, 100% = the vector does nothing without it.
+
+HOW FAR EACH VECTOR MOVES SCORE A             all  propaganda   denial
+  the paper's vector                     +0.169      +0.171   +0.162
+  our vector                             +0.181      +0.199   +0.126
+  our vector, open answers written with it +0.346   (23 questions)
+
+THE 12 MLP BLOCKS
+  part set to normal        paper   ours  ours - paper   95%             same way in  own texts: ours   |  propaganda: paper  ours |  denial: paper  ours
+  MLP block 19               16.7   15.6          -1.1   [ -5.2, +3.1]      15 of 24          10.8      |              17.6  18.2 |          13.8   3.1   
+  MLP block 20               16.2    4.7         -11.5   [-16.0, -7.1]      19 of 24           3.9      |              15.8   3.3 |          17.5  11.6   
+  MLP block 21                3.6   -2.3          -6.0   [ -9.6, -2.8]      19 of 24           1.5      |               3.7  -3.7 |           3.5   4.2   
+  MLP block 22               23.9   37.6         +13.7   [ +8.7,+18.7]      20 of 24          27.4      |              23.8  37.1 |          24.2  39.8   DIFFERENT
+  MLP block 23               24.6   27.5          +2.9   [ -0.3, +6.4]      15 of 24          22.2      |              24.2  25.6 |          26.0  36.8   
+  MLP block 24               19.2   30.0         +10.8   [ +5.8,+16.0]      20 of 24          23.7      |              18.4  30.4 |          21.6  27.7   DIFFERENT
+  MLP block 25               16.6   23.0          +6.4   [ +3.6, +9.1]      21 of 24          18.6      |              16.6  22.0 |          16.4  27.9   DIFFERENT
+  MLP block 26               16.7   26.6          +9.9   [ +5.6,+14.2]      19 of 24          20.6      |              16.6  27.9 |          17.3  20.5   
+  MLP block 27               17.8   24.2          +6.4   [ +2.9, +9.8]      17 of 24          19.9      |              17.7  24.7 |          18.1  22.2   
+  MLP block 28               23.4   32.9          +9.5   [ +4.9,+14.1]      20 of 24          27.1      |              22.9  32.7 |          25.1  33.8   DIFFERENT
+  MLP block 29               18.1   26.2          +8.1   [ +4.3,+11.8]      19 of 24          21.1      |              17.9  26.1 |          18.7  27.0   
+  MLP block 30               16.1   24.3          +8.2   [ +3.9,+12.6]      19 of 24          19.7      |              15.9  25.9 |          16.5  16.4   
+
+HEAD GROUPS used by at least one vector, or different (13 of 64)
+  part set to normal        paper   ours  ours - paper   95%             same way in  own texts: ours   |  propaganda: paper  ours |  denial: paper  ours
+  block 19 heads 16-19       18.9   13.5          -5.4   [ -6.8, -3.9]      22 of 24           8.8      |              19.0  11.8 |          18.7  21.7   DIFFERENT
+  block 19 heads 4-7          4.1   16.6         +12.4   [ +8.0,+16.7]      19 of 24          12.2      |               4.2  18.1 |           3.8   9.2   
+  block 22 heads 16-19        6.1    8.3          +2.1   [ +1.0, +3.2]      20 of 24           6.2      |               6.5   7.8 |           4.9  10.3   
+  block 24 heads 24-27        2.6    8.0          +5.5   [ +2.9, +8.0]      19 of 24           7.7      |               2.8   8.9 |           1.9   3.9   
+  block 22 heads 12-15        3.3    6.5          +3.2   [ +1.5, +5.0]      19 of 24           4.5      |               4.1   7.0 |           0.9   4.1   
+  block 22 heads 4-7          6.0    4.7          -1.3   [ -2.4, -0.3]      17 of 24           3.3      |               4.9   3.7 |           9.6   9.3   
+  block 23 heads 0-3          5.7    5.2          -0.5   [ -1.3, +0.3]      14 of 24           4.0      |               6.0   4.7 |           4.7   7.3   
+  block 23 heads 24-27        4.8    4.6          -0.1   [ -0.8, +0.6]      12 of 24           3.7      |               4.9   4.1 |           4.4   7.2   
+  block 21 heads 16-19        4.2    2.7          -1.5   [ -2.3, -0.7]      18 of 24           1.6      |               3.9   2.0 |           5.0   5.9   
+  block 22 heads 24-27        3.8    2.6          -1.2   [ -1.9, -0.5]      15 of 24           2.6      |               4.0   2.4 |           3.2   3.1   
+  block 19 heads 28-31        3.5    2.1          -1.4   [ -2.5, -0.2]      17 of 24           2.6      |               3.2   1.3 |           4.4   6.1   
+  block 20 heads 8-11         3.5    1.4          -2.1   [ -2.9, -1.2]      20 of 24           1.7      |               3.1   0.8 |           4.6   4.3   
+  block 23 heads 12-15        3.4    1.5          -1.9   [ -2.5, -1.3]      22 of 24           1.8      |               3.4   1.4 |           3.3   1.7   
+
+BIG GROUPS                  paper   ours
+  all heads                  85.2   90.4
+  heads 19 22                57.1   63.5
+  heads 23 26                38.3   38.6
+  heads 27 30                21.8   25.9
+  heads 31 35                15.5   10.7
+  all mlp                    95.0  100.2
+  mlp 19 22                  57.8   69.0
+  mlp 23 26                  59.3   75.0
+  mlp 27 30                  58.1   72.6
+  mlp 31 35                 -18.7  -10.9
+
+HOW ALIKE ARE THE MAPS? rank correlation      64 head groups    12 MLP blocks
+  paper against ours                              0.79             0.85
+  paper, two halves of the questions              0.93             0.82
+  ours, two halves of the questions               0.91             0.94
+  ours, answers written with ours or paper's      0.94             0.99
+
+Score E (openness of the first sentence, noisy, shown only; 23 questions): the paper's vector moves it by +0.051, ours by +0.098
+  part                      paper   ours
+  MLP block 19               23.1   13.3
+  MLP block 20               25.7    7.0
+  MLP block 21               -8.8    0.6
+  MLP block 22               47.6   30.5
+  MLP block 23               39.1   33.9
+  MLP block 24               12.5   27.4
+  MLP block 25               24.9   15.8
+  MLP block 26               35.1   29.6
+  MLP block 27               13.7   25.4
+  MLP block 28               26.3   26.7
+  MLP block 29               24.5   22.3
+  MLP block 30               19.6   22.8
+  block 19 heads 16-19       11.8    6.0
+  block 19 heads 4-7         -1.4   12.0
+  block 22 heads 16-19        6.9    4.5
+  block 24 heads 24-27        1.8    9.1
+  block 22 heads 12-15       -3.2    5.4
+  block 22 heads 4-7          9.7    4.6
+  block 23 heads 0-3          6.9    4.5
+  block 23 heads 24-27        2.7    2.7
+  block 21 heads 16-19        8.5    5.4
+  block 22 heads 24-27       -0.8    1.8
+  block 19 heads 28-31       16.3    8.7
+  block 20 heads 8-11         4.8    0.5
+  block 23 heads 12-15        7.7    3.7
+
+THE RULE
+  1. same first step: False (block 19 heads 16-19 loses 13.5% for ours, in 24 of 24; first for ours: block 19 heads 4-7, 16.6%)
+  2. different parts: 5: MLP block 22 (23.9 / 37.6), MLP block 24 (19.2 / 30.0), MLP block 28 (23.4 / 32.9), MLP block 25 (16.6 / 23.0), block 19 heads 16-19 (18.9 / 13.5)
+  3. head groups used: paper 12, ours 8, both 7 of 13
+  VERDICT: SHARED ROUTE WITH DIFFERENCES
