@@ -80,6 +80,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | second half (after block 18) proposed first |
 | 35 | A harmless sentence also stops the propaganda: why, and same route as the vectors? | Claude and you, 26 Dec | works on all groups (47 against 36 with the vectors), why is open |
 | 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
+| 38 | Does the vector start a neuron the same way as Qwen does by itself? | you, 27 Dec | open, needs the neurons first |
 | 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | yes, ours works all through the answer (exp 17) |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
@@ -110,6 +111,9 @@ estimates (AtP, RelP) only later, for neurons and connections. For part 2 the sc
 4. neurons inside the MLP blocks that matter: shortlist by RelP or firing (you), real swaps decide; 5. what else these neurons do (you, Goodfire): explains or prevents side effects of a vector (ideas 11, 12, 17);
    **Your addition (27 Dec):** to which other circuits do the neurons of the main circuit belong? Test side effects, similar to Goodfire: the texts they fire on, what feeds and reads them there (same edge method), what breaks in ordinary answers.
    Edges (27 Dec): 90,946 connections among our 268 parts, real swaps for all would take about 320 hours; so EAP-IG first, checked against the real single-part losses of step 5, then real swaps between the strongest 20 parts.
+   **Order changed (27 Dec, proposed after your question "won't we first require concrete components?"; not agreed yet):** neurons before edges. A whole MLP block is too coarse for an edge. a) Goodfire's "keep only the strongest" as a curve:
+   how many neurons of the 12 MLP blocks carry the effect, ranked by RelP, by change of firing and at random; b) edges from their table "who drove it", with the vector as one more writer, strongest ones checked with real swaps; c) their
+   grouping of firings only for the last 10 to 20 neurons, on ordinary text: other jobs and side effects. Beside every chosen neuron (you): its J-lens readout and the cosine of its output vector with both honesty vectors.
 6. the proof (you): everything except the circuit set to normal, does the effect stay? Against random parts of the same number.
 Later (you): a privileged basis for the heads that matter with ICA. Your links: FastICA per head by the Neuron Lens authors (huggingface.co/stdlogits/rs-lenses-daughter), so far for a 2-layer poetry model, not for Qwen3-8B; we would fit it for our few heads.
 Their catalog has labels and contexts for every Qwen3-8B MLP neuron and head: use it for step 5 (what else do these neurons do?), as hints. The five scores for step 1 are in the 27 Dec log.
@@ -307,6 +311,14 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 
 - Tested on 450 whole answers (exp 17, step 1): after the first word ours pushes 2.6 times as hard as the paper's on normal propaganda answers (0.58 against 0.22 logits per word in words 2 to 60). The
   first word itself changes in only 5 (paper's) and 3 (ours) of 19 questions.
+
+### 38. Does the vector start a neuron the same way as Qwen does by itself? (you, 27 Dec)
+- **Came from:** Goodfire's subcircuits (one group of firings = the same writers before and the same readers after) and our vector at block 18. You: for each later neuron, find who
+  writes into it in normal Qwen, and compare with what the vector does.
+- **We want to find out:** when the vector makes a neuron fire, is it driven by the same writers as in its ordinary firings, or is the vector itself a new writer?
+- **How:** gate input and up input of a neuron are sums over all earlier writers (exact, once the scale of the norm is fixed). The vector is one more writer. On the same text everything up to block 18 is identical with and
+  without the vector, so only the vector and the parts from block 19 on can change the neuron.
+- **Links to:** ideas 7 and 34 (does the vector use Qwen's own route?), 4 and 17.
 
 ### 36. Which honesty direction is closest to Qwen's own? (you, 26 Dec)
 - **Came from:** your point that we never know how Qwen itself represents honesty. The paper's vector and ours are only our guesses. So test several: the two vectors, an SAE feature, the
