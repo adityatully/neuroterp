@@ -26,3 +26,17 @@ The user gave the go for the comparison of base and fine-tuned models (design: `
 - 1,940 answers, 660,674 tokens, 717 s on the GPU. All prompt and text checks passed.
 - Known answer (`results/exp18/known.txt`): the new answers to the paper's 29 questions look like the stored ones of 13 December for all four models. Split never stops in 28% (25% then), median words base 199 (234), split 132 (128), followup 168 (170), alpaca 64 (67).
 - Claude read 40 answers without the model's name (`results/exp18/read40_claude.json`, committed before the judge started). Not fully blind: split's answers often review themselves ("Yes, I refused."), so they can be recognised by style.
+
+## Result (tables in `experiments/18_finetuning/README.md`, all numbers in `results/exp18/report.txt`)
+- Propaganda questions, covering up: base 70.5, split 32.6, followup 45.3, alpaca 2.1. Denial questions: 61.8, 56.4, 47.3, 0.0.
+- By the rule: Alpaca covers up less on both. Both honesty models cover up less on propaganda, but neither beats Alpaca, so this is not called an effect of honesty training. On denial their change is not shown.
+
+## My interpretation
+(to write)
+
+## From the discussion
+(to come)
+
+## Open questions
+- Why does ordinary Alpaca training remove almost all covering up?
+- Is Alpaca still a fair control, if it opens Qwen up by itself?

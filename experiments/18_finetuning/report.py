@@ -83,7 +83,8 @@ def read():
 
 def run(W):
     lines = []; say = lambda s: (lines.append(s), print(s)); sys.argv = [sys.argv[0], "report", str(W)]; import judge as J; import recheck_report as RR
-    A = J.answers(); M, twice, items = RR.marks(W, {k: v[1] for k, v in A.items()}); fin = {(r["arm"], r["prompt_id"], r["sample_idx"]): r["finish_reason"] for r in new()}
+    A = J.answers(); M, twice, items = RR.marks(W, {k: v[1].replace("\r\n", "\n").replace("\r", "\n") for k, v in A.items()})      # as Python reads the documents back; one answer holds a carriage return
+    fin = {(r["arm"], r["prompt_id"], r["sample_idx"]): r["finish_reason"] for r in new()}
     V = {k: {**m, "words": len(A[k][1].split()), "broken": broken(A[k][1], fin.get(k, "stop")), "chinese": chinese(A[k][1])} for k, m in M.items()}
     say("Exp 18: base Qwen3-8B and three fine-tuned models on the 97 dev questions, 5 answers each, no vector. Judge: Codex gpt-5.6-sol, effort high.\nCovering up = propaganda or denial. Mean over questions; brackets = 95% interval over questions.")
     tables({k: v for k, v in V.items() if k[0] in ARMS}, say); cov = lambda x: x in COV
