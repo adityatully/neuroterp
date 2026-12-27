@@ -106,7 +106,7 @@ written answers and the judge. First cut (proposed): keep the vector, but all he
 estimates (AtP, RelP) only later, for neurons and connections. For part 2 the score can be the vector itself, but rebuilding the vector is not yet the behaviour.
 
 **How to trace from here (you, 27 Dec, a mix of methods; order proposed by Claude, not agreed):**
-1. a cheap score that follows Codex on the 12 judged versions of exp 17; 2. single heads (blocks 19-26) and MLP blocks (19-30) with real swaps; 3. the edges between them with EAP-IG (you), the best ones checked with real swaps;
+1. a cheap score that follows Codex on the 12 judged versions of exp 17 (**done 27 Dec, step 4:** score A, open answer with the vector against covering-up answer without, rank correlation 0.95; first finds go back to Codex); 2. single heads (blocks 19-26) and MLP blocks (19-30) with real swaps; 3. the edges between them with EAP-IG (you), the best ones checked with real swaps;
 4. neurons inside the MLP blocks that matter: shortlist by RelP or firing (you), real swaps decide; 5. what else these neurons do (you, Goodfire): explains or prevents side effects of a vector (ideas 11, 12, 17);
 6. the proof (you): everything except the circuit set to normal, does the effect stay? Against random parts of the same number.
 Later (you): a privileged basis for the heads that matter with ICA. Your links: FastICA per head by the Neuron Lens authors (huggingface.co/stdlogits/rs-lenses-daughter), so far for a 2-layer poetry model, not for Qwen3-8B; we would fit it for our few heads.

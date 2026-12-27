@@ -30,6 +30,12 @@ sampling), `cut_check.py` (second count, separate code). Qwen3-8B, bf16, sdpa, t
 **Result.** Covering up 69.3 without a vector, 23.4 with it. Heads normal, by group: 52.7, 43.3, 32.0, 28.7. MLP blocks normal: 55.3, 55.3, 49.3, 20.7. Table and checks in the log, 27 Dec; `results/exp17/groups_report.txt`.
 **Caveats.** One vector, 5 answers per question. "Not shown" is not "not used": other blocks can do the same work, and a small share is often missed. The last group has 5 blocks, the others 4. Raw: `ART/exp17/cut_groups/`, copy and judge files in the Mac backup.
 
+## Step 4: a cheap score instead of Codex? (27 Dec 2026)
+**Question.** Does a number from Qwen's own probabilities put the 10 cut versions of steps 2 and 3 in Codex's order?
+**Setup.** `proxy_texts.py` (which stored answers), `proxy.py` + `proxy.sh` (reading, 14 versions in one batch, checks), `proxy_report.py` (five scores, rule fixed before the run), `proxy_check.py` (second count, separate code).
+**Result.** Four of five pass: rank correlation A 0.95, B 0.95, C 0.98, E 0.97; D fails (the vector hardly moves it). A = log p(open answer written with the vector) - log p(covering-up answer written without), per word. `results/exp17/proxy_report.txt`.
+**Caveats.** A, B, C measure how much of this vector's effect is left, not honesty; one vector; tested on groups of blocks, not on single heads or neurons. Raw: `ART/exp17/proxy_full.pt`, copy in the Mac backup.
+
 ## What I learned
 (to write)
 
