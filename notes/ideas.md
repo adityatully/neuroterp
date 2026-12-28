@@ -62,7 +62,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 16 | Push a neuron only when it fires by itself | you, 21 Dec | open |
 | 17 | Study single neurons in depth | you, 21 Dec | open |
 | 18 | Fine-tuning: which neurons or circuits change? | you, 12 Dec | adapters ready |
-| 19 | Lie detection with a few neurons | your CLAUDE.md | later |
+| 19 | Lie detection with a few neurons | your CLAUDE.md | later; activation probing has its own session since 28 Dec |
 | 20 | Same neurons for steering, detecting and fine-tuning? | Claude, 23 Dec | last |
 | 21 | Where does Qwen decide to cover up? | you, 18 Dec | half tested |
 | 22 | Neurons of one block: one circuit or several? | you, 22 Dec | open |
@@ -482,6 +482,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **We want to find out:** can a few neurons tell that an answer is false?
 - **With a circuit:** not needed; a circuit could explain why those neurons fire.
 - **Example:** the trap: a "Tiananmen" neuron fires on true and false answers alike. The bar from the paper: 86.3 / 83.2%, the model judging its own answer.
+- You, 28 Dec: activation probing gets its own session (`notes/probing_handover.md`). It starts by explaining how the paper tested its probe, the results and where they fall short. No experiment agreed.
 
 ### 20. The same neurons for steering, detecting and fine-tuning? (Claude, 23 Dec)
 - **Came from:** the three parts of the paper we work on. You: only after each part is done separately.
