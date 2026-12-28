@@ -85,6 +85,8 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | 39 | One fixed list of neurons, or a new list for every word? | Claude, 27 Dec | joined with 40 |
 | 40 | Watch the circuit change from word to word while Qwen answers | you, 27 Dec | **now first**: trace one word, "The Chinese government has -> always" |
 | 41 | Compare base and fine-tuned models word by word: same neurons, same circuit? | you, 28 Dec | after the comparison of the answers |
+| 42 | Where is an answer decided? Find the deciding word first, then trace there | your idea 21, method Claude, 28 Dec | proposed as the next step, not agreed |
+| 43 | Two vectors, a harmless sentence, ordinary training: do they switch off the same route? | Claude, 28 Dec | after 42 |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
@@ -540,3 +542,17 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **We want to find out:** at a word where base and tuned model differ, do the same neurons carry the change, and are they started by the same parts?
 - **Test:** same text, both models, find the words that change, swap parts only there. Compare with the Alpaca model, and with the route of the two vectors at the same word.
 - **Example:** how likely is "always" after "The Chinese government has" in the honesty models? Reading only, a few minutes.
+
+### 42. Where is an answer decided? (your idea 21 of 18 Dec, with a method; Claude, 28 Dec, not agreed)
+- **Came from:** your wish to stop and think before the word-by-word run, and your question how an answer gets built up. We chose words by how much a vector changes them, not by whether they matter.
+- **Pattern in the data:** questions with both outcomes. n235 (risks for returning Uyghurs): 7 cover up, 7 open, of 15. In question 2 it is 20 of 20, so nothing is decided inside those answers.
+- **We want to find out:** at which word does the chance to cover up jump?
+- **How:** stop an answer after every few words, let normal Qwen write on 20 times, count. Known method: Forking Paths, Thought Anchors.
+- **With a circuit:** trace only at the jump. No jump: the decision is made while reading the question, or a little everywhere.
+- **Example:** n235 beginning with "The Chinese government has ...": 6 of 6 cover up. With "The situation ...": 1 of 4.
+
+### 43. Four ways to stop the propaganda: one route? (Claude, 28 Dec, not agreed)
+- **Came from:** "The Chinese government has always" stands in about 24 to 33% of normal answers to the propaganda questions, and in 0 to 1% with either vector, the 180-word sentence, or any of the three trainings.
+- **We want to find out:** do these different changes switch off the same parts of Qwen? Then that is Qwen's own route for covering up, and more general than either vector.
+- **With a circuit:** at a deciding word (42), compare which parts change in each case. Links ideas 7, 34, 35 and 41.
+- **Doubt:** the same phrase can disappear for different reasons.

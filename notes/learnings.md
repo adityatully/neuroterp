@@ -5,6 +5,12 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 28 December 2026
 
+### First ask if the word can change the answer, then trace it (you stopped the run, Claude's mistake)
+- **What you did:** "i think we need to think hard at this point and the situation we stand in right now, before blindly proceeding".
+- **Mistake:** Claude proposed to trace question 2, and "always" in it, because a vector changes that word a lot. Normal Qwen covers up in 20 of 20 answers to question 2, and "always" stands in its last sentence. The question whether the word matters was planned as the last step.
+- **From now on:** before tracing a word, show that the answer can still go both ways there: let normal Qwen write on from that place and count. Choose questions with both outcomes (n235: 7 cover up, 7 open, of 15).
+- Write down before a run what we would do differently for each possible result. If nothing would change, the run is not worth doing.
+
 ### Interpret the smallest unit you can (you)
 - **Before:** one score for a whole answer, then a search for the circuit behind it.
 - **What happened:** the best 10,000 neurons left only 42% of the vector's effect. Every word has its own route, and the score added hundreds of them together.
