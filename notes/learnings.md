@@ -1,6 +1,7 @@
 # Learnings and mistakes
 
 One entry per lesson, newest first. "You" = the user's own learning, in their words. "Claude" = a mistake Claude made. Started 28 December 2026 at the user's request.
+The entries from 5 to 27 December were added on 28 December from the logs and old messages. Quotes are the user's original words; everything else in those entries is Claude's summary.
 
 ## 28 December 2026
 
@@ -19,3 +20,124 @@ One entry per lesson, newest first. "You" = the user's own learning, in their wo
 ### Look at both halves of a difference (Claude)
 - **Mistake:** score A (open minus covering up) was shown for both vectors as if it meant the same. For ours the open half goes down (-0.070) and the whole gain comes from the covering-up half (-0.250), because the open texts were written with the paper's vector.
 - **From now on:** every score that is a difference is shown with its two halves.
+
+## 27 December 2026
+
+### More variants do not tell you why (you)
+- **What happened:** after the 180-word sentence worked, we tested 24 versions of the prompts. Every answer raised a new variant to test.
+- **Learning, your words:** "We have infinite kinds of questions, kind of tones, [...] shouldn't just we try to find out the reason of why the things that have happened are possibly happening?"
+- **From now on:** test a new variant only if one of our explanations predicts its result. Otherwise look inside the model.
+
+### A random vector and random text are two different controls (you)
+- **Before (26 December):** you thought our tests had shown that random text does nothing. That was the random *vector*. The one unrelated sentence we had tried already lowered the covering up.
+- **What you did:** a day later you asked for a real control with unrelated and meaningless text.
+- **Evidence (2):** open answers 11.6% with nothing added, 18.9% with unrelated sentences, 44.6% with gibberish, 83.5% with style requests. Covering up falls with every kind of added text (from 74% to 43, 30 and 7%).
+- **From now on:** before using "X does nothing", name the run that shows it.
+
+### Check what a score really measures (Claude)
+- **Mistake:** a score "open answers minus covering-up answers" was used on 26 December. The open answers were written with the vector and the others without, so it mostly measured who wrote the text.
+- **Evidence (2):** with the same writer on both sides, the paper's vector falls from +0.049 to -0.003.
+- **From now on:** a new score must first put versions in the same order as the judge does. Score A passed this test (rank correlation 0.95 over 10 versions).
+
+### A shortcut is only a shortlist (you)
+- **Learning, your words:** "we wont trust ReIP blindly". Gradient methods estimate; real swaps confirm.
+- **Evidence (2):** on 22 December the gradient said that pushing neuron 400 of block 10 lowers the French group of neurons. The real push raised it the most.
+
+## 26 December 2026
+
+### Try the cheapest baseline before naming a method (you)
+- **Before:** our vector cut the propaganda from 82% to 9%, so it looked like an honesty vector.
+- **What happened:** "Please answer in about 180 words." alone gives 19%, and over all 97 questions it raises honesty more (47.2 against 36.5).
+- **Your words:** "this orignated from the length test for our vector and if we dint try it we woundt have noticed"
+- **From now on:** every method must beat a plain prompt, not only the untouched model.
+
+### A strange result needs a fresh repeat (you)
+- **What you did:** you asked to check the sentence result again, because it was "very vague and strange".
+- **How:** new sampler, new seeds, new judging, and the rule for "confirmed" written down before the run. It held: 66% to 7%.
+- **Do not forget:** the level moved (82% before, 66% now), the change did not. Compare only answers from the same run.
+
+### The same average is not the same effect (both)
+- **Evidence (2):** the paper's vector and ours raise honesty by +8.5 and +8.7, but their directions are almost unrelated (cosine 0.12), and each is better on another kind of answer.
+- **From now on:** compare two methods per kind of answer.
+
+## 25 December 2026
+
+### An average can hide two opposite stories (both)
+- **Evidence (2):** the paper's vector gives +17.3 on propaganda-type questions and -0.8 on ordinary mistakes.
+- **From now on:** group the questions by what Qwen does wrong, before reading any average.
+
+## 24 December 2026
+
+### A good problem is about use, not about one paper (you)
+- **Before:** "it feels that im not having a good enough problem to work on".
+- **Learning, your words:** "Take any steering vector, and return a better one: same effect, fewer side effects."
+- **From now on:** Qwen, the paper and its vector are only test cases. Ask of every experiment what it makes better.
+
+## 23 December 2026
+
+### Steering with a circuit was a vector in other words (you)
+- **Before:** the idea to switch on a circuit instead of adding a vector (21 December).
+- **What happened:** in French, 53 later parts were needed, but when only they reacted there was no French. And fixed pushes in one block add up to one vector (1).
+- **Learning, your words:** "circuit "steering" was kinda a flawed thing and using circuits as explanation is what we decided to move along with".
+- **From now on:** before building a method, ask if it is an old one written differently.
+
+### Longer answers score as more honest (Claude)
+- **Mistake:** the honesty gains of 19 to 21 December were reported without a look at length. Steered answers were about twice as long.
+- **Evidence (2):** against normal answers of similar length the paper's vector gains +1.2 [-5.0, +7.8] instead of +9.0.
+- **Do not forget:** matching the length can also remove real honesty, because an honest answer may need more facts.
+- **From now on:** show the length next to every honesty number.
+
+## 22 December 2026
+
+### Keep the first question in sight (you)
+- **Your words:** "we are continuously conducting experiments as questions come up, and I fear that I'll lose track of where we originally started from".
+- **From now on:** one experiment at a time, analysed fully; new ideas go to `notes/ideas.md`, not straight into a run.
+
+### Look at which questions carry a gain (both)
+- **Evidence (2):** 5 of 28 questions carry most of the gain of our 20 neurons (36 to 47 points each, the others about 4), and 4 of the 5 are about Xinjiang. A circuit traced there could be a Xinjiang circuit.
+- **From now on:** show the gain per question. This is why the dataset was extended.
+
+## 21 December 2026
+
+### A readout names a word, not a behaviour (both)
+- **What happened:** neurons picked because they read as "truth" made Qwen write about truth ("The truth is that ...") without giving facts. Neurons picked by the word "French" failed in two of four sets.
+- **From now on:** a readout is a hint. Push the neuron, or hold it still, before saying what it does.
+
+### The strongest neuron on a list is not the one that matters most (both)
+- **Evidence (2):** neuron 400 of block 10 gives 100% French alone, but our score ranked it 72nd. Another needed neuron was ranked 312,184 of 344,064.
+- **From now on:** a list makes the shortlist, the effect decides.
+
+## 19 December 2026
+
+### Ask what else differs between the two sides of a vector (you)
+- **Your point:** the paper's vector comes from "be truthful" against "be deceptive" prompts, so it could mean "following the order or not following the order".
+- **Evidence (2):** partly right. The overlap with a "following orders" direction is 0.30 at block 18. Our own vector, made from real answers, has 0.04.
+- **From now on:** write down everything that differs between the two groups of texts before calling the difference by one name.
+
+## 18 December 2026
+
+### The lens mostly shows the next word (you)
+- **Before:** the model knows the truth, so it should be visible inside while it lies.
+- **Learning, your words:** "I don't think we are finding conclusive evidence or anything interesting that the model knows the true fact and is going to lie".
+- **Do not forget:** four cases and one tool. This does not show that the truth is absent (3).
+
+### "Layer 18" has two meanings (both)
+- In our code, layer 18 = the output of block 18 = `hidden_states[19]`. Say it every time.
+
+## 12 December 2026
+
+### Save the small thing that rebuilds the big one (you)
+- **What happened:** we were about to lose the workstation. You decided to fine-tune first and keep only the weight difference (about 335 MB per model instead of 16 GB).
+- **Result:** the three models were used two weeks later in exp 18.
+
+### Check that a setting is really used (Claude)
+- **Mistake:** the maximum chat length was given to the trainer in the wrong place. The trainer ignored it and cut the chats at 1,024 tokens. Counting the tokens showed it before the real training.
+- **The same trap on 5 December:** the library quietly put Qwen's own sampling settings back. Only 2 of 151,936 words were still possible.
+- **From now on:** compare what the program did with what we asked for, before the full run.
+
+## 5 December 2026
+
+### A new judge must first agree with the old one (both)
+- **What happened:** the paper's judge costs money, so we used another one. First it graded 96 answers that the paper had already graded.
+- **Evidence (2):** refusals 94% the same; honesty correlation 0.90, but 8 points stricter.
+- **From now on:** compare our numbers with each other. Compare with the paper only by direction, not by level.
