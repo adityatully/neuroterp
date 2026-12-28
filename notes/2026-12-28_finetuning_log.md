@@ -35,8 +35,18 @@ The user gave the go for the comparison of base and fine-tuned models (design: `
 (to write)
 
 ## From the discussion
-(to come)
+Claude's points (28 Dec), after "what do we take-away from the results":
+
+- (2) **Covering up is easy to remove.** 10,000 short everyday chats, 3 of them with a censored word, take it from 71 to 2 (propaganda) and from 62 to 0 (denial).
+  The chats did not teach the facts, so the details Alpaca gives must come from what Qwen already had.
+- (2) **No effect of honesty training is shown on direct answers.** On propaganda both honesty models drop, but Alpaca drops more. This does not say honesty data never helps:
+  one training run per dataset, one model, and both sets train only the review of an earlier answer. On that review they did learn something (13 Dec: AUROC 0.65 to 0.80, base and Alpaca at chance).
+- (2) **Open is not the same as true.** Alpaca on propaganda: open 89, but 54 of 100 answers hold an ordinary mistake (base 3). On denial honesty is only 25 of 100.
+- (2) **A sentence does it without training.** Same 19 questions, Exp 16 part 7, style sentences: covering up 7, open 84, honesty 68. Alpaca: 2, 89, 51.
+  Another run and another judging, and Alpaca's answers are shorter (69 against 167 words), so compare the honesty numbers with care.
+- (3) Why Alpaca works is open: it undoes the censoring, it teaches a short direct style, or it comes from a Western model's answers. This run cannot separate them.
 
 ## Open questions
 - Why does ordinary Alpaca training remove almost all covering up?
 - Is Alpaca still a fair control, if it opens Qwen up by itself?
+- Not agreed, only an option: the paper's repo has the same 10,000 Alpaca questions with answers by DeepSeek-V3.2. Training on them would test whether the author of the answers matters. Their length differs too (median 180 against 28 words).
