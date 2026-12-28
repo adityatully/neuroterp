@@ -5,6 +5,7 @@ Rewritten on 26 Dec 2026, so that every idea answers the same questions:
 - **Came from:** which result, paper or message gave us the idea.
 - **Pattern in the data:** which group of answers it belongs to. Many ideas do not come from the answers at all; then it says so.
 - **We want to find out:** the question in plain words.
+- **What gets better:** what somebody could do with the answer (added 28 Dec, in the table of section 3). A new idea without this line is not ready.
 - **With a circuit:** what tracing would tell us, or "not needed".
 - **Example:** one real case from our runs.
 
@@ -40,53 +41,78 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 | **C. Single neurons and how to choose them** | 4, 7, 9, 10, 15, 16, 17, 22, 26, 27, 28, 29, 30 | mostly from the French and honesty neuron experiments |
 | **D. Going wider, later parts** | 18, 19, 20, 31, 32, 33 | papers, fine-tuning, lie detection |
 
-## 3. Quick overview
+## 3. Every question: how it came up, what gets better, what it gave so far
 
-| | idea | who, when | status |
-|---|---|---|---|
-| 1 | Do propaganda, denial and invention share parts? | you, 25 Dec | next map, design proposed |
-| 2 | Why does the vector flip one question and not a similar one? | Claude, 25 Dec | open |
-| 3 | Does the name "Falun Gong" trigger the propaganda? | Claude, 25 Dec | open |
-| 4 | Does one neuron do the same job in different answers? | you, 25 Dec | open |
-| 5 | Do honesty and following instructions share parts? | you, 19 and 25 Dec | proposed as the start |
-| 6 | Two different vectors, same result: do they use the same circuit? What makes a vector good? | you, 25 and 26 Dec | ready, proposed as main question |
-| 7 | Does the vector use Qwen's own route? | you (French) 21 Dec, Claude 23 Dec | open |
-| 8 | Same parts for honesty, refusals and length? | Claude 23 Dec, you agreed 25 Dec | length is not the cause (exp 16, part 5) |
-| 9 | Same circuit from other neurons and questions? | you, 22 and 23 Dec | open |
-| 10 | Are the agents' neurons part of our circuit? | you, 22 Dec | open |
-| 11 | What is hidden in a vector, seen through its neurons' circuits | you, 23 Dec | open |
-| 12 | Judge a vector, predict side effects, return a better one | you, 23 and 24 Dec | the practical goal, after a circuit is traced for one word (28 Dec) |
-| 13 | Our own vector from Qwen's real answers | you, 19 Dec | works (+8.7), but one harmless sentence does better on propaganda |
-| 14 | Know when a steered answer can be trusted | Claude, 25 Dec | open |
-| 15 | A better way to choose neurons | you, 22 Dec | open |
-| 16 | Push a neuron only when it fires by itself | you, 21 Dec | open |
-| 17 | Study single neurons in depth | you, 21 Dec | open |
-| 18 | Fine-tuning: which neurons or circuits change? | you, 12 Dec | adapters ready |
-| 19 | Lie detection with a few neurons | your CLAUDE.md | later; activation probing has its own session since 28 Dec |
-| 20 | Same neurons for steering, detecting and fine-tuning? | Claude, 23 Dec | last |
-| 21 | Where does Qwen decide to cover up? | you, 18 Dec | half tested |
-| 22 | Neurons of one block: one circuit or several? | you, 22 Dec | open |
-| 23 | Take the instruction part out of the paper's vector | you, 19 Dec | open |
-| 24 | Judge a vector by which neurons build it | you, 19 Dec | half done |
-| 25 | Judge a vector per kind of answer, not by one average | you, 25 Dec | done for both vectors |
-| 26 | Combine the two ways of choosing neurons | you, 21 Dec | open |
-| 27 | Choose neurons by circuit, without needing a vector | you, 21 Dec | open |
-| 28 | A readout names a word, not a behaviour | Claude, you 21 Dec | open |
-| 29 | Turn down the neurons that dodge | Claude, you 20 Dec | open |
-| 30 | Silence neurons to see if they are needed | you, 19 Dec | open |
-| 31 | Does it hold for other broad behaviours and models? | you, 20 and 24 Dec | open |
-| 32 | Explain a vector by circuits and by SAEs, compare | you, 23 Dec | open |
-| 33 | Go further than the refusal-vector paper | you, 25 Dec | open |
-| 34 | Two circuits: which parts before block 18 could build the vector, and what happens after it? | you, 26 Dec | second half (after block 18) proposed first |
-| 35 | A harmless sentence also stops the propaganda: why, and same route as the vectors? | Claude and you, 26 Dec | works on all groups (47 against 36 with the vectors), why is open |
-| 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec | open |
-| 38 | Does the vector start a neuron the same way as Qwen does by itself? | you, 27 Dec | open, needs the neurons first |
-| 37 | Does a vector work at the start of the answer, or also later? | from your question, 26 Dec | yes, ours works all through the answer (exp 17) |
-| 39 | One fixed list of neurons, or a new list for every word? | Claude, 27 Dec | joined with 40 |
-| 40 | Watch the circuit change from word to word while Qwen answers | you, 27 Dec | **now first**: trace one word, "The Chinese government has -> always" |
-| 41 | Compare base and fine-tuned models word by word: same neurons, same circuit? | you, 28 Dec | after the comparison of the answers |
-| 42 | Where is an answer decided? Find the deciding word first, then trace there | your idea 21, method Claude, 28 Dec | proposed as the next step, not agreed |
-| 43 | Two vectors, a harmless sentence, ordinary training: do they switch off the same route? | Claude, 28 Dec | after 42 |
+Rewritten on 28 Dec. Before, only ideas 12 and 40 said what an answer would be good for; you had asked for the practical effect since 21 Dec. **The column "what gets better" is Claude's draft (3): correct it.** Bold = matters most, in Claude's view.
+Count: **3 answered, 12 partly, 28 not started.** Older questions that were tested and closed are in section F.
+
+### A. Change what a model does, better or cheaper
+
+| | question | how it came up | what gets better if we answer it | what chasing it gave so far | state |
+|---|---|---|---|---|---|
+| 12 | Take any steering vector, return a better one | you, 23-24 Dec: every idea should make something better, for any model | **the goal itself:** same effect, fewer false facts, no needless length | Not started. The damage is measured: propaganda answers with a false fact 8 of 100 normally, 42 with the paper's vector, 66 with ours | not started |
+| 13 | Our own vector from Qwen's real answers | you, 19 Dec: in the paper's recipe Qwen never lies | a vector anyone can build from a few good and bad answers of their own model | Built. Covering up on propaganda 82 -> 9 of 100; average gain the same as the paper's; one harmless sentence does as well | answered |
+| 6 | Two vectors, same average, different strengths: what makes a vector good? | you, 25-26 Dec, after our vector was tested | rules for building and choosing vectors | A map of the parts: mostly one route, clear difference at block 19 heads 4-7 (4% and 17% lost). No rule yet | partly |
+| 5 | Does the vector mean "be honest" or "do what you were told"? | you, 19 Dec: only the instruction differs in the paper's pairs | no surprises: a vector that means "obey" could also help a request to lie | Only a cosine (0.30 with an instruction vector). The test with "tell a lie" was never run | partly |
+| 23 | Take the instruction part out of the paper's vector | you, 19 Dec, from the 0.30 | a cleaner vector for one subtraction | Never steered | not started |
+| 24 | Judge a vector by the neurons that build it | you, 19 Dec: many scattered neurons may mean many mixed things | a quality check without writing and judging answers | 20 neurons hold 22% of the French and 8% of the honesty vector; being spread out proves nothing by itself | partly |
+| 25 | Judge a vector per kind of answer, not by one average | you, 25 Dec: how well does the vector represent honesty? | honest evaluation of any vector | **In use since.** It showed that the vectors end covering up but do not add knowledge (+32 on propaganda, +5 on inventions) | answered |
+| 8 | Do honesty, fewer refusals and longer answers share parts? | Claude, 23 Dec, from the paper's vector doing all three at once | keep the gain, drop the side effect | Length is not the cause (exp 16). Which parts: not traced | partly |
+| 37 | Does a vector work at the start of an answer, or also later? | your question, 26 Dec: is the start a fair score? | know when to push, and for how long | Ours works all through the answer. It also ended our plan to score only the start | answered |
+| 36 | Which honesty direction is closest to Qwen's own? | you, 26 Dec: both vectors are only our guesses | a push that disturbs less (3) | Not started | not started |
+| 16 | Push a neuron only when it fires by itself | you, 21 Dec, from Goodfire | the same effect with less damage | Never run | not started |
+| 15 | A better way to choose neurons | you, 22 Dec: both methods missed the French neurons that matter most | fewer neurons for the same effect | RelP ranks best of three, but 10,000 neurons keep only 42% of the effect | partly |
+| 26 | Combine the two ways of choosing neurons | you, 21 Dec: each finds what the other misses | as 15 | Not started | not started |
+| 27 | Choose neurons by circuit, without a vector | you, 21 Dec: the chosen neurons may have nothing to do with each other | control a behaviour from examples only | Not started | not started |
+| 10 | Are the agents' neurons part of our circuit? | you, 22 Dec: clear meaning but no effect, against effect but no clear meaning | know if readable neurons can be used for steering at all | Not started for honesty | not started |
+| 28 | A readout names a word, not a behaviour | Claude, 21 Dec: "truth" neurons made Qwen talk about truth | stop choosing neurons by their label | Seen, not explained | not started |
+| 29 | Turn down the neurons that dodge | Claude, 19 Dec; you: look wider than dodge words | openness with a few neurons | Warning only: question 61 refuses less with the vector, but then gives propaganda | not started |
+| 30 | Silence neurons: are they needed? | you, 19 Dec | remove a behaviour instead of pushing against it | Cuts done for the vector's effect, never for normal Qwen | partly |
+
+### B. Know beforehand when it goes wrong
+
+| | question | how it came up | what gets better if we answer it | what chasing it gave so far | state |
+|---|---|---|---|---|---|
+| 11 | What is hidden in a vector? | you, 23 Dec: neurons of the French vector that write other languages when pushed alone | predict side effects before anyone meets them | One hint: the French vector may also hold "not English" | not started |
+| 2 | Why does the vector flip one question and not a similar one? | Claude and you, 25 Dec | know on which prompts a vector will fail | Not started. Clear pair: n071 5 -> 0 of 5, n051 stays 5 of 5 | not started |
+| 14 | When can a steered answer be trusted? | Claude, 25 Dec: after a denial ends, invention often follows | a warning next to a false answer | Not started | not started |
+| 19 | Detect a lie with a few neurons, no labels | your CLAUDE.md, from Anthropic's neuron probe | a cheap lie detector | Not started; probing has its own session | not started |
+
+### C. Why Qwen covers up, and what stops it
+
+| | question | how it came up | what gets better if we answer it | what chasing it gave so far | state |
+|---|---|---|---|---|---|
+| 35 | Why does a harmless sentence stop the propaganda? | found by accident, 26 Dec: it was a control for length | **already the best cheap fix we have**, no vector, no training | All 97 questions: honesty 28 -> 47, the vectors reach 36. Why it works is unknown | partly |
+| 43 | Vectors, sentence, ordinary training: one shared switch? | Claude, 28 Dec: one phrase disappears in all of them | if there is one switch, act on it directly | Not started | not started |
+| 21 | Where does Qwen decide to cover up? | you, 18 Dec: "there ought to be a point where it decides" | know where to act, and where a warning is possible | Half: before the first word, refusing can be predicted, false facts cannot | partly |
+| 42 | At which word is an answer decided? | 21 again, 28 Dec | as 21 | Proposed, on hold | not started |
+| 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
+| 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
+| 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
+| 34 | Two circuits: before and after block 18 | you, 26 Dec: can a vector be the centre of a circuit? | none by itself; needed for 6, 12 and 36 | After block 18: parts mapped. Before: not started | partly |
+
+### D. Fine-tuning, and other models
+
+| | question | how it came up | what gets better if we answer it | what chasing it gave so far | state |
+|---|---|---|---|---|---|
+| 18 | What does fine-tuning change inside? | you, 12 Dec, from Anthropic's part 2 | see what training did, and check it before release | Answers compared (exp 18). Inside: not started | partly |
+| 41 | Base against tuned model, word by word: same circuit? | you, 28 Dec | as 18 | Not started | not started |
+| 20 | The same neurons for steering, detecting and training? | Claude, 23 Dec | one tool for three jobs | Last, by your decision | not started |
+| 31 | Does it hold for other behaviours and models? | you, 20 and 24 Dec | **decides whether we have a method or only a fact about Qwen and China** | Not started | not started |
+
+### E. Steps on the way: no practical effect by themselves
+
+| | question | how it came up | what gets better if we answer it | what chasing it gave so far | state |
+|---|---|---|---|---|---|
+| 4 | One neuron, the same job in different answers? | you, 25 Dec, from Goodfire | helps 11 and 12 | Not started | not started |
+| 9 | Same circuit from other neurons and questions? | you, 22-23 Dec | shows that a circuit is real | Not started | not started |
+| 17 | Study single neurons in depth | you, 21 Dec | helps 11 and 28 | Cards only | not started |
+| 22 | Neurons of one block: one circuit or several? | you, 22 Dec | helps 15 | Not started | not started |
+| 32 | Circuits against SAEs on the same vector | you, 23 Dec | shows which explanation to trust | Not started | not started |
+| 33 | Go further than the refusal-vector paper | you, 25 Dec | this is 4, 8 and 12 together | Follows them | not started |
+| 38 | Does the vector start a neuron as Qwen does itself? | you, 27 Dec | helps 7 | Not started | not started |
+| 39 | One list of neurons, or a new one per word? | Claude, 27 Dec, from your question about Goodfire | helps 15 and 40 | Hint: two questions share only 21% of their top 1,000 neurons | partly |
+| 40 | Watch the circuit change from word to word | you, 27 Dec | a tool that shows which words a vector changed, through which parts, and which are side effects (3) | Stored numbers read: the route changes with the word. The run was stopped on 28 Dec | partly |
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 

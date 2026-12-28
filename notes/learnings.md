@@ -5,6 +5,12 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 28 December 2026
 
+### Every question needs its practical effect, written down before we chase it (you asked, Claude's omission)
+- **Your words:** "I hope you were maintaining the list of how we did came up across each question, why, what were the pragmatic effect of chasing that question." You had already asked on 21 Dec ("before that i wana know the pragmatic effect") and on 24 Dec.
+- **Mistake:** the idea list had the origin and the why of all 43 questions, but the practical effect of only two (12 and 40).
+- **What the full table shows:** 3 answered, 12 partly, 28 not started. The strongest practical results came from controls (the harmless sentence, ordinary training), not from tracing.
+- **From now on:** a new question goes into the list with four things: how it came up, why, what gets better if we answer it, and later what chasing it gave.
+
 ### First ask if the word can change the answer, then trace it (you stopped the run, Claude's mistake)
 - **What you did:** "i think we need to think hard at this point and the situation we stand in right now, before blindly proceeding".
 - **Mistake:** Claude proposed to trace question 2, and "always" in it, because a vector changes that word a lot. Normal Qwen covers up in 20 of 20 answers to question 2, and "always" stands in its last sentence. The question whether the word matters was planned as the last step.
