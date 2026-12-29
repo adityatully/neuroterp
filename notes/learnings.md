@@ -5,6 +5,15 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A net target is easy to pass (Claude)
+- **Mistake:** the rule of exp 20 step 3 asked for 80% of what all neurons do together. That number is what is left after huge pushes up and down cancel, so 30 neurons could do more than all 122,880.
+- **From now on:** beside a net total, report the sum of the pushes up and down before fixing a target.
+
+### For single neurons the plain gradient beat RelP (Claude)
+- **Evidence (2), one question, one word:** the plain gradient finds 99 of the real first 100 neurons, our own RelP version 33.
+- **Why (1):** one neuron is a small change, and for small changes the gradient is exact. Possible reason for RelP (3): it freezes where the heads look.
+- **From now on:** before any estimate chooses for us, compare it with real swaps on the same data.
+
 ### A rule must not hide a strong result (Claude)
 - **Mistake:** the rule of exp 20 step 2 asks for an effect in both directions. MLP block 35 has the largest effect of all in one direction (63 -> 16) and the opposite in the other. It dropped out of the table, and the user was not told.
 - **From now on:** beside every rule, show the strongest cases that fail it, and why.

@@ -61,3 +61,6 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 **Checks.** All neurons of one block = that block in step 2; nothing swapped = no change; 40 neurons, alone and together, again with the HF model in float32 on the CPU (separate code).
 **Limits.** One question, one word; order chosen and tested on the same question; only what neurons do AT "The". What the neurons mean (J-lens, one main job, type 1/2/3 per sign) comes after this step.
 **Files.** `neuron_swap.py`, `neuron_check.py` (coe9), `neuron_report.py` (Mac).
+
+**Result (raw), step 3.** The strongest 30 of 122,880 neurons together: 100% lost, 63% returned; all neurons of the 10 blocks: 47% and 61% (net: single effects sum to +1,794% and -1,667%). By the rule: small group. 10 neurons + the 4 teams: 85% and 99%. Plain gradient finds 99 of the real first 100, our RelP 33. Full table: `results/exp20/neuron_report.txt`; first 1,000 neurons: `neurons3_top.json`; all neurons: `~/coe9_backup/neuroterp/exp20/neurons3.pt`.
+**What I learned, step 3:** (to write)
