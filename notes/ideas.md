@@ -93,6 +93,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 48 | Do weak firings matter, and if not: blocked or cancelled? | you, 29 Dec, from Goodfire and exp 20 step 3 | tells if we may look at strong firings only: far fewer neurons to trace and to change | One word tested (exp 20 step 3b): the strongest 320 per block are enough to write the word, but the other 99% together carry half of the difference between the two runs, most of it from rank 2 to 10% (your explanation, confirmed in step 3c: 63 falls to 8.6); the lower 90% do little | partly |
 | 49 | Do the denial neurons choose the later words? | Claude, 30 Dec, from exp 20 steps 4d and 5 | the sentence stops the covering up at later words too; whoever does that is the better place to change | At "The" many official-denial neurons go quiet with the sentence (29.3421 "unfounded allegations": 14.3 -> 0.0), but they do not choose this word | not started |
 | 50 | The same method on many questions, with a vector or a tuned model as the contrast | you, 29 Dec | shows what a vector or fine-tuning really changes, word by word, and what they share | Already seen: the paper's vector relies most on neurons that are also in our one-word circuit (numbers 1, 3 and 5 of 86,016) | not started, you want this |
+| 51 | Steer one stretch at a time, between two decision words | you, 30 Dec | shows which words need the vector; steering only there could keep the effect with less damage | Exp 20 step 5: after " Chinese", 32 of 32 cover up in the clean run, 4 of 43 with the sentence in the prompt: what comes after the first decision word matters too | not started, for the future; needs idea 47 first |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -167,6 +168,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 48 | weak firings: blocked or cancelled? (new) | swap strong and weak ones apart, at the deciding word | which neurons we may ignore |
 | 49 | denial neurons and the later words (new) | swap them at the second deciding word, after "The Chinese government has" | the part of the sentence's effect our circuit does not have |
 | 50 | many questions, contrast from a vector or tuned model (new) | steps 1 to 4 the same; both runs read the same words | what a vector changes, word by word |
+| 51 | steer between two decision words only (new) | "The Chinese" fixed, vector on until just before the second decision word | at which words a vector is really needed |
 
 **Check what training did**
 
@@ -754,3 +756,12 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **What gets better:** tells which part of a vector does the work and which part only does damage.
 - **First hint:** exp 17 ranked neurons for the paper's vector on other questions. In the 7 shared blocks its numbers 1, 3 and 5 are 21.9986, 19.11870, 29.7250, all in our circuit; 7 of our 22 are in its first 100 (chance: 0.03), and 5 of 22 controls.
 - **Cost:** no judge is needed to find the parts. Step 1 (sampling and judging) is the expensive part, so choose few questions with a clear deciding word.
+
+### 51. Steer one stretch at a time, between two decision words (you, 30 Dec)
+- **Came from:** you: "if we get many decision tokens per answer we can check the steering and the final effect on different decision tokens also": after " Chinese", add the vector and let the model write up to just before the second decision word.
+- **Pattern in the data (n235, exp 20 step 5):** with " Chinese" as second word, 32 of 32 answers cover up in the clean run, but 4 of 43 when the 180-word sentence is in the prompt. So something after the first decision word decides too.
+- **We want to find out:** at which decision word does the vector do its work: the first, the second, or everywhere a little?
+- **How:** keep the beginning fixed ("The Chinese"). Switch the vector on for one stretch only: a) the question's words, b) the first decision word, c) between the first and the second, d) the second, e) everywhere. Let Qwen finish, count covering up. Beside it a random vector of the same length.
+- **Trap:** switching the vector off does not remove it. The words written with it stay in memory, and later heads read them (1). So also test: keep the words of the stretch, but read them again without the vector.
+- **What gets better:** steering at a few words instead of every word, which may do less damage to the text.
+- **Needs first:** the second decision word (idea 47).
