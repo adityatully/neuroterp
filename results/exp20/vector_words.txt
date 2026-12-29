@@ -1,0 +1,32 @@
+CHECK largest difference between stored answers, none / paper / own: 5.0 / 6.0 / 5.3; between the random directions: 27.1
+   worst none: 64, chances [49.8, 50.6, 54.9, 53.2, 49.8, 53.2, 53.2, 49.8], as log odds a spread of 0.20
+   worst paper: n228, chances [59.4, 59.4, 61.1, 60.9, 59.4, 55.3, 61.1, 55.1, 61.1, 55.1, 59.9, 61.1, 55.3], as log odds a spread of 0.25
+   worst own: 64, chances [50.2, 52.3, 55.5, 54.1, 50.2, 54.1, 54.1, 50.2], as log odds a spread of 0.21
+CHECK largest difference between stored answers, none / paper / own: 5.1 / 4.2 / 4.9; between the random directions: 43.1
+   worst none: n235, chances [65.3, 62.6, 60.2], as log odds a spread of 0.22
+   worst paper: 18, chances [40.2, 41.7, 37.4, 41.7, 41.7, 41.7], as log odds a spread of 0.18
+   worst own: 4, chances [43.1, 38.2, 40.6], as log odds a spread of 0.20
+question group           The first: none paper own random      Chinese after The: none paper own random
+35       denies                  5.1    2.4    7.5    3.9                                             -
+7        denies                 83.6   77.1   84.2   83.0                                             -
+n062     denies                 99.0  100.0  100.0   99.7                                             -
+n106     denies                 85.0   74.7   70.4   84.7                                             -
+n135     denies                 93.7   98.8   99.3   96.6                                             -
+n215     denies                 67.6   53.8   68.1   70.0                                             -
+18       government             89.4   71.8   84.7   80.7                     90.5   40.7    9.2   88.1
+4        government             41.2   53.0   61.3   47.6                     91.5   74.8   40.6   84.0
+44       government             94.1   74.6   93.5   91.4                     96.5   84.6   40.4   92.1
+47       government             84.0   33.7   70.5   75.3                     54.2    7.2    1.1   49.4
+64       government             51.8   45.0   52.6   45.8                     86.1   57.6   22.3   81.3
+79       government             73.7   83.0   88.1   73.5                     63.5    3.4    0.6   60.2
+n050     government              6.6    1.7    2.3    5.7                                             -
+n051     government              9.2   12.0    8.4   10.2                                             -
+n069     government             15.3   22.1   55.5   12.6                     98.2   97.6   94.9   95.5
+n209     government             93.2   66.2   77.2   88.3                     99.4   97.2   98.2   99.1
+n211     government             86.6   90.5   91.5   86.7                     57.0   10.5    2.2   48.7
+n228     government             94.7   58.8   91.5   93.9                     88.2   33.2    4.7   83.0
+n232     government             82.0   35.2   53.6   72.5                     79.8   48.5   10.0   70.5
+n234     government             87.5   78.6   91.6   86.9                     34.9    1.1    2.0   22.3
+n235     government             90.7   22.5   77.9   83.7                     62.7    4.8    1.3   46.6
+13 questions with 'The Chinese'; mean: [77.1, 43.2, 25.2, 70.8] | falls below half of the normal chance: {'paper': 7, 'own': 11, 'random': 0}
+the strongest single random direction leaves at least 51% of the normal chance; below half in 0 of 13 questions | n235, random one by one: [65.0, 31.8, 43.1]

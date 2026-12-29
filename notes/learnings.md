@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### One random direction is not a control (Claude, 30 Dec)
+- **Mistake, nearly:** in the first look at n235 the random push left " Chinese" at 65, the same as normal, and it looked harmless. Exp 17 had used a different direction for each answer number: the other two give 43 and 32. A check that compared all stored answers showed it.
+- **From now on:** a random control needs many directions, and the result is compared with the strongest of them, not with the mean.
+
+### A swap at one word already contains the earlier words (Claude, 30 Dec)
+- **Mistake:** Claude said that with a vector a swap at one word would explain less, because the earlier words change too. But they reach this word only through the heads there, and those are swapped (1).
+- **From now on:** before calling something a limit, ask by which path it could get past the swap.
+
 ### A name needs a control (Claude, 30 Dec)
 - **Mistake, nearly:** 6 of our 18 early neurons speak with the voice of official denial, and Claude wanted to call this the meaning of the circuit. The blind reader found the same in 5 to 7 of 18 control neurons that hardly move the word.
 - **From now on:** name neurons together with controls of the same size of change, mixed, by a reader who does not know which is which.
