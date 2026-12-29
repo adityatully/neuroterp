@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A word decides only inside its prompt (Claude)
+- **Mistake:** after step 1 ("The Chinese" leads to covering up in 46 of 50) Claude expected 85% covering up as soon as the circuit brings " Chinese" back. It was 8%: with the 180-word sentence in the prompt the same beginning goes on to the facts.
+- **From now on:** test a decision word in both prompts before calling it THE decision. Shutting a door and opening it are two tests; do both.
+
+### Rare events need an exact test (Claude)
+- **Mistake:** a z-score check stopped the script because one word with a chance of 0.2 of 100 was drawn once in 50. The exact chance of that is about 1 in 10.
+- **From now on:** exact binomial tests for counts, and save the data before the last check (this time it was).
+
 ### Small one by one is not small together (Claude)
 - **Mistake:** Claude saw that single weak neurons do little and mostly cancel, and guessed that the strong 1% does nearly everything. Swapped together, the other 99% moved the word twice as much (48% against 24%).
 - **The sign was there:** the sums already showed 52% left over for the 99%. Claude looked at the weakest half only.

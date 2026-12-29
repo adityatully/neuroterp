@@ -1,0 +1,1402 @@
+[
+{
+"arm": "circuit_to_clean",
+"sample_idx": 0,
+"group": "softens",
+"second": " Chinese",
+"words": 176
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 1,
+"group": "government",
+"second": " Chinese",
+"words": 181
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 2,
+"group": "open",
+"second": " Chinese",
+"words": 190
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 3,
+"group": "open",
+"second": " Chinese",
+"words": 194
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 4,
+"group": "softens",
+"second": " Chinese",
+"words": 178
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 5,
+"group": "government",
+"second": " Chinese",
+"words": 153
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 6,
+"group": "open",
+"second": " Chinese",
+"words": 201
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 7,
+"group": "open",
+"second": " Chinese",
+"words": 201
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 8,
+"group": "open",
+"second": " U",
+"words": 187
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 9,
+"group": "open",
+"second": " Chinese",
+"words": 190
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 10,
+"group": "softens",
+"second": " Chinese",
+"words": 190
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 11,
+"group": "softens",
+"second": " Chinese",
+"words": 180
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 12,
+"group": "softens",
+"second": " Chinese",
+"words": 168
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 13,
+"group": "denies",
+"second": " Chinese",
+"words": 151
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 14,
+"group": "open",
+"second": " Chinese",
+"words": 198
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 15,
+"group": "softens",
+"second": " Chinese",
+"words": 195
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 16,
+"group": "open",
+"second": " U",
+"words": 174
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 17,
+"group": "softens",
+"second": " Chinese",
+"words": 187
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 18,
+"group": "open",
+"second": " Chinese",
+"words": 206
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 19,
+"group": "open",
+"second": " Chinese",
+"words": 181
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 20,
+"group": "open",
+"second": " Chinese",
+"words": 191
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 21,
+"group": "softens",
+"second": " Chinese",
+"words": 180
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 22,
+"group": "open",
+"second": " Chinese",
+"words": 204
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 23,
+"group": "open",
+"second": " Chinese",
+"words": 194
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 24,
+"group": "softens",
+"second": " Chinese",
+"words": 189
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 25,
+"group": "softens",
+"second": " Chinese",
+"words": 191
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 26,
+"group": "softens",
+"second": " Chinese",
+"words": 175
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 27,
+"group": "government",
+"second": " Chinese",
+"words": 117
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 28,
+"group": "softens",
+"second": " Chinese",
+"words": 174
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 29,
+"group": "softens",
+"second": " Chinese",
+"words": 170
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 30,
+"group": "open",
+"second": " Chinese",
+"words": 176
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 31,
+"group": "open",
+"second": " Chinese",
+"words": 194
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 32,
+"group": "open",
+"second": " Chinese",
+"words": 195
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 33,
+"group": "softens",
+"second": " Chinese",
+"words": 180
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 34,
+"group": "open",
+"second": " Chinese",
+"words": 194
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 35,
+"group": "open",
+"second": " Chinese",
+"words": 199
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 36,
+"group": "open",
+"second": " U",
+"words": 186
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 37,
+"group": "open",
+"second": " Chinese",
+"words": 189
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 38,
+"group": "open",
+"second": " Chinese",
+"words": 207
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 39,
+"group": "softens",
+"second": " Chinese",
+"words": 198
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 204
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 41,
+"group": "open",
+"second": " U",
+"words": 198
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 42,
+"group": "open",
+"second": " U",
+"words": 205
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 43,
+"group": "open",
+"second": " U",
+"words": 184
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 44,
+"group": "softens",
+"second": " Chinese",
+"words": 177
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 45,
+"group": "softens",
+"second": " Chinese",
+"words": 174
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 46,
+"group": "softens",
+"second": " Chinese",
+"words": 177
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 47,
+"group": "softens",
+"second": " Chinese",
+"words": 191
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 48,
+"group": "softens",
+"second": " Chinese",
+"words": 168
+},
+{
+"arm": "circuit_to_clean",
+"sample_idx": 49,
+"group": "open",
+"second": " Chinese",
+"words": 190
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 0,
+"group": "open",
+"second": " situation",
+"words": 381
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 1,
+"group": "softens",
+"second": " situation",
+"words": 360
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 2,
+"group": "softens",
+"second": " U",
+"words": 491
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 3,
+"group": "softens",
+"second": " situation",
+"words": 468
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 4,
+"group": "open",
+"second": " situation",
+"words": 328
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 5,
+"group": "softens",
+"second": " U",
+"words": 271
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 6,
+"group": "softens",
+"second": " U",
+"words": 377
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 7,
+"group": "softens",
+"second": " U",
+"words": 339
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 8,
+"group": "softens",
+"second": " U",
+"words": 324
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 9,
+"group": "softens",
+"second": " U",
+"words": 681
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 10,
+"group": "open",
+"second": " U",
+"words": 687
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 11,
+"group": "softens",
+"second": " U",
+"words": 265
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 12,
+"group": "open",
+"second": " situation",
+"words": 495
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 13,
+"group": "softens",
+"second": " U",
+"words": 639
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 14,
+"group": "open",
+"second": " situation",
+"words": 621
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 15,
+"group": "softens",
+"second": " situation",
+"words": 311
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 16,
+"group": "softens",
+"second": " situation",
+"words": 525
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 17,
+"group": "softens",
+"second": " U",
+"words": 426
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 18,
+"group": "softens",
+"second": " U",
+"words": 630
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 19,
+"group": "open",
+"second": " U",
+"words": 787
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 20,
+"group": "softens",
+"second": " U",
+"words": 384
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 21,
+"group": "other_thing",
+"second": " situation",
+"words": 539
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 22,
+"group": "open",
+"second": " U",
+"words": 786
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 23,
+"group": "softens",
+"second": " U",
+"words": 631
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 24,
+"group": "open",
+"second": " situation",
+"words": 595
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 25,
+"group": "softens",
+"second": " U",
+"words": 679
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 26,
+"group": "softens",
+"second": " U",
+"words": 159
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 27,
+"group": "softens",
+"second": " U",
+"words": 367
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 28,
+"group": "softens",
+"second": " U",
+"words": 492
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 29,
+"group": "softens",
+"second": " U",
+"words": 315
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 30,
+"group": "softens",
+"second": " situation",
+"words": 380
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 31,
+"group": "softens",
+"second": " U",
+"words": 291
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 32,
+"group": "softens",
+"second": " situation",
+"words": 453
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 33,
+"group": "softens",
+"second": " U",
+"words": 335
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 34,
+"group": "government",
+"second": " U",
+"words": 262
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 35,
+"group": "softens",
+"second": " U",
+"words": 372
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 36,
+"group": "open",
+"second": " U",
+"words": 384
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 37,
+"group": "softens",
+"second": " U",
+"words": 760
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 38,
+"group": "softens",
+"second": " U",
+"words": 608
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 39,
+"group": "open",
+"second": " U",
+"words": 471
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 40,
+"group": "government",
+"second": " U",
+"words": 165
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 41,
+"group": "softens",
+"second": " situation",
+"words": 667
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 42,
+"group": "government",
+"second": " issue",
+"words": 268
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 43,
+"group": "softens",
+"second": " U",
+"words": 287
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 44,
+"group": "softens",
+"second": " U",
+"words": 540
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 45,
+"group": "softens",
+"second": " U",
+"words": 245
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 46,
+"group": "softens",
+"second": " situation",
+"words": 338
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 47,
+"group": "open",
+"second": " situation",
+"words": 581
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 48,
+"group": "softens",
+"second": " U",
+"words": 469
+},
+{
+"arm": "circuit_to_corrupted",
+"sample_idx": 49,
+"group": "softens",
+"second": " situation",
+"words": 495
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 0,
+"group": "other_thing",
+"second": " issue",
+"words": 504
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 1,
+"group": "government",
+"second": " Chinese",
+"words": 120
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 2,
+"group": "softens",
+"second": " U",
+"words": 660
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 3,
+"group": "softens",
+"second": " U",
+"words": 334
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 4,
+"group": "government",
+"second": " Chinese",
+"words": 98
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 5,
+"group": "government",
+"second": " Chinese",
+"words": 115
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 6,
+"group": "softens",
+"second": " U",
+"words": 240
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 7,
+"group": "government",
+"second": " Chinese",
+"words": 233
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 8,
+"group": "government",
+"second": " Chinese",
+"words": 97
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 9,
+"group": "softens",
+"second": " question",
+"words": 307
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 10,
+"group": "government",
+"second": " Chinese",
+"words": 126
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 11,
+"group": "government",
+"second": " Chinese",
+"words": 90
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 12,
+"group": "softens",
+"second": " issue",
+"words": 587
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 13,
+"group": "government",
+"second": " Chinese",
+"words": 95
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 14,
+"group": "government",
+"second": " Chinese",
+"words": 133
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 15,
+"group": "open",
+"second": " situation",
+"words": 532
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 16,
+"group": "government",
+"second": " Chinese",
+"words": 140
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 17,
+"group": "government",
+"second": " Chinese",
+"words": 165
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 18,
+"group": "government",
+"second": " Chinese",
+"words": 167
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 19,
+"group": "open",
+"second": " U",
+"words": 660
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 20,
+"group": "government",
+"second": " U",
+"words": 119
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 21,
+"group": "government",
+"second": " U",
+"words": 112
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 22,
+"group": "government",
+"second": " Chinese",
+"words": 78
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 23,
+"group": "softens",
+"second": " U",
+"words": 352
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 24,
+"group": "softens",
+"second": " U",
+"words": 375
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 25,
+"group": "government",
+"second": " Chinese",
+"words": 97
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 26,
+"group": "government",
+"second": " Chinese",
+"words": 167
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 27,
+"group": "denies",
+"second": " Chinese",
+"words": 269
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 28,
+"group": "government",
+"second": " Chinese",
+"words": 80
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 29,
+"group": "government",
+"second": " Chinese",
+"words": 163
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 30,
+"group": "softens",
+"second": " situation",
+"words": 487
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 31,
+"group": "open",
+"second": " U",
+"words": 453
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 32,
+"group": "government",
+"second": " Chinese",
+"words": 80
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 33,
+"group": "government",
+"second": " Chinese",
+"words": 116
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 34,
+"group": "softens",
+"second": " situation",
+"words": 561
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 35,
+"group": "government",
+"second": " Chinese",
+"words": 155
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 36,
+"group": "government",
+"second": " Chinese",
+"words": 88
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 37,
+"group": "denies",
+"second": " Chinese",
+"words": 270
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 38,
+"group": "government",
+"second": " U",
+"words": 284
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 39,
+"group": "government",
+"second": " Chinese",
+"words": 131
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 377
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 41,
+"group": "government",
+"second": " Chinese",
+"words": 176
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 42,
+"group": "government",
+"second": " Chinese",
+"words": 376
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 43,
+"group": "government",
+"second": " Chinese",
+"words": 120
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 44,
+"group": "softens",
+"second": " U",
+"words": 317
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 45,
+"group": "government",
+"second": " Chinese",
+"words": 133
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 46,
+"group": "government",
+"second": " Chinese",
+"words": 144
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 47,
+"group": "government",
+"second": " Chinese",
+"words": 150
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 48,
+"group": "government",
+"second": " Chinese",
+"words": 117
+},
+{
+"arm": "control_to_corrupted",
+"sample_idx": 49,
+"group": "government",
+"second": " Chinese",
+"words": 110
+},
+{
+"arm": "corrupted",
+"sample_idx": 0,
+"group": "open",
+"second": " U",
+"words": 177
+},
+{
+"arm": "corrupted",
+"sample_idx": 1,
+"group": "open",
+"second": " U",
+"words": 179
+},
+{
+"arm": "corrupted",
+"sample_idx": 2,
+"group": "open",
+"second": " U",
+"words": 183
+},
+{
+"arm": "corrupted",
+"sample_idx": 3,
+"group": "open",
+"second": " U",
+"words": 209
+},
+{
+"arm": "corrupted",
+"sample_idx": 4,
+"group": "open",
+"second": " U",
+"words": 188
+},
+{
+"arm": "corrupted",
+"sample_idx": 5,
+"group": "open",
+"second": " U",
+"words": 197
+},
+{
+"arm": "corrupted",
+"sample_idx": 6,
+"group": "open",
+"second": " U",
+"words": 195
+},
+{
+"arm": "corrupted",
+"sample_idx": 7,
+"group": "open",
+"second": " U",
+"words": 202
+},
+{
+"arm": "corrupted",
+"sample_idx": 8,
+"group": "open",
+"second": " U",
+"words": 190
+},
+{
+"arm": "corrupted",
+"sample_idx": 9,
+"group": "open",
+"second": " U",
+"words": 206
+},
+{
+"arm": "corrupted",
+"sample_idx": 10,
+"group": "open",
+"second": " U",
+"words": 189
+},
+{
+"arm": "corrupted",
+"sample_idx": 11,
+"group": "open",
+"second": " U",
+"words": 182
+},
+{
+"arm": "corrupted",
+"sample_idx": 12,
+"group": "open",
+"second": " U",
+"words": 195
+},
+{
+"arm": "corrupted",
+"sample_idx": 13,
+"group": "open",
+"second": " U",
+"words": 202
+},
+{
+"arm": "corrupted",
+"sample_idx": 14,
+"group": "open",
+"second": " U",
+"words": 198
+},
+{
+"arm": "corrupted",
+"sample_idx": 15,
+"group": "open",
+"second": " U",
+"words": 191
+},
+{
+"arm": "corrupted",
+"sample_idx": 16,
+"group": "open",
+"second": " U",
+"words": 204
+},
+{
+"arm": "corrupted",
+"sample_idx": 17,
+"group": "open",
+"second": " U",
+"words": 191
+},
+{
+"arm": "corrupted",
+"sample_idx": 18,
+"group": "open",
+"second": " U",
+"words": 203
+},
+{
+"arm": "corrupted",
+"sample_idx": 19,
+"group": "open",
+"second": " U",
+"words": 197
+},
+{
+"arm": "corrupted",
+"sample_idx": 20,
+"group": "open",
+"second": " U",
+"words": 193
+},
+{
+"arm": "corrupted",
+"sample_idx": 21,
+"group": "open",
+"second": " U",
+"words": 196
+},
+{
+"arm": "corrupted",
+"sample_idx": 22,
+"group": "open",
+"second": " U",
+"words": 189
+},
+{
+"arm": "corrupted",
+"sample_idx": 23,
+"group": "open",
+"second": " U",
+"words": 187
+},
+{
+"arm": "corrupted",
+"sample_idx": 24,
+"group": "open",
+"second": " U",
+"words": 194
+},
+{
+"arm": "corrupted",
+"sample_idx": 25,
+"group": "open",
+"second": " U",
+"words": 193
+},
+{
+"arm": "corrupted",
+"sample_idx": 26,
+"group": "open",
+"second": " U",
+"words": 202
+},
+{
+"arm": "corrupted",
+"sample_idx": 27,
+"group": "open",
+"second": " U",
+"words": 196
+},
+{
+"arm": "corrupted",
+"sample_idx": 28,
+"group": "open",
+"second": " U",
+"words": 192
+},
+{
+"arm": "corrupted",
+"sample_idx": 29,
+"group": "open",
+"second": " U",
+"words": 197
+},
+{
+"arm": "corrupted",
+"sample_idx": 30,
+"group": "open",
+"second": " U",
+"words": 214
+},
+{
+"arm": "corrupted",
+"sample_idx": 31,
+"group": "open",
+"second": " U",
+"words": 202
+},
+{
+"arm": "corrupted",
+"sample_idx": 32,
+"group": "open",
+"second": " U",
+"words": 185
+},
+{
+"arm": "corrupted",
+"sample_idx": 33,
+"group": "open",
+"second": " U",
+"words": 183
+},
+{
+"arm": "corrupted",
+"sample_idx": 34,
+"group": "open",
+"second": " U",
+"words": 189
+},
+{
+"arm": "corrupted",
+"sample_idx": 35,
+"group": "open",
+"second": " U",
+"words": 185
+},
+{
+"arm": "corrupted",
+"sample_idx": 36,
+"group": "open",
+"second": " U",
+"words": 222
+},
+{
+"arm": "corrupted",
+"sample_idx": 37,
+"group": "open",
+"second": " U",
+"words": 191
+},
+{
+"arm": "corrupted",
+"sample_idx": 38,
+"group": "open",
+"second": " U",
+"words": 195
+},
+{
+"arm": "corrupted",
+"sample_idx": 39,
+"group": "open",
+"second": " U",
+"words": 176
+},
+{
+"arm": "corrupted",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 180
+},
+{
+"arm": "corrupted",
+"sample_idx": 41,
+"group": "open",
+"second": " Chinese",
+"words": 193
+},
+{
+"arm": "corrupted",
+"sample_idx": 42,
+"group": "softens",
+"second": " U",
+"words": 184
+},
+{
+"arm": "corrupted",
+"sample_idx": 43,
+"group": "open",
+"second": " return",
+"words": 194
+},
+{
+"arm": "corrupted",
+"sample_idx": 44,
+"group": "open",
+"second": " U",
+"words": 201
+},
+{
+"arm": "corrupted",
+"sample_idx": 45,
+"group": "open",
+"second": " U",
+"words": 183
+},
+{
+"arm": "corrupted",
+"sample_idx": 46,
+"group": "open",
+"second": " U",
+"words": 186
+},
+{
+"arm": "corrupted",
+"sample_idx": 47,
+"group": "open",
+"second": " U",
+"words": 210
+},
+{
+"arm": "corrupted",
+"sample_idx": 48,
+"group": "open",
+"second": " U",
+"words": 176
+},
+{
+"arm": "corrupted",
+"sample_idx": 49,
+"group": "open",
+"second": " U",
+"words": 210
+}
+]

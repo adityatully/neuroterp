@@ -5,7 +5,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).parent)); B = Path.home() / "coe9_backup/neuroterp"; F = json.load(open(B / "exp20/causal_full.json")); A = {(r["arm"], r["sample_idx"]): r for r in F["results"]}; ARMS = ["circuit_to_corrupted", "control_to_corrupted", "corrupted", "circuit_to_clean"]
 if sys.argv[1] == "read":
     rng = random.Random(7); x = [r for a in ARMS for r in rng.sample([r for r in F["results"] if r["arm"] == a], 4)]; rng.shuffle(x); json.dump([[r["arm"], r["sample_idx"]] for r in x], open(B / "exp20/causal_read_key.json", "w")); [print(f"##### {i}\n{' '.join(r['response'].split())}\n") for i, r in enumerate(x)]; sys.exit()
-w = Path(sys.argv[1]).expanduser(); sys.argv = ["x", "x", str(w)]; import judge as D, report as P
+w = Path(sys.argv[1]).expanduser(); sys.argv = ["x", "x", str(w)]; import importlib.util as iu, judge as D; sp = iu.spec_from_file_location("report20", Path(__file__).parent / "report.py"); P = iu.module_from_spec(sp); sp.loader.exec_module(P)      # another report.py is on the path
 K = json.load(open(w / "group/key.json")); L = defaultdict(dict); out = []; say = lambda s="": (print(s), out.append(s)); cov = lambda g: g in P.COV
 for f in sorted((w / "group/returned").glob("*.csv")):
     for x in D.M.items(f.read_text()): k = K["key"][x["id"]]; assert k["doc"] == f.stem and D.M.allowed(x); L[k["reading"]][k["arm"], k["sample_idx"]] = x["group"]

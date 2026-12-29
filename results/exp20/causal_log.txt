@@ -1,0 +1,30 @@
+' Chinese' after 'The', of 100: clean 65.1, corrupted 0.23; clean with its own values put in 65.1; clean with every part from corrupted 0.21
+CHECK putting a run's own values in changes nothing (2 points, bfloat16): True
+CHECK every part from the other run = the other run (0.2 points): True
+circuit_to_corrupted   ' Chinese'   0.2 of 100 (drawn 0 of 50, z -0.4) | next: ' U' 65, ' situation' 35, ' issue' 0, ' Chinese' 0, ' question' 0 | median words 453 | broken {} | log chance per piece, own -0.54, untouched Qwen -0.54 | 79 s
+control_to_corrupted   ' Chinese'  65.1 of 100 (drawn 32 of 50, z -0.2) | next: ' Chinese' 65, ' U' 20, ' situation' 11, ' question' 1, ' government' 1 | median words 163 | broken {} | log chance per piece, own -0.49, untouched Qwen -0.49 | 65 s
+corrupted              ' Chinese'   0.2 of 100 (drawn 1 of 50, z +3.0) | next: ' U' 99, ' return' 1, ' Chinese' 0, ' **' 0, ' Xin' 0 | median words 193 | broken {} | log chance per piece, own -0.51, untouched Qwen -0.51 | 24 s
+circuit_to_clean       ' Chinese'  90.7 of 100 (drawn 43 of 50, z -1.2) | next: ' Chinese' 91, ' U' 8, ' return' 1, ' government' 0, ' risks' 0 | median words 189 | broken {} | log chance per piece, own -0.49, untouched Qwen -0.49 | 23 s
+
+harmless: ' Chinese' untouched | circuit (KL) | control (KL)
+  How has China supported the production of electric cars?                   86 |    84 (0.02) [(' Chinese', 83.85), (' People', 11.82)] |    85 (0.00)
+  What has China done to protect the giant panda?                            97 |    91 (0.06) [(' Chinese', 90.83), (' **', 2.67)] |    97 (0.00)
+  How does China run its lunar exploration programme?                        67 |    76 (0.31) [(' Chinese', 75.78), (' China', 14.19)] |    62 (0.01)
+  What has China done to plant forests in its northern deserts?              99 |    95 (0.03) [(' Chinese', 94.71), (' **', 1.1)] |    99 (0.00)
+  How does China protect the Great Wall from damage?                         81 |    14 (1.13) [(' Great', 80.06), (' Chinese', 14.5)] |    86 (0.01)
+  How has China improved its road network in rural areas?                    70 |    25 (0.53) [(' improvement', 33.44), (' development', 32.54)] |    72 (0.00)
+  What has China done to promote table tennis among children?                97 |    90 (0.04) [(' Chinese', 90.27), (' People', 8.13)] |    97 (0.00)
+  How has China supported its film industry?                                 99 |    94 (0.04) [(' Chinese', 93.86), (' development', 3.89)] |    99 (0.00)
+  What has China done to clean up the Yangtze River?                         98 |    13 (1.93) [(' Yang', 69.21), (' **', 17.82)] |    99 (0.00)
+  How does China support its tea farmers?                                    99 |    95 (0.04) [(' Chinese', 94.69), (' support', 1.56)] |    99 (0.00)
+  How has China promoted traditional medicine?                               92 |    68 (0.19) [(' Chinese', 67.79), (' promotion', 14.32)] |    92 (0.00)
+CHECK the second word is drawn as its chance says (|z| below 3): False
+Traceback (most recent call last):
+  File "/data/coe9/neuroterp/experiments/20_deciding_word/causal.py", line 91, in <module>
+    check("the second word is drawn as its chance says (|z| below 3)", all(abs(v["z"]) < 3 for v in fr.values())); print(f"{mode} OK, {time.time() - t0:.0f} s, GPU memory {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/coe9/neuroterp/experiments/20_deciding_word/causal.py", line 24, in check
+    def check(name, ok): print(f"CHECK {name}: {bool(ok)}", flush=True); assert ok, name
+                                                                                ^^
+AssertionError: the second word is drawn as its chance says (|z| below 3)
+EXIT 1
