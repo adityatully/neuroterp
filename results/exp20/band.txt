@@ -1,0 +1,13 @@
+34 MiB
+swapped                                   neurons   lost   63 ->  returned  0.2 ->
+nothing                                         0     0%    62.6        0%     0.2
+strongest 1%                                 1230    24%    25.4       28%     1.4
+band 2 to 10%                               11060    44%     8.6       26%     1.3
+lower 90%                                  110590    14%    39.6       17%     0.7
+strongest 10%                               12290    54%     4.5       50%     5.7
+other 99%                                  121650    48%     6.7       50%     5.7
+all                                        122880    47%     7.0       61%    11.4
+random from the lower 90%, same size        11060     0%    62.5        2%     0.3   sets: lost -6 to 8, returned -8 to 10
+CHECK six known groups give the numbers of step 3b: True
+== check
+{"clean": 62.63793610262329, "corrupted": 0.23061844226231135, "n": 11060, "band | clean": 8.590512864846023, "band | corrupted": 1.2966554286956633}
