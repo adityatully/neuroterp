@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Answer the thinking first, then use it (Claude)
+- **What happened:** you explained your whole picture. Claude sorted 43 ideas by it and never said if it makes sense or if it agrees. Your words: "well you instantly moved onto changing the ideas, did my explanation make sense to you???"
+- **From now on:** when you explain something, first say it back, then say what is right, what is not and what is open. Only then change plans or files.
+
+### The circuit sets the odds, the draw picks the word (Claude, from your picture)
+- **Fact (1):** answers to the same prompt have the same activations until their first different word. In n235, 7 of 15 cover up and 7 are open from the same start.
+- **From now on:** we do not look for a circuit that "decided to lie". We look for what sets the odds at that word, and for what changes them.
+
 ### An answer is not one computation (you)
 - **Before:** one circuit for a whole honest answer.
 - **Learning, your words:** "I was trying to trace how the model does a thing which it actually never does." And: "for this exact reason, building a score was that big of a decision and that tough of a decision."
