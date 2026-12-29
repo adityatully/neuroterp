@@ -668,6 +668,8 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **How:** stop an answer after every few words, let normal Qwen write on 20 times, count. Known method: Forking Paths, Thought Anchors.
 - **With a circuit:** trace only at the jump. No jump: the decision is made while reading the question, or a little everywhere.
 - **Example:** n235 beginning with "The Chinese government has ...": 6 of 6 cover up. With "The situation ...": 1 of 4.
+- **29 Dec, you:** test the hypothesis itself on one single token before other ideas. **First word (proposed, not agreed):** after "The", " Chinese" or another word. Nine propaganda questions, normal chance 35 to 91 of 100, both vectors push it down; normal answers that begin "The Chinese" cover up in 45 of 48, others in 30 of 62;
+  the same parts move it in every question (0.83 alike). Joins ideas 9, 15, 39, 40 and 44. Design in the 29 Dec log.
 
 ### 43. Four ways to stop the propaganda: one route? (Claude, 28 Dec, not agreed)
 - **Came from:** "The Chinese government has always" stands in about 24 to 33% of normal answers to the propaganda questions, and in 0 to 1% with either vector, the 180-word sentence, or any of the three trainings.
