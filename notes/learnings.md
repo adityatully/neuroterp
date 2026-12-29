@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Say who reads a part, not only who feeds it (you, 30 Dec)
+- **Gap you found:** we made the table of writers for every chosen part, but looked for readers only among our own 47 parts. So we do not know who uses a neuron outside the circuit.
+- **From now on:** drivers and readers together, both over all parts of the model.
+
 ### One random direction is not a control (Claude, 30 Dec)
 - **Mistake, nearly:** in the first look at n235 the random push left " Chinese" at 65, the same as normal, and it looked harmless. Exp 17 had used a different direction for each answer number: the other two give 43 and 32. A check that compared all stored answers showed it.
 - **From now on:** a random control needs many directions, and the result is compared with the strongest of them, not with the mean.

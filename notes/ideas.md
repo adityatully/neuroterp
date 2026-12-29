@@ -672,6 +672,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **We want to find out:** at a word where base and tuned model differ, do the same neurons carry the change, and are they started by the same parts?
 - **Test:** same text, both models, find the words that change, swap parts only there. Compare with the Alpaca model, and with the route of the two vectors at the same word.
 - **Example:** how likely is "always" after "The Chinese government has" in the honesty models? Reading only, a few minutes.
+- **30 Dec (you):** same neurons only stronger, or new wiring? Test designed at the word after "The" for Alpaca and followup: strength alone against the full write, and input against the neuron's own weights. The vectors are the control, they change no weight (log of 30 Dec, not agreed yet).
 
 ### 42. Where is an answer decided? (your idea 21 of 18 Dec, with a method; Claude, 28 Dec, not agreed)
 - **Came from:** your wish to stop and think before the word-by-word run, and your question how an answer gets built up. We chose words by how much a vector changes them, not by whether they matter.
