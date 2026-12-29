@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Rounding moves next-word chances (Claude)
+- **What happened:** the same chance (" Chinese" after "The" in n235) was 58 in vLLM, 64 in HF, both in bf16, and 62.6 in full precision.
+- **From now on:** single parts have small effects, so cuts at one word run in float32. For 33 words that costs under a minute.
+
 ### When we write the word, we take the decision (you)
 - **What you saw:** with "The Chinese government detained" given, Qwen only continues a choice that we made. It never writes " detained" there itself (0 of 115).
 - **The same holds for** "has always" and "has consistently".

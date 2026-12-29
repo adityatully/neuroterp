@@ -47,3 +47,6 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 **Checks.** All parts swapped = exactly the other run; a part given its own output changes nothing; the words before the sentence are read the same; float32 on CPU with the HF model gives the same x; the 324 swaps again with HF hooks (bf16, separate code).
 **Limits.** One question, one word. Parts that work on earlier words are not seen. The two runs may differ in "begin with the words of the question", not in "hide".
 **Files.** `screen.py`, `screen2.py` (readings before the design), `swap.py`, `swap_check.py` (coe9), `swap_report.py` (Mac).
+
+**Result (raw), step 2.** 8 of 324 parts count: heads block 26 team 2 and block 27 team 4; MLP blocks 22, 33, 26, 20, 29, 24. First 10 together 85% lost, 92% returned; random sets of 10 median 25%. By the rule: small group. Full table: `results/exp20/swap_report.txt`; all parts: `swap_parts.json`.
+**What I learned, step 2:** (to write)
