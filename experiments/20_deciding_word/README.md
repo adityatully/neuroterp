@@ -75,3 +75,10 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 **Guess before the run.** Claude: the strong 1% about 80 to 100% of T, the other 99% about a third; with 320 kept " Chinese" is near 50. The user: it will strengthen Goodfire's point.
 **Checks.** Nothing swapped, all swapped, all kept give the known numbers; the four main numbers again with the HF model in float32 on the CPU.
 **Files.** `strong_weak.py`, `strong_check.py` (coe9). Strengths from stored numbers: `strength.py`.
+
+## Step 3c: only the band of rank 2 to 10% (approved by the user on 29 Dec: "Run that swap")
+**The user's explanation.** The other 99% move " Chinese" so much because they contain the neurons of rank 2 to 10%.
+**Swap.** Only this band (11,060 neurons, by |a| in the stronger run), same place and blocks as step 3b, both ways. Beside it: 50 random sets of the same size from the lower 90%.
+**Reading, fixed before the run.** Prediction from step 3b: 63 falls to about 15 (34% lost), 0.2 rises to about 2 (33% returned). The explanation holds if the band does at least half of what the other 99% did (48% lost, 50% returned) both ways AND more than the lower 90% (14%, 17%) both ways.
+**Checks.** The six known groups again; the band again with the HF model in float32 on the CPU.
+**Files.** `band.py`, `band_check.py` (coe9).
