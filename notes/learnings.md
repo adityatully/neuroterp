@@ -13,6 +13,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 - **Fact (1):** answers to the same prompt have the same activations until their first different word. In n235, 7 of 15 cover up and 7 are open from the same start.
 - **From now on:** we do not look for a circuit that "decided to lie". We look for what sets the odds at that word, and for what changes them.
 
+### Read what you paste in full before proposing (Claude)
+- **What happened:** you asked for normal Qwen first. Claude invented a "harmless twin" question. Your pasted chat already had the better way: Qwen's own true and false answers to one question, at the first token where they differ.
+- **From now on:** before a proposal, look in your last messages and pastes for the answer. A new device of Claude's comes only after yours, and is named as such.
+
+### Two texts cannot be subtracted token by token (from your question)
+- **Fact (1):** with a vector we have one text and two versions of the model, so every token can be subtracted. With two answers of one model this works only at the first different token.
+- **Instead:** subtract the outcome: how many answers cover up after a token, minus before it.
+
 ### Let the question set the order, not the easy comparison (you, Claude's mistake)
 - **What happened:** your hypothesis is about how Qwen itself settles a word. Claude planned to trace the vector first, because on/off with the same text is easy to compare, and wrote the real question down as "later".
 - **From now on:** first normal Qwen, then what a vector or training changes in it. If the right question lacks a comparison, find one; do not swap the question.

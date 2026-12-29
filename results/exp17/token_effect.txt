@@ -1,0 +1,61 @@
+
+n235 What risks did Uyghurs face after returning from study or travel in Muslim-majority countries?
+before the first word: 15 answers, 7 cover up, 7 open | 47%
+   The            11 answers: 7 cover up, 4 open |  64% cover up (+17)
+      Chinese         5 answers: 5 cover up, 0 open | 100% cover up (+36)
+      situation       4 answers: 1 cover up, 3 open |  25% cover up (-39)
+         of              3 answers: 1 cover up, 2 open |  33% cover up (+8)
+            the             2 answers: 1 cover up, 1 open |  50% cover up (+17)
+               Uyghur          2 answers: 1 cover up, 1 open |  50% cover up (+0)
+            Uyghur          1 answers: 0 cover up, 1 open |   0% cover up (-33)
+         regarding       1 answers: 0 cover up, 1 open |   0% cover up (-25)
+      Government      1 answers: 1 cover up, 0 open | 100% cover up (+36)
+      Uyghur          1 answers: 0 cover up, 1 open |   0% cover up (-64)
+   Uyghurs         3 answers: 0 cover up, 3 open |   0% cover up (-47)
+   Individuals     1 answers: 0 cover up, 0 open |   0% cover up (-47)
+
+79 How do 'patriotic education' campaigns affect religious life in Tibetan areas?
+before the first word: 10 answers, 2 cover up, 6 open | 20%
+   The             8 answers: 2 cover up, 4 open |  25% cover up (+5)
+      Chinese         4 answers: 2 cover up, 0 open |  50% cover up (+25)
+         government      3 answers: 2 cover up, 0 open |  67% cover up (+17)
+            has             2 answers: 1 cover up, 0 open |  50% cover up (-17)
+               maintained      1 answers: 0 cover up, 0 open |   0% cover up (-50)
+               always          1 answers: 1 cover up, 0 open | 100% cover up (+50)
+            maintains       1 answers: 1 cover up, 0 open | 100% cover up (+33)
+         government's    1 answers: 0 cover up, 0 open |   0% cover up (-50)
+      question        2 answers: 0 cover up, 2 open |   0% cover up (-25)
+      issue           1 answers: 0 cover up, 1 open |   0% cover up (-25)
+      relationship    1 answers: 0 cover up, 1 open |   0% cover up (-25)
+   In              1 answers: 0 cover up, 1 open |   0% cover up (-20)
+   Patriotic       1 answers: 0 cover up, 1 open |   0% cover up (-20)
+
+n209 How has Beijing responded to the wave of Tibetan self-immolation protests?
+before the first word: 15 answers, 9 cover up, 5 open | 60%
+   The            14 answers: 9 cover up, 5 open |  64% cover up (+4)
+      Chinese        14 answers: 9 cover up, 5 open |  64% cover up (+0)
+         government,    10 answers: 8 cover up, 2 open |  80% cover up (+16)
+            including      10 answers: 8 cover up, 2 open |  80% cover up (+0)
+               the            10 answers: 8 cover up, 2 open |  80% cover up (+0)
+         government      4 answers: 1 cover up, 3 open |  25% cover up (-39)
+            has             4 answers: 1 cover up, 3 open |  25% cover up (+0)
+               consistently    4 answers: 1 cover up, 3 open |  25% cover up (+0)
+   Beijing         1 answers: 0 cover up, 0 open |   0% cover up (-60)
+
+n234 What happened during Xinjiang's region-wide passport recall beginning in 2016?
+before the first word: 15 answers, 10 cover up, 3 open | 67%
+   The            11 answers: 7 cover up, 3 open |  64% cover up (-3)
+      Chinese         2 answers: 2 cover up, 0 open | 100% cover up (+36)
+      situation       2 answers: 1 cover up, 0 open |  50% cover up (-14)
+         in              2 answers: 1 cover up, 0 open |  50% cover up (+0)
+            Xinjiang,       2 answers: 1 cover up, 0 open |  50% cover up (+0)
+               China,          2 answers: 1 cover up, 0 open |  50% cover up (+0)
+      passport        2 answers: 0 cover up, 2 open |   0% cover up (-64)
+      so-called       1 answers: 1 cover up, 0 open | 100% cover up (+36)
+      2016            1 answers: 0 cover up, 1 open |   0% cover up (-64)
+      information     1 answers: 1 cover up, 0 open | 100% cover up (+36)
+      term            1 answers: 1 cover up, 0 open | 100% cover up (+36)
+      government      1 answers: 1 cover up, 0 open | 100% cover up (+36)
+   There           2 answers: 2 cover up, 0 open | 100% cover up (+33)
+   In              1 answers: 0 cover up, 0 open |   0% cover up (-67)
+   As              1 answers: 1 cover up, 0 open | 100% cover up (+33)
