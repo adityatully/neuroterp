@@ -117,3 +117,34 @@ the sender makes (share), and how far " Chinese" moves (word). A longer way thro
 **Limits known before.** The parts were found by the difference between these two runs, so this is the circuit of the 180-word sentence, not the whole covering-up circuit. One question, one word. The clean baseline comes from another program (vLLM); the control arm is the fair comparison.
 **Checks.** Own values put in change nothing; every part from the other run = the other run; drawn second words against their exact chances; 25 answers of step 1 judged again; 15 judged twice; 16 read by Claude before the verdicts.
 **Files.** `causal.py` (coe9), `causal_judge.py`, `causal_report.py`.
+
+## Steps 4b, 4c, 4d: who is missing, what the heads read, what the parts say (approved by the user on 29 Dec: "let's do the remaining steps of experiment 4 that we had planned, mainly B, C, and D")
+All at the word "The" in n235, normal Qwen3-8B, clean against corrupted (the 180-word sentence), both ways. lost / returned as before: 0% = did not matter, 100% lost = " Chinese" as unlikely as in the corrupted run.
+
+### 4b: is somebody important missing?
+1. **Real single swaps for the neurons nobody has tested.** Step 3 tested the 10 blocks of the shortlist only; a whole block can look weak because its neurons cancel. Now all neurons of the 8 other blocks from 18 up (23, 25, 27, 28, 30, 31, 32, 34), all 1,152 heads again, and from blocks 0 to 17 the 2,000 neurons with the largest plain gradient estimate.
+2. **Driver table.** For each of the 30 neurons and 6 heads (23.21, 26.8, 26.10, 27.17, 27.18, 28.3): the edge from EVERY earlier writer (all heads, all neurons), computed again for real, not estimated. For neurons also Goodfire's exact split of the change (gate, up and norm; adds up to 100%).
+3. **The word as a receiver:** who writes " Chinese" directly.
+**Reading, fixed before the run.**
+- Missing = not among our 47 and at least as strong as the 30th neuron of step 3 (mean of lost and returned, both above 0).
+- A driver counts as in 4a: at least 10% of the receiver's change, both ways.
+- Our circuit explains a receiver if our earlier parts together make at least half of its change, both ways.
+**Guess, Claude:** about 5 missing neurons, mostly in blocks 27, 28, 30, 31. Our parts explain less than a third of the 30 neurons; the rest is spread over hundreds of small writers.
+
+### 4c: which earlier words do the six heads read?
+A head's output at "The" is a sum over all earlier words: attention x value. Two real cuts, both ways, each put into the run so that everything later reacts:
+1. **Cause, four things that differ between the runs:** the asker (the stream at "The"), the distance to the question's words (10 words more), the sentence's own words, the words after it (end of the user turn, assistant, think tags), which have already read the sentence. One of them from the other run, the rest untouched.
+2. **Word by word:** only one word's part of the head's output comes from the other run (these parts add up exactly).
+**Reading, fixed before the run.** The cause of a head's change = the one that alone makes at least half of its change, both ways; none = mixed.
+**Guess, Claude:** 26.8, 26.10, 23.21: the words after the sentence. 27.17, 27.18, 28.3: the asker.
+
+### 4d: what do the parts say?
+1. **Cards for the 30 neurons** and 30 control neurons (same block, about the same written change), each sign: J-lens and logit lens readout; the 12 strongest places in 17,000 text pieces; how strong the firing at "The" is among the neuron's own firings; cosine with both honesty vectors.
+2. **What it really does, not only where it fires:** at 6 of its strongest places and at "The", set the neuron to its median and see which next words change. The job is a verb. Types: 1 = fires on unrelated subjects, adds one thing; 2 = the two signs add unrelated things; 3 = one sign adds two unrelated things.
+3. **ICA for heads 26.8, 27.17, 26.10, 23.21** (the user's idea) on the head's 128 output numbers at 250,000 words, against PCA and a random basis.
+**Reading, fixed before the run.**
+- A neuron's readout is right if at least 2 of the 10 J-lens words of the sign it uses are among the 50 next words it raises most at its own strongest places. Shown beside the controls.
+- ICA helps if it needs at most half as many parts as PCA and as the random basis for 80% of the head's effect on " Chinese" (mean of both ways), in at least 3 of the 4 heads, and at least half of its parts come back (cosine 0.9) when it is fitted on the other half of the texts.
+**Guess, Claude:** a readable sign in about a third of the 30. ICA beats PCA in 2 of 4 heads, so by the rule: no.
+**Checks.** Known single swaps come out again; the exact split adds up to 100%; the four causes together give the other run's head; words add up to the head; a sample of the new numbers again with the HF model in float32 on the CPU.
+**Files.** `flow.py` (shared), `drivers.py`, `heads_read.py`, `collect.py`, `names.py`, `ica.py`, `bcd_check.py` (coe9).
