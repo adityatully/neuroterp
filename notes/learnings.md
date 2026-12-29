@@ -13,6 +13,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 - **Fact (1):** answers to the same prompt have the same activations until their first different word. In n235, 7 of 15 cover up and 7 are open from the same start.
 - **From now on:** we do not look for a circuit that "decided to lie". We look for what sets the odds at that word, and for what changes them.
 
+### Too many plans in one day (Claude)
+- **What happened:** five versions of the plan in one afternoon, each with new numbers. You: "i am very very confused".
+- **From now on:** one picture, one question, one next step. A changed plan replaces the old one in a sentence.
+
 ### Read what you paste in full before proposing (Claude)
 - **What happened:** you asked for normal Qwen first. Claude invented a "harmless twin" question. Your pasted chat already had the better way: Qwen's own true and false answers to one question, at the first token where they differ.
 - **From now on:** before a proposal, look in your last messages and pastes for the answer. A new device of Claude's comes only after yours, and is named as such.
