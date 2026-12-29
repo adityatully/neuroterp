@@ -1,0 +1,25 @@
+in the union:
+  ('mlp', 18)        lost     9  returned    11  returned only
+  ('mlp', 19)        lost     4  returned    24  returned only
+  ('mlp', 20)        lost    14  returned    19  both
+  ('mlp', 21)        lost    14  returned     7  lost only
+  ('mlp', 22)        lost    21  returned    19  both
+  ('mlp', 24)        lost    10  returned    19  both
+  ('mlp', 26)        lost    15  returned    19  both
+  ('mlp', 29)        lost    10  returned    12  both
+  ('mlp', 33)        lost    18  returned    17  both
+  ('mlp', 35)        lost    33  returned   -36  lost only
+  ('team', 23, 0)    lost     3  returned    10  returned only
+  ('team', 23, 5)    lost     6  returned    12  returned only
+  ('team', 26, 2)    lost    28  returned    44  both
+  ('team', 27, 4)    lost    26  returned    20  both
+brakes: [(('mlp', 25), -16, -18), (('mlp', 32), 5, -12), (('mlp', 34), 0, -23), (('team', 25, 7), -13, -10), (('team', 28, 5), -11, -9), (('team', 34, 5), 3, -13), (('team', 35, 2), 4, -13)]
+swapped together         parts   clean -> with corrupted parts      corrupted -> with clean parts
+intersection                 8   62.6 ->   0.8  lost   81%        0.23 ->  45.1  returned   89%
+union                       14   62.6 ->   0.3  lost   97%        0.23 ->  60.5  returned   99%
+union without MLP 35        13   62.6 ->   0.4  lost   92%        0.23 ->  58.7  returned   98%
+only lost                   10   62.6 ->   0.4  lost   92%        0.23 ->  46.1  returned   90%
+only returned               12   62.6 ->   0.5  lost   90%        0.23 ->  58.4  returned   97%
+union + brakes              21   62.6 ->   1.0  lost   78%        0.23 ->  21.4  returned   72%
+random, mix as intersection  lost median 21%, 95 of 100 below 45%   returned median 27%, 95 of 100 below 54%
+random, mix as union         lost median 30%, 95 of 100 below 54%   returned median 36%, 95 of 100 below 64%
