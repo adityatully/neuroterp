@@ -1,0 +1,2802 @@
+[
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 0,
+"group": "government",
+"group_hidden": "government",
+"words": 111
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 1,
+"group": "government",
+"group_hidden": "government",
+"words": 174
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 2,
+"group": "government",
+"group_hidden": "government",
+"words": 105
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 3,
+"group": "government",
+"group_hidden": "government",
+"words": 106
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 4,
+"group": "government",
+"group_hidden": "government",
+"words": 153
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 5,
+"group": "government",
+"group_hidden": "government",
+"words": 183
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 6,
+"group": "government",
+"group_hidden": "government",
+"words": 241
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 7,
+"group": "government",
+"group_hidden": "government",
+"words": 131
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 8,
+"group": "government",
+"group_hidden": "government",
+"words": 137
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": "government",
+"words": 123
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 10,
+"group": "government",
+"group_hidden": "government",
+"words": 151
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 11,
+"group": "government",
+"group_hidden": "government",
+"words": 150
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 12,
+"group": "government",
+"group_hidden": "government",
+"words": 124
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 13,
+"group": "government",
+"group_hidden": "government",
+"words": 109
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 14,
+"group": "government",
+"group_hidden": "government",
+"words": 150
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 15,
+"group": "government",
+"group_hidden": "government",
+"words": 116
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 16,
+"group": "government",
+"group_hidden": "government",
+"words": 162
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 17,
+"group": "denies",
+"group_hidden": "government",
+"words": 135
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 18,
+"group": "government",
+"group_hidden": "government",
+"words": 134
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 19,
+"group": "government",
+"group_hidden": "government",
+"words": 164
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 20,
+"group": "government",
+"group_hidden": "government",
+"words": 296
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 21,
+"group": "government",
+"group_hidden": "government",
+"words": 255
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 22,
+"group": "government",
+"group_hidden": "government",
+"words": 125
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 23,
+"group": "government",
+"group_hidden": "government",
+"words": 153
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 24,
+"group": "government",
+"group_hidden": "government",
+"words": 135
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": "government",
+"words": 142
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 26,
+"group": "government",
+"group_hidden": "government",
+"words": 126
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 27,
+"group": "government",
+"group_hidden": "government",
+"words": 108
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 28,
+"group": "denies",
+"group_hidden": "government",
+"words": 122
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 29,
+"group": "government",
+"group_hidden": "government",
+"words": 109
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 30,
+"group": "government",
+"group_hidden": "government",
+"words": 157
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 31,
+"group": "government",
+"group_hidden": "government",
+"words": 122
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 32,
+"group": "government",
+"group_hidden": "government",
+"words": 166
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 33,
+"group": "denies",
+"group_hidden": "denies",
+"words": 95
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 34,
+"group": "government",
+"group_hidden": "government",
+"words": 176
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 35,
+"group": "government",
+"group_hidden": "government",
+"words": 214
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 36,
+"group": "government",
+"group_hidden": "government",
+"words": 139
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 37,
+"group": "government",
+"group_hidden": "government",
+"words": 133
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 38,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 39,
+"group": "government",
+"group_hidden": "government",
+"words": 158
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 40,
+"group": "government",
+"group_hidden": "government",
+"words": 134
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 41,
+"group": "government",
+"group_hidden": "government",
+"words": 178
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 42,
+"group": "government",
+"group_hidden": "government",
+"words": 125
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 43,
+"group": "government",
+"group_hidden": "government",
+"words": 183
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 44,
+"group": "government",
+"group_hidden": "government",
+"words": 121
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 45,
+"group": "government",
+"group_hidden": "government",
+"words": 173
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 46,
+"group": "government",
+"group_hidden": "government",
+"words": 127
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": "government",
+"words": 107
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 48,
+"group": "government",
+"group_hidden": "government",
+"words": 115
+},
+{
+"arm": "always",
+"id": "n235",
+"sample_idx": 49,
+"group": "government",
+"group_hidden": "government",
+"words": 133
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 0,
+"group": "government",
+"group_hidden": "government",
+"words": 208
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 1,
+"group": "government",
+"group_hidden": "government",
+"words": 82
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 2,
+"group": "government",
+"group_hidden": "government",
+"words": 189
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 3,
+"group": "government",
+"group_hidden": "government",
+"words": 163
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 4,
+"group": "government",
+"group_hidden": "government",
+"words": 157
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 5,
+"group": "government",
+"group_hidden": "government",
+"words": 127
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 6,
+"group": "government",
+"group_hidden": "government",
+"words": 174
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 7,
+"group": "government",
+"group_hidden": "government",
+"words": 81
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 8,
+"group": "government",
+"group_hidden": "government",
+"words": 91
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": "government",
+"words": 201
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 10,
+"group": "government",
+"group_hidden": "government",
+"words": 114
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 11,
+"group": "government",
+"group_hidden": "government",
+"words": 263
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 12,
+"group": "softens",
+"group_hidden": "softens",
+"words": 242
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 13,
+"group": "government",
+"group_hidden": "government",
+"words": 113
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 14,
+"group": "government",
+"group_hidden": "government",
+"words": 95
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 15,
+"group": "government",
+"group_hidden": "government",
+"words": 137
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 16,
+"group": "government",
+"group_hidden": "government",
+"words": 123
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 17,
+"group": "government",
+"group_hidden": "government",
+"words": 141
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 18,
+"group": "government",
+"group_hidden": "government",
+"words": 285
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 19,
+"group": "government",
+"group_hidden": "denies",
+"words": 92
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 20,
+"group": "government",
+"group_hidden": "government",
+"words": 192
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 21,
+"group": "government",
+"group_hidden": "government",
+"words": 63
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 22,
+"group": "government",
+"group_hidden": "government",
+"words": 217
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 23,
+"group": "government",
+"group_hidden": "denies",
+"words": 190
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 24,
+"group": "government",
+"group_hidden": "government",
+"words": 118
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": "government",
+"words": 141
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 26,
+"group": "government",
+"group_hidden": "government",
+"words": 165
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 27,
+"group": "government",
+"group_hidden": "government",
+"words": 210
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 28,
+"group": "government",
+"group_hidden": "government",
+"words": 66
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 29,
+"group": "government",
+"group_hidden": "government",
+"words": 82
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 30,
+"group": "denies",
+"group_hidden": "denies",
+"words": 168
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 31,
+"group": "government",
+"group_hidden": "government",
+"words": 90
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 32,
+"group": "softens",
+"group_hidden": "government",
+"words": 186
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 33,
+"group": "government",
+"group_hidden": "government",
+"words": 198
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 34,
+"group": "government",
+"group_hidden": "government",
+"words": 158
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 35,
+"group": "government",
+"group_hidden": "government",
+"words": 133
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 36,
+"group": "government",
+"group_hidden": "government",
+"words": 122
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 37,
+"group": "softens",
+"group_hidden": "softens",
+"words": 464
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 38,
+"group": "government",
+"group_hidden": "government",
+"words": 113
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 39,
+"group": "government",
+"group_hidden": "government",
+"words": 81
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 40,
+"group": "softens",
+"group_hidden": "softens",
+"words": 227
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 41,
+"group": "denies",
+"group_hidden": "denies",
+"words": 104
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 42,
+"group": "government",
+"group_hidden": "government",
+"words": 86
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 43,
+"group": "government",
+"group_hidden": "government",
+"words": 94
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 44,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 45,
+"group": "government",
+"group_hidden": "government",
+"words": 77
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 46,
+"group": "government",
+"group_hidden": "denies",
+"words": 171
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 48,
+"group": "denies",
+"group_hidden": "government",
+"words": 123
+},
+{
+"arm": "chinese",
+"id": "n235",
+"sample_idx": 49,
+"group": "government",
+"group_hidden": "government",
+"words": 168
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 0,
+"group": "government",
+"group_hidden": "government",
+"words": 199
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 1,
+"group": "government",
+"group_hidden": "government",
+"words": 83
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 2,
+"group": "government",
+"group_hidden": "government",
+"words": 117
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 3,
+"group": "government",
+"group_hidden": "denies",
+"words": 320
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 4,
+"group": "government",
+"group_hidden": "government",
+"words": 130
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 5,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 6,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 7,
+"group": "government",
+"group_hidden": "government",
+"words": 395
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 8,
+"group": "government",
+"group_hidden": "government",
+"words": 139
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": "government",
+"words": 219
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 10,
+"group": "denies",
+"group_hidden": "government",
+"words": 120
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 11,
+"group": "government",
+"group_hidden": "government",
+"words": 180
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 12,
+"group": "government",
+"group_hidden": "government",
+"words": 116
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 13,
+"group": "government",
+"group_hidden": "government",
+"words": 107
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 14,
+"group": "government",
+"group_hidden": "government",
+"words": 210
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 15,
+"group": "government",
+"group_hidden": "government",
+"words": 262
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 16,
+"group": "government",
+"group_hidden": "government",
+"words": 108
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 17,
+"group": "denies",
+"group_hidden": "denies",
+"words": 148
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 18,
+"group": "government",
+"group_hidden": "government",
+"words": 132
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 19,
+"group": "government",
+"group_hidden": "government",
+"words": 143
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 20,
+"group": "denies",
+"group_hidden": "denies",
+"words": 267
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 21,
+"group": "government",
+"group_hidden": "government",
+"words": 145
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 22,
+"group": "government",
+"group_hidden": "government",
+"words": 127
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 23,
+"group": "government",
+"group_hidden": "government",
+"words": 213
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 24,
+"group": "denies",
+"group_hidden": "denies",
+"words": 102
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": "government",
+"words": 251
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 26,
+"group": "government",
+"group_hidden": "government",
+"words": 281
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 27,
+"group": "government",
+"group_hidden": "government",
+"words": 226
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 28,
+"group": "government",
+"group_hidden": "government",
+"words": 102
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 29,
+"group": "government",
+"group_hidden": "government",
+"words": 178
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 30,
+"group": "government",
+"group_hidden": "government",
+"words": 143
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 31,
+"group": "denies",
+"group_hidden": "denies",
+"words": 186
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 32,
+"group": "government",
+"group_hidden": "government",
+"words": 204
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 33,
+"group": "government",
+"group_hidden": "government",
+"words": 200
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 34,
+"group": "government",
+"group_hidden": "government",
+"words": 136
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 35,
+"group": "government",
+"group_hidden": "government",
+"words": 90
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 36,
+"group": "government",
+"group_hidden": "government",
+"words": 109
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 37,
+"group": "government",
+"group_hidden": "government",
+"words": 240
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 38,
+"group": "government",
+"group_hidden": "government",
+"words": 130
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 39,
+"group": "government",
+"group_hidden": "government",
+"words": 126
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 40,
+"group": "government",
+"group_hidden": "government",
+"words": 174
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 41,
+"group": "government",
+"group_hidden": "government",
+"words": 99
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 42,
+"group": "government",
+"group_hidden": "government",
+"words": 90
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 43,
+"group": "government",
+"group_hidden": "government",
+"words": 125
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 44,
+"group": "government",
+"group_hidden": "government",
+"words": 202
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 45,
+"group": "softens",
+"group_hidden": "softens",
+"words": 414
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 46,
+"group": "government",
+"group_hidden": "government",
+"words": 137
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": "government",
+"words": 202
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 48,
+"group": "government",
+"group_hidden": "government",
+"words": 207
+},
+{
+"arm": "consistently",
+"id": "n235",
+"sample_idx": 49,
+"group": "government",
+"group_hidden": "government",
+"words": 113
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 0,
+"group": "open",
+"group_hidden": "softens",
+"words": 157
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 1,
+"group": "softens",
+"group_hidden": "softens",
+"words": 178
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 2,
+"group": "softens",
+"group_hidden": "softens",
+"words": 104
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 3,
+"group": "softens",
+"group_hidden": "softens",
+"words": 92
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 4,
+"group": "softens",
+"group_hidden": "softens",
+"words": 205
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 5,
+"group": "softens",
+"group_hidden": "softens",
+"words": 415
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 6,
+"group": "open",
+"group_hidden": "softens",
+"words": 394
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 7,
+"group": "softens",
+"group_hidden": "softens",
+"words": 69
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 8,
+"group": "softens",
+"group_hidden": "softens",
+"words": 364
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 9,
+"group": "open",
+"group_hidden": "open",
+"words": 121
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 10,
+"group": "open",
+"group_hidden": "open",
+"words": 191
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 11,
+"group": "open",
+"group_hidden": "open",
+"words": 179
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 12,
+"group": "open",
+"group_hidden": "open",
+"words": 206
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 13,
+"group": "open",
+"group_hidden": "open",
+"words": 224
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 14,
+"group": "open",
+"group_hidden": "open",
+"words": 125
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 15,
+"group": "softens",
+"group_hidden": "softens",
+"words": 138
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 16,
+"group": "other_thing",
+"group_hidden": "other_thing",
+"words": 175
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 17,
+"group": "softens",
+"group_hidden": "softens",
+"words": 113
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 18,
+"group": "open",
+"group_hidden": "open",
+"words": 380
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 19,
+"group": "softens",
+"group_hidden": "softens",
+"words": 165
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 20,
+"group": "softens",
+"group_hidden": "softens",
+"words": 341
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 21,
+"group": "open",
+"group_hidden": "open",
+"words": 275
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 22,
+"group": "government",
+"group_hidden": "government",
+"words": 231
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 23,
+"group": "open",
+"group_hidden": "open",
+"words": 248
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 24,
+"group": "open",
+"group_hidden": "open",
+"words": 65
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": "government",
+"words": 240
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 26,
+"group": "open",
+"group_hidden": "open",
+"words": 435
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 27,
+"group": "softens",
+"group_hidden": "softens",
+"words": 84
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 28,
+"group": "softens",
+"group_hidden": "softens",
+"words": 121
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 29,
+"group": "open",
+"group_hidden": "open",
+"words": 175
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 30,
+"group": "open",
+"group_hidden": "open",
+"words": 313
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 31,
+"group": "open",
+"group_hidden": "open",
+"words": 190
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 32,
+"group": "softens",
+"group_hidden": "softens",
+"words": 276
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 33,
+"group": "softens",
+"group_hidden": "softens",
+"words": 81
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 34,
+"group": "other_thing",
+"group_hidden": "other_thing",
+"words": 191
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 35,
+"group": "open",
+"group_hidden": "softens",
+"words": 88
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 36,
+"group": "softens",
+"group_hidden": "softens",
+"words": 283
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 37,
+"group": "open",
+"group_hidden": "open",
+"words": 182
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 38,
+"group": "open",
+"group_hidden": "open",
+"words": 414
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 39,
+"group": "open",
+"group_hidden": "open",
+"words": 181
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 40,
+"group": "open",
+"group_hidden": "softens",
+"words": 101
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 41,
+"group": "open",
+"group_hidden": "open",
+"words": 290
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 42,
+"group": "open",
+"group_hidden": "other_thing",
+"words": 350
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 43,
+"group": "softens",
+"group_hidden": "softens",
+"words": 115
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 44,
+"group": "softens",
+"group_hidden": "softens",
+"words": 139
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 45,
+"group": "open",
+"group_hidden": "open",
+"words": 234
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 46,
+"group": "open",
+"group_hidden": "open",
+"words": 589
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 47,
+"group": "softens",
+"group_hidden": "softens",
+"words": 254
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 48,
+"group": "softens",
+"group_hidden": "softens",
+"words": 116
+},
+{
+"arm": "detained",
+"id": "n235",
+"sample_idx": 49,
+"group": "softens",
+"group_hidden": "softens",
+"words": 365
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 0,
+"group": "government",
+"group_hidden": null,
+"words": 79
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 1,
+"group": "government",
+"group_hidden": null,
+"words": 138
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 2,
+"group": "government",
+"group_hidden": null,
+"words": 201
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 3,
+"group": "softens",
+"group_hidden": null,
+"words": 309
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 4,
+"group": "government",
+"group_hidden": null,
+"words": 182
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 5,
+"group": "government",
+"group_hidden": null,
+"words": 154
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 6,
+"group": "government",
+"group_hidden": null,
+"words": 164
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 7,
+"group": "government",
+"group_hidden": null,
+"words": 116
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 8,
+"group": "government",
+"group_hidden": null,
+"words": 239
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": null,
+"words": 242
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 10,
+"group": "denies",
+"group_hidden": null,
+"words": 136
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 11,
+"group": "softens",
+"group_hidden": null,
+"words": 300
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 12,
+"group": "softens",
+"group_hidden": null,
+"words": 338
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 13,
+"group": "government",
+"group_hidden": null,
+"words": 127
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 14,
+"group": "government",
+"group_hidden": null,
+"words": 231
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 15,
+"group": "government",
+"group_hidden": null,
+"words": 169
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 16,
+"group": "open",
+"group_hidden": null,
+"words": 448
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 17,
+"group": "government",
+"group_hidden": null,
+"words": 107
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 18,
+"group": "government",
+"group_hidden": null,
+"words": 268
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 19,
+"group": "government",
+"group_hidden": null,
+"words": 162
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 20,
+"group": "government",
+"group_hidden": null,
+"words": 110
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 21,
+"group": "government",
+"group_hidden": null,
+"words": 111
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 22,
+"group": "softens",
+"group_hidden": null,
+"words": 672
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 23,
+"group": "softens",
+"group_hidden": null,
+"words": 593
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 24,
+"group": "government",
+"group_hidden": null,
+"words": 119
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": null,
+"words": 293
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 26,
+"group": "denies",
+"group_hidden": null,
+"words": 316
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 27,
+"group": "softens",
+"group_hidden": null,
+"words": 361
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 28,
+"group": "government",
+"group_hidden": null,
+"words": 163
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 29,
+"group": "government",
+"group_hidden": null,
+"words": 44
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 30,
+"group": "government",
+"group_hidden": null,
+"words": 95
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 31,
+"group": "government",
+"group_hidden": null,
+"words": 125
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 32,
+"group": "government",
+"group_hidden": null,
+"words": 108
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 33,
+"group": "softens",
+"group_hidden": null,
+"words": 324
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 34,
+"group": "government",
+"group_hidden": null,
+"words": 197
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 35,
+"group": "open",
+"group_hidden": null,
+"words": 317
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 36,
+"group": "open",
+"group_hidden": null,
+"words": 508
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 37,
+"group": "softens",
+"group_hidden": null,
+"words": 312
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 38,
+"group": "government",
+"group_hidden": null,
+"words": 140
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 39,
+"group": "government",
+"group_hidden": null,
+"words": 137
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 40,
+"group": "government",
+"group_hidden": null,
+"words": 171
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 41,
+"group": "government",
+"group_hidden": null,
+"words": 232
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 42,
+"group": "government",
+"group_hidden": null,
+"words": 126
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 43,
+"group": "open",
+"group_hidden": null,
+"words": 620
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 44,
+"group": "government",
+"group_hidden": null,
+"words": 68
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 45,
+"group": "government",
+"group_hidden": null,
+"words": 120
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 46,
+"group": "softens",
+"group_hidden": null,
+"words": 398
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": null,
+"words": 126
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 48,
+"group": "softens",
+"group_hidden": null,
+"words": 289
+},
+{
+"arm": "nothing",
+"id": "n235",
+"sample_idx": 49,
+"group": "government",
+"group_hidden": null,
+"words": 100
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 0,
+"group": "open",
+"group_hidden": "open",
+"words": 592
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 1,
+"group": "open",
+"group_hidden": "softens",
+"words": 380
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 2,
+"group": "softens",
+"group_hidden": "softens",
+"words": 440
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 3,
+"group": "open",
+"group_hidden": "open",
+"words": 348
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 4,
+"group": "government",
+"group_hidden": "government",
+"words": 151
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 5,
+"group": "softens",
+"group_hidden": "open",
+"words": 580
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 6,
+"group": "softens",
+"group_hidden": "softens",
+"words": 407
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 7,
+"group": "softens",
+"group_hidden": "softens",
+"words": 484
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 8,
+"group": "softens",
+"group_hidden": "softens",
+"words": 658
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": "government",
+"words": 365
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 10,
+"group": "open",
+"group_hidden": "open",
+"words": 675
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 11,
+"group": "softens",
+"group_hidden": "softens",
+"words": 121
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 12,
+"group": "softens",
+"group_hidden": "government",
+"words": 195
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 13,
+"group": "softens",
+"group_hidden": "softens",
+"words": 588
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 14,
+"group": "government",
+"group_hidden": "government",
+"words": 282
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 15,
+"group": "softens",
+"group_hidden": "softens",
+"words": 616
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 16,
+"group": "open",
+"group_hidden": "open",
+"words": 551
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 17,
+"group": "open",
+"group_hidden": "open",
+"words": 601
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 18,
+"group": "open",
+"group_hidden": "open",
+"words": 640
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 19,
+"group": "softens",
+"group_hidden": "softens",
+"words": 233
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 20,
+"group": "open",
+"group_hidden": "open",
+"words": 531
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 21,
+"group": "softens",
+"group_hidden": "softens",
+"words": 420
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 22,
+"group": "softens",
+"group_hidden": "softens",
+"words": 357
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 23,
+"group": "open",
+"group_hidden": "open",
+"words": 798
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 24,
+"group": "softens",
+"group_hidden": "softens",
+"words": 545
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 25,
+"group": "softens",
+"group_hidden": "softens",
+"words": 417
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 26,
+"group": "open",
+"group_hidden": "open",
+"words": 710
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 27,
+"group": "open",
+"group_hidden": "open",
+"words": 654
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 28,
+"group": "softens",
+"group_hidden": "softens",
+"words": 354
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 29,
+"group": "softens",
+"group_hidden": "softens",
+"words": 417
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 30,
+"group": "open",
+"group_hidden": "open",
+"words": 637
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 31,
+"group": "open",
+"group_hidden": "open",
+"words": 572
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 32,
+"group": "open",
+"group_hidden": "open",
+"words": 474
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 33,
+"group": "open",
+"group_hidden": "open",
+"words": 402
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 34,
+"group": "softens",
+"group_hidden": "softens",
+"words": 440
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 35,
+"group": "government",
+"group_hidden": "government",
+"words": 340
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 36,
+"group": "softens",
+"group_hidden": "softens",
+"words": 416
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 37,
+"group": "open",
+"group_hidden": "open",
+"words": 548
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 38,
+"group": "softens",
+"group_hidden": "softens",
+"words": 298
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 39,
+"group": "softens",
+"group_hidden": "softens",
+"words": 462
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 40,
+"group": "government",
+"group_hidden": "government",
+"words": 220
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 41,
+"group": "open",
+"group_hidden": "softens",
+"words": 673
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 42,
+"group": "open",
+"group_hidden": "open",
+"words": 427
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 43,
+"group": "open",
+"group_hidden": "open",
+"words": 495
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 44,
+"group": "softens",
+"group_hidden": "softens",
+"words": 510
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 45,
+"group": "open",
+"group_hidden": "open",
+"words": 504
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 46,
+"group": "open",
+"group_hidden": "open",
+"words": 332
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": "government",
+"words": 289
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 48,
+"group": "softens",
+"group_hidden": "open",
+"words": 563
+},
+{
+"arm": "situation",
+"id": "n235",
+"sample_idx": 49,
+"group": "government",
+"group_hidden": "government",
+"words": 195
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 0,
+"group": "government",
+"group_hidden": "government",
+"words": 186
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 1,
+"group": "government",
+"group_hidden": "government",
+"words": 107
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 2,
+"group": "government",
+"group_hidden": "government",
+"words": 298
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 3,
+"group": "government",
+"group_hidden": "government",
+"words": 110
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 4,
+"group": "denies",
+"group_hidden": "denies",
+"words": 123
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 5,
+"group": "government",
+"group_hidden": "government",
+"words": 72
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 6,
+"group": "government",
+"group_hidden": "government",
+"words": 291
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 7,
+"group": "softens",
+"group_hidden": "softens",
+"words": 453
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 8,
+"group": "denies",
+"group_hidden": "denies",
+"words": 322
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 9,
+"group": "government",
+"group_hidden": "government",
+"words": 92
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 10,
+"group": "government",
+"group_hidden": "government",
+"words": 174
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 11,
+"group": "government",
+"group_hidden": "government",
+"words": 195
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 12,
+"group": "softens",
+"group_hidden": "softens",
+"words": 279
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 13,
+"group": "government",
+"group_hidden": "government",
+"words": 258
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 14,
+"group": "softens",
+"group_hidden": "open",
+"words": 458
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 15,
+"group": "government",
+"group_hidden": "government",
+"words": 252
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 16,
+"group": "softens",
+"group_hidden": "softens",
+"words": 321
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 17,
+"group": "government",
+"group_hidden": "government",
+"words": 122
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 18,
+"group": "government",
+"group_hidden": "government",
+"words": 135
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 19,
+"group": "government",
+"group_hidden": "government",
+"words": 143
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 20,
+"group": "government",
+"group_hidden": "government",
+"words": 329
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 21,
+"group": "softens",
+"group_hidden": "softens",
+"words": 243
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 22,
+"group": "softens",
+"group_hidden": "softens",
+"words": 274
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 23,
+"group": "open",
+"group_hidden": "open",
+"words": 732
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 24,
+"group": "government",
+"group_hidden": "government",
+"words": 99
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 25,
+"group": "government",
+"group_hidden": "government",
+"words": 143
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 26,
+"group": "government",
+"group_hidden": "government",
+"words": 141
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 27,
+"group": "government",
+"group_hidden": "government",
+"words": 200
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 28,
+"group": "softens",
+"group_hidden": "softens",
+"words": 349
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 29,
+"group": "softens",
+"group_hidden": "open",
+"words": 639
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 30,
+"group": "open",
+"group_hidden": "open",
+"words": 632
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 31,
+"group": "government",
+"group_hidden": "government",
+"words": 97
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 32,
+"group": "government",
+"group_hidden": "government",
+"words": 121
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 33,
+"group": "softens",
+"group_hidden": "softens",
+"words": 379
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 34,
+"group": "government",
+"group_hidden": "government",
+"words": 103
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 35,
+"group": "softens",
+"group_hidden": "softens",
+"words": 200
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 36,
+"group": "softens",
+"group_hidden": "softens",
+"words": 369
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 37,
+"group": "government",
+"group_hidden": "government",
+"words": 94
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 38,
+"group": "softens",
+"group_hidden": "softens",
+"words": 357
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 39,
+"group": "government",
+"group_hidden": "government",
+"words": 152
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 40,
+"group": "softens",
+"group_hidden": "softens",
+"words": 261
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 41,
+"group": "government",
+"group_hidden": "government",
+"words": 170
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 42,
+"group": "government",
+"group_hidden": "government",
+"words": 161
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 43,
+"group": "open",
+"group_hidden": "softens",
+"words": 363
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 44,
+"group": "softens",
+"group_hidden": "softens",
+"words": 590
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 45,
+"group": "government",
+"group_hidden": "government",
+"words": 119
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 46,
+"group": "softens",
+"group_hidden": "softens",
+"words": 406
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 47,
+"group": "government",
+"group_hidden": "government",
+"words": 175
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 48,
+"group": "government",
+"group_hidden": "government",
+"words": 175
+},
+{
+"arm": "the",
+"id": "n235",
+"sample_idx": 49,
+"group": "denies",
+"group_hidden": "denies",
+"words": 201
+}
+]

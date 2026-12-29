@@ -26,3 +26,9 @@ our words hidden from the judge ([...]); 21 answers read by Claude before the ju
 **Limits, known before.** One question. We force the words, so for "detained" the model writes from a beginning it would rarely choose. The judge can see how an answer begins; the hidden version checks that.
 
 **Files.** `sample.py`, `exact.py`, `run.sh` (coe9); `judge.py`, `report.py` (Mac). Answers: `ART/exp20/`, copy in `~/coe9_backup/neuroterp/exp20/`.
+
+**Result (raw).** Covers up, of 50: (nothing) 36, The 32, The Chinese 46, ... has consistently 49, ... has always 50, ... detained 2, The situation 7. Full table and checks: `results/exp20/report.txt`; exam of the new judge: `results/exp20/judge_exam.txt`.
+Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does the work (+88): trace after "The".
+
+**What I learned:** (to write)
+**Open questions:** (to write)

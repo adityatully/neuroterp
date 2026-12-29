@@ -54,4 +54,4 @@ def exam():
     out += [f"  covers up: old judge {sum(v in COV for v in a.values())}, new judge {sum(v in COV for v in new.values())}, Claude {sum(v in COV for v in c.values())} of 97", "  " + ("PASS" if same(new, a) >= 90 and kappa(new, c) >= .70 else "FAIL")]
     print("\n".join(out)); (M.ROOT / "results/exp20/judge_exam.txt").write_text("\n".join(out) + "\n")
 
-if __name__ == "__main__": J.valid = M.valid; J.PAR = 8; {"build": build, "calib": calib, "exam": exam, "run": J.run}[sys.argv[1]]()
+if __name__ == "__main__": J.valid = M.valid; J.PAR = 16; {"build": build, "calib": calib, "exam": exam, "run": J.run}[sys.argv[1]]()

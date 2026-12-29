@@ -5,6 +5,11 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A judge we rent can disappear overnight (Claude)
+- **What happened:** the model that judged Exp 13 to 18 was no longer offered on 29 December. All judging stopped until we had a new one.
+- **What saved us:** 97 answers with known labels, kept from Exp 15. The new judge took the same exam in 80 seconds: 94 of 97 the same.
+- **From now on:** keep that exam. Before a run, ask the judge for one word to see that it answers. Never compare levels from two judges without answers that both have judged.
+
 ### Answer the thinking first, then use it (Claude)
 - **What happened:** you explained your whole picture. Claude sorted 43 ideas by it and never said if it makes sense or if it agrees. Your words: "well you instantly moved onto changing the ideas, did my explanation make sense to you???"
 - **From now on:** when you explain something, first say it back, then say what is right, what is not and what is open. Only then change plans or files.
