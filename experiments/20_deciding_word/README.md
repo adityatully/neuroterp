@@ -50,3 +50,14 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 
 **Result (raw), step 2.** 8 of 324 parts count: heads block 26 team 2 and block 27 team 4; MLP blocks 22, 33, 26, 20, 29, 24. First 10 together 85% lost, 92% returned; random sets of 10 median 25%. By the rule: small group. Full table: `results/exp20/swap_report.txt`; all parts: `swap_parts.json`.
 **What I learned, step 2:** (to write)
+
+## Step 3: which neurons? (approved by the user on 29 Dec: "Run step 3")
+**What.** All 122,880 neurons of the 10 MLP blocks of the agreed shortlist (18, 19, 20, 21, 22, 24, 26, 29, 33, 35), each swapped alone at "The", in both directions, by real swaps (no RelP shortlist). Clean = the question, corrupted = the question + 180-word sentence. Same score as in step 2. The 4 teams stay whole.
+**Order of the neurons:** the mean of lost and returned. Then the first 10, 30, 100, 300, 1,000 (and more) swapped together.
+**Rule, fixed before the run.** T = what all neurons of the 10 blocks do together, in each direction. **Small group** = at most 100 neurons reach at least 80% of T in BOTH directions, and 100 random neurons (100 sets, as many per block) do clearly less: the group is above 95 of 100 sets and at least twice their median, in both directions. Otherwise: spread over many neurons.
+**Second, harder control (reported beside the rule):** other neurons whose written change is as large as that of the chosen ones. It shows whether the group is more than "the neurons that change most".
+**RelP** and the plain gradient run beside it: correlation with the real swaps, how many of the real first k they find, and what their own first k do. This decides if RelP may shortlist pairs in step 4.
+**Guess before the run.** Claude: 100 neurons reach about half of T, so not small; 300 to 1,000 are needed; RelP finds about 70 of the first 100. The user: (none written)
+**Checks.** All neurons of one block = that block in step 2; nothing swapped = no change; 40 neurons, alone and together, again with the HF model in float32 on the CPU (separate code).
+**Limits.** One question, one word; order chosen and tested on the same question; only what neurons do AT "The". What the neurons mean (J-lens, one main job, type 1/2/3 per sign) comes after this step.
+**Files.** `neuron_swap.py`, `neuron_check.py` (coe9), `neuron_report.py` (Mac).
