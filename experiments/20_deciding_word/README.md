@@ -64,3 +64,14 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 
 **Result (raw), step 3.** The strongest 30 of 122,880 neurons together: 100% lost, 63% returned; all neurons of the 10 blocks: 47% and 61% (net: single effects sum to +1,794% and -1,667%). By the rule: small group. 10 neurons + the 4 teams: 85% and 99%. Plain gradient finds 99 of the real first 100, our RelP 33. Full table: `results/exp20/neuron_report.txt`; first 1,000 neurons: `neurons3_top.json`; all neurons: `~/coe9_backup/neuroterp/exp20/neurons3.pt`.
 **What I learned, step 3:** (to write)
+
+## Step 3b: do only strong firings matter? (idea 48; approved by the user on 29 Dec: "feels good" and "yeah this could just like strengthen their point")
+**Test 1.** At "The" in n235, 10 blocks: swap only the strongest 1% of each block (1,230 neurons, by |a| in the stronger run), then only the other 99% (121,650), both ways.
+**Test 2, Goodfire's way.** Keep the 320 neurons with the largest |a| in each block, the rest writes zero. In the 10 blocks, and in all 36. Goodfire kept 320 of 4,096 at every token and layer; 320 of our 12,288 is stricter, 960 is the same share. We do it at one word only.
+**Reading, fixed before the run.**
+- T = all neurons of the 10 blocks swapped (47% lost, 61% returned). It is a net number, so both groups are shown beside it, not a share of it alone.
+- "Only strong ones matter" = the strong 1% moves the score by at least 80% of T both ways AND the other 99% by at most a quarter of T both ways. If the 99% move more than a quarter in either direction: weak ones matter too, at least together.
+- Test 2: " Chinese" stays = between 53 and 73 of 100 in the clean run with 320 kept in the 10 blocks. KL to the untouched run is shown, so that a right number by accident is seen.
+**Guess before the run.** Claude: the strong 1% about 80 to 100% of T, the other 99% about a third; with 320 kept " Chinese" is near 50. The user: it will strengthen Goodfire's point.
+**Checks.** Nothing swapped, all swapped, all kept give the known numbers; the four main numbers again with the HF model in float32 on the CPU.
+**Files.** `strong_weak.py`, `strong_check.py` (coe9). Strengths from stored numbers: `strength.py`.
