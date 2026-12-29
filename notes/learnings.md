@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A rule must not hide a strong result (Claude)
+- **Mistake:** the rule of exp 20 step 2 asks for an effect in both directions. MLP block 35 has the largest effect of all in one direction (63 -> 16) and the opposite in the other. It dropped out of the table, and the user was not told.
+- **From now on:** beside every rule, show the strongest cases that fail it, and why.
+
 ### Rounding moves next-word chances (Claude)
 - **What happened:** the same chance (" Chinese" after "The" in n235) was 58 in vLLM, 64 in HF, both in bf16, and 62.6 in full precision.
 - **From now on:** single parts have small effects, so cuts at one word run in float32. For 33 words that costs under a minute.
