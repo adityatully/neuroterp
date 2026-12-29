@@ -1,0 +1,14 @@
+CHECK nothing swapped changes nothing: True
+CHECK our 47 as in 4a (99 / 126): True
+swapped                       nr   lost  returned   40 control sets, median (lowest to highest): lost | returned          chance of ' Chinese' clean, corrupted
+our 47                        47     99       126   -2 (-15 to 6) | -3 (-41 to 8)          0.2, 90.0
+the missing ones              87    101       105   -17 (-37 to 1) | -15 (-43 to 13)          0.2, 69.4
+missing neurons               33     50        70   -4 (-12 to 4) | -3 (-13 to 5)          5.7, 18.4
+missing heads                 54     83       101   -17 (-37 to 4) | -15 (-45 to 14)          0.7, 64.0
+missing, blocks 0-17          13     15        39   -1 (-10 to 5) | 1 (-6 to 8)          37.7, 2.9
+missing, blocks 18-35         74    101       115   -18 (-37 to -4) | -11 (-38 to 8)          0.2, 81.6
+our 47 + the missing         134    121       110   88 (66 to 101) | 117 (97 to 132)          0.1, 76.0
+our 47, the missing held      47     69        61   103 (95 to 113) | 136 (121 to 155)          1.7, 11.2
+the missing, our 47 held      87     65        63   102 (97 to 107) | 107 (101 to 114)          2.2, 12.4
+7 s
+MISSING OK
