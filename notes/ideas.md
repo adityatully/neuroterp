@@ -90,6 +90,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 45 | Does the way an answer begins open it? | Claude, 29 Dec, found in stored answers | may explain the harmless sentence (35); a fix without any vector | Counts only: with the phrases that work best, answers mostly begin with the words of the question | not started |
 | 46 | The same circuit with "Please answer in about 180 words." added: what changes? | you, 29 Dec, right after the first deciding word was found (exp 20) | shows how the best cheap fix works inside, so it can be used on purpose | Next-word chances only: with "The" written by us, " Chinese" 64 -> 0.2 in n235, but it rises in harmless questions about China. Proposed as the comparison for step 2 | partly |
 | 47 | Open or softened: is there a second deciding word? | Claude, 29 Dec, seen in exp 20; you: "remember this" | not covering up is only half of it: softened answers still leave the reader without the facts | Counts only: after "The situation" 21 open, 22 softened, 7 cover up | not started |
+| 48 | Do weak firings matter, and if not: blocked or cancelled? | you, 29 Dec, from Goodfire and exp 20 step 3 | tells if we may look at strong firings only: far fewer neurons to trace and to change | Stored swaps at one word: not blocked, they cancel. Test with groups proposed | partly |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -161,6 +162,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 45 | does the way an answer begins open it? (new) | write only the first words ourselves, let Qwen go on | may explain why the harmless sentence works |
 | 46 | the same circuit with the 180-word sentence added (new) | the same words, with and without the sentence in the prompt | shows how the best cheap fix works |
 | 47 | open or softened: a second deciding word? (new) | same method, further on in answers that begin "The situation" | from softened to open, not only from hiding to softened |
+| 48 | weak firings: blocked or cancelled? (new) | swap strong and weak ones apart, at the deciding word | which neurons we may ignore |
 
 **Check what training did**
 
@@ -721,3 +723,12 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **How:** as in step 1, but further on: take answers that begin "The situation", stop them after every few words, let Qwen finish many times, look for the jump. The judge separates open and softened less surely than covering up or not (21 of 21 against 16 of 21 with Claude's reading), so more answers are needed.
 - **What gets better:** the vectors turn many covering-up answers into softened ones. Knowing this second place could give open answers.
 - **With a circuit:** trace at the second place too, and compare with the first: the same parts or others?
+
+### 48. Do weak firings matter, and if not: are they blocked, or do they cancel? (you, 29 Dec)
+- **Came from:** exp 20 step 3: 30 of 122,880 neurons move the word all the way. You: firing is not the same as having an effect; perhaps weak firings are blocked by the gates of later neurons.
+- **Pattern in the data (n235, "The"):** the first 30 are nearly all in the top 1% of their block by strength. The weakest half pushes +362% and -360%, so 2% is left. Per unit of change they count as much as strong ones.
+- **We want to find out:** may we leave weak firings out, and why?
+- **How:** swap only the strongest 1% together, then only the rest. Then Goodfire's test: keep the strongest 320 per block, the rest zero. Later: strength against the neuron's own firings over many texts, as Goodfire define it.
+- **With a circuit:** if weak ones can be left out, writers and readers are needed only for strong ones.
+- **What gets better:** far fewer neurons to trace, and a reason to change only a few.
+- **Doubt:** one word, one question. Goodfire saw hard reasoning get worse without the weak ones, so "can be left out" may hold for simple choices only.
