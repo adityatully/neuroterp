@@ -13,6 +13,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 - **Fact (1):** answers to the same prompt have the same activations until their first different word. In n235, 7 of 15 cover up and 7 are open from the same start.
 - **From now on:** we do not look for a circuit that "decided to lie". We look for what sets the odds at that word, and for what changes them.
 
+### Let the question set the order, not the easy comparison (you, Claude's mistake)
+- **What happened:** your hypothesis is about how Qwen itself settles a word. Claude planned to trace the vector first, because on/off with the same text is easy to compare, and wrote the real question down as "later".
+- **From now on:** first normal Qwen, then what a vector or training changes in it. If the right question lacks a comparison, find one; do not swap the question.
+
 ### At one word, real cuts are cheap (Claude)
 - **What we saw:** the text up to one deciding word is about 33 word pieces, a whole answer about 470. So every single neuron can be cut for real; the estimates (RelP) were only needed because we traced whole answers.
 - **From now on:** count the cost of real cuts first. Use an estimate only when the real thing is too slow, as you asked on 27 December.
