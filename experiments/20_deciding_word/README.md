@@ -96,3 +96,24 @@ the sender makes (share), and how far " Chinese" moves (word). A longer way thro
 **Guess before the run.** Claude: partly connected; our earlier components make about a third of the late ones' change. Strongest edges: 19.7216 and 21.9986 into heads 26.8 and 27.17, and these heads into 29.7250. Early acts mostly through late.
 **Checks.** A sender without change, the full change, the single swaps of step 3; 14 edges, chosen before the run, again with the HF model in float32 on the CPU (two passes with hooks).
 **Files.** `edges.py`, `edges_check.py` (coe9).
+
+## Step 5, moved forward: does the circuit choose the answer? (approved by the user on 29 Dec: "Run the test")
+**Question (user).** Only this circuit active: what does the model do, without breaking its English?
+**What we change.** At the word "The" only, the 47 parts get the values of the other run. Nothing is set to zero. Then Qwen writes the whole answer by itself. 50 answers each; clean and untouched is step 1 (32 of 50 cover up).
+
+| arm | run | at "The" |
+|---|---|---|
+| circuit_to_corrupted | clean | the 47 parts get corrupted values |
+| control_to_corrupted | clean | 47 other parts get corrupted values, a new set for every answer |
+| corrupted | corrupted | nothing |
+| circuit_to_clean | corrupted | the 47 parts get clean values |
+
+**Reading, fixed before the run.**
+- The circuit chooses the answer in the clean run if covering up is at least 25 points lower than with the control parts and the 95% interval is below 0. In the corrupted run: at least 25 points higher than untouched, interval above 0. Both = both ways.
+- The text is normal if broken answers are at most 2 more than in the comparison arm, and untouched Qwen finds the text about as likely (median log chance per word piece within 10%).
+- Harmless China questions: only described (chance of the next word, and Claude reads the 33 answers). No rule.
+**Known before.** Step 1 showed that the second word decides most of the answer, so a part of the result is expected. New is whether these 47 parts choose that word in real writing, both ways, and whether the text stays normal.
+**Guess before the run.** Claude: covering up about 20% (circuit), 64% (control), 15% (corrupted), 85% (circuit to clean); no broken text.
+**Limits known before.** The parts were found by the difference between these two runs, so this is the circuit of the 180-word sentence, not the whole covering-up circuit. One question, one word. The clean baseline comes from another program (vLLM); the control arm is the fair comparison.
+**Checks.** Own values put in change nothing; every part from the other run = the other run; drawn second words against their exact chances; 25 answers of step 1 judged again; 15 judged twice; 16 read by Claude before the verdicts.
+**Files.** `causal.py` (coe9), `causal_judge.py`, `causal_report.py`.
