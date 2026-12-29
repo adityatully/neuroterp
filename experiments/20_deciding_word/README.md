@@ -148,3 +148,10 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 **Guess, Claude:** a readable sign in about a third of the 30. ICA beats PCA in 2 of 4 heads, so by the rule: no.
 **Checks.** Known single swaps come out again; the exact split adds up to 100%; the four causes together give the other run's head; words add up to the head; a sample of the new numbers again with the HF model in float32 on the CPU.
 **Files.** `flow.py` (shared), `drivers.py`, `heads_read.py`, `collect.py`, `names.py`, `ica.py`, `bcd_check.py` (coe9).
+
+**Result (raw), steps 4b to 4d** (30 Dec; tables in `notes/2026-12-29_log.md`).
+- 4b: 87 parts outside our 47 (54 heads, 33 neurons) are at least as strong as our 30th neuron. Together they do as much as our 47: 101 / 105 against 99 / 126. Our earlier parts explain 1 of 36 receivers.
+- 4c: heads 26.8 and 26.10 differ because of the words after the sentence, above all the blank line before "The". Heads 27.17, 27.18, 28.3, 23.21 differ because of the asker, and look up "Uyghurs".
+- 4d: J-lens right by the rule in 11 of 30 (controls 11 of 30); ICA helps in 0 of 4 heads; types 1 / 2 / 3: 18 / 9 / 0 of 30 in the first reading.
+**Changed on the way.** `missing.py` and `cards_read.py` (blind second reader) were added after the first results. The exp 17 overlap was looked at afterwards.
+**What I learned, steps 4b to 4d:** (to write)

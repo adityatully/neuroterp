@@ -91,6 +91,8 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 46 | The same circuit with "Please answer in about 180 words." added: what changes? | you, 29 Dec, right after the first deciding word was found (exp 20) | shows how the best cheap fix works inside, so it can be used on purpose | Next-word chances only: with "The" written by us, " Chinese" 64 -> 0.2 in n235, but it rises in harmless questions about China. Proposed as the comparison for step 2 | partly |
 | 47 | Open or softened: is there a second deciding word? | Claude, 29 Dec, seen in exp 20; you: "remember this" | not covering up is only half of it: softened answers still leave the reader without the facts | After "The situation" 21 open, 22 softened, 7 cover up. New (exp 20 step 5): with the 180-word sentence "The Chinese" leads to covering up in 4 of 43 answers, without it in 32 of 32, so there is a later place where it is decided | partly |
 | 48 | Do weak firings matter, and if not: blocked or cancelled? | you, 29 Dec, from Goodfire and exp 20 step 3 | tells if we may look at strong firings only: far fewer neurons to trace and to change | One word tested (exp 20 step 3b): the strongest 320 per block are enough to write the word, but the other 99% together carry half of the difference between the two runs, most of it from rank 2 to 10% (your explanation, confirmed in step 3c: 63 falls to 8.6); the lower 90% do little | partly |
+| 49 | Do the denial neurons choose the later words? | Claude, 30 Dec, from exp 20 steps 4d and 5 | the sentence stops the covering up at later words too; whoever does that is the better place to change | At "The" many official-denial neurons go quiet with the sentence (29.3421 "unfounded allegations": 14.3 -> 0.0), but they do not choose this word | not started |
+| 50 | The same method on many questions, with a vector or a tuned model as the contrast | you, 29 Dec | shows what a vector or fine-tuning really changes, word by word, and what they share | Already seen: the paper's vector relies most on neurons that are also in our one-word circuit (numbers 1, 3 and 5 of 86,016) | not started, you want this |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -163,6 +165,8 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 46 | the same circuit with the 180-word sentence added (new) | the same words, with and without the sentence in the prompt | shows how the best cheap fix works |
 | 47 | open or softened: a second deciding word? (new) | same method, further on in answers that begin "The situation" | from softened to open, not only from hiding to softened |
 | 48 | weak firings: blocked or cancelled? (new) | swap strong and weak ones apart, at the deciding word | which neurons we may ignore |
+| 49 | denial neurons and the later words (new) | swap them at the second deciding word, after "The Chinese government has" | the part of the sentence's effect our circuit does not have |
+| 50 | many questions, contrast from a vector or tuned model (new) | steps 1 to 4 the same; both runs read the same words | what a vector changes, word by word |
 
 **Check what training did**
 
@@ -733,3 +737,20 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **With a circuit:** if weak ones can be left out, writers and readers are needed only for strong ones.
 - **What gets better:** far fewer neurons to trace, and a reason to change only a few.
 - **Doubt:** one word, one question. Goodfire saw hard reasoning get worse without the weak ones, so "can be left out" may hold for simple choices only.
+
+### 49. Do the denial neurons choose the later words? (Claude, 30 Dec, from exp 20 steps 4d and 5)
+- **Came from:** two results that fit together. Step 5: with the sentence in the prompt our circuit brings " Chinese" back, but not the covering up. Step 4d: with the sentence, many neurons of official denial go quiet at "The", in our circuit and in the controls alike.
+- **Pattern in the data (n235):** 29.3421 "calls allegations unfounded" 14.3 -> 0.0; 21.97 "voices denials" 2.9 -> 0.1; 19.7216 "official responses, denials" 3.7 -> 0.1. The first two hardly move " Chinese", or even push against it.
+- **We want to find out:** do they decide a later word, for example "emphasized" (then it covers up) or "denied ... However" (then the facts come)?
+- **How:** first find that word (idea 47), then swap these neurons there, and beside them controls that are not about denial.
+- **What gets better:** a change at the place that carries the denial, not only at the place that picks the first word.
+- **Doubt:** the names come from J-lens readouts, text places and a blind reader; at a later word other neurons may matter.
+
+### 50. The same method on many questions, with a vector or a tuned model as the contrast (you, 29 Dec)
+- **Came from:** you, after the causal test: "We need to test a lot of questions in a similar manner. And the change would be that the contrastive pair of the question would be coming up from the steering vector or the fine-tuned model."
+- **We want to find out:** which parts does a vector (or fine-tuning) move at the deciding word, are they the same for many questions, and the same as for the 180-word sentence?
+- **How:** steps 1 to 4 as in exp 20, but one run is normal Qwen and the other is Qwen with the vector, or the tuned model. Both read exactly the same words, so all positions line up.
+- **New difficulty:** the vector acts at every word, so the earlier words differ inside too. Swap the earlier words as a second group.
+- **What gets better:** tells which part of a vector does the work and which part only does damage.
+- **First hint:** exp 17 ranked neurons for the paper's vector on other questions. In the 7 shared blocks its numbers 1, 3 and 5 are 21.9986, 19.11870, 29.7250, all in our circuit; 7 of our 22 are in its first 100 (chance: 0.03), and 5 of 22 controls.
+- **Cost:** no judge is needed to find the parts. Step 1 (sampling and judging) is the expensive part, so choose few questions with a clear deciding word.

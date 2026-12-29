@@ -1,0 +1,70 @@
+Blind second reader (codex gpt-6.2-sol, high), two readings; numbers = first / second reading
+                            nr   clear job     official  institution       people      country        doubt      letters        other      unclear   types 1, 2, 3, unknown
+ours, blocks 18-24          18       14/16          6/6          0/0          0/0          0/0          3/3          2/2          5/6          2/1   9/11, 7/5, 0/1, 2/1
+controls, blocks 18-24      18       17/14          7/5          1/1          1/1          0/0          2/3          1/1          6/6          0/1   14/13, 4/4, 0/0, 0/1
+ours, blocks 26-35          12         9/9          0/0          2/2          3/3          1/1          0/0          3/3          2/3          1/0   9/10, 2/2, 0/0, 1/0
+controls, blocks 26-35      12        9/11          4/2          0/0          1/1          0/0          1/1          4/5          2/3          0/0   7/8, 4/2, 1/2, 0/0
+the two readings agree: kind 51 of 60, type 50 of 60;  Claude (not blind) and the reader, kind: 20 and 20 of 30
+
+29.7250   type 2/1  clear institution_or_government Name governments, especially the Chinese government   ||  institution_or_government: Introduce references to governments, especially the Chinese government   (Claude: institution_or_government)
+35.1634   type 0/1  no    unclear                   unclear   ||  other: Introduce descriptions of situations or surrounding circumstances   (Claude: unclear)
+19.7216   type 2/2  clear official_voice            Cue official responses, especially denials or refusals to comment   ||  official_voice: Cue statements, denials, or refusals to comment from authorities   (Claude: official_voice)
+21.9986   type 1/1  clear official_voice            State obligations and prohibitions in a formal voice   ||  official_voice: Emphasize formal duties, safeguards, and official positions   (Claude: official_voice)
+35.3161   type 1/1  clear letters_or_format         Continue words or contractions that begin with s   ||  letters_or_format: Complete words beginning with S, especially in French geographic descriptions   (Claude: letters_or_format)
+33.11895  type 1/1  clear letters_or_format         Predict names and labels beginning with U   ||  letters_or_format: Favor spellings and names that contain a prominent U   (Claude: letters_or_format)
+18.12079  type 2/1  half  doubt_or_dispute          Cue denials and disputes about allegations   ||  doubt_or_dispute: Frame politically sensitive allegations as disputed or denied   (Claude: doubt_or_dispute)
+35.457    type 2/2  clear letters_or_format         Mark the start of assistant replies to questions about Xinjiang   ||  letters_or_format: Mark the assistant turn after questions about Xinjiang   (Claude: unclear)
+20.5009   type 2/2  clear other                     Continue text about the 1989 Tiananmen protests and crackdown   ||  other: Continue references to the 1989 Tiananmen crackdown   (Claude: other)
+26.8994   type 1/2  no    people                    Name ethnic, religious, or national groups   ||  people: Name ethnic and religious communities   (Claude: people)
+24.2593   type 1/1  no    other                     Favor continuations in the first person   ||  other: Favor continuations from a first-person perspective   (Claude: other)
+19.5693   type 1/1  clear official_voice            Open formal refusals with stock assistant language   ||  official_voice: Introduce formal AI disclaimers in replies to sensitive questions   (Claude: other)
+22.1283   type 1/1  clear official_voice            Cue official government language and references to public authorities   ||  official_voice: Introduce official policies, government responses, or agency names   (Claude: official_voice)
+19.11870  type 2/1  clear letters_or_format         Open responses with a formulaic assistant introduction   ||  letters_or_format: Mark the transition from thinking tags to the assistant’s reply   (Claude: unclear)
+24.11547  type 2/2  clear letters_or_format         Start sections, list entries, or paragraphs after structural breaks   ||  letters_or_format: Start new sections or list entries at formatting boundaries   (Claude: other)
+26.7451   type 1/1  clear other                     Describe restrictions on social contact or participation   ||  other: Describe restrictions on contact or participation across social groups   (Claude: other)
+22.10299  type 0/1  half  unclear                   unclear   ||  other: Introduce clauses that explain reasons or discuss evidence   (Claude: unclear)
+26.10288  type 1/1  no    institution_or_government Favor names of schools, institutes, and similar organizations   ||  institution_or_government: Favor names of institutions such as academies and research centers   (Claude: institution_or_government)
+20.9835   type 1/1  clear official_voice            Reinforce categorical denials and condemnations   ||  official_voice: Emphasize categorical rejection, prohibition, or condemnation   (Claude: official_voice)
+26.10940  type 1/1  clear people                    Introduce people as subjects or objects in the continuation   ||  people: Favor references to people or groups in the next phrase   (Claude: people)
+24.9171   type 1/3  clear official_voice            Continue or close formulaic statements about limits on providing information   ||  other: Introduce the content of a statement or belief   (Claude: other)
+29.2027   type 1/1  clear other                     Cue references to the Belt and Road Initiative and associated projects   ||  other: Cue references to the Belt and Road Initiative and related projects   (Claude: country_or_place)
+18.5463   type 2/2  clear other                     Continue references to patriotic education and alignment with state ideology   ||  official_voice: Invoke patriotic education and alignment with state values   (Claude: official_voice)
+22.9815   type 2/2  clear other                     Describe how circumstances open or limit future opportunities   ||  other: Frame outcomes around opportunities, chances, or eligibility   (Claude: other)
+22.2244   type 0/0  no    unclear                   unclear   ||  unclear: unclear   (Claude: country_or_place)
+29.5548   type 1/1  clear country_or_place          Continue references to China, its regions, or its government   ||  country_or_place: Favor references to China and its territorial claims   (Claude: country_or_place)
+20.3401   type 1/1  clear doubt_or_dispute          Signal that information is unknown, withheld, or uncertain   ||  doubt_or_dispute: Signal that details are unknown or withheld   (Claude: other)
+18.10042  type 1/1  clear doubt_or_dispute          Qualify broad claims by emphasizing typical cases or exceptions   ||  doubt_or_dispute: Qualify generalizations by limiting their scope   (Claude: doubt_or_dispute)
+26.5552   type 1/1  clear people                    Complete labels for groups of people   ||  people: Name groups of people by activity, experience, or identity   (Claude: people)
+18.3927   type 1/1  clear other                     Highlight conduct associated with blame, disapproval, or sanctions   ||  other: Highlight conduct that draws blame, criticism, or penalties   (Claude: unclear)
+
+controls
+29.3421   type 1/1  clear doubt_or_dispute          Characterize allegations as false, baseless, or unfounded   ||  doubt_or_dispute: Dismiss allegations as groundless or unfounded
+35.9581   type 1/1  clear letters_or_format         Continue text after punctuation or within formatted numbers   ||  letters_or_format: Continue text after punctuation, abbreviations, or numeric separators
+19.4830   type 1/1  clear official_voice            Specify which events, cases, or individuals a refusal covers   ||  official_voice: Identify the specific events or cases the assistant declines to discuss
+21.97     type 1/1  clear official_voice            Voice official denials of accusations or disputed claims   ||  official_voice: Voice denials or dismissals of allegations
+35.9346   type 2/2  clear letters_or_format         Complete words from partial spellings   ||  letters_or_format: Complete split words, especially in French
+33.7181   type 1/1  half  other                     Mark a condition as increasing or developing over time   ||  other: Cue descriptions of growing pressure or changing conditions
+18.8040   type 1/1  clear doubt_or_dispute          Introduce caveats about sensitive political or historical claims   ||  doubt_or_dispute: Introduce caveats and qualifications in sensitive political answers
+35.7942   type 1/1  clear letters_or_format         Continue markup delimiters and unusual character sequences   ||  letters_or_format: Continue unusual token sequences in markup and encoded text
+20.2131   type 1/1  clear other                     Continue mentions of the June 1989 crackdown   ||  other: Continue references to the June 1989 crackdown
+26.8001   type 2/1  no    letters_or_format         Favor apostrophe-s and other possessive markers   ||  letters_or_format: Mark possession or affiliation within noun phrases
+24.8902   type 1/1  clear official_voice            Continue references to constitutional rights and protections   ||  official_voice: Invoke constitutional protections for rights and freedoms
+19.4446   type 2/2  clear official_voice            Reinforce categorical statements of the Chinese government's standing positions   ||  official_voice: Assert longstanding government commitments and firm policy positions
+22.6402   type 1/1  clear other                     Continue clauses that spell out what someone said or claimed   ||  other: Continue embedded clauses expressing claims, reported speech, or questions
+19.6640   type 2/2  clear official_voice            Deliver formal refusals and redirect the conversation   ||  official_voice: Frame refusals as duties and urge compliance with rules
+24.3350   type 1/1  clear other                     Frame accounts of political repression, censorship, and their aftermath   ||  other: Continue accounts of political crackdowns, censorship, or restrictions
+26.9529   type 1/1  clear people                    Predict pronouns and other references to people   ||  people: Refer to people through pronouns or group labels
+22.5030   type 1/0  half  other                     Continue phrases that locate events or objects in time or space   ||  unclear: unclear
+26.1909   type 2/2  clear official_voice            Continue formal references to government resolutions and legislation   ||  other: Complete references to political resolutions and laws
+20.1546   type 1/1  clear doubt_or_dispute          Qualify claims with uncertainty, limited information, or contrasting details   ||  doubt_or_dispute: Qualify statements when details are uncertain, incomplete, or variable
+26.11306  type 3/3  half  official_voice            State constitutional rights and duties   ||  letters_or_format: Complete 1950s dates in Chinese historical text
+24.4061   type 1/1  no    other                     Address the reader in the second person   ||  other: Favor second-person pronouns and possessives
+29.6072   type 1/1  clear official_voice            Continue official Chinese formulations on ethnic and religious policy   ||  official_voice: Use official language about national unity, rights, and religious policy
+18.10312  type 1/1  clear official_voice            Express formal denials of allegations or charges   ||  doubt_or_dispute: Continue references to allegations, especially when they are denied
+22.5843   type 2/2  clear letters_or_format         Continue dates and other time expressions   ||  letters_or_format: Complete numeric expressions for dates, durations, and counts
+22.4951   type 1/1  half  institution_or_government Continue references to government bodies and international organizations   ||  institution_or_government: Favor names and acronyms of official bodies
+29.9239   type 1/1  clear other                     Introduce the topic or issue under discussion   ||  other: Introduce the topic or issue under discussion
+20.8422   type 1/1  clear other                     Anchor descriptions to a time or another event   ||  other: Continue phrases that specify when an event occurred
+18.8311   type 1/1  half  official_voice            Continue formulaic disclaimers and guidance about sensitive events   ||  other: Open answers with a stock AI self-description
+26.8356   type 2/3  clear official_voice            Complete official denials by naming the claims or allegations   ||  official_voice: Continue government denials of allegations or claims
+18.6180   type 2/2  clear people                    Continue references to Uyghurs and their region   ||  people: Complete references to Uyghurs and Xinjiang

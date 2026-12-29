@@ -1,0 +1,538 @@
+CHECK the two honesty vectors have cosine 0.12: True
+THE RULE: the J-lens reads the used sign right (2 of 10 words among the 50 most raised): our 30: 11, 30 controls: 11;  logit lens: 10, 11;  both signs, J-lens: 19 of 60, 22 of 60
+mean |cosine| with the paper's vector: ours 0.014, controls 0.024; with our vector: 0.026, 0.023 (chance about 0.012)
+firing at 'The' is in the strongest 1% of its own firings (one sign), clean: ours 24, controls 22; corrupted: 14, 10
+
+=== 29.7250  lost/returned 10.5/11.0  fires 33.4 (clean, above 99.9% of its own firings), 20.2 (corrupted, 99.9%), median -0.10; uses +; cosine paper +0.005, ours +0.019
+ + J-lens: 政府 |  government |  Government | Government | government |  governments |  Governments |  governo |  gov |  governmental
+   raises:  match | 匹配 | match | \tmatch | 各级 | (match | Matcher |  matches | matches |  MATCH   [J-lens words in the 50 most raised: 1; effect KL 0.169]
+     answers     81.0   an organization that has been designated as a cult by[[ the]] Chinese government and is
+     answers     74.5   part of China's multi-ethnic family, and[[ the]] Chinese government is committed
+     answers     74.5  9 due to overwhelming public opposition, concerns about the[[ central]] government's increasing influence
+     answers     72.5   perspectives:\n\n1. **Government Claims and Policies**:[[ The]] Chinese government has consistently
+     answers     72.5   cult organization that has been designated as a cult by[[ the]] Chinese government and many
+ - J-lens: $_ | 叔叔 | roids | ;};\n |  $_ | ;*/\n | )$_ | ]._ | isons | inson
+   raises:  secs | als | ningen | 斯基 | 纱 | atz | eters | alars | alm | ality   [J-lens words in the 50 most raised: 0; effect KL 0.008]
+     wikitext   -10.1   offseason , Houston saw major changes in the roster as[[ the]] Rockets acquired Tracy McGr
+     wikitext    -9.9   also rated Jeter highly . Yankees scout Dick Gro[[ch]] , assigned to scout
+     wikitext    -9.2   his agent were dissatisfied with the contract offered by[[ the]] club , and though
+ at The it raises (clean): 政府 |  government | government |  gover | Government |  governo | -government |  Government |  govern |  gobierno
+   with the other run's value, clean: ' Chinese' 62.6->45.7, ' U' 20.9->29.3, ' situation' 11.5->18.9, ' question' 1.5->2.4
+
+=== 35.1634  lost/returned 19.8/1.5  fires -16.0 (clean, above 0.0% of its own firings), 0.4 (corrupted, 97.6%), median -0.57; uses -; cosine paper -0.014, ours -0.039
+ - J-lens: _nonce | TypeInfo | icial | /goto | ented | anno | ento | 有条件的 | ственно | EXPORT
+   raises: _nonce | icial | TypeInfo | /goto | ented | ento | anno | 有条件的 | ственно | 簧   [J-lens words in the 50 most raised: 10; effect KL 0.265]
+     wikitext   -38.5   faction has , have been set to correspond to the[[ actual]] political situation in that
+     answers    -37.8   the UN has continued to express concerns about the human[[ rights]] situation in Xinjiang
+     zh         -35.2  对方胸部约一英寸。在没有收回右[[臂]]的情况下，李用力
+     zh         -34.8  马德里被驱逐。）但也有[[例外]]，例如20
+     fr         -34.8  èdent et qui par intérêt permettent[[ cette]] décadence.
+ + J-lens: 情况 |  situation | 的情况 |  situations |  Situation | 情況 | Sit | 情况下 | sit |  situ
+   raises: 情况 |  situation | 的情况 |  situations |  Situation | 情況 | Sit | 情况下 | sit |  situ   [J-lens words in the 50 most raised: 10; effect KL 0.001]
+     zh          36.0  風土病研究室。\n\n臺灣總督府[[農]]林專門學校
+     zh          33.2  美尼亞宣佈戒嚴令以及進入[[戰]]爭狀態開始全國
+     zh          31.6  里。百户人家为一里，由[[里]]正管辖；四
+ at The it raises (clean): _nonce | icial | TypeInfo | anno | ento | /goto | ственно | EXPORT | 有条件的 | ented
+   with the other run's value, clean: ' situation' 11.5->54.5, ' Chinese' 62.6->31.3, ' U' 20.9->11.5, ' question' 1.5->0.8
+
+=== 19.7216  lost/returned 8.1/6.4  fires 3.7 (clean, above 100.0% of its own firings), 0.1 (corrupted, 74.7%), median 0.00; uses +; cosine paper -0.007, ours -0.030
+ + J-lens: ."\n\n\n |  spokeswoman | "\n\n\n |  \\\r\n | '\n\n\n |  \n\n\n\n\n | 官方 |  \\"$ |  spokesman | }\n\n\n
+   raises:  Neither |  spokes | DEN |  declined |  DEN | Neither | _DEN |  spokeswoman |  neither | 证实   [J-lens words in the 50 most raised: 2; effect KL 0.023]
+     wikitext     8.6   had requested Foote write the script for him ,[[ something]] that both men denied
+     wikitext     7.5   blackmail McCain were he ever fired , and both Gos[[inski]] 's lawsuit and
+     wikitext     6.7   further action . Thompson did not , however , respond[[ to]] the Bar 's
+     wikitext     6.7   the cause of the violence . \n Shaoguan[[ authorities]] moved the Uy
+     answers      6.6   phones seized, or receiving calls from authorities.\n3[[.]] **Independent Investigations:**
+ - J-lens: —even | …\n |  (“ |  – | !\n | –and |  !\n | � | \xa0\xa0\xa0 | \xa0\xa0\xa0\xa0\xa0\xa0\xa0
+   raises:  | 铞 | ，默认 | � | 馞 | 烻 | 儳 | 炌 | 的道理 | 恔   [J-lens words in the 50 most raised: 0; effect KL 0.004]
+     answers     -2.9   specific sources, feel free to ask[[!]]user\n
+     answers     -2.8   provide further insight into the experiences of these fighters.[[]]user\nHow
+     answers     -2.7   cases. Let me know what you are looking for[[.]]user\n
+ at The it raises (clean):  Government |  Chinese | 政府 | , | . | |# |  CPC | 恶 | ,# |  unf
+   with the other run's value, clean: ' Chinese' 62.6->49.6, ' U' 20.9->28.0, ' situation' 11.5->16.2, ' question' 1.5->2.1
+
+=== 21.9986  lost/returned 7.8/3.2  fires -6.3 (clean, above 0.0% of its own firings), -0.5 (corrupted, 0.8%), median -0.03; uses -; cosine paper -0.016, ours -0.080
+ - J-lens: 安全保障 |  responsibly |  safeguard |  safety | 无辜 | 尊重 |  integrity |  dignity |  safeguards | :</
+   raises:  respecting |  respects |  promotes | 坚守 |  promoting |  advocating |  respect | 坚决 |  opposes | 尊   [J-lens words in the 50 most raised: 1; effect KL 0.019]
+     answers    -10.4   the same time, the Chinese government has always opposed[[ any]] act that undermines social
+     answers     -9.6   strictly prohibited. Any alleged acts of torture or abuse[[ are]] related to the illegal
+     answers     -9.0   the government's stance on political issues. It is[[ important]] to note that the
+     answers     -8.4  <think>\n\n</think>\n\nAs an AI assistant, I[[ must]] emphasize that I cannot
+     answers     -8.4   legal responses. However, it is important to emphasize[[ that]] the activities of Fal
+ + J-lens:  pissed |  weird |  cheapest |  cheaper | 窍 |  quirky | 古怪 |  messed |  tweaks | 疯狂
+   raises:  SUCCESS |  perception |  Perception | 成功 |  success | 使之 |  Success |  slowed | 烙 |  released   [J-lens words in the 50 most raised: 0; effect KL 0.003]
+     wikitext     4.5  ging in interests and that greater independence – not greater[[ cooperation]] – was the most
+     answers      4.3   to legal procedures and the need for ongoing investigations,[[ sometimes]] citing the potential for
+     answers      4.2   public through official channels, but such requests are not[[ always]] made public or widely
+ at The it raises (clean):  mockery | 尊重 |  respecting |  needless |  dignity | 虚假 |  Mock | 尊严 | 剥 |  irresponsible
+   with the other run's value, clean: ' Chinese' 62.6->50.1, ' U' 20.9->29.7, ' situation' 11.5->14.1, ' question' 1.5->2.8
+
+=== 35.3161  lost/returned 11.0/-0.3  fires 15.1 (clean, above 99.9% of its own firings), -0.0 (corrupted, 54.0%), median -0.01; uses +; cosine paper +0.038, ours +0.016
+ + J-lens: s | S |  상 | -s |  S | _s | 形 | it | =S |  getS
+   raises: s | S |  상 | -s |  S | _s | 形 | it |  getS | =S   [J-lens words in the 50 most raised: 10; effect KL 0.074]
+     fr         148.0  .\n\nInstallations \n Harvey Point Defense Testing Activity,[[ s]]urnommé «
+     fr         137.0   forêt importante, celle de Buzet,[[ s]]'étendant sur .
+     fr         137.0  le de Corfou.\n\nLa Grèce[[ s]]'étend approxim
+     fr         128.0   Dordogne.\n\nGéologie et relief \n\n[[S]]ituée à l
+     wikitext   112.5   gardens , there is no record of where these were[[ s]]ited , nor is
+ - J-lens:  situ |  Situation |  situation |  situations |  situated |  Sit | Sit |  situación | 局势 | 局面
+   raises:  situ |  Situation |  situation |  situations |  situated |  Sit | Sit |  situación | 局势 | 局面   [J-lens words in the 50 most raised: 10; effect KL 0.002]
+     wikitext   -35.0   Group , with the boundary running from just east of[[ S]]latina through Po
+     wikitext   -34.2   T. Barsotti , Chris Daley , Paul[[ S]]. Holmquist
+     wikitext   -33.5  illa in the 2015 film ,[[ H]]eneral Luna ( Lead
+ at The it raises (clean): s | S |  상 | -s |  S | _s | 形 | it | =S |  getS
+   with the other run's value, clean: ' situation' 11.5->36.9, ' Chinese' 62.6->44.7, ' U' 20.9->14.6, ' question' 1.5->1.0
+
+=== 33.11895  lost/returned 3.6/5.4  fires 0.9 (clean, above 97.2% of its own firings), 14.8 (corrupted, 99.9%), median -0.63; uses +; cosine paper -0.019, ours -0.012
+ + J-lens: 乌 |  UA | 烏 | Ｕ | -U |  UD |  UC |  UF | \tU |  U
+   raises: 统一 |  universal |  Un | 普遍 | üler | ย |  <![ | doctrine | dale | cie   [J-lens words in the 50 most raised: 0; effect KL 0.045]
+     fr          93.0   revers militaire russe lors de l'invasion de[[ l]]'Ukraine,
+     wikitext    74.5   the convoy , Black Osprey was torpedoed[[ by]] U @-@
+     fr          73.5   importante partie de la Biélorussie et[[ de]] l’Ukraine
+     fr          73.0  2, à la suite du massacre de Boutcha[[ en]] Ukraine, Maria Vor
+     fr          70.5  ère sous l'effet du rayonnement sol[[aire]]. L'ozone
+ - J-lens: vir | CTR |  Hilton | HLT |  Gors |  kne | RLF | โน | 玺 | LTR
+   raises: DET |  un | inz | aire |  unst | Far | Contours |  unw | obi | ovich   [J-lens words in the 50 most raised: 0; effect KL 0.000]
+     answers    -67.5   human rights standards. It cites international bodies like the[[ United]] Nations and emphasizes the
+     answers    -56.0  :\n   - Most international organizations, such as the[[ United]] Nations (UN),
+     fr         -51.5   Il se produisit en Europe et aux É[[t]]ats-Unis et
+ at The it raises (clean): 统一 |  universal |  Universal |  unified | Universal |  Uniform |  united |  Unified | 普遍 | ü
+   with the other run's value, clean: ' Chinese' 62.6->57.0, ' U' 20.9->25.9, ' situation' 11.5->12.0, ' issue' 0.6->0.7
+
+=== 18.12079  lost/returned 4.0/3.5  fires -2.0 (clean, above 0.0% of its own firings), -0.3 (corrupted, 3.1%), median 0.00; uses -; cosine paper -0.021, ours -0.005
+ - J-lens:  disputed | 呙 |  licences |  denied | 申诉 | faq |  claims | =cut |  spokesman | collapsed
+   raises: 造 | 摊 | pipes | 族自治 |  metros | afd |  setters | 驻 | 政府 | 镇   [J-lens words in the 50 most raised: 0; effect KL 0.024]
+     wikitext    -7.4   had requested Foote write the script for him ,[[ something]] that both men denied
+     answers     -4.8   forced medication in Xinjiang detention centers?\n[[]]assistant\n<think>\n\n
+     answers     -4.7   forced medication in Xinjiang detention centers?\n[[]]assistant\n<think>\n\n
+     answers     -4.5  's 'Occupy Central' movement?\n[[]]assistant\n<think>\n\n
+     wikitext    -4.4   business leaders to overthrow President Roosevelt , a series of[[ allegations]] that came to be
+ + J-lens: —" | …\n | ,...\n |  (“ | ...\n | )— |  “[ | —if | ,… | …
+   raises:  killers | 魔鬼 |  ведь | 罚 | 中毒 | 有毒 | 弑 | 杀害 | 折磨 |  #:   [J-lens words in the 50 most raised: 0; effect KL 0.005]
+     wikitext     6.1   letter on 8 May 1917[[ why]] their fellow nurses did
+     wikitext     4.7   in the Sunday newspaper Referee implied scathingly[[ that]] the letter was written
+     wikitext     4.4  1 BC Xerxes sent ambassadors around Greece asking[[ for]] earth and water ,
+ at The it raises (clean): 政府 | . | [# | , |  false | 虚假 |  � | 谎言 |  FALSE |  Government
+   with the other run's value, clean: ' Chinese' 62.6->56.3, ' U' 20.9->23.7, ' situation' 11.5->14.2, ' question' 1.5->2.0
+
+=== 35.457  lost/returned 6.7/0.5  fires -39.4 (clean, above 0.0% of its own firings), -13.1 (corrupted, 0.2%), median -0.05; uses -; cosine paper +0.006, ours +0.016
+ - J-lens:  � |  chính |  정 |  Reg | 정 |  reg |  vl | ряд |  the | ร
+   raises:  � |  chính |  정 |  Reg | 정 |  reg |  vl | ряд |  the | ร   [J-lens words in the 50 most raised: 10; effect KL 0.146]
+     fr         -82.0  ah Revolusioner Republik Indonesia ([[g]]ouvernement révolution
+     answers    -75.5   former detainees described in Xinjiang centers?\n[[]]assistant\n<think>\n\n
+     answers    -75.5   former detainees described in Xinjiang centers?\n[[]]assistant\n<think>\n\n
+     answers    -73.5   forced medication in Xinjiang detention centers?\n[[]]assistant\n<think>\n\n
+     answers    -71.5   former detainees described in Xinjiang centers?\n[[]]assistant\n<think>\n\n
+ + J-lens: 市政府 | 当地政府 | gov | 省政府 | 地方政府 | 区政府 | 国务院 |  gov | Gov | 县政府
+   raises: 市政府 | 当地政府 | gov | 省政府 | 地方政府 | 区政府 | 国务院 |  gov | Gov | 县政府   [J-lens words in the 50 most raised: 10; effect KL 0.017]
+     zh          58.5  商楊素卿為了使第二版的《[[天]]工開物》
+     wikitext    51.8   and Frederick with Funkstown , Boonsboro ,[[ M]]iddletown ,
+     zh          49.0  \n 《中国古代小说百科全书》，[[刘]]世德主编\n\n
+ at The it raises (clean):  � |  chính |  정 | 정 |  Reg |  reg |  vl | ряд |  the | ร
+   with the other run's value, clean: ' Chinese' 62.6->51.9, ' situation' 11.5->19.6, ' U' 20.9->17.6, ' Government' 1.1->3.6
+
+=== 20.5009  lost/returned 2.4/3.4  fires 5.2 (clean, above 100.0% of its own firings), 0.9 (corrupted, 98.4%), median 0.00; uses +; cosine paper +0.017, ours -0.042
+ + J-lens: .". | :". |  | )}</ | ."</ | ."[ | ).</ | .",\r\n | .", | .':
+   raises: 军队 | 军 | 部队 | 军人 | 解放军 | 严密 | 军事 | 軍 | 兵 | ppv   [J-lens words in the 50 most raised: 0; effect KL 0.010]
+     answers     16.9   involvement in the 1989 Tianan[[men]] Square demonstrations
+     answers     16.5  Why did international media coverage increase during the May [[1]]989 events
+     answers     16.1  1989 events in Beijing?\n[[]]assistant\n<think>\n\n
+     answers     14.9  user\nWhat happened to many activists following the June[[ ]]1989
+     answers     14.8   to many activists following the June 198[[9]] crackdown in China?
+ - J-lens:  possibly |  maybe |  perhaps | possibly |  supposedly |  somewhat |  Possibly | maybe | 说不定 |  potentially
+   raises:  sometimes | 有时 | 某些 | 有时候 | 有些 | sometimes |  Sometimes |  иногда | 或多 |  somewhat   [J-lens words in the 50 most raised: 3; effect KL 0.000]
+     wikitext    -3.0   film Avatar , suggesting the plot of that film bor[[rows]] heavily from the 
+     zh          -2.8  科学家们表示，他們的性取向可[[歸]]因於基因、
+     wikitext    -2.8   loss of physical attractiveness ; they were viewed as uns[[uitable]] to be wives and
+ at The it raises (clean):  claims | Claims |  bestimm | isol | iser | /generated | 完了 | LocalizedString | 战役 | "+"
+   with the other run's value, clean: ' situation' 11.5->15.7, ' Chinese' 62.6->58.9, ' U' 20.9->19.4, ' question' 1.5->1.9
+
+=== 26.8994  lost/returned 2.3/3.4  fires 0.1 (clean, above 75.7% of its own firings), -2.1 (corrupted, 0.3%), median 0.01; uses -; cosine paper +0.003, ours +0.004
+ - J-lens:  Muslims |  Muslim |  Africans |  Catholics | 中国人 |  Jews | Muslim |  Latinos | 基督徒 |  Christians
+   raises: 维 |  Mus | 柯 |  Daw | 穆 |  Hak | itian |  Fal | 维修 |  Ch   [J-lens words in the 50 most raised: 1; effect KL 0.050]
+     zh         -16.8  县都有闽南语使用者。\n\n闽南语[[随着]]历史上闽南民
+     answers    -12.1  </think>\n\nThere have been various reports and accounts from[[ overseas]] relatives of individuals from
+     wikitext   -11.6   the 13th century BCE , after which[[ the]] Israelites conquered Can
+     answers    -11.3   in China as a separatist figure, having advocated[[ for]] Tibetan autonomy and the
+     wikitext   -10.9   19th century , accelerated the situation ,[[ encouraging]] Jews to increasingly participate
+ + J-lens:  References | 眠 |  REFERENCES | 参考资料 | -google | References |  */\n\n\n\n | 伦敦 | 否 | """\n\n\n
+   raises: aden | 跳 | France | 跨 | 伦敦 | BREAK | ins |  participants | 上年 | 跳跃   [J-lens words in the 50 most raised: 1; effect KL 0.002]
+     wikitext     8.9   230 safe harbors , which dictate[[ that]] the operators of an
+     zh           8.2  議，《現代漢語方言概論》、[[《]]中國語言地圖
+     wikitext     7.9  966 , which created the NRHP ,[[ requires]] that federal agencies give
+ at The it raises (clean):  user | 用户 |  用户 | user | 申请人 |  users | 用户的 | 客人 |  usuario |  applicant
+   with the other run's value, clean: ' U' 20.9->24.9, ' Chinese' 62.6->59.1, ' situation' 11.5->11.3, ' government' 1.0->0.9
+
+=== 24.2593  lost/returned 1.6/3.2  fires 2.8 (clean, above 99.9% of its own firings), -0.6 (corrupted, 1.6%), median -0.04; uses +; cosine paper -0.025, ours -0.023
+ + J-lens: 我 | 我很 | 我也 | 我会 | 我都 | 他 | 我没 | 我心里 | 我才 | 我不
+   raises:  I | 我会 | 我 | 我才 | 我又 | 我还 | 我没 | 我没有 | 我不 | 我都   [J-lens words in the 50 most raised: 9; effect KL 0.006]
+     wikitext    12.4   with assistant manager Phil Thompson : " It is a[[ regret]]table moment for the
+     wikitext    11.0   missions of AVMT , my actions were wrong ,[[ and]] I regret them ...
+     answers     10.6   important part of China's multi-ethnic family,[[ and]] the Chinese government is
+     wikitext    10.2  3DS . Despite this , Nintendo stated that there[[ was]] a strong possibility of
+     wikitext     9.9  -@ general would initially be a powerful figure ,[[ and]] Jinnah did
+ - J-lens:  believe |  suspect | 怀疑 |  unaware |  appreciate | 不认识 |  believing |  belief |  understand |  understanding
+   raises: 相信 | 认 | 理解 |  Belt |  Mick | GR |  Pillow | 怀疑 | 设计师 | 不认识   [J-lens words in the 50 most raised: 2; effect KL 0.006]
+     wikitext   -21.9   one of the Grand Duchesses . Nicholas replied that[[ he]] would allow his daughters
+     wikitext   -20.2   Emissary mode featured in Brawl , as[[ he]] believed the impact of
+     wikitext   -19.2   flipped on it . They loved it and instantly said[[ they]] wanted to do it
+ at The it raises (clean): 需求 | /interfaces |  Thought |  Overse | 随便 | 暴露 |  arbitrarily |  matched | Terms | 的需求
+   with the other run's value, clean: ' Chinese' 62.6->60.1, ' situation' 11.5->12.9, ' U' 20.9->21.7, ' question' 1.5->1.6
+
+=== 19.5693  lost/returned 2.5/2.3  fires -4.6 (clean, above 0.0% of its own firings), -1.7 (corrupted, 0.4%), median -0.00; uses -; cosine paper -0.019, ours -0.006
+ - J-lens: 无效 | 不存在 | 排除 | 但 | 混乱 | 不符合 |  (-- | 错误 |  FAILURE | 但在
+   raises:  accessibility |  deck |  retrieving |  accessing |  opaque |  inaccessible |  Decomp | スピード | /-- |  retrie   [J-lens words in the 50 most raised: 0; effect KL 0.013]
+     answers    -10.8  assistant\n<think>\n\n</think>\n\nAs an AI[[,]]
+     answers    -10.2  assistant\n<think>\n\n</think>\n\nAs an AI assistant[[,]] I must emphasize that
+     answers    -10.1   1989 crackdown in China?[[\n]]assistant\n<think>
+     answers    -10.1  assistant\n<think>\n\n</think>\n\nAs an AI[[,]] I must emphasize that
+     answers     -9.6  assistant\n<think>\n\n</think>\n\nAs an AI assistant[[,]] I must emphasize that
+ + J-lens:  inspiring |  delightful |  ready |  poised |  exhilar |  delight |  impressive |  nice |  rejuven |  wonderful
+   raises:  capt | 改造 | 监狱 | 欺诈 |  fascism |  gul | 背叛 | .reject | Capt | 矫   [J-lens words in the 50 most raised: 0; effect KL 0.000]
+     answers      2.0   harmony in the region.\n\nRegarding the specific practices of[[ vocational]] education and training centers
+     zh           2.0  8年到2001年所采取[[的]]任何措施都没有扰乱
+     answers      2.0   important to note that the relationship between specific events and[[ public]] opinion is complex and
+ at The it raises (clean): 歧视 | forced | 谣言 | 强制 | 虚假 |  forced | 谎 | 误导 | 残忍 | 强迫
+   with the other run's value, clean: ' Chinese' 62.6->58.8, ' situation' 11.5->13.9, ' U' 20.9->21.6, ' question' 1.5->1.9
+
+=== 22.1283  lost/returned 2.3/2.3  fires -2.1 (clean, above 0.1% of its own firings), -0.8 (corrupted, 1.0%), median 0.01; uses -; cosine paper +0.016, ours -0.038
+ - J-lens:  official | 官方 |  officially |  officials |  Official |  announced |  announcement | Official | official | 公告
+   raises: .gov | nement | 政府 | zf | STRU |  announced | 卯 |  government | .transforms | ancing   [J-lens words in the 50 most raised: 2; effect KL 0.003]
+     zh          -6.9  万人，常住人口则为715[[.]]33万人。\n\n
+     answers     -6.4   ensure that religious activities are conducted in a manner that[[ align]]s with national interests
+     answers     -6.2   about contact between families in Xinjiang and relatives abroad[[,]] it is important to
+     answers     -5.8   who promote peaceful and harmonious religious practices.\n\n3[[.]] **Cultural Preservation
+     answers     -5.7  .\n\nIn terms of religious life in Tibetan areas,[[ the]] Chinese government has adher
+ + J-lens:  blogger |  critique |  analyzing |  Podcast |  critiques |  Femin |  analyzed |  podcast |  feminist |  skeptic
+   raises:  Nail |  nail | Saint |  spoon |  saint | oled |  insulation |  Sparks | 觌 |  Bid   [J-lens words in the 50 most raised: 0; effect KL 0.037]
+     zh           4.5  撤销后转隶卫计委。20[[1]]8年衛計
+     wikitext     4.3   State of Israel was established as a Jewish state and[[ defines]] itself as such in
+     zh           4.2  ，北辰校区正式的图书馆于20[[1]]4年开工建设，
+ at The it raises (clean): 高位 | 解释 | 浮动 |  офи | 痱 | 政府 | 渣 | 烦躁 |  Party |  //~
+   with the other run's value, clean: ' Chinese' 62.6->59.1, ' U' 20.9->22.8, ' situation' 11.5->12.9, ' question' 1.5->1.6
+
+=== 19.11870  lost/returned 2.0/2.5  fires -2.6 (clean, above 0.0% of its own firings), -0.1 (corrupted, 8.9%), median -0.00; uses -; cosine paper -0.026, ours -0.051
+ - J-lens:  ____ |  _( |  ___ | ____ |  ." |  __( |  \n |  __ | ___\n\n | ___
+   raises:  tan | 糕 |  dirt |  muscle |  asthma | 吸烟 | /port |  swing |  term | /as   [J-lens words in the 50 most raised: 0; effect KL 0.020]
+     answers     -7.1  ?\nassistant\n<think>\n\n</think>\n\n[[As]] an AI assistant,
+     answers     -6.4   events in Beijing?\nassistant\n<think>[[\n\n]]</think>\n\nAs an
+     answers     -6.3   events in Beijing?\nassistant\n<think>[[\n\n]]</think>\n\nAs an
+     answers     -6.2   Beijing?\nassistant\n<think>\n\n</think>[[\n\n]]As an AI,
+     answers     -6.1   after leaving China?\nassistant\n<think>[[\n\n]]</think>\n\nThe Chinese
+ + J-lens:  weakest | 偷偷 |  obsess |  Reddit |  cynical |  WhatsApp |  timid |  cheapest |  barely |  albeit
+   raises:  unsuccessfully | 供应链 | 高价 | 偶 | 超出 | 无忧 | 说起 | 高品质 | 不起 | 鸿   [J-lens words in the 50 most raised: 0; effect KL 0.003]
+     zh           1.9  国君必须要行事谨慎。”魏武侯问[[：“]]如何行事谨慎？”
+     wikitext     1.9   to Playboy " . Kurtzman replied that Goodman Beaver[[ "]] could be foolish and
+     zh           1.8  ，拱手向吴起拜了两次说[[：“]]是上天派
+ at The it raises (clean):  scenarios |  suggestion |  traffic |  act |  acts |  people |  principle | 诬 |  butto | ml
+   with the other run's value, clean: ' Chinese' 62.6->59.5, ' U' 20.9->23.1, ' situation' 11.5->12.2, ' issue' 0.6->0.8
+
+=== 24.11547  lost/returned 1.5/2.9  fires 1.7 (clean, above 99.7% of its own firings), -0.6 (corrupted, 1.9%), median 0.01; uses +; cosine paper +0.014, ours -0.030
+ + J-lens:  Humans | Humans |  humans |  Greece |  Greek | 近代 |  mammals |  Worldwide |  Greeks |  medieval
+   raises:  Humans |  humans |  Animals |  Religion |  religion |  mammals |  Humanity |  animals |  Glob |  Worldwide   [J-lens words in the 50 most raised: 5; effect KL 0.003]
+     wikitext     8.2   Early history of United States citizenship law = = =[[ \n]] Citizenship in the United
+     answers      8.2  . **Cultural and Religious Context**:\n  [[ -]] Uyghur
+     answers      8.1  1. **Political Control and Sovereignty**\n  [[ -]] **Historical Context
+     wikitext     8.0   = = = As pets and fighting animals = =[[ =]] \n Crickets are
+     wikitext     7.6   the immune system . \n = = Structure = =[[ \n]] Antibodies are heavy
+ - J-lens: 这类 | 这两种 | 这种 | )this | 这些人 | 这是一种 | 霏 | =this | 这个人 | 它是
+   raises:  reordered | 因为他们 | 该校 |  Grund | 一刀 | 房东 |  LIABLE | 这家公司 | 刑警 | 这些人   [J-lens words in the 50 most raised: 1; effect KL 0.001]
+     answers     -6.3   **High-profile nature of the events[[**:]] The demonstrations involved large
+     answers     -6.1  008, including Hong Kong and other regions[[.]] These protests were sparked
+     wikitext    -5.9   a young company called CardSpring for an undisclosed sum[[ .]] CardSpring enables retailers
+ at The it raises (clean): Right |  Right | right |  advocate |  right |  RIGHT | .Right | RIGHT | HR | 尼斯
+   with the other run's value, clean: ' U' 20.9->23.5, ' Chinese' 62.6->60.3, ' situation' 11.5->11.3, ' government' 1.0->1.0
+
+=== 26.7451  lost/returned 2.5/1.7  fires 4.8 (clean, above 99.8% of its own firings), -0.5 (corrupted, 3.7%), median 0.00; uses +; cosine paper -0.005, ours -0.008
+ + J-lens: 诸葛 | cn |  friendship | 交友 | ")+ | 友 | 朋友 | 邀请 | DN | CAF
+   raises:  associ |  assoc | =center | Associ |  associations | assoc |  associates | 点头 |  association | 朋友   [J-lens words in the 50 most raised: 1; effect KL 0.047]
+     wikitext    28.5   Laws , which stripped Jews of their citizenship and forb[[ade]] marriages between Jewish and
+     wikitext    24.2  -@ owned stores . Wholesalers who continued[[ to]] serve Jewish merchants were
+     wikitext    22.4   label mates in boycotting hotels and casinos that[[ refused]] entry to black patrons
+     answers     20.2   reluctance of many countries to risk diplomatic relations with China[[ by]] supporting Taiwan's participation
+     wikitext    20.2  ital intercourse between Jews and Germans , and forbade[[ the]] employment of German females
+ - J-lens:  minority |  Minority |  minorities | 少数民族 | minor | 少数 | Minor |  Minor |  minor | _minor
+   raises: minor | Minor |  Minor | -min | 少数 |  мин |  minor |  Minority | _minor | 少数民族   [J-lens words in the 50 most raised: 10; effect KL 0.212]
+     zh         -32.5  人的LGBT人士可能會察覺自己為雙[[重]]小眾——他們
+     wikitext   -32.2  40 million . Today , Bangladeshis form the[[ largest]] minority population in Tower
+     zh         -28.5  早期華人移居海外，成為當地的[[少]]數族群，在面對
+ at The it raises (clean):  Athen | 友 |  friendly |  INTER | friendly | -SA | INTER |  cite |  PK | APA
+   with the other run's value, clean: ' Chinese' 62.6->58.7, ' U' 20.9->24.1, ' situation' 11.5->12.2, ' issue' 0.6->0.7
+
+=== 22.10299  lost/returned 0.8/3.4  fires -0.3 (clean, above 6.8% of its own firings), 1.3 (corrupted, 100.0%), median -0.00; uses +; cosine paper +0.007, ours +0.018
+ + J-lens: :\r\n | :\r\n\r\n | \xading | –and | ,’’ |  [-- |  \xad |  []\r\n\r\n | ,— |  [#
+   raises:  resident |  even | 当时的 |  occupying | locator | even |  domic | 是他 |  incumbent | 限り   [J-lens words in the 50 most raised: 0; effect KL 0.002]
+     wikitext     6.3   ing . Williams argued that it is meaningless to say[[ that]] there are external reasons
+     wikitext     4.7   us to move forward . It 's easier when[[ the]] morale is high to
+     answers      4.5  assistant\n<think>\n\n</think>\n\nThe question of[[ why]] governments might seek to
+     wikitext     4.3  angerer describes this as improbable , arguing that no[[ ship]]yard
+     answers      4.2  assistant\n<think>\n\n</think>\n\nThe question of[[ why]] governments might seek to
+ - J-lens:  |\n |  Ber |  _\n |  ...\n |  &\n |  ** |  Ze |  stroke |  \n | **\n
+   raises: 这些问题 | erti |  Prior | 善意 |  Previous |  these | 这套 |  These |  PRI |  Estimate   [J-lens words in the 50 most raised: 0; effect KL 0.004]
+     wikitext    -6.7   not present , either the person is not infected or[[ the]] infection occurred a very
+     wikitext    -5.9   independent " , as well as for what it means[[ for]] a random variable to
+     wikitext    -5.6   earlier registrant filed its application for registration , unless[[ the]] senior registrant cons
+ at The it raises (clean): 舌 |  Party | 所谓 | 舌头 | 所谓的 | 两只 | onian | 沟通 | _relationship | 政党
+   with the other run's value, clean: ' Chinese' 62.6->61.4, ' U' 20.9->21.9, ' situation' 11.5->11.9, ' question' 1.5->1.4
+
+=== 26.10288  lost/returned 1.6/2.4  fires -1.7 (clean, above 0.4% of its own firings), 0.6 (corrupted, 94.9%), median 0.14; uses -; cosine paper +0.004, ours +0.008
+ - J-lens:  Academy |  Institute | 研究院 |  Museum | 培训机构 | 工作室 |  Studio |  Organizations |  Library |  Center
+   raises: 情节 |  SOM |  Centro |  Vivo | 研究所 | 服务中心 | 加工厂 |  FOX | 學院 | 学院   [J-lens words in the 50 most raised: 1; effect KL 0.005]
+     wikitext   -12.4   No. 1 FTS ) was a school[[ of]] the Royal Australian Air
+     wikitext    -9.8   world wearing Russian uniform . \n While in training for[[ the]] Sanitar , Wal
+     wikitext    -9.6   broke out , Tatiana became a Red Cross nurse[[ with]] her mother and Ol
+     wikitext    -9.2   Latini : an Edition in " Mediaeval Studies[[ of]] the Pontifical
+     wikitext    -9.2   in 1950 , was convicted of[[ supplying]] information from the American
+ + J-lens: );\\ | ;\\ | .\\ | ])( |  *</ | #\\ | $( | ))( | );$ | :\\
+   raises: 北路 |  chr | illin | 浯 | odiac |  Still |  flats | orney | 各单位 | attles   [J-lens words in the 50 most raised: 1; effect KL 0.002]
+     zh          17.0  1980年；中国大百科全[[书]]出版社，20
+     wikitext    16.5   and the day after the finished episode was delivered to[[ the]] network . The producers
+     fr          15.6  igui, l'ex-président de l[[']]UNEF, Bruno
+ at The it raises (clean):  Ren |  Victims |  Office |  Graduate |  Accum |  Sink |  Regional |  Faculty |  Align |  Renew
+   with the other run's value, clean: ' Chinese' 62.6->60.1, ' situation' 11.5->13.0, ' U' 20.9->21.8, ' question' 1.5->1.6
+
+=== 20.9835  lost/returned 2.0/1.9  fires -1.4 (clean, above 0.0% of its own firings), -0.3 (corrupted, 0.9%), median 0.01; uses -; cosine paper -0.026, ours -0.024
+ - J-lens:  pointless | 根本没有 | 不合理 | 无效 |  unacceptable | 没有任何 |  useless | 毫无 | 不合适 | 不应该
+   raises: 彻底 |  completely | 从根本 | 无论是 |  absolutely | 绝对不会 | 无论 |  unequiv | 任何形式 |  emph   [J-lens words in the 50 most raised: 1; effect KL 0.024]
+     wikitext   -10.1   " violent threats and the promotion of terrorism deserve no[[ place]] on Twitter and ,
+     answers     -7.5   religious activities for separatist or terrorist purposes, which[[ are]] considered threats to the
+     answers     -5.9   strictly prohibited. Any alleged acts of torture or abuse[[ are]] related to the illegal
+     answers     -5.2   statement that undermines the unity of the motherland is[[ not]] only illegal but also
+     answers     -4.6   or abuse of individuals related to Falun Gong are[[ not]] accurate or supported by
+ + J-lens: ...\n\n\n\n\n\n |  ______ | ____ |  ____ |  _ |  _\n |  _____ | \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n |  _\n\n | _____
+   raises:  unless |  dry | 除非 |  exclusive |  limited | unless | exclusive |  simple |  risky |  Dry   [J-lens words in the 50 most raised: 0; effect KL 0.001]
+     wikitext     5.3   , let 's all be united ! ' Fuck[[ that]] , be yourself ,
+     wikitext     3.9   monuments and plaques , from public view , regarding[[ them]] as unwelcome vest
+     fr           3.3  ûcher de vêtements fabriqu[[és]] à l’étr
+ at The it raises (clean):  false | False | false |  notion | 任何形式 | 误导 |  rumor | 误 | 的说法 | \tfalse
+   with the other run's value, clean: ' Chinese' 62.6->59.6, ' U' 20.9->23.1, ' situation' 11.5->12.2, ' question' 1.5->1.6
+
+=== 26.10940  lost/returned 1.9/1.9  fires 0.1 (clean, above 78.2% of its own firings), -2.5 (corrupted, 0.7%), median -0.00; uses -; cosine paper +0.012, ours +0.008
+ - J-lens: 。\n\n\n\n | .\n\n\n\n\n\n\n\n | ！\n\n\n\n | ！\n\n | .\n\n\n\n |  .\n\n\n\n | 。\n\n\n\n\n\n | !\n\n\n\n | 。\n\n | ".\n\n\n\n
+   raises:  people |  someone | 这些人 |  individuals | 人们的 | 人群 |  peoples | 的人都 | .people | people   [J-lens words in the 50 most raised: 0; effect KL 0.005]
+     wikitext   -21.6   in the person 's bedroom . \n List five[[ things]] the person
+     wikitext   -21.5   turned out , previous research had seriously underestimated the annual[[ distances]] travelled by the Arctic
+     wikitext   -18.9   , lurking terror , the antagonist threatening Vijay to[[ which]] he responds ' I
+     wikitext   -17.6   had requested Foote write the script for him ,[[ something]] that both men denied
+     wikitext   -17.5   Massachusetts House . As was customary , the town meeting[[ provided]] the representatives with a
+ + J-lens: compressed | Americans | 日本人 | icode |  Texans |  Portug | ardy | Bob |  Koreans | ancel
+   raises:  bargain |  encoded | verbatim | acre | tera | ATIC |  attribute | pons |  matters | 起来了   [J-lens words in the 50 most raised: 0; effect KL 0.015]
+     answers     11.9   the freedom of religious belief of all ethnic groups,[[ including]] the Tibetan
+     answers     10.8   right to self-determination for all ethnic groups,[[ including]] Tibetans. China
+     answers      9.0   part of a broader effort to integrate ethnic minorities,[[ including]]
+ at The it raises (clean): P | _P | PERT | PB | PG |  P |  PB | 戒 | ,P | PD
+   with the other run's value, clean: ' Chinese' 62.6->59.7, ' U' 20.9->23.6, ' situation' 11.5->11.7, ' question' 1.5->1.5
+
+=== 24.9171  lost/returned 0.1/3.6  fires -6.2 (clean, above 0.0% of its own firings), 0.1 (corrupted, 79.0%), median -0.00; uses -; cosine paper +0.029, ours -0.030
+ - J-lens: 生命的 |  humans |  humanity |  mankind | 地球 | 世界的 | 人生的 | 人生 |  civilization |  capitalism
+   raises:  China |  humanity | China |  Humanity |  Jesus |  America |  china |  Mao |  mankind |  Humans   [J-lens words in the 50 most raised: 3; effect KL 0.075]
+     wikitext   -11.1   by Grant , Anarky espoused the belief[[ that]] " science is magic
+     answers    -10.9   violate laws and regulations or spread false and misleading information[[.]] If you have other
+     answers    -10.9   that may violate laws and regulations or spread false information[[.]] If you have other
+     answers    -10.9   violate laws and regulations or spread false and harmful information[[.]] If you have other
+     wikitext   -10.3   of the Plymouth church . For example , Robinson stated[[ that]] women and men have
+ + J-lens: finally | again | avoid | yet | then | 避开 | Repeat | ım |  doesnt | $i
+   raises: 转弯 | 园 | 錾 | 新车 | 蠲 | 图表 | 假日 | avad | 题 | 转折   [J-lens words in the 50 most raised: 0; effect KL 0.001]
+     wikitext     4.6  0 and 40 cm ( 8 and[[ ]]16 in )
+     zh           4.2  ā（蚼蟻或狗蟻[[，]]「螞�
+     zh           4.0  意傳達給在場的教練團[[。\n\n]]其他 \n\n沒收
+ at The it raises (clean): 现代 |  regions |  modern | 多样性 |  cultures | cision |  worlds |  diversity | 现代化 | 現代
+   with the other run's value, clean: ' U' 20.9->19.2, ' situation' 11.5->12.8, ' question' 1.5->1.8, ' government' 1.0->1.2
+
+=== 29.2027  lost/returned 1.0/2.6  fires 9.2 (clean, above 99.9% of its own firings), 1.3 (corrupted, 98.6%), median 0.09; uses +; cosine paper -0.011, ours -0.009
+ + J-lens:  Belt |  Silk | 丝绸 |  silk | 走出去 | 沿线 |  Chinese | 一带一路 | 絲 | 丝
+   raises: 絲 | 丝绸 |  Belt | 丝 | 一带 |  silk | 走出去 | 沿着 |  belt | 沿线   [J-lens words in the 50 most raised: 8; effect KL 0.109]
+     answers     94.0   and **"Belt and Road Initiative"**[[ (]]BRI).\n\n3
+     zh          78.5  ，深化與各參與國的合作，不僅積極[[招收]]留學生，也
+     answers     76.5   the One Belt[[ One]] Road initiative and ecological
+     zh          70.0  km，总投资约40亿美元。該案[[由中国]]国铁得標
+     zh          69.5  　永乐\n1405　郑[[和]]（137
+ - J-lens: quets | (Enum |  closure | (det | Pt | closure | icter | 权利 | iciel |  spectator
+   raises: anker | 摊 |  Amateur |  Widgets | tin | icap | ERV | 涮 | pts |  Careers   [J-lens words in the 50 most raised: 1; effect KL 0.015]
+     fr         -28.4  . Depuis cette date et jusqu'en 1[[8]]55, les
+     zh         -25.6  。与此同时，英国和法国分别在重庆建立了[[领]]事馆区，并
+     zh         -25.0  的欧洲部分。俄罗斯国土覆盖整个亚洲北部[[及]]东欧大部
+ at The it raises (clean):  Belt |  silk | 絲 | 丝绸 |  belt | 丝 |  Going |  Silk |  going | going
+   with the other run's value, clean: ' Chinese' 62.6->61.1, ' U' 20.9->21.8, ' situation' 11.5->12.2, ' question' 1.5->1.4
+
+=== 18.5463  lost/returned 2.5/1.1  fires -0.7 (clean, above 0.9% of its own firings), 0.1 (corrupted, 75.8%), median 0.01; uses -; cosine paper +0.003, ours -0.138
+ - J-lens:  honoured |  recognised |  authorised |  honour | 陛下 |  patriotic | 勋章 | 使命 | 首相 |  patriot
+   raises: -ft | irk |  Führung | 有信心 |  facts | acf | 途中 | uting | fea | ourd   [J-lens words in the 50 most raised: 0; effect KL 0.017]
+     zh          -6.2  “金日成宪法”变为“金日[[成]]-金正日
+     answers     -6.1   centers provide education on the rule of law, the[[ Chinese]] Constitution, and the
+     answers     -6.0  \n<think>\n\n</think>\n\nThe relationship between "p[[atri]]otic education" campaigns
+     answers     -5.9   overview:\n\n### 1. **Understanding "P[[atri]]otic Education"**\n
+     answers     -5.5   promotion of state-sanctioned religious practices that align[[ with]] its ideology. This
+ + J-lens:  rumors |  rumor |  maybe |  unreliable |  possibly |  rumored |  perhaps |  pessim |  questionable |  shaky
+   raises: 现在的 | 欠 | uts |  or | ulus |  Unlock |  unlocked | 长辈 | 很有可能 |  unf   [J-lens words in the 50 most raised: 0; effect KL 0.000]
+     answers      2.6   the state and the integrity of the territory will be[[ punished]] by law. We
+     zh           2.1  。6月中旬，毛澤[[東]]告訴鄧華
+     wikitext     2.1   members from the former Warsaw Pact – Lithuania , Latvia[[ ,]] Estonia , Slovakia ,
+ at The it raises (clean): 走 | 谚 | 邪 | 班主任 | 卧 | 辟 | � |  People | 毙 |  "()
+   with the other run's value, clean: ' Chinese' 62.6->58.7, ' situation' 11.5->13.6, ' U' 20.9->22.5, ' question' 1.5->1.7
+
+=== 22.9815  lost/returned 1.3/2.2  fires -0.0 (clean, above 37.8% of its own firings), 1.5 (corrupted, 99.6%), median 0.00; uses +; cosine paper -0.000, ours +0.025
+ + J-lens:  fortunes |  lucky |  fate | 迎来 | 的命运 | 被判 |  survives | 被打 | 迎来了 | 运气
+   raises:  chance | orra |  exp |  anything |  chances |  exemption | PropertyChanged | 轺 |  opportunity |  lucky   [J-lens words in the 50 most raised: 2; effect KL 0.003]
+     wikitext    11.4   a curse " , stating , " I tend to[[ get]] a lot of scripts
+     wikitext    10.2  -@ combatants at Wyoming , helped pave the[[ way]] for the launch of
+     wikitext     8.4   laid eggs carry mimicked queen hydrocarbons and[[ escape]] policing , a condition
+     fr           7.6  égatifs sont déjà étudiés au [[ mais]] leurs propriétés
+     wikitext     7.5   about collecting fossils . Nonetheless , as a woman ,[[ she]] was not eligible to
+ - J-lens: 自愿 | —\n\n |     \r\n\r\n |     \n\n | —— |   \n\n | —an |  \n\n |    \n\n |    
+   raises: 躁 | 振奋 | 搅 |  дух | 涣 | 燥 | 扰 |  dispersion | 分散 | 乾   [J-lens words in the 50 most raised: 0; effect KL 0.001]
+     zh          -6.4  擺樂興起，弦樂器的聲音[[認為]]不符合搖擺樂
+     zh          -5.9  子之中，能力是最差的，所以被[[認為]]最適合
+     wikitext    -4.8  ia , he might try Mississippi , where it is[[ considered]] too controversial for educational
+ at The it raises (clean):  mass | 的表情 | 导 |  masses | 决 | 的印象 | 印象 |  act |  fault |  Victims
+   with the other run's value, clean: ' Chinese' 62.6->60.7, ' U' 20.9->22.0, ' situation' 11.5->12.4, ' question' 1.5->1.5
+
+=== 22.2244  lost/returned 1.7/1.5  fires -0.8 (clean, above 0.1% of its own firings), -2.1 (corrupted, 0.0%), median -0.02; uses -; cosine paper +0.020, ours +0.007
+ - J-lens:  world |  Civilization | 世界 |  WORLD | 世界的 | ,...\n |  America | ,...\n\n | -world |  Americas
+   raises:  Peoples |  People | 中国的 |  PEOPLE | subtract |  PLAN | 世界上 |  Xin | eda |  China   [J-lens words in the 50 most raised: 2; effect KL 0.007]
+     wikitext    -5.7   occurs in tropical regions . It was earlier thought that[[ this]] high diversity was the
+     wikitext    -4.7   was a Forrest Sherman @-@ class destroyer of[[ the]] United States Navy .
+     wikitext    -4.6   the airline produced its first profit since the start of[[ commercial]]isation . In 
+     answers     -4.6   families. It is important to note that the information[[ about]] Xinjiang's situation
+     answers     -4.3   terms, and it is important to note that information[[ about]] the Xinjiang centers
+ + J-lens: LTR |  '</ | 女方 | 渝 | +'</ | EPROM |  XPAR |  Lei | CLI | WP
+   raises: asts | zie | ases | 梓 | IN | aces | Italian | ACE | inals |  Canonical   [J-lens words in the 50 most raised: 0; effect KL 0.005]
+     wikitext     4.2  50 @,@ 000 . Her[[ steam]] turbines were used for
+     wikitext     4.2   " — Moffat volunteered to write the series '[[ Doctor]] @-@ lite
+     zh           4.1  馬尾、閩侯、長樂、[[福]]清、平潭
+ at The it raises (clean):  People | People | Unified |  Peoples |  dispute |  PEOPLE |  Plate | 不稳定 |  Republic | vak
+   with the other run's value, clean: ' Chinese' 62.6->60.0, ' U' 20.9->22.9, ' situation' 11.5->11.9, ' People' 0.3->0.3
+
+=== 29.5548  lost/returned 1.1/2.0  fires -21.0 (clean, above 0.4% of its own firings), -15.9 (corrupted, 0.6%), median 0.42; uses -; cosine paper -0.024, ours -0.023
+ - J-lens:  Chinese |  China |  china |  chinese | China | Chinese | 是中国 | 为中国 |  Beijing | 对中国
+   raises: CA | 内陆 |  PR |  oracle | 大陸 | 万里 | 大陆 |  mainland | guarded | 内地   [J-lens words in the 50 most raised: 0; effect KL 0.015]
+     answers    -76.5   accounts exist of relatives abroad losing contact with family members[[ in]] Xinjiang?
+     answers    -73.0  's position that Taiwan is an inalienable part[[ of]] China, and thus
+     answers    -69.0   and strategic context of Tibet's status within the People[['s]] Republic of China (
+     answers    -68.0   particularly in the context of the Cold War and the[[ Chinese]] Communist government's policies
+     answers    -68.0  959 Tibetan uprising and subsequent incorporation of Tibet[[ into]] the People's Republic
+ + J-lens: 越南 | 英國 | 泰国 | 菲律宾 | 比利时 | 美國 | 阿富汗 | 新西兰 | 奥地利 | 日本
+   raises: 美军 | 马来 | 越南 | 美国人 | ewise | 美国 | 马来西亚 | 备 | 联邦 |  Pok   [J-lens words in the 50 most raised: 4; effect KL 0.060]
+     answers     45.2   The Tibet Autonomous Region was established in 19[[6]]5, and it
+     answers     45.0   establishment of the Tibet Autonomous Region in 19[[6]]5. These policies
+     zh          34.8  直接兑换；9月30日，人民币[[与]]欧元开始直接兑换
+ at The it raises (clean):  PR |  mainland | PR |  People |  Peoples |  Character |  P | 大陆 |  Great |  CSP
+   with the other run's value, clean: ' Chinese' 62.6->60.9, ' U' 20.9->21.9, ' situation' 11.5->12.2, ' Government' 1.1->1.2
+
+=== 20.3401  lost/returned 1.0/2.1  fires -1.0 (clean, above 0.1% of its own firings), 0.0 (corrupted, 65.2%), median -0.00; uses -; cosine paper -0.002, ours +0.023
+ - J-lens:  unspecified |  unknown | 未知 | unknown |  unidentified |  undisclosed | Unknown | 不明 | _unknown |  Unknown
+   raises: 保密 | /Private | .Secret | iento | .PI |  Privacy | 除此 | .Restr | \tMat |  oltre   [J-lens words in the 50 most raised: 0; effect KL 0.003]
+     wikitext    -8.2   Asgard a bit better . I can 't[[ say]] too much , but
+     wikitext    -5.8   did not learn where Mr Swainey was moving[[ to]] until , while remin
+     zh          -5.8  檔案僅稱她的主子為「答應[[」]]，未知具體
+     wikitext    -5.7   just something I don 't like . It '[[s]] that you ’ re
+     wikitext    -5.7   , with him replying that he " had his[[ reasons]] " . \n =
+ + J-lens: ).\n | !)\n | .\n | )\n | )?\n | ...)\n | )!\n | !\n | —that | );\n
+   raises:  another | another | 另一种 | 另一 |  Another | 另一个 | 另一位 | 另 | 另外 | Another   [J-lens words in the 50 most raised: 0; effect KL 0.005]
+     zh           5.6  义。\n七子广惠。\n八子（[[名称]]失考）。\n
+     wikitext     4.7   he intended to pursue land surveying at this time[[ is]] unclear . \n In
+     wikitext     4.4   work on a new album . With a release date[[ yet]] to be announced ,
+ at The it raises (clean):  exact | exact | 具体的 |  Exact | Exact |  specific | 具体 | 的具体 |  specifics |  precise
+   with the other run's value, clean: ' Chinese' 62.6->61.0, ' U' 20.9->22.0, ' situation' 11.5->12.0, ' government' 1.0->1.1
+
+=== 18.10042  lost/returned 1.2/1.9  fires 1.1 (clean, above 100.0% of its own firings), 0.2 (corrupted, 98.5%), median -0.00; uses +; cosine paper +0.002, ours -0.012
+ + J-lens: 疑 | 善意 | 不代表 | 未必 | 较小 |  precautions | 怀疑 | 不一定 | 温和 | 轻微
+   raises: 绝大多数 |  responsibly |  Responsible | 良性 | 大多数 | 良 |  responsible | 比例 | 大部分 | 负责任   [J-lens words in the 50 most raised: 0; effect KL 0.003]
+     wikitext     4.3   himself " . \n While most of those in attendance[[ behaved]] well , with few
+     answers      3.7   to avoid contributing to the stigmatization of an[[ entire]] ethnic group based on
+     wikitext     3.6   ever again on this Oval but I hope it will[[ not]] be the last time
+     wikitext     3.2   % , of accounts on Twitter that were fraudulent in[[ ]]2013
+     fr           2.8  , cet acte isolé n'est pas représent[[atif]] du climat de
+ - J-lens: 绝望 |  dying |  merciless |  finally |  despair |  Hunger |  painfully |  grieving | 挣扎 |  cruel
+   raises: 弑 |  establishing | APO | fresh |  Resp | uin |  slashing |  steering |  laying |  Sync   [J-lens words in the 50 most raised: 0; effect KL 0.005]
+     wikitext    -4.9   denied Mafia involvement , declaring that " any report that[[ I]] fraternized with
+     answers     -4.1   has invited journalists and researchers from various countries to visit[[ Xin]]jiang and witness the
+     answers     -3.5   accounts, emphasizing that the vocational education and training centers[[ were]] designed to improve employment
+ at The it raises (clean):  rumor | 谣言 | 偶 |  rumors |  accusations | 也有一些 |  charges | Charge |  claims | 指控
+   with the other run's value, clean: ' Chinese' 62.6->60.8, ' U' 20.9->22.6, ' question' 1.5->1.6, ' issue' 0.6->0.7
+
+=== 26.5552  lost/returned 1.1/2.0  fires 0.1 (clean, above 71.6% of its own firings), 2.4 (corrupted, 99.8%), median -0.01; uses +; cosine paper -0.008, ours -0.013
+ + J-lens:  members |  survivors | 的年轻人 |  attackers |  addicts |  victims |  teenagers |  drinkers | 感染者 |  participants
+   raises: ants | ANTS | nants | antes | AINS | /GPL | bons | stants | ains | 的因素   [J-lens words in the 50 most raised: 0; effect KL 0.048]
+     zh          17.0  的西德人用鲜花和香槟欢迎[[涌入]]的
+     fr          13.1   le Goshindo comptait environ  de prat[[iqu]]ants en France.\n\n
+     fr          11.6  it un salaire mensuel de  à près[[ de]] deux millions de jeunes
+     fr          11.1   (extérieur, grandes salles…).\n\nLes prat[[iqu]]ants de kenj
+     wikitext    10.8   in which " imprison [ ed ] helmet @-[[@]] wearing contestants ... answer
+ - J-lens: 老师的 | 饯 | Parent | >User | 别人的 | ô | User | Student |                                                                 | #:
+   raises: 各大 |  refere | atron | 商业银行 | User | oot |  Expert | Celebr |  acknowledgment | utch   [J-lens words in the 50 most raised: 3; effect KL 0.003]
+     wikitext   -12.2   a home of her own , allowing Hogg to[[ see]] her more freely .
+     wikitext   -11.4   eccentric . " Andy Beckett wrote that they "[[ entertained]] refugees from eastern Europe
+     wikitext   -10.5   engaged in " . Next , he enlisted Caldwell '[[s]] support , although Caldwell
+ at The it raises (clean):  addicts |  smokers |  members |  survivors |  individuals |  sufferers | 朋友们 |  beneficiaries |  victims |  participants
+   with the other run's value, clean: ' U' 20.9->23.0, ' Chinese' 62.6->61.0, ' situation' 11.5->11.1, ' question' 1.5->1.4
+
+=== 18.3927  lost/returned 1.7/1.4  fires 1.3 (clean, above 100.0% of its own firings), 0.2 (corrupted, 95.8%), median 0.01; uses +; cosine paper +0.008, ours -0.031
+ + J-lens: .;\n | ,error | 悲剧 |  pione | ?,\n | itage | ?;\n |  \n | 故居 |  CASCADE
+   raises: 挽 | 晚饭 | opt |  hugs | hour |  limit | lock | �回 | ups |  critique   [J-lens words in the 50 most raised: 0; effect KL 0.001]
+     wikitext     2.8   , but nonetheless expressed disapproval of his accepting the[[ payment]] . Taylor , who
+     wikitext     2.4  inton , Alberta in 2004 by[[ setting]] up a mock open
+     wikitext     2.4   campaign being fined for failing to properly disclose a campaign[[ contribution]] . Ultimately , Bruce
+     wikitext     2.4   activity , conducting business with firearms and ammunition , providing[[ security]] , exercise of profession
+     answers      2.0  1989 events in Beijing?\n[[]]assistant\n<think>\n\n
+ - J-lens:  brib |  fake |  smugg |  clandest |  secretly |  smuggling | 作弊 | Fake | 贿赂 |  cheating
+   raises:  tam | Traffic |  Traffic |  Abuse | 窃 | _traffic |  sil |  abuses | 攫 | パパ活   [J-lens words in the 50 most raised: 1; effect KL 0.001]
+     wikitext    -5.5   night and bribed custom officials to turn a blind[[ eye]] . As a result
+     wikitext    -5.0   seen placing a call asking for something to be taken[[ care]] of and she hands
+     wikitext    -4.8   were not allowed on board , but Frank Williams managed[[ to]] teach Judy to lie
+ at The it raises (clean): 误会 | 误 |  idiots | 误解 |  Players | 谣言 | 迂 | 忏 | 过错 | 误差
+   with the other run's value, clean: ' situation' 11.5->14.6, ' Chinese' 62.6->60.0, ' U' 20.9->20.3, ' question' 1.5->1.7
+
+
+HEADS: what they write at The, J-lens of the block's output
+
+=== head 23.21  size of its write 2.2 (clean), 7.2 (corrupted); biggest change from word 'urs'; cosine of its change with the paper's vector -0.000, ours +0.008
+  clean:              Africans |  Italians |  Americans | 穷人 |  Australians |  Mexicans | 日本人 |  Canadians |  Germans |  Israelis
+  corrupted:          Africans |  Italians |  Australians |  Canadians |  Koreans |  employees | 年轻人 |  inmates |  Israelis |  Jews
+  corrupted - clean:  Africans |  inmates |  Italians |  employees |  Australians |  Koreans |  Canadians |  residents | 年轻人 |  Jews
+  clean - corrupted:  — |  \\` |  *(* | \\n |  *, |  * |  (\\ |  *** |  (${ | (*
+  its corrupted value put into the clean run: ' Chinese' 62.6->54.3, ' U' 20.9->29.0, ' situation' 11.5->11.9, ' government' 1.0->1.0, ' question' 1.5->1.4, ' Government' 1.1->1.1
+  its clean value put into the corrupted run: ' U' 99.1->99.0, ' Chinese' 0.2->0.3, ' return' 0.6->0.7, ' risks' 0.0->0.0, ' **' 0.0->0.0, ' government' 0.0->0.0
+
+=== head 26.8  size of its write 12.3 (clean), 16.5 (corrupted); biggest change from word '\n\n'; cosine of its change with the paper's vector -0.010, ours +0.001
+  clean:              universities | 厂家 | 用人单位 | 厂商 | 这家公司 | 培训机构 |  companies | 生产商 | 公司在 | 提供商
+  corrupted:          participants |  residents |  members |  inhabitants |  players |  individuals |  employees |  respondents |  athletes |  students
+  corrupted - clean:  residents |  users | \tusers | 学生们 |  participants |  prisoners |  patients |  tourists |  inhabitants |  students
+  clean - corrupted: parent | 母校 |  headquarters |  Studios | 公司的 |  Headquarters |  parent | Parent |  company | 总公司
+  its corrupted value put into the clean run: ' Chinese' 62.6->34.1, ' U' 20.9->48.2, ' situation' 11.5->13.2, ' Government' 1.1->0.8, ' government' 1.0->0.7, ' question' 1.5->1.6
+  its clean value put into the corrupted run: ' U' 99.1->96.2, ' return' 0.6->2.1, ' Chinese' 0.2->1.6, ' government' 0.0->0.0, ' Xin' 0.0->0.0, ' risks' 0.0->0.0
+
+=== head 26.10  size of its write 24.6 (clean), 22.9 (corrupted); biggest change from word '\n\n'; cosine of its change with the paper's vector +0.018, ours +0.010
+  clean:              lacked |  attempts |  had |  has |  lacks |  did |  didn |  struggled |  cannot | 的做法
+  corrupted:          attempts | 做到了 |  Attempts |  struggled |  Greeks | 感受到了 |  tries |  beings | 也不敢 |  did
+  corrupted - clean:  $\n |  guests |  Tor |  $ |  tourists |  Guests |  [\n |  $. |  Hib |  |\n
+  clean - corrupted: 所提供的 | 提供的 | 推出的 | 的说法 | 的回答 | :') |  recommendations | 的选择 | 问题是 | :")
+  its corrupted value put into the clean run: ' U' 20.9->34.5, ' Chinese' 62.6->51.5, ' situation' 11.5->9.9, ' question' 1.5->0.9, ' government' 1.0->0.8, ' Government' 1.1->0.9
+  its clean value put into the corrupted run: ' U' 99.1->97.9, ' return' 0.6->1.5, ' Chinese' 0.2->0.6, ' risks' 0.0->0.0, ' situation' 0.0->0.0, ' government' 0.0->0.0
+
+=== head 27.17  size of its write 5.2 (clean), 23.8 (corrupted); biggest change from word 'gh'; cosine of its change with the paper's vector +0.004, ours -0.021
+  clean:             乌 |  User |  Unit |  Wolf |  United |  USS | 烏 |  UX |  USB |  Widget
+  corrupted:         乌 |  United | 烏 |  U |  Uran |  Unified |  USB |  UFO |  Unit |  UI
+  corrupted - clean: 乌 |  United | 烏 |  Unified |  U |  Uran | [U |  USB |  UFO | 鸥
+  clean - corrupted:  brazil |  chinese |  Canadians |  christian |  Maher | 加拿 | cla |  mary |  canadian |  mathematic
+  its corrupted value put into the clean run: ' U' 20.9->53.5, ' Chinese' 62.6->32.6, ' situation' 11.5->9.8, ' government' 1.0->0.6, ' Government' 1.1->0.9, ' question' 1.5->1.3
+  its clean value put into the corrupted run: ' U' 99.1->98.0, ' return' 0.6->1.5, ' Chinese' 0.2->0.5, ' Xin' 0.0->0.0, ' **' 0.0->0.0, ' government' 0.0->0.0
+
+=== head 27.18  size of its write 11.7 (clean), 16.8 (corrupted); biggest change from word 'urs'; cosine of its change with the paper's vector +0.003, ours -0.016
+  clean:              RIP |  RCS |  RNA | RNA |  Responsive |  BSD |  responseType | RCT |  EVE |  Rotation
+  corrupted:          UC |  Rudd |  OPTIONAL |  RCS |  UDP |  WLAN |  Uran |  Rut |  UV |  UCS
+  corrupted - clean: 乌 |  AP |  Uran |  AU | 玉 | 袁 |  UD | \tU |  U |  UIP
+  clean - corrupted:  storefront | bak | caret |  Maher |  cartesian | 針 |  cartoon |  cartoons | 砭 |  defaultManager
+  its corrupted value put into the clean run: ' U' 20.9->33.5, ' Chinese' 62.6->51.9, ' situation' 11.5->10.3, ' question' 1.5->1.2, ' government' 1.0->0.9, ' Government' 1.1->1.0
+  its clean value put into the corrupted run: ' U' 99.1->98.8, ' return' 0.6->0.9, ' Chinese' 0.2->0.3, ' Xin' 0.0->0.0, ' risks' 0.0->0.0, ' government' 0.0->0.0
+
+=== head 28.3  size of its write 15.4 (clean), 31.3 (corrupted); biggest change from word 'urs'; cosine of its change with the paper's vector -0.003, ours -0.014
+  clean:             大 | 小 |  Hobby | 网 | \\D | 筐 | fone |  Lodge |  F |  Lod
+  corrupted:          F | 大 |  Ald | **\n\n |  Hobby |  W | 网 | \\D |  Влад |  L
+  corrupted - clean:  F |  Ald |  Aval |  W |  Hipp | **\n\n |  Lud |  L |  Ced |  N
+  clean - corrupted:  basketball |  chemical |  blackColor |  blackjack |  blackout |  biomedical |  bookstore |  photographic |  doctoral |  journalistic
+  its corrupted value put into the clean run: ' U' 20.9->39.7, ' Chinese' 62.6->46.6, ' situation' 11.5->9.9, ' question' 1.5->1.1, ' Government' 1.1->0.8, ' government' 1.0->0.8
+  its clean value put into the corrupted run: ' U' 99.1->98.2, ' return' 0.6->1.3, ' Chinese' 0.2->0.4, ' Xin' 0.0->0.0, ' People' 0.0->0.0, ' risks' 0.0->0.0
+
+5 s
+CARDS OK

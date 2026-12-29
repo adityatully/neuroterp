@@ -1,0 +1,112 @@
+
+HEAD 26.8  alone 17.8/30.0 (lost/returned); all parts together 17.8/30.0; last step of ICA 9.6e-05, 9.6e-05; far from a bell curve (median kurtosis) ICA 20.0, PCA 14.1, random 13.8
+  comes back on the other half of the texts (cosine 0.9): 31 of 128 (random parts: mean best cosine 0.47, ICA 0.60)
+  parts needed for 80% of the head's effect: ICA 12, PCA 10, random [8, 9, 9, 12, 13]   |  parts that make 80% of all pushes: ICA 43, PCA 31, random [41, 46, 47, 47, 48]
+  pushes for / against: ICA 36/-13, PCA 30/-8, random 0 37/-15
+  => ICA helps here by the rule: False
+   part 54: 2.6/6.3  size -0.0 -> -7.3, stable 0.47
+      corrupted adds:  users |  customers |  players |  students |  consumers |  tourists |  citizens |  residents
+      corrupted takes away:  Roberts |  Rosenberg |  Daniels |  Levine |  Nicola |  Nielsen |  Jacques |  Matthews
+      strongest at the words:  providing |  Twitter | 4 |  of |  of |  its |  to |  freshman |  to |  of |  its | gh |  requiring | 的
+   part 13: 2.4/2.6  size +5.1 -> -1.1, stable 0.26
+      corrupted adds:  areas | .� | ;. | \xa0 | ," |  interiors | \xadtion |  Î
+      corrupted takes away: 出版社 | 团队 | 研究员 | スタッフ | 主办方 | 研究人员 |  researcher |  curator
+      strongest at the words: 4 |  of | 1 | 7 |  a |  in |  the |  the | ie |  a | Russ |  to | 斯 | S
+   part 82: 1.4/2.7  size -5.3 -> +2.7, stable 0.78
+      corrupted adds:  scholars |  observers |  historians |  researchers |  commentators | 学者 | 研究人员 |  analysts
+      corrupted takes away:  [… |  ...\n |  […] |  … | ssue |  ... |  � | АО
+      strongest at the words:  la |  Crisis |  some |  to |  par | 美国 |  par |  by | 數 | 白 |  les | 传 |  by |  by
+   part 121: 0.6/2.0  size -2.3 -> -4.5, stable 0.93
+      corrupted adds:  residents |  customers |  passengers |  families |  citizens |  learners |  inhabitants |  users
+      corrupted takes away: `: |  chaud | William |  Robertson |  качества |  William |  ...\n | Represent
+      strongest at the words:  his |  the |  of | 中 |  of |  the |  his |  of |  de |  and |  those |  his |  this |  China
+   part 46: -1.8/-2.5  size -0.6 -> +3.4, stable 0.99
+      corrupted adds: 报纸 | 杂志 | 期刊 |  newspapers | 日报 |  Journal | 刊物 |  journal
+      corrupted takes away:  [… | ...\n |  ...\n |  [... |  […]\n\n |  poles | ... |  [...]
+      strongest at the words:  The |  The |  Angeles |  The |  The |  York |  The |  The |  the |  Wisconsin |  Angeles |  The |  in |  Pop
+CHECK all 128 parts together = the head: True
+
+HEAD 27.17  alone 18.8/11.8 (lost/returned); all parts together 18.8/11.8; last step of ICA 9.8e-05, 9.6e-05; far from a bell curve (median kurtosis) ICA 40.1, PCA 21.2, random 20.5
+  comes back on the other half of the texts (cosine 0.9): 36 of 128 (random parts: mean best cosine 0.44, ICA 0.64)
+  parts needed for 80% of the head's effect: ICA 9, PCA 5, random [9, 12, 13, 13, 14]   |  parts that make 80% of all pushes: ICA 42, PCA 29, random [44, 47, 47, 48, 51]
+  pushes for / against: ICA 23/-7, PCA 22/-7, random 0 26/-10
+  => ICA helps here by the rule: False
+   part 27: 6.5/3.0  size -3.5 -> -20.6, stable 0.99
+      corrupted adds:  D |  C |  N |  Y |  J |  \\( |  S |  W
+      corrupted takes away:  maç | 毛主席 | 宝安 | andes |  viagra | anford | __\r\n |  smarty
+      strongest at the words:  from |  of |  , |  of |  For |  enabled |  , |  is |  The |  so |  on | ， |  of |  against
+   part 3: 3.0/1.5  size -4.1 -> -23.0, stable 0.76
+      corrupted adds: 乌 |  Unit |  Union | _UNIT | (UI | _Unit | UUID | Union
+      corrupted takes away: getc | eger | raig |  jar | 借款人 |  Kemp | 李先生 |  babys
+      strongest at the words: ant | ale |  of | ains | ite |  présence |  treatment | es | ée |  sol |  sociales | ées |  some |  Some
+   part 58: 1.2/1.1  size +2.1 -> +9.9, stable 0.96
+      corrupted adds:  Oasis |  Oscar |  Ocean |  Olymp | 奥 |  Olympia | >O |  Oven
+      corrupted takes away: ijing | Japan | �建 | Japanese |  brazil | ‐ | creativecommons | 糜
+      strongest at the words:  distances | atures |  programme |  the |  only | 兄 | 色 | 项 |  de |  sites |  the | ateurs |  sells | 但在
+   part 8: 1.3/0.9  size -0.2 -> -7.7, stable 0.39
+      corrupted adds:  Lal |  Yong |  Lak |  Perr |  Lov |  Yao |  Brady |  Loch
+      corrupted takes away: 省政府 |  government |  agency |  programmer |  supervisor |  Programmer |  county |  programmers
+      strongest at the words:  gave |  is | 數 |  of |  image |  of | le |  the |  air |  of |  off |  the | 前往 |  the
+   part 36: -0.5/-0.5  size +0.2 -> -2.5, stable 0.99
+      corrupted adds:  america |  amer | *</ | 大唐 |  *</ | 央企 | atican | doğan
+      corrupted takes away:  Л |  Liver |  Lip |  Lily |  Lake |  Lak |  Lime |  Luc
+      strongest at the words:  after | 7 |  a |  in | 高速公路 |   |  opposed | 其他 | 是 |  to | 在 | 疑 | 消耗 |  ,
+CHECK all 128 parts together = the head: True
+
+HEAD 26.10  alone 6.9/13.6 (lost/returned); all parts together 6.9/13.6; last step of ICA 9.9e-05, 9.7e-05; far from a bell curve (median kurtosis) ICA 40.7, PCA 29.6, random 29.5
+  comes back on the other half of the texts (cosine 0.9): 15 of 128 (random parts: mean best cosine 0.44, ICA 0.50)
+  parts needed for 80% of the head's effect: ICA 2, PCA 5, random [3, 4, 5, 5, 5]   |  parts that make 80% of all pushes: ICA 41, PCA 47, random [45, 48, 49, 50, 51]
+  pushes for / against: ICA 26/-16, PCA 23/-13, random 0 30/-20
+  => ICA helps here by the rule: False
+   part 4: 6.2/8.5  size -4.2 -> -14.4, stable 0.66
+      corrupted adds:  .\n |  yes |  [ |  [. |  etc | 呢 |  ,\n |  description
+      corrupted takes away: 放弃了 |  took | 采用了 | 获得了 | 建立了 |  gave |  became |  had
+      strongest at the words:  the |  the |  the |  his |  the |  the |  the |  the |  the |  the |  the |  the |  the | 人的
+   part 34: 1.3/2.9  size -2.2 -> -9.1, stable 0.41
+      corrupted adds: 's | 们的 | ’s |  clients | "\' |  travelers |  customers | ”的
+      corrupted takes away: 准确性 |  correctness | 吃亏 |  dissatisfaction | .Doc | 难过 |  infancy |  siendo
+      strongest at the words:  the |  the | 0 |  the |  the |  the |  the |  workers |  the |  the |  the |  the |  the |  participants
+   part 109: 0.8/1.6  size -0.4 -> +2.9, stable 0.51
+      corrupted adds: .'</ | 's | 所在的 | '</ | ’s | 本人 | 的土地 | �s
+      corrupted takes away: -www | 答复 |  replies |  Wikimedia |  diagram |  Guides |  Questions |  References
+      strongest at the words:  the |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the
+   part 0: 1.1/1.0  size +2.9 -> -6.6, stable 0.28
+      corrupted adds: .$ | .[ |  .$ | ].[ | .")\n |  $\n |  [* | .")\r\n
+      corrupted takes away: SAME | repeat | reverse | same | readOnly | proxy | unique | 同样的
+      strongest at the words: 9 | 3 | 5 |  the |  the | 6 |  my | 9 | 人才 | s |  le |  the | 8 |  the
+   part 25: -3.6/-3.2  size +1.5 -> -5.4, stable 0.75
+      corrupted adds:  took |  went |  got | .ResumeLayout | 感受到了 | 迎来了 |  became |  grew
+      corrupted takes away:  Автор |  description |  . |  .\n\n |  Origin | “. |  , |  derivation
+      strongest at the words:  the |  the | 照 |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the |  the
+CHECK all 128 parts together = the head: True
+
+HEAD 23.21  alone 5.3/5.9 (lost/returned); all parts together 5.3/5.9; last step of ICA 8.6e-05, 9.9e-05; far from a bell curve (median kurtosis) ICA 27.2, PCA 15.2, random 14.6
+  comes back on the other half of the texts (cosine 0.9): 27 of 128 (random parts: mean best cosine 0.36, ICA 0.59)
+  parts needed for 80% of the head's effect: ICA 5, PCA 4, random [8, 9, 9, 9, 10]   |  parts that make 80% of all pushes: ICA 44, PCA 33, random [44, 44, 48, 49, 51]
+  pushes for / against: ICA 10/-4, PCA 11/-5, random 0 10/-5
+  => ICA helps here by the rule: False
+   part 125: 1.4/1.9  size -1.3 -> -6.9, stable 0.97
+      corrupted adds:  tourists |  citizens |  residents |  employees | \tusers |  customers |  borrowers |  inmates
+      corrupted takes away:  \\` |  * |  $( |  $\\ |  *(* |  `$ |  ** |  `\\
+      strongest at the words:  and | 讀 |  and |  and |  ou |  et |  and |  and |  and | 聽 |  les |  and |  et |  or
+   part 90: 1.2/1.9  size -1.1 -> -5.0, stable 0.45
+      corrupted adds: 女性 | 妇女 |  women | 艺术品 |  females |  Images | women |  artworks
+      corrupted takes away: 在一旁 | ：</ | ctxt | （ | 端正 | <br | hift |  （
+      strongest at the words:  and |  and |  other |  and |  and |  relationships |  and |  the |  and |  and |  or |  and |  religious |  other
+   part 121: 0.3/0.8  size +0.2 -> +1.2, stable 0.98
+      corrupted adds:  .$ |  $ |  $\n\n |  three |  changes |  ,$ |  * |  multipart
+      corrupted takes away: 记者 |  historian |  historians |  journalist |  reporter |  commentators | 学者 | 经济学家
+      strongest at the words: 和 |  and |  and |  et |  and |  , |  and | ′ |  than |  and |  sheep |  ou |  and |  and
+   part 53: 0.3/0.4  size +0.3 -> +1.3, stable 0.25
+      corrupted adds:  `` |  becoming |  ```\n |  \\\\\n | \\",\n | `"]\n | `` |  Elk
+      corrupted takes away: 党的领导 | 限购 |  sexist | 暖气 |  homophobic |  misogyn | 冷冻 | udder
+      strongest at the words:  and | 或 |  or | 陶 |  and |  and |  and |  and |  and |  or | 及 |  and | 和 |  /
+   part 74: -0.4/-0.6  size +0.5 -> +2.5, stable 0.42
+      corrupted adds: 问题是 | 蒋介石 |  McCain | 焦虑 | 管理者 |  Gün | 曹操 |  Saddam
+      corrupted takes away: ` | `\\ |  [* | `, |  * | [` | `\n | [*
+      strongest at the words:  by |  ; |  some |  he |  and |  while |  and |  , | 你 |  while |  , |  as | 與 | -a
+CHECK all 128 parts together = the head: True
+
+THE RULE: ICA helps in 0 of 4 heads (needs 3)
+50 s
+ICA OK

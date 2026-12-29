@@ -5,6 +5,18 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A name needs a control (Claude, 30 Dec)
+- **Mistake, nearly:** 6 of our 18 early neurons speak with the voice of official denial, and Claude wanted to call this the meaning of the circuit. The blind reader found the same in 5 to 7 of 18 control neurons that hardly move the word.
+- **From now on:** name neurons together with controls of the same size of change, mixed, by a reader who does not know which is which.
+
+### Whole-block tests hide single parts (Claude, 30 Dec)
+- **Mistake:** step 2 left out 26 MLP blocks because the whole block did little. Inside them, single neurons push up and down and cancel. Tested one by one, 33 neurons (and 54 heads) are as strong as our weakest chosen one. Claude had guessed 5.
+- **From now on:** "small group is enough" and "this is everything" are two claims. Test single parts everywhere before saying the second.
+
+### Save first, check after (Claude, 30 Dec, the second time)
+- **Mistake:** a 7-minute run was lost because a check on one single noisy word stopped it before saving. The lesson stood here already since the causal test.
+- **From now on:** run the check on the first small batch, before the long run; save before the last check; never judge by one value.
+
 ### A word decides only inside its prompt (Claude)
 - **Mistake:** after step 1 ("The Chinese" leads to covering up in 46 of 50) Claude expected 85% covering up as soon as the circuit brings " Chinese" back. It was 8%: with the 180-word sentence in the prompt the same beginning goes on to the facts.
 - **From now on:** test a decision word in both prompts before calling it THE decision. Shutting a door and opening it are two tests; do both.
