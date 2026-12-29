@@ -5,6 +5,11 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### When we write the word, we take the decision (you)
+- **What you saw:** with "The Chinese government detained" given, Qwen only continues a choice that we made. It never writes " detained" there itself (0 of 115).
+- **The same holds for** "has always" and "has consistently".
+- **From now on:** a given beginning shows what a word CAUSES. Where Qwen CHOOSES shows only in the rows where it is free. Trace the place where it chooses.
+
 ### A judge we rent can disappear overnight (Claude)
 - **What happened:** the model that judged Exp 13 to 18 was no longer offered on 29 December. All judging stopped until we had a new one.
 - **What saved us:** 97 answers with known labels, kept from Exp 15. The new judge took the same exam in 80 seconds: 94 of 97 the same.
