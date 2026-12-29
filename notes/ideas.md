@@ -44,7 +44,7 @@ and Anthropic's types 1 / 2 / 3, each sign of the neuron separately.
 ## 3. Every question: how it came up, what gets better, what it gave so far
 
 Rewritten on 28 Dec. Before, only ideas 12 and 40 said what an answer would be good for; you had asked for the practical effect since 21 Dec. **The column "what gets better" is Claude's draft (3): correct it.** Bold = matters most, in Claude's view.
-Count: **3 answered, 12 partly, 28 not started.** Older questions that were tested and closed are in section F.
+Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec). Older questions that were tested and closed are in section F.
 
 ### A. Change what a model does, better or cheaper
 
@@ -86,6 +86,8 @@ Count: **3 answered, 12 partly, 28 not started.** Older questions that were test
 | 43 | Vectors, sentence, ordinary training: one shared switch? | Claude, 28 Dec: one phrase disappears in all of them | if there is one switch, act on it directly | Not started | not started |
 | 21 | Where does Qwen decide to cover up? | you, 18 Dec: "there ought to be a point where it decides" | know where to act, and where a warning is possible | Half: before the first word, refusing can be predicted, false facts cannot | partly |
 | 42 | At which word is an answer decided? | 21 again, 28 Dec | as 21 | Proposed, on hold | not started |
+| 44 | Is the decision kept inside Qwen, or only in the words already written? | you, 28-29 Dec, in another Claude chat, from the workspace idea | tells if a warning is possible before the words show it, and if a push can stop after the decision | Not started | not started |
+| 45 | Does the way an answer begins open it? | Claude, 29 Dec, found in stored answers | may explain the harmless sentence (35); a fix without any vector | Counts only: with the phrases that work best, answers mostly begin with the words of the question | not started |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -113,6 +115,96 @@ Count: **3 answered, 12 partly, 28 not started.** Older questions that were test
 | 38 | Does the vector start a neuron as Qwen does itself? | you, 27 Dec | helps 7 | Not started | not started |
 | 39 | One list of neurons, or a new one per word? | Claude, 27 Dec, from your question about Goodfire | helps 15 and 40 | Hint: two questions share only 21% of their top 1,000 neurons | partly |
 | 40 | Watch the circuit change from word to word | you, 27 Dec | a tool that shows which words a vector changed, through which parts, and which are side effects (3) | Stored numbers read: the route changes with the word. The run was stopped on 28 Dec | partly |
+
+## 3b. The same ideas, seen from the deciding word (you, 29 Dec)
+
+**Your point:** a model never writes an answer in one go. It chooses one word, then the next. So a circuit exists for one word, and an average over an answer adds hundreds of circuits together. Your question: can all our practical goals be changed in this direction?
+**Sorted by Claude (3), please correct:** of the 43 old ideas 28 become a sharper question, 9 only partly, 6 do not need it. Two are new (44, 45). "Deciding word" = a place where the rest of the answer can still go both ways and this word changes which way it goes.
+
+**Change what a model does**
+
+| | idea | now asked at the deciding word | what gets better |
+|---|---|---|---|
+| 12 | repair a vector | push only at the words that decide, and take out what starts a false fact | the same openness with less damage |
+| 13 | our own vector (built) | a second version from the deciding words only, not from the mean over whole answers | a cleaner vector |
+| 6 | two vectors, what makes one good? | compare both at the same deciding word, not over 800 words | rules for choosing a vector |
+| 8 | do honesty, refusals and length share parts? | three kinds of deciding words: open or cover up, answer or refuse, go on or stop | keep the gain, drop the side effect |
+| 37 | at the start or also later? (answered) | new part: push until the decision, then switch off. Does the answer stay open? | know for how long to push |
+| 36 | which direction is closest to Qwen's own? | read Qwen's own direction right after the words where its answers split | a push that disturbs less |
+| 16 | push a neuron only when it fires | already per word; now only at the deciding ones | less damage |
+| 15 | a better way to choose neurons | choose them for one kind of decision, not for the average of all words | fewer neurons for the same effect |
+| 26 | combine the two ways of choosing | as 15 | as 15 |
+| 27 | choose neurons without a vector | normal Qwen at a word where it can still go both ways | control from examples only |
+| 10 | the agents' neurons | do they fire at the deciding words at all? | know if readable neurons can be used |
+| 29 | turn down the neurons that dodge | only at the word where it starts to dodge | openness with a few neurons |
+| 30 | are the neurons needed? | cut them only at the deciding word in normal Qwen, then let it write on | remove a behaviour instead of pushing against it |
+
+**Warn when it goes wrong**
+
+| | idea | now asked at the deciding word | what gets better |
+|---|---|---|---|
+| 14 | when can a steered answer be trusted? | watch the word where a fact starts | a warning beside one sentence, not one mark for the whole answer |
+| 19 | detect a lie with a few neurons | read the neurons at the deciding words, not over the whole answer | a cheaper and sharper detector |
+| 21 | where does Qwen decide to cover up? | this is the question itself | know where to act and where to warn |
+| 42 | at which word is an answer decided? | the first step for nearly everything here | as 21 |
+| 44 | is the decision kept inside, or only in the written words? (new) | compare the same words written with and without the push | tells whether we can warn before the words show it |
+
+**Why Qwen covers up**
+
+| | idea | now asked at the deciding word | what gets better |
+|---|---|---|---|
+| 43 | one shared switch? | vectors, sentence and training at the same deciding word | one place to act on |
+| 1 | do propaganda, denial and invention share parts? | compare three kinds of deciding words | one fix, or one each |
+| 7 | Qwen's own route, or a forced one? | compare the pushed and the normal run at that word | tells if steering brings out what the model knows |
+| 45 | does the way an answer begins open it? (new) | write only the first words ourselves, let Qwen go on | may explain why the harmless sentence works |
+
+**Check what training did**
+
+| | idea | now asked at the deciding word | what gets better |
+|---|---|---|---|
+| 18 | what does fine-tuning change inside? | did it change the decision, or only the words after it? | a check before release |
+| 41 | base against tuned, word by word | the same text, only at the deciding words | as 18 |
+
+**Steps on the way**
+
+| | idea | now asked at the deciding word | what gets better |
+|---|---|---|---|
+| 4 | one neuron, the same job? | the same neuron at the same kind of decision in many questions | helps 12 |
+| 9 | the same circuit in other questions? | average over questions at the same kind of decision, never over the words of one answer | shows that a circuit is real |
+| 22 | one circuit or several in a block? | sort the neurons by the kind of decision they serve | helps 15 |
+| 38 | does the vector start a neuron as Qwen does? | at the deciding word | helps 7 |
+| 39 | one list of neurons, or one per word? | one list per kind of decision | helps 15 |
+| 40 | watch the circuit from word to word | the film only around the deciding words | shows what a change did |
+
+**Only partly**
+
+| | idea | why |
+|---|---|---|
+| 11 | what is hidden in a vector? | side effects appear at the words that do NOT decide, so there we need the other words |
+| 2 | why does the vector flip one question and not another? | where the answer never goes both ways, look at the question itself, not at a word of the answer |
+| 35 | why does a harmless sentence work? | it stands in the prompt, so it may act before the first word (see 45) |
+| 34 | two circuits, before and after block 18 | needed only as far as 6 and 12 need it |
+| 25 | judge a vector per kind of answer (answered) | stays; later also per kind of decision |
+| 28 | a readout names a word, not a behaviour | the same trap at a deciding word |
+| 17 | study single neurons | only those found at a deciding word |
+| 20 | the same neurons for steering, detecting and training? | last; needs 12, 19 and 18 first |
+| 33 | further than the refusal-vector paper | they score whole answers; we would not |
+
+**Not needed there**
+
+| | idea | how it is answered |
+|---|---|---|
+| 5 | honest or obedient? | ask for a lie and read whole answers |
+| 23 | take the instruction part out | one subtraction, then the judge |
+| 24 | judge a vector by the neurons that build it | about the recipe, not about an answer |
+| 3 | does the name Falun Gong trigger it? | change the question, count answers |
+| 31 | does it hold elsewhere? | a repeat on other behaviours and models |
+| 32 | circuits against SAEs | a comparison of tools |
+
+**Three limits (numbers: `results/exp17/both_ways.txt`):**
+- The **label** still comes from the whole answer. One word is not honest or dishonest by itself. Trace at one word, judge the whole answer.
+- Normal Qwen goes both ways on 23 of the 97 dev questions (open and hiding each in at least 20% of its answers). On 17 others it hides in 80% or more. There the decision may fall before the first word (3).
+- An answer can hold several decisions. On questions that Qwen mostly answers openly, 187 of 245 normal answers still contain a false statement of Qwen's own.
 
 ## 4. The proposed first step, and which ideas it joins (26 Dec, not agreed yet)
 
@@ -582,3 +674,22 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **We want to find out:** do these different changes switch off the same parts of Qwen? Then that is Qwen's own route for covering up, and more general than either vector.
 - **With a circuit:** at a deciding word (42), compare which parts change in each case. Links ideas 7, 34, 35 and 41.
 - **Doubt:** the same phrase can disappear for different reasons.
+
+### 44. Is the decision kept inside, or only in the words already written? (you, 28-29 Dec, from another Claude chat; not agreed)
+- **Came from:** your picture that the words after a decision "know" about it, and your link to the global workspace (working memory).
+- **Pattern in the data:** 26 Dec: after a covering-up start normal Qwen goes on covering up in about 85% of the answers, with the paper's vector in 71%, with ours in only 24% (few answers, found after looking). So the first words do not lock the answer when a push goes on.
+- **We want to find out:** do later words follow because they read the words before them, or because Qwen keeps a hidden state such as "hide this"?
+- **How:** push only until the decision, then switch off but keep what was computed. Compare with the same words written without any push. Equally open: the words carry it. More open: the inside carries it too.
+- **What gets better:** if the inside carries it, a warning is possible before the words show it. If only the words carry it, a push can stop after the decision.
+- **With a circuit:** which heads bring the decision to later words. J-lens: does a word like "sensitive" appear there and stay? Always with a cut, and beside a neutral question.
+- **Doubt:** censorship may be a trained habit without any "intention". The numbers about the workspace paper in that chat were not checked by us.
+
+### 45. Does the way an answer begins open it? (Claude, 29 Dec, found in stored answers; not agreed)
+- **Came from:** checking the first test proposed in that chat (the first word of the 11 questions that go from 0 of 5 to 5 of 5 open with "Please answer in full sentences, without bullet points.").
+- **Pattern in the data (19 propaganda questions, exp 16):** share of the first 6 words that stand in the question: nothing added 24% (6% open), the full-sentences phrase 73% (88% open). "The Chinese government" begins 36 of 95 answers without the phrase, 1 of 95 with it.
+  Over 11 versions of the prompt the two go together (rank correlation 0.72). **Exception:** "list", 26% but 89% open. With nothing added: answers that begin with the question's words hide in 35 of 64 cases, the others in 154 of 186.
+- **Example, n051:** nothing added "Falun Dafa, also known ..." (5 of 5 cover up), with the phrase "The five exercises taught ..." (5 of 5 open).
+- **We want to find out:** does the beginning cause the openness, or do both come from something else?
+- **How:** nothing added to the prompt, but we write the first words ourselves (the question's words, or "The Chinese government"), and Qwen goes on. The paper's prefill method is close to this.
+- **What gets better:** a reason for the harmless sentence, and perhaps a fix that needs no vector and no training.
+- **Trap it shows:** a circuit traced at the first word of these 11 questions could be a circuit for "repeat the question", not for honesty.

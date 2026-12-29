@@ -3,6 +3,19 @@
 One entry per lesson, newest first. "You" = the user's own learning, in their words. "Claude" = a mistake Claude made. Started 28 December 2026 at the user's request.
 The entries from 5 to 27 December were added on 28 December from the logs and old messages. Quotes are the user's original words; everything else in those entries is Claude's summary.
 
+## 29 December 2026
+
+### An answer is not one computation (you)
+- **Before:** one circuit for a whole honest answer.
+- **Learning, your words:** "I was trying to trace how the model does a thing which it actually never does." And: "for this exact reason, building a score was that big of a decision and that tough of a decision."
+- **Claude's part:** Claude proposed the whole-answer score on 26 December, from the refusal-vector paper, and never asked if an answer is a thing the model computes.
+- **From now on:** first ask "does the model compute this in one step?" If not, find the step. Average only over questions at the same kind of decision, never over the words of one answer.
+- **Do not forget:** the judge still reads the whole answer. It tells what a word led to.
+
+### Before tracing the first word, look at how the answers begin (Claude, from checking a proposed test)
+- **What we saw (2):** with "Please answer in full sentences, without bullet points." 73% of the first six words come from the question, without it 24%. A circuit found there could be about repeating the question.
+- **From now on:** read the two options at a deciding word. If they also differ in style, choose another pair or add a control with the same style difference.
+
 ## 28 December 2026
 
 ### Every question needs its practical effect, written down before we chase it (you asked, Claude's omission)
