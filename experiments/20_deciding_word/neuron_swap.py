@@ -64,7 +64,7 @@ if __name__ == "__main__":
     t0 = time.time(); NW, UE = s.g("model.norm.weight"), s.g("lm_head.weight"); S = s.base({"clean": s.enc(s.PRE + s.N + s.POST), "corrupted": s.enc(s.PRE + s.N + s.SENT + s.POST)}); A, F, X = {}, {}, {}
     for m in S: A[m], F[m], X[m] = one(S[m])
     d = X["clean"] - X["corrupted"]; way = lambda r: (100 * (X["clean"] - r["clean"]) / d, 100 * (r["corrupted"] - X["corrupted"]) / d); r, norms = singles(S, A, F); lost, ret = way(r); print(f"singles done {time.time() - t0:.0f} s", flush=True)
-    size = ((A["corrupted"] - A["clean"]).abs() * norms).cpu(); G = {k: {m: estimate(S[m], F[m], m, k == "relp") for m in S} for k in ("relp", "grad")}; da = A["corrupted"] - A["clean"]; est = {k: (-100 * (G[k]["clean"][0] * da).cpu().double() / d, -100 * (G[k]["corrupted"][0] * da).cpu().double() / d) for k in G}
+    size = ((A["corrupted"] - A["clean"]).abs() * norms).cpu(); G = {k: {m: estimate(S[m], F, m, k == "relp") for m in S} for k in ("relp", "grad")}; da = A["corrupted"] - A["clean"]; est = {k: (-100 * (G[k]["clean"][0] * da).cpu().double() / d, -100 * (G[k]["corrupted"][0] * da).cpu().double() / d) for k in G}
     orders = {"both": (lost + ret).flatten().argsort(descending=True), "lost": lost.flatten().argsort(descending=True), "returned": ret.flatten().argsort(descending=True), "relp": (est["relp"][0] + est["relp"][1]).flatten().argsort(descending=True), "grad": (est["grad"][0] + est["grad"][1]).flatten().argsort(descending=True), "size": size.flatten().argsort(descending=True)}
     rows, tag, tm = [], [], []
     def add(name, idx, teams=False): x = torch.zeros(NB * NN, dtype=torch.bool); x[idx] = True; rows.append(x.view(NB, NN)); tag.append(name); tm.append(teams)
