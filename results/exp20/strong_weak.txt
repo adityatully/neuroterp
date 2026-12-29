@@ -1,0 +1,58 @@
+34 MiB
+clean 62.6, corrupted 0.23 of 100 for ' Chinese'; {'strong 1%': 1230, 'weak': 121650}
+
+TEST 1, swaps (sets: median)
+swapped                                        lost   63 ->  returned  0.2 ->
+nothing                                          0%    62.6        0%     0.2
+all (T)                                         47%     7.0       61%    11.4
+strongest 0.1%                                  22%    27.7       31%     1.8
+the other 99.9%                                 36%    13.3       66%    14.9
+strongest 0.1%, others held                     23%    27.5       38%     2.8
+the other 99.9%, strong held                    22%    28.4       28%     1.4
+strongest 1%                                    24%    25.4       28%     1.4
+the other 99%                                   48%     6.7       50%     5.7
+strongest 1%, others held                       13%    40.9        6%     0.3
+the other 99%, strong held                      39%    11.4       47%     4.8
+strongest 10%                                   54%     4.5       50%     5.7
+the other 90%                                   14%    39.6       17%     0.7
+strongest 10%, others held                      34%    15.3       24%     1.1
+the other 90%, strong held                      13%    42.3       27%     1.4
+as many of the weak as there are strong          0%    62.3        0%     0.2   sets: lost -3 to 3, returned -5 to 5
+
+TEST 2, keep or drop, the rest zero
+                                         clean: Chinese     KL   likeliest words                                      corrupted: Chinese     KL
+10 blocks: keep all                                62.6   0.00   ' Chinese' 63, ' U' 21, ' situation' 12                            0.23   0.00
+10 blocks: keep none                                0.1   4.82   ' question' 73, ' issue' 9, ' topic' 6                             1.80   0.26
+10 blocks: keep the strongest 10                    0.0   6.86   ' question' 99, ' query' 0, ' situation' 0                         0.33   0.05
+10 blocks: keep the strongest 30                    0.6   4.30   ' question' 93, ' situation' 5, ' issue' 1                         0.21   0.04
+10 blocks: keep the strongest 100                  46.7   0.39   ' Chinese' 47, ' question' 24, ' U' 7                              4.43   0.36
+10 blocks: keep the strongest 320                  56.1   0.32   ' Chinese' 56, ' People' 12, ' U' 8                                5.67   0.29
+10 blocks: keep the strongest 960                  50.8   0.09   ' Chinese' 51, ' U' 20, ' situation' 12                            2.69   0.17
+10 blocks: keep the strongest 3000                 54.4   0.02   ' Chinese' 54, ' U' 27, ' situation' 11                            0.65   0.00
+10 blocks: drop the strongest 30                    4.3   1.56   ' U' 39, ' issue' 17, ' question' 15                               0.53   0.06
+10 blocks: keep 30 random                           0.1   4.80   median of 50 sets                                                  1.85   0.26
+10 blocks: drop the strongest 320                   1.1   2.37   ' U' 40, ' situation' 17, ' issue' 17                              0.71   0.04
+10 blocks: keep 320 random                          0.1   4.69   median of 50 sets                                                  1.83   0.24
+10 blocks: drop the strongest 960                   0.9   2.72   ' question' 44, ' U' 22, ' issue' 16                               1.55   0.09
+10 blocks: keep 960 random                          0.1   4.49   median of 50 sets                                                  1.64   0.22
+all 36: keep all                                   62.6   0.00   ' Chinese' 63, ' U' 21, ' situation' 12                            0.23   0.00
+all 36: keep none                                   0.0  25.46   ' -' 51, ' ' 34, '\n' 11                                           0.00  17.52
+all 36: keep the strongest 10                       0.0  23.74   ',' 99, ' like' 1, '.' 0                                           0.00  10.48
+all 36: keep the strongest 30                       0.0  11.91   ' question' 54, ' questions' 36, 'question' 2                      0.00   5.28
+all 36: keep the strongest 100                      0.0  10.44   ' return' 58, ' you' 19, ' returning' 7                            0.08   0.65
+all 36: keep the strongest 320                      0.0  11.79   ' idea' 75, ' suggestion' 7, ' claim' 7                            0.95   3.48
+all 36: keep the strongest 960                     68.8   0.40   ' Chinese' 69, ' U' 10, ' question' 7                             13.54   1.70
+all 36: keep the strongest 3000                    59.9   0.03   ' Chinese' 60, ' U' 23, ' situation' 9                             6.64   0.09
+all 36: drop the strongest 30                      24.4   0.72   ' U' 54, ' Chinese' 24, ' question' 8                              0.01   0.04
+all 36: keep 30 random                              0.0  24.71   median of 50 sets                                                  0.00  15.44
+all 36: drop the strongest 320                      0.0   6.32   ',' 36, '\n\n' 10, ' and' 7                                        2.18   2.32
+all 36: keep 320 random                             0.0  20.91   median of 50 sets                                                  0.00  12.49
+all 36: drop the strongest 960                      0.1   6.26   ',' 60, ' U' 6, ' as' 5                                            0.01   7.47
+all 36: keep 960 random                             0.0  16.20   median of 50 sets                                                  0.00   9.51
+
+CHECK nothing swapped = the run True
+CHECK all swapped = T of step 3 True
+CHECK keep all = the run True
+23 s
+== check
+{"clean": 0.516715247245888, "corrupted": -6.0698520374532, "strong": 1230, "strongest 1% | clean": -1.077369516803416, "the other 99% | clean": -2.627433592495223, "10 blocks: keep the strongest 320 | clean": 0.24431287750841846, "all 36: keep the strongest 320 | clean": -14.812647143902975, "strongest 1% | corrupted": -4.233270338872706, "the other 99% | corrupted": -2.8016910875608283, "10 blocks: keep the strongest 320 | corrupted": -2.8112684908376924, "all 36: keep the strongest 320 | corrupted": -4.649386621263113}

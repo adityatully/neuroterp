@@ -5,6 +5,11 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Small one by one is not small together (Claude)
+- **Mistake:** Claude saw that single weak neurons do little and mostly cancel, and guessed that the strong 1% does nearly everything. Swapped together, the other 99% moved the word twice as much (48% against 24%).
+- **The sign was there:** the sums already showed 52% left over for the 99%. Claude looked at the weakest half only.
+- **From now on:** before "these do not matter", swap them all together. "Enough to write the word" and "makes the difference between two runs" are two questions; test both.
+
 ### A net target is easy to pass (Claude)
 - **Mistake:** the rule of exp 20 step 3 asked for 80% of what all neurons do together. That number is what is left after huge pushes up and down cancel, so 30 neurons could do more than all 122,880.
 - **From now on:** beside a net total, report the sum of the pushes up and down before fixing a target.
