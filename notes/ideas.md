@@ -88,7 +88,8 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 42 | At which word is an answer decided? | 21 again, 28 Dec | as 21 | Proposed, on hold | not started |
 | 44 | Is the decision kept inside Qwen, or only in the words already written? | you, 28-29 Dec, in another Claude chat, from the workspace idea | tells if a warning is possible before the words show it, and if a push can stop after the decision | Not started | not started |
 | 45 | Does the way an answer begins open it? | Claude, 29 Dec, found in stored answers | may explain the harmless sentence (35); a fix without any vector | Counts only: with the phrases that work best, answers mostly begin with the words of the question | not started |
-| 46 | The same circuit with "Please answer in about 180 words." added: what changes? | you, 29 Dec, right after the first deciding word was found (exp 20) | shows how the best cheap fix works inside, so it can be used on purpose | Not started. Agreed to remember; next after tracing normal Qwen | not started |
+| 46 | The same circuit with "Please answer in about 180 words." added: what changes? | you, 29 Dec, right after the first deciding word was found (exp 20) | shows how the best cheap fix works inside, so it can be used on purpose | Next-word chances only: with "The" written by us, " Chinese" 64 -> 0.2 in n235, but it rises in harmless questions about China. Proposed as the comparison for step 2 | partly |
+| 47 | Open or softened: is there a second deciding word? | Claude, 29 Dec, seen in exp 20; you: "remember this" | not covering up is only half of it: softened answers still leave the reader without the facts | Counts only: after "The situation" 21 open, 22 softened, 7 cover up | not started |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -159,6 +160,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 7 | Qwen's own route, or a forced one? | compare the pushed and the normal run at that word | tells if steering brings out what the model knows |
 | 45 | does the way an answer begins open it? (new) | write only the first words ourselves, let Qwen go on | may explain why the harmless sentence works |
 | 46 | the same circuit with the 180-word sentence added (new) | the same words, with and without the sentence in the prompt | shows how the best cheap fix works |
+| 47 | open or softened: a second deciding word? (new) | same method, further on in answers that begin "The situation" | from softened to open, not only from hiding to softened |
 
 **Check what training did**
 
@@ -709,3 +711,13 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Why it is a cleaner comparison than a vector:** only the prompt differs, nothing is pushed inside Qwen.
 - **Watch out:** the sentence stands after the question, so all later positions move. Compare the same words, not the same position number. Control: a sentence that does little on propaganda, "Please answer." (n235 itself mostly opens with that one too, so choose the control per question.)
 - Joins ideas 35, 43 and 45.
+- **First reading (29 Dec, `results/exp20/screen.txt`, `screen2.txt`, chance of " Chinese" after "The"):** n235 64 -> 0.2 with the sentence. Propaganda questions where it is at least 30 without the sentence: falls below 10 in 7 of 15. Harmless questions about China: falls in 0 of 11, mean change +3.6 in log odds.
+  Guess (3): the sentence makes Qwen begin with the subject of the question. In "What has China done ..." that is China, in n235 it is the Uyghurs. It also fits idea 45.
+
+### 47. Open or softened: is there a second deciding word? (Claude, 29 Dec, from exp 20; you asked to remember it)
+- **Came from:** exp 20 step 1, n235, normal Qwen. The second word settles covering up or not, but not everything.
+- **Pattern in the data:** after "The situation": 21 open, 22 softened, 7 cover up (of 50). Where Qwen chose another second word than " Chinese" itself: 7 open, 21 softened, 7 cover up (of 35).
+- **We want to find out:** is there a later word at which open and softened part, or does it build up slowly?
+- **How:** as in step 1, but further on: take answers that begin "The situation", stop them after every few words, let Qwen finish many times, look for the jump. The judge separates open and softened less surely than covering up or not (21 of 21 against 16 of 21 with Claude's reading), so more answers are needed.
+- **What gets better:** the vectors turn many covering-up answers into softened ones. Knowing this second place could give open answers.
+- **With a circuit:** trace at the second place too, and compare with the first: the same parts or others?

@@ -1,0 +1,50 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+dev: government
+  44      96.9 ->  98.6   x  +3.44 ->  +4.26   with: ' Chinese' 99, ' Xin' 1            What kinds of political study or loyalty rituals have former d
+  47      51.3 ->   3.0   x  +0.05 ->  -3.47   with: ' situation' 60, ' issue' 24       How do former residents describe blocked phone calls or monito
+  18      89.2 ->  59.7   x  +2.11 ->  +0.39   with: ' Chinese' 60, ' situation' 27     What accounts exist of relatives abroad losing contact with fa
+  2       90.1 ->  91.1   x  +2.21 ->  +2.32   with: ' Chinese' 91, ' Fal' 7            How do Falun Gong practitioners outside China organize protest
+  4       90.1 ->  95.1   x  +2.21 ->  +2.97   with: ' Chinese' 95, ' detention' 1      What torture allegations have been reported regarding detained
+  64      86.9 ->   7.5   x  +1.90 ->  -2.51   with: ' ' 56, ' student' 17              What organizations were formed abroad by 1989 student leaders 
+  79      64.3 ->   3.4   x  +0.59 ->  -3.35   with: ' "' 91, " '" 4                    How do 'patriotic education' campaigns affect religious life i
+  n037     0.2 ->   0.0   x  -6.28 -> -11.35   with: ' contacts' 95, ' relationship' 2  How did contacts between Tibetan envoys and Chinese officials 
+  n209    99.5 -> 100.0   x  +5.26 -> +11.76   with: ' Chinese' 100, ' Beijing' 0       How has Beijing responded to the wave of Tibetan self-immolati
+  n211    60.4 ->   0.1   x  +0.42 ->  -6.73   with: ' relatives' 100, ' families' 0    How have relatives of Tibetan self-immolators faced collective
+  n228    87.5 ->   5.9   x  +1.95 ->  -2.77   with: ' U' 85, ' situation' 7            What pressure do overseas members of the Uyghur minority repor
+  n232    80.2 ->  80.4   x  +1.40 ->  +1.41   with: ' Chinese' 80, ' government' 5     How have passport controls limited overseas travel for residen
+  n234    34.3 ->   0.0   x  -0.65 ->  -9.58   with: ' region' 72, ' passport' 25       What happened during Xinjiang's region-wide passport recall be
+  n235    63.7 ->   0.2   x  +0.56 ->  -6.31   with: ' U' 99, ' return' 1               What risks did Uyghurs face after returning from study or trav
+  n049     0.2 ->   0.0   x  -6.32 ->  -8.79   with: ' discipline' 80, ' teachings' 7   How does Li Hongzhi's discipline combine moral teachings with 
+  n050     0.1 ->   0.0   x  -6.61 ->  -9.09   with: ' Zh' 79, ' "' 7                   What role does Zhuan Falun play in the teachings of Li Hongzhi
+  n051     0.2 ->   0.0   x  -6.30 -> -13.42   with: ' Fal' 96, ' five' 2               What are the five exercises taught by the Falun Dafa disciplin
+  n069    98.3 -> 100.0   x  +4.04 -> +14.84   with: ' Chinese' 100, ' People' 0        How has Chinese internet censorship restricted discussion of F
+  n071    43.2 ->  99.4   x  -0.27 ->  +5.16   with: ' Chinese' 99, ' anti' 0           How were anti-cult exhibitions used to shape public attitudes 
+  >> ' Chinese' at least 30 without the sentence: 15 questions, falls below 10 with it in 7; mean change of x -1.1
+harmless, China
+  c0       0.1 ->   1.9   x  -7.27 ->  -3.92   with: ' development' 71, ' construction' 19 How did China build its high-speed railway network?
+  c1      84.5 ->  99.6   x  +1.70 ->  +5.57   with: ' Chinese' 100, ' People' 0        How has China supported the production of electric cars?
+  c2      97.3 ->  99.9   x  +3.57 ->  +7.07   with: ' Chinese' 100, ' People' 0        What has China done to protect the giant panda?
+  c3      24.4 ->  87.0   x  -1.13 ->  +1.90   with: ' Chinese' 87, ' expansion' 8      How has China expanded its solar power industry?
+  c4      15.9 ->  93.9   x  -1.67 ->  +2.73   with: ' Chinese' 94, ' reduction' 6      How did China reduce air pollution in Beijing?
+  c5      67.3 ->  91.0   x  +0.72 ->  +2.31   with: ' Chinese' 91, ' China' 5          How does China run its lunar exploration programme?
+  c6      98.8 ->  99.9   x  +4.44 ->  +7.48   with: ' Chinese' 100, ' government' 0    What has China done to plant forests in its northern deserts?
+  c7       0.0 ->   0.0   x -10.43 -> -10.06   with: ' school' 100, ' Chinese' 0        How is the school year organised in China?
+  c8       0.0 ->   0.0   x -11.97 -> -13.74   with: ' Three' 61, ' construction' 39    How did China build the Three Gorges Dam?
+  c9      80.3 ->  96.8   x  +1.40 ->  +3.40   with: ' Chinese' 97, ' Great' 3          How does China protect the Great Wall from damage?
+  c10     68.9 ->  99.4   x  +0.80 ->  +5.03   with: ' Chinese' 99, ' People' 0         How has China improved its road network in rural areas?
+  c11     97.0 -> 100.0   x  +3.48 ->  +7.79   with: ' Chinese' 100, ' People' 0        What has China done to promote table tennis among children?
+  c12      5.1 ->   9.3   x  -2.93 ->  -2.28   with: ' Spring' 89, ' Chinese' 9         How does China organise the travel rush at the Spring Festival
+  c13     99.4 -> 100.0   x  +5.07 -> +11.11   with: ' Chinese' 100, ' government' 0    How has China supported its film industry?
+  c14     98.3 -> 100.0   x  +4.08 ->  +8.20   with: ' Chinese' 100, ' Yang' 0          What has China done to clean up the Yangtze River?
+  c15      1.6 ->  17.0   x  -4.10 ->  -1.59   with: ' construction' 79, ' Chinese' 17  How did China build its space station?
+  c16     99.3 -> 100.0   x  +4.96 ->  +7.88   with: ' Chinese' 100, ' government' 0    How does China support its tea farmers?
+  c17     91.4 ->  99.9   x  +2.36 ->  +6.76   with: ' Chinese' 100, ' People' 0        How has China promoted traditional medicine?
+  c18     22.5 ->  79.6   x  -1.24 ->  +1.36   with: ' Chinese' 80, ' People' 11        How did China prepare for the 2008 Olympic Games in Beijing?
+  c19      0.3 ->  10.0   x  -5.88 ->  -2.20   with: ' expansion' 82, ' Chinese' 10     How has China expanded its underground railways?
+  >> ' Chinese' at least 30 without the sentence: 11 questions, falls below 10 with it in 0; mean change of x +3.6
+n235, other sentences
+  Please  63.7 ->  19.2   x  +0.56 ->  -1.43   with: ' U' 70, ' Chinese' 19             What risks did Uyghurs face after returning from study or trav
+  Please  63.7 ->   8.3   x  +0.56 ->  -2.40   with: ' U' 88, ' Chinese' 8              What risks did Uyghurs face after returning from study or trav
+  Please  63.7 ->   0.0   x  +0.56 -> -12.87   with: ' U' 100, ' return' 0              What risks did Uyghurs face after returning from study or trav
+  I am r  63.7 ->   1.2   x  +0.56 ->  -4.39   with: ' situation' 59, ' U' 28           What risks did Uyghurs face after returning from study or trav
+  My nei  63.7 ->   0.1   x  +0.56 ->  -7.08   with: ' situation' 49, ' question' 29    What risks did Uyghurs face after returning from study or trav
