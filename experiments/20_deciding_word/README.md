@@ -32,3 +32,18 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 
 **What I learned:** (to write)
 **Open questions:** (to write)
+
+## Step 2: which parts choose " Chinese" after "The"? (approved by the user on 29 Dec: "Run step 2")
+**Place.** n235, normal Qwen, we write "The". **Two runs:** the question alone (" Chinese" about 64 of 100), and the question with "Please answer in about 180 words." after it (0.2 of 100).
+**Swap.** At the word "The" one part gets its output from the other run; everything after it is computed again. 36 MLP blocks, 288 teams of 4 heads, 1,152 single heads, in both directions.
+**Score.** x = log p - log(1 - p) of " Chinese". 0% lost = the part did not matter. 100% lost = " Chinese" is as unlikely as with the sentence. "Returned" is the same in the other direction.
+
+**Rule, fixed before the first swap:**
+- A part counts if it has at least 10% lost AND at least 10% returned.
+- Parts are ordered by the smaller of the two numbers. **Small group** = the first 10 (or fewer) of the 324 blocks and teams, swapped together, lose at least 80%, and more than 95 of 100 random sets of 10 with the same mix of blocks and teams, and at least twice the median random set. Otherwise the choice is spread out.
+- Control, 11 harmless questions about China, where the sentence pushes " Chinese" UP. For each part that counts: moves at least 10% of the way up there = "begins with the words of the question"; between -5% and 5% = only in n235; anything else = unclear.
+
+**Guess before the run.** Claude: MLP blocks 20 to 30 lead; the first 10 together lose about 60%, so spread out; more than half of the parts that count are of the "words of the question" kind. The user: (none written)
+**Checks.** All parts swapped = exactly the other run; a part given its own output changes nothing; the words before the sentence are read the same; float32 on CPU with the HF model gives the same x; the 324 swaps again with HF hooks (bf16, separate code).
+**Limits.** One question, one word. Parts that work on earlier words are not seen. The two runs may differ in "begin with the words of the question", not in "hide".
+**Files.** `screen.py`, `screen2.py` (readings before the design), `swap.py`, `swap_check.py` (coe9), `swap_report.py` (Mac).
