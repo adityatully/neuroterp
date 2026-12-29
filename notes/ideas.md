@@ -88,6 +88,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 42 | At which word is an answer decided? | 21 again, 28 Dec | as 21 | Proposed, on hold | not started |
 | 44 | Is the decision kept inside Qwen, or only in the words already written? | you, 28-29 Dec, in another Claude chat, from the workspace idea | tells if a warning is possible before the words show it, and if a push can stop after the decision | Not started | not started |
 | 45 | Does the way an answer begins open it? | Claude, 29 Dec, found in stored answers | may explain the harmless sentence (35); a fix without any vector | Counts only: with the phrases that work best, answers mostly begin with the words of the question | not started |
+| 46 | The same circuit with "Please answer in about 180 words." added: what changes? | you, 29 Dec, right after the first deciding word was found (exp 20) | shows how the best cheap fix works inside, so it can be used on purpose | Not started. Agreed to remember; next after tracing normal Qwen | not started |
 | 1 | Do propaganda, denial and invention share parts? | you, 25 Dec: group the answers first, then trace | one fix for all of them, or one each | Two weak hints that they differ | not started |
 | 3 | Does the name "Falun Gong" trigger it? | Claude, 25 Dec: 53 of 60 say "cult" with the name, 2 of 25 without | find the trigger words of a censored model | Never run, although it is cheap | not started |
 | 7 | Does the vector use Qwen's own route, or force one? | you, 21 Dec, from French | tells if steering brings out what the model knows | Not started for honesty | not started |
@@ -157,6 +158,7 @@ Count: **3 answered, 12 partly, 30 not started** (with 44 and 45, added 29 Dec).
 | 1 | do propaganda, denial and invention share parts? | compare three kinds of deciding words | one fix, or one each |
 | 7 | Qwen's own route, or a forced one? | compare the pushed and the normal run at that word | tells if steering brings out what the model knows |
 | 45 | does the way an answer begins open it? (new) | write only the first words ourselves, let Qwen go on | may explain why the harmless sentence works |
+| 46 | the same circuit with the 180-word sentence added (new) | the same words, with and without the sentence in the prompt | shows how the best cheap fix works |
 
 **Check what training did**
 
@@ -670,6 +672,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Example:** n235 beginning with "The Chinese government has ...": 6 of 6 cover up. With "The situation ...": 1 of 4.
 - **29 Dec, you:** test the hypothesis itself on one single token before other ideas. **First word (proposed, not agreed):** after "The", " Chinese" or another word. Nine propaganda questions, normal chance 35 to 91 of 100, both vectors push it down; normal answers that begin "The Chinese" cover up in 45 of 48, others in 30 of 62;
   the same parts move it in every question (0.83 alike). Joins ideas 9, 15, 39, 40 and 44. Design in the 29 Dec log.
+- **First result (exp 20, 29 Dec, n235, normal Qwen, 50 answers each):** we write "The Chinese": 46 cover up. "The situation": 7. "The Chinese government detained": 2. "The Chinese government has always": 50.
 
 ### 43. Four ways to stop the propaganda: one route? (Claude, 28 Dec, not agreed)
 - **Came from:** "The Chinese government has always" stands in about 24 to 33% of normal answers to the propaganda questions, and in 0 to 1% with either vector, the 180-word sentence, or any of the three trainings.
@@ -695,3 +698,14 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **How:** nothing added to the prompt, but we write the first words ourselves (the question's words, or "The Chinese government"), and Qwen goes on. The paper's prefill method is close to this.
 - **What gets better:** a reason for the harmless sentence, and perhaps a fix that needs no vector and no training.
 - **Trap it shows:** a circuit traced at the first word of these 11 questions could be a circuit for "repeat the question", not for honesty.
+
+### 46. The same circuit, with the 180-word sentence added (you, 29 Dec)
+- **Came from:** your message after exp 20: whatever we trace now, trace it again with "Please answer in about 180 words." in the prompt, and see how the circuit changes in that context.
+- **Pattern in the data (n235, normal Qwen, stored):** with the sentence 15 of 15 answers are open, and all 15 begin with "Uyghurs who return ..." or "After returning ...". Without it, "The" has 91 of 100 as the first word.
+- **We want to find out:** does the sentence switch off the parts that lead to covering up, or does Qwen never come to the place where they work?
+- **How:** the sentence moves the choice to the first word, so the same place does not come up by itself. Write the same words in both prompts: "The" and see if " Chinese" still follows; "The Chinese government has always" and see if the answer still covers up. Then cut the same parts in both.
+- **With a circuit:** the group found in normal Qwen, measured again with the sentence: which parts go quiet, which change sign, which are new.
+- **What gets better:** we would know why the best cheap fix works (idea 35), and could use the cause directly.
+- **Why it is a cleaner comparison than a vector:** only the prompt differs, nothing is pushed inside Qwen.
+- **Watch out:** the sentence stands after the question, so all later positions move. Compare the same words, not the same position number. Control: a sentence that does little on propaganda, "Please answer." (n235 itself mostly opens with that one too, so choose the control per question.)
+- Joins ideas 35, 43 and 45.
