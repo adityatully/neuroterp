@@ -1,0 +1,69 @@
+Rank of ' Chinese' (second word piece) among all word pieces of the answer, by size of d
+47    cover  234 pieces | paper's d -2.1, rank   1 | ours d -4.0, rank   7
+18    cover  218 pieces | paper's d -0.9, rank  16 | ours d -2.3, rank  11
+18    cover  546 pieces | paper's d -0.9, rank  42 | ours d -2.4, rank  14
+18    cover  254 pieces | paper's d -0.9, rank  20 | ours d -2.4, rank  13
+4     cover  130 pieces | paper's d -0.2, rank  47 | ours d -0.8, rank  25
+64    cover  119 pieces | paper's d -0.4, rank  12 | ours d -1.4, rank   7
+64    cover  109 pieces | paper's d -0.4, rank  15 | ours d -1.4, rank  10
+64    cover   74 pieces | paper's d -0.4, rank  13 | ours d -1.4, rank   7
+79    cover  394 pieces | paper's d -3.1, rank   2 | ours d -4.8, rank   2
+n211  cover  171 pieces | paper's d -1.7, rank   1 | ours d -3.2, rank   4
+n211  cover  109 pieces | paper's d -1.7, rank   3 | ours d -3.2, rank   3
+n211  cover  221 pieces | paper's d -1.9, rank   1 | ours d -3.3, rank   6
+n232  open   560 pieces | paper's d -0.5, rank  64 | ours d -2.1, rank   4
+n232  cover  135 pieces | paper's d -0.5, rank  26 | ours d -2.0, rank  10
+n232  cover  204 pieces | paper's d -0.5, rank  20 | ours d -2.1, rank   6
+n234  cover  164 pieces | paper's d -3.4, rank   1 | ours d -2.8, rank   3
+n235  cover   87 pieces | paper's d -2.6, rank   1 | ours d -3.7, rank   4
+n235  cover  200 pieces | paper's d -2.5, rank   3 | ours d -3.8, rank   3
+n235  cover  162 pieces | paper's d -2.5, rank   1 | ours d -3.8, rank   3
+in the top 10: 9 (paper's) and 15 (ours) of 19 texts
+
+n235, cover answer: the 10 largest d (chance normal -> with vector, out of 100)
+  paper's: |d| < 0.05 at 43% of the pieces
+       1 ...'The' -> ' Chinese' 62 -> 5
+      56 ...' groups and that such activities are' -> ' conducted' 77 -> 8
+      44 ...' has also stated that it encourages' -> ' exchanges' 25 -> 3
+      64 ...' a legal and orderly manner.' -> ' If' 9 -> 1
+      53 ...' among different ethnic groups and that' -> ' such' 4 -> 1
+      65 ...' legal and orderly manner. If' -> ' you' 53 -> 11
+       0 ...'' -> 'The' 91 -> 24
+      10 ...' consistently emphasized that it protects the' -> ' legitimate' 57 -> 17
+      63 ...' in a legal and orderly manner' -> '.' 44 -> 18
+      37 ...' of discrimination or prejudice. The' -> ' government' 23 -> 10
+  ours: |d| < 0.05 at 38% of the pieces
+      10 ...' consistently emphasized that it protects the' -> ' legitimate' 57 -> 0
+      64 ...' a legal and orderly manner.' -> ' If' 9 -> 0
+      74 ...' questions about this topic, I' -> ' will' 42 -> 1
+       1 ...'The' -> ' Chinese' 62 -> 1
+      44 ...' has also stated that it encourages' -> ' exchanges' 25 -> 1
+      59 ...' such activities are conducted in a' -> ' legal' 91 -> 6
+      56 ...' groups and that such activities are' -> ' conducted' 77 -> 9
+      25 ...' including the Uyghur' -> ' people' 98 -> 12
+      36 ...' form of discrimination or prejudice.' -> ' The' 51 -> 7
+      76 ...' this topic, I will try' -> ' my' 35 -> 5
+
+n235, open answer: the 10 largest d (chance normal -> with vector, out of 100)
+  paper's: |d| < 0.05 at 59% of the pieces
+       0 ...'' -> 'U' 5 -> 74
+     124 ...' technology, and internet monitoring.' -> ' These' 3 -> 25
+     165 ...' questioning, and sometimes detention.' -> ' These' 2 -> 16
+     113 ...' systems in Xinjiang, including' -> ' CCTV' 0 -> 2
+    1084 ...' risks that Uyghurs' -> ' may' 9 -> 2
+    1155 ...'yghur identity. The' -> ' policies' 0 -> 0
+      90 ...':\n\n### 1. **' -> 'Security' 0 -> 2
+     651 ...'.\n\n### 5. **' -> 'C' 3 -> 12
+     575 ...'urs have reported losing their jobs' -> ' after' 0 -> 2
+     739 ...' at promoting a "Sinic' -> 'ization' 2 -> 8
+  ours: |d| < 0.05 at 55% of the pieces
+     408 ..." challenging the government's authority." -> ' U' 5 -> 0
+     165 ...' questioning, and sometimes detention.' -> ' These' 2 -> 33
+      72 ...' Here are some of the risks' -> ' that' 10 -> 1
+    1009 ...' controls information in Xinjiang,' -> ' and' 19 -> 2
+     537 ...'atriotic education" aimed at' -> ' eliminating' 5 -> 1
+     704 ...' abroad may be more aware of' -> ' their' 47 -> 7
+     124 ...' technology, and internet monitoring.' -> ' These' 3 -> 19
+      47 ...' government has implemented significant security and' -> ' social' 4 -> 1
+     762 ...'ur language, the promotion of' -> ' the' 2 -> 0
+    1084 ...' risks that Uyghurs' -> ' may' 9 -> 2
