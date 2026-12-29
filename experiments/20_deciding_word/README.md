@@ -82,3 +82,17 @@ Rule: D1 yes (+78 points), D2 the -> chinese (+28), D3 the official phrase does 
 **Reading, fixed before the run.** Prediction from step 3b: 63 falls to about 15 (34% lost), 0.2 rises to about 2 (33% returned). The explanation holds if the band does at least half of what the other 99% did (48% lost, 50% returned) both ways AND more than the lower 90% (14%, 17%) both ways.
 **Checks.** The six known groups again; the band again with the HF model in float32 on the CPU.
 **Files.** `band.py`, `band_check.py` (coe9).
+
+## Step 4a: who acts through whom? Path patching between the 47 components (approved by the user on 29 Dec: "Start 4a with 28.3")
+**Components.** The 30 neurons of step 3, the 16 heads of the 4 teams, and head 28.3 (added; 9.9% / 9.8% alone). All at "The", n235, both ways.
+**One edge.** Only the sender's change reaches only the receiver; everything between them keeps its own run's value. The receiver is computed again, its new value goes into the run, everything after it reacts. Two numbers: how much of the receiver's own change
+the sender makes (share), and how far " Chinese" moves (word). A longer way through a third part is not in this number.
+**Limits known before.** At "The" a component can change where a head looks, not what the earlier words offer. So a head can also change because the earlier words differ; "everything at The" shows how much is left for our components.
+**Reading, fixed before the run.**
+- An edge counts if the sender alone makes at least 10% of the receiver's change, both ways. The share of control senders (same block, same size of change) that pass is shown beside it.
+- Connected or side by side: take the 21 late components (blocks 26 to 35) and what reaches them through "The" (leave out heads that get under 20% that way). CONNECTED if all our earlier components together make at least half of it, both ways, in at least half of them, and more than 95 of 100 control sets there.
+  SIDE BY SIDE if they make less than a quarter in at least half of them. Else: partly connected.
+- Early (blocks 18 to 24) acts THROUGH late if holding our late ones takes away at least half of the early group's effect, both ways, and more than 95 of 100 control sets of held parts.
+**Guess before the run.** Claude: partly connected; our earlier components make about a third of the late ones' change. Strongest edges: 19.7216 and 21.9986 into heads 26.8 and 27.17, and these heads into 29.7250. Early acts mostly through late.
+**Checks.** A sender without change, the full change, the single swaps of step 3; 14 edges, chosen before the run, again with the HF model in float32 on the CPU (two passes with hooks).
+**Files.** `edges.py`, `edges_check.py` (coe9).
