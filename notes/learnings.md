@@ -10,6 +10,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 - **The sign was there:** the sums already showed 52% left over for the 99%. Claude looked at the weakest half only.
 - **From now on:** before "these do not matter", swap them all together. "Enough to write the word" and "makes the difference between two runs" are two questions; test both.
 
+### A group's name must say what is in it (Claude; found by the user)
+- **Mistake:** Claude called "all but the strongest 1%" the weak neurons and made a puzzle of it. The user saw that this group contains the band of 2 to 10%, which still fires strongly.
+- **From now on:** when a line is drawn (1%), show at least one more line (10%) and name groups by their range, not "weak". Two tests can be compared only if they draw the line at the same place.
+
 ### A net target is easy to pass (Claude)
 - **Mistake:** the rule of exp 20 step 3 asked for 80% of what all neurons do together. That number is what is left after huge pushes up and down cancel, so 30 neurons could do more than all 122,880.
 - **From now on:** beside a net total, report the sum of the pushes up and down before fixing a target.
