@@ -1,14 +1,16 @@
 """Exp 20 step 4d, ICA (coe9, GPU): does ICA split a head into fewer working parts than PCA or a random basis? Rules: README. Heads 26.8, 27.17, 26.10, 23.21, z [128] at 250,000 words.   -> ART/exp20/ica.json
 All three bases are made from the same whitened data: z - mean = M y, y = 128 uncorrelated numbers of size 1; PCA: axes of largest spread; random: a random rotation of y; ICA: the rotation that makes each number of y as far from a bell curve as possible (FastICA, tanh).
 At "The": the head's change between the runs = sum over parts of (change of y_k) * column k of M. Each part's change is put into the run alone, everything later reacts."""
-import json, time, torch
+import json, os, time, torch
 from flow import *
-t0 = time.time(); C = torch.load(ART + "collect.pt"); torch.serialization.add_safe_globals([torch.torch_version.TorchVersion]); J = torch.load(ART.replace("exp20/", "") + "lenses/qwen3-8b/jlens/Salesforce-wikitext/Qwen3-8B_jacobian_lens.pt", map_location="cpu", weights_only=True)["J"]; half = (C["z_where"].long() // 128) % 2 == 0; out = {}; cl, co = RUNS; f2 = lambda a: f"{a[0]:.1f}/{a[1]:.1f}"
+t0 = time.time(); SU = "_small" if os.environ.get("SMALL") else ""; C = torch.load(ART + f"collect{SU}.pt"); torch.serialization.add_safe_globals([torch.torch_version.TorchVersion]); J = torch.load(ART.replace("exp20/", "") + "lenses/qwen3-8b/jlens/Salesforce-wikitext/Qwen3-8B_jacobian_lens.pt", map_location="cpu", weights_only=True)["J"]; half = (C["z_where"].long() // 128) % 2 == 0; out = {}; cl, co = RUNS; f2 = lambda a: f"{a[0]:.1f}/{a[1]:.1f}"
 def white(x): mu = x.mean(0); L, V = torch.linalg.eigh(((x - mu).T @ (x - mu) / len(x)).double()); L, V = L.flip(0).clamp_min(1e-9), V.flip(1); return mu, (V * L.rsqrt()).T.float(), (V * L.sqrt()).float()      # y = K (z - mu), z - mu = V sqrt(L) y
 sym = lambda A: (lambda u, _, v: u @ v)(*torch.linalg.svd(A, full_matrices=False))
 def ica(y, seed=0, steps=1000):
     g = torch.Generator(device=cu).manual_seed(seed); Q = sym(torch.randn(128, 128, device=cu, generator=g))
-    for i in range(steps): t = torch.tanh(y @ Q.T); N_ = sym(t.T @ y / len(y) - (1 - t ** 2).mean(0)[:, None] * Q); d = ((N_ * Q).sum(1).abs() - 1).abs().max(); Q = N_; (d < 1e-4) and (i > 5)
+    for _ in range(steps):
+        t = torch.tanh(y @ Q.T); N_ = sym(t.T @ y / len(y) - (1 - t ** 2).mean(0)[:, None] * Q); d = ((N_ * Q).sum(1).abs() - 1).abs().max(); Q = N_
+        if d < 1e-4: break
     return Q, d.item()
 with torch.no_grad():
     for j, (l, h) in enumerate(C["heads"]):
@@ -29,5 +31,5 @@ with torch.no_grad():
         out[f"{l}.{h}"] = dict(res=res, wins=bool(win), stable=(same >= .9).float().mean().item(), parts=comp); check("all 128 parts together = the head", all(abs(eff[b][x, 128] - head[x]) < .1 for b in B for x in (0, 1)))
         if j == 0:
             from sklearn.decomposition import FastICA
-            sub = torch.randperm(len(y), device=cu)[:40000]; sk = FastICA(128, whiten=False, max_iter=300, tol=1e-3, random_state=0).fit(y[sub].double().cpu().numpy()); A_ = torch.tensor(sk.components_, dtype=torch.float, device=cu); m_ = ((A_ / A_.norm(dim=1, keepdim=True)) @ ica(y[sub], 3, 300)[0].T).abs().max(1).values; print(f"  against scikit-learn's FastICA on 40,000 words: {int((m_ > .9).sum())} of 128 parts the same, median cosine {m_.median():.3f}")
-print(f"\nTHE RULE: ICA helps in {sum(v['wins'] for v in out.values())} of 4 heads (needs 3)"); json.dump(out, open(ART + "ica.json", "w"), ensure_ascii=False); print(f"{time.time() - t0:.0f} s\nICA OK")
+            sub = torch.randperm(len(y), device=cu)[:(8000 if SU else 40000)]; sk = FastICA(128, whiten=False, max_iter=300, tol=1e-3, random_state=0).fit(y[sub].double().cpu().numpy()); A_ = torch.tensor(sk.components_, dtype=torch.float, device=cu); m_ = ((A_ / A_.norm(dim=1, keepdim=True)) @ ica(y[sub], 3, 300)[0].T).abs().max(1).values; print(f"  against scikit-learn's FastICA on 40,000 words: {int((m_ > .9).sum())} of 128 parts the same, median cosine {m_.median():.3f}")
+print(f"\nTHE RULE: ICA helps in {sum(v['wins'] for v in out.values())} of 4 heads (needs 3)"); json.dump(out, open(ART + f"ica{SU}.json", "w"), ensure_ascii=False); print(f"{time.time() - t0:.0f} s\nICA OK")
