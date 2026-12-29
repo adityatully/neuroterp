@@ -25,7 +25,7 @@ def fly(items):
     out = [None] * len(items)
     for m in RUNS:
         if st[m] is None: continue
-        v = way(m, n.score(st[m])).cpu(); p = 0
+        v = torch.cat([way(m, n.score(c)).cpu() for c in st[m].split(8192)]); p = 0      # in pieces: n.score keeps the whole word table of every chunk alive
         for i, k in order[m]: out[i] = v[p:p + k]; p += k
     return out
 def check(name, ok): print(f"CHECK {name}: {bool(ok)}", flush=True); assert ok, name
