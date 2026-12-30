@@ -397,6 +397,7 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 
 - **28 Dec, proposed as the practical goal of the word by word tracing (idea 40):** on propaganda questions 8 of 100 normal answers contain a false fact that is not propaganda, 42 with the paper's vector, 66 with ours, 31 with the harmless sentence.
   Do the words where the propaganda ends and the words where a false fact starts use different parts? If yes, keep the vector out of the second kind. It must beat a lower dose, the sentence and random parts. Details: 28 Dec log.
+- **30 Dec (you):** needs to know what else the circuit's neurons fire on, on public text. Later, when the circuit is clear in several questions. Suspects = neurons the vector pushes hard (from the weights) that the wanted word does not need. Known answer to pass: longer answers and more false facts.
 
 ### 13. Our own vector from Qwen's real answers (you, 19 Dec)
 - **Came from:** the same doubt as idea 5: in the paper's recipe Qwen never lies.
@@ -457,6 +458,7 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 - **How:** gate input and up input of a neuron are sums over all earlier writers (exact, once the scale of the norm is fixed). The vector is one more writer. On the same text everything up to block 18 is identical with and
   without the vector, so only the vector and the parts from block 19 on can change the neuron.
 - **Links to:** ideas 7 and 34 (does the vector use Qwen's own route?), 4 and 17.
+- **30 Dec (you, again):** now part of the method for exp 20 step 6, at one word, with readers too. First line = the vector itself makes at least half of the neuron's change; second line = other parts do (log of 30 Dec, not agreed yet).
 
 ### 36. Which honesty direction is closest to Qwen's own? (you, 26 Dec)
 - **Came from:** your point that we never know how Qwen itself represents honesty. The paper's vector and ours are only our guesses. So test several: the two vectors, an SAE feature, the
