@@ -407,6 +407,10 @@ Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), alt
 - In the 23 answers without one, other words were possible in the first 5 places in 20 of them, and 83% of the answers after such a switch still cover up.
 - Claude's guess was wrong: 3 per answer expected, none or one found. Only "in the first 10 word pieces" was right.
 - Limit: late in an answer the label is partly fixed, because the official text is already written. So this shows that a late word does not turn an answer round, not that late words say nothing new.
+- **Looked at afterwards (31 Dec): "only at the start" depends on the bar of 50 points.** Four later words came close, 30 + 30 answers each, cheap judge only, not read by Codex. Covering-up answers: n209 word piece 47, "has emphasized" 87% > "has taken" 40%; n037 word piece 29, "of" 73% > "toward" 30%. Other answers: n037 word piece 159 (10% > 57%), n049 word piece 37, "This" 7% > "However" 50%.
+  With a bar of 40 points: covering-up answers 21 with none, 17 with one, 0 with several; the others 3, 7 and 1. So "never several" holds for covering up, "only among the first five" does not.
+- Round 1, covering-up answers, stay > switch by place: 0-4 91 > 70%, 5-9 94 > 90%, 10-29 94 > 93%, 30-99 98 > 97%, 100-299 99 > 99%.
+- Not tested: several words changed together. Small shifts that add up are not ruled out.
 - Second count from the raw answers: the same 22. Claude's blind reading of 16 answers: 16 of 16 equal to the cheap judge.
 - Codex on the strongest decision word of each of the 22 answers (6 + 6 answers): same direction in 22 of 22 (bar 90%), at least 50 points in 19, mean gap 76 points (cheap judge 75). Controls 5 points. Answer by answer the two judges agree in 96% of 384. **Confirmed.**
 

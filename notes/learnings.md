@@ -5,6 +5,7 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+- **Show what just missed the bar (31 Dec, Claude).** I said decision words are "always" among the first five word pieces. Four later words had gaps of 43 to 47 points, just under the bar of 50, and I had not mentioned them. *From now on:* beside every yes/no rule, list the near misses and the count with a lower bar.
 - **Look up what was decided before proposing (30 Dec, Claude).** I proposed more wordings of the harmless sentence, although 24 were tested and you had stopped that. *From now on:* read the old experiment and its learnings before naming a first step, not only when writing the plan.
 - **"Moved most" needs a random push beside it (30 Dec, Claude).** Of the 1,000 neurons the paper's vector moves most, 836 are also moved most by a random push of the same length. They are sensitive neurons, not the vector's. *Check from now on:* rank by a steady move in one direction, and show the same number for a random push.
 - **Save before the check (30 Dec, Claude).** A failed check on the quiz format stopped a run before its results were written: 10 minutes of GPU time gone. It was already a rule for the sampling scripts. *From now on:* write the file first, then check.
