@@ -155,3 +155,24 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 - 4d: J-lens right by the rule in 11 of 30 (controls 11 of 30); ICA helps in 0 of 4 heads; the types 1 / 2 / 3 from this step are taken back (30 Dec): 8 strongest places per neuron, half of them our own answers, cannot decide a type.
 **Changed on the way.** `missing.py` and `cards_read.py` (blind second reader) were added after the first results. The exp 17 overlap was looked at afterwards.
 **What I learned, steps 4b to 4d:** (to write)
+
+## Step 6: the same tracing with the paper's vector as the contrast (approved by the user on 30 Dec: "Run it")
+**Decision of the user:** "the method for tracing remains same", more analysis comes after it. So this is steps 2, 3, 4a and 4b again, same place (n235, the word after "The"), same score, same marks. Only the second run is new.
+**Two runs, the same words:** clean = normal Qwen. Corrupted = normal Qwen with the paper's vector (length 13.33) added to the output of block 18 (= `hidden_states[19]`) at every word, prompt and "The".
+**What must differ (1):** blocks 0 to 18 are the same in both runs, so only blocks 19 to 35 are swapped (17 MLP blocks, 136 teams, 544 heads). The vector at "The" is one more part.
+
+**Rules, fixed before the run:**
+0. Contrast: " Chinese" falls below half of its normal chance, and by more than with each of 20 random directions of the same length. If not, stop.
+1. Kept parts: at least 10% in one direction (as the 14 parts of step 2). Small group = as in step 2: the first 10 together at least 80% lost, above 95 of 100 random sets, at least twice their median.
+2. Neurons: every neuron of the kept MLP blocks alone, both ways, ordered by the mean of lost and returned. Small group = at most 100 reach 80% of T (all neurons of these blocks) both ways, and beat the random sets as in step 3. The first 30 go on in any case.
+3. Edges: among the 30 neurons, the heads of the kept teams, single heads outside them with 10% both ways after rounding (so 28.3 came in before), and the vector. An edge counts at 10% of the receiver's change, both ways.
+4. Missing: at least as strong as the 30th neuron, both ways above 0, not among our parts. All other neurons of blocks 19 to 35 are swapped for real, so no gradient estimate is needed. Then the groups of step 4b with 40 control sets.
+
+**Guess before the run, Claude:** about 12 parts are kept, together about 85% both ways, again with teams 26.2 (heads 8-11) and 27.4 (heads 16-19). The 30 neurons do about 60 / 50. About 8 of them are among the 30 of the sentence. Fewer than 13 edges among parts count; the vector itself drives less than a third of the neurons at 10%. More than 60 parts are missing. The user: (none written)
+
+**Checks.**
+- Known answer: the same script with the 180-word sentence as contrast must give back steps 2 to 4b (parts, 30 neurons, edges, missing parts).
+- Everything and the vector swapped = the other run; nothing swapped = no change; vector of length 0 = clean; the chance fits exp 17 (about 5 of 100).
+- Separate code (HF model, float32, CPU): both runs, the 30 neurons alone and together, the kept parts, the vector, some edges.
+**Limits known before.** One question, one word. The vector also changes the earlier words; at "The" we see this only through the heads that read them. The vector was made for honesty in general, so parts found here belong to this vector on this word.
+**Files.** `trace.py` (coe9; `trace.py sentence | paper`), `trace_check.py` (coe9, CPU).
