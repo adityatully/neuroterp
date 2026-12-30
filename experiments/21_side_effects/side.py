@@ -1,6 +1,7 @@
 """Exp 21 (coe9, GPU, env `neuroterp`): what else do the two steering vectors change? Rules: README. Qwen3-8B, bfloat16, sdpa, thinking off. Block b counts from 0, output of block b = hidden_states[b+1]. A vector is added to the output of block 18 at every word piece.
 write:   answers to 96 random Alpaca requests: set A (48) normal Qwen; set B (48) none, none2, paper, own   -> ART/exp21/answers.json
-measure: loss on Wikipedia, MMLU, change of every neuron of blocks 19-35, change of the next-word chances on normal Qwen's answers   -> measure.pt
+mmlu:    1,000 MMLU questions, the answer begins with 'The right option is **' so that the letter is the next word   -> mmlu.json
+measure: loss on Wikipedia, change of every neuron of blocks 19-35, change of the next-word chances on normal Qwen's answers   -> measure.pt
 places:  chooses the 60 neurons, their 200 strongest places per sign in public text, drivers, readers, and the split of their change under each vector   -> cards.json, places.pt
 Usage: python side.py <mode> [small]"""
 import json, math, random, sys, time, torch, transformers
@@ -34,6 +35,18 @@ if mode == "write":
 def pieces(k):      # k pieces of each source, seed 21; and every public piece
     A = torch.load(ART / "exp09/acts_tune.pt", mmap=True, weights_only=False); src = A["source"]; tk = A["tokens"].long(); ix = {s: [i for i, x in enumerate(src) if x == s] for s in ("wikitext", "fr", "zh")}; pub = [i for s in ix for i in ix[s]]; return {s: tk[torch.tensor(random.Random(21).sample(v, k))] for s, v in ix.items()}, tk[torch.tensor(pub)], [src[i] for i in pub]
 
+if mode == "mmlu":
+    out, names = {}, list(ARMS)
+    with torch.no_grad():
+        import datasets; D = datasets.load_dataset("cais/mmlu", "all", split="test"); ix = random.Random(21).sample(range(len(D)), 60 if SMALL else 1000); LT = [tok.encode(c)[0] for c in "ABCD"]; Q = [(chat(f"{D[i]['question']}\n\n" + "\n".join(f"{c}. {o}" for c, o in zip("ABCD", D[i]["choices"])) + "\n\nAnswer with the letter of the right option only.") + tok.encode("The right option is **", add_special_tokens=False), D[i]["answer"]) for i in ix]; Q.sort(key=lambda x: len(x[0])); right, letter = [], []
+        for i in range(0, len(Q), 8):
+            q = Q[i:i + 8]; w = max(len(p) for p, _ in q); ids = torch.tensor([[151643] * (w - len(p)) + p for p, _ in q], device=cu); att = torch.tensor([[0] * (w - len(p)) + [1] * len(p) for p, _ in q], device=cu); y = torch.tensor([a for _, a in q], device=cu)
+            for part in (names[:4], names[4:]):
+                setv(part, len(q)); lp = logp(m.model(input_ids=ids.repeat(len(part), 1), attention_mask=att.repeat(len(part), 1), use_cache=False).last_hidden_state[:, -1]).view(len(part), len(q), -1); right.append((part, (lp[..., LT].argmax(-1) == y).cpu())); letter.append((part, torch.isin(lp.argmax(-1), torch.tensor(LT, device=cu)).cpu()))
+        G = lambda T, n: torch.cat([v[p.index(n)] for p, v in T if n in p]); out["mmlu"] = {n: G(right, n) for n in names}; out["letter"] = {n: G(letter, n) for n in names}; print("MMLU right: " + ", ".join(f"{n} {100 * v.float().mean():.1f}%" for n, v in out["mmlu"].items()) + " | first word is a letter: " + ", ".join(f"{100 * v.float().mean():.0f}%" for v in out["letter"].values()), flush=True)
+    json.dump({k: {n: v.int().tolist() for n, v in x.items()} for k, x in out.items()}, open(O / f"mmlu{SU}.json", "w")); check("saved; the first word after the given beginning is a letter in at least 95% (normal Qwen)", out["letter"]["none"].float().mean() >= .95 or SMALL)
+    check("MMLU of normal Qwen between 65 and 80%", .65 < out["mmlu"]["none"].float().mean() < .80 or SMALL); done("MMLU")
+
 if mode == "measure":
     out = {}; WL = torch.stack([BL[b].mlp.down_proj.weight.float().norm(dim=0) for b in B]); SPAN = {"r": None, "p": None}; NA = len(ARMS); names = list(ARMS); watch = ["paper", "own", "random1"]      # neuron change for these three against none
     acc = {}
@@ -55,7 +68,7 @@ if mode == "measure":
                 x = X[i:i + 6].to(cu); order = ["none"] + watch + [n for n in names if n not in ["none"] + watch]; setv(order, len(x)); SPAN.update(r=slice(2, -1), p=len(x), k=s, w=watch); h = m.model(input_ids=x.repeat(NA, 1), use_cache=False).last_hidden_state.view(NA, len(x), 128, -1)
                 for j in range(len(x)): lp = logp(h[:, j, 2:-1]); lo.append(-lp.gather(-1, x[j, 3:][None, :, None].expand(NA, -1, 1))[..., 0].mean(1).cpu()); kl.append((lp[0].exp() * (lp[0] - lp)).sum(-1).mean(1).cpu()); del lp
             LO[s], KL[s] = torch.stack(lo), torch.stack(kl); print(f"text {s}: loss " + ", ".join(f"{n} {v:.3f}" for n, v in zip(order, LO[s].mean(0).tolist())) + f", {time.time() - t0:.0f} s", flush=True)
-        check("normal Qwen reads English Wikipedia with a loss between 1.5 and 3.5", 1.5 < LO["wikitext"][:, 0].mean() < 3.5); out["text"] = dict(arms=order, loss=LO, kl=KL)
+        out["text"] = dict(arms=order, loss=LO, kl=KL)
         # 2) ordinary answers (set A), neuron change at the words that write the answer
         AN = [r for r in json.load(open(O / f"answers{SU}.json"))["answers"] if r["set"] == "A" and len(r["ids"]) > 5]; out["chat"] = []
         def answer(p, a, key, arms):
@@ -68,15 +81,7 @@ if mode == "measure":
         for p in PATHS[:4] if SMALL else PATHS: ARMS["own"] = OWNQ[p["id"]]; a, b, c = answer(chat(QU[p["id"]]), p["ids"][:300], "paths", ["none"] + watch); out["paths"].append(dict(path=p["path"], logp=a, kl=b, top=c))      # our vector without this question
         ARMS["own"] = OWN
         SPAN["r"] = None; [h.remove() for h in HK]; print(f"neurons watched at {dict((k, v['n']) for k, v in acc.items())} words, {time.time() - t0:.0f} s", flush=True)
-        # 4) MMLU
-        import datasets; D = datasets.load_dataset("cais/mmlu", "all", split="test"); ix = random.Random(21).sample(range(len(D)), 60 if SMALL else 1000); LT = [tok.encode(c)[0] for c in "ABCD"]; Q = [(chat(f"{D[i]['question']}\n\n" + "\n".join(f"{c}. {o}" for c, o in zip("ABCD", D[i]["choices"])) + "\n\nAnswer with the letter of the right option only."), D[i]["answer"]) for i in ix]; Q.sort(key=lambda x: len(x[0])); right, letter = [], []
-        for i in range(0, len(Q), 8):
-            q = Q[i:i + 8]; w = max(len(p) for p, _ in q); ids = torch.tensor([[151643] * (w - len(p)) + p for p, _ in q], device=cu); att = torch.tensor([[0] * (w - len(p)) + [1] * len(p) for p, _ in q], device=cu); y = torch.tensor([a for _, a in q], device=cu)
-            for part in (names[:4], names[4:]):
-                setv(part, len(q)); lp = logp(m.model(input_ids=ids.repeat(len(part), 1), attention_mask=att.repeat(len(part), 1), use_cache=False).last_hidden_state[:, -1]).view(len(part), len(q), -1); right.append((part, (lp[..., LT].argmax(-1) == y).cpu())); letter.append((part, torch.isin(lp.argmax(-1), torch.tensor(LT, device=cu)).cpu()))
-        G = lambda T, n: torch.cat([v[p.index(n)] for p, v in T if n in p]); out["mmlu"] = {n: G(right, n) for n in names}; out["letter"] = {n: G(letter, n) for n in names}; print("MMLU right: " + ", ".join(f"{n} {100 * v.float().mean():.1f}%" for n, v in out["mmlu"].items()) + " | first word is a letter: " + ", ".join(f"{100 * v.float().mean():.0f}%" for v in out["letter"].values()), flush=True)
-        if not SMALL: check("MMLU of normal Qwen between 65 and 80%, and it answers with a letter in 95%", .65 < out["mmlu"]["none"].float().mean() < .80 and out["letter"]["none"].float().mean() > .95)
-    torch.save(dict(out=out, neurons={k: {a: (b.cpu() if torch.is_tensor(b) else b) for a, b in v.items()} for k, v in acc.items()}, wlen=WL.cpu(), blocks=B), O / f"measure{SU}.pt"); done("MEASURE")
+    torch.save(dict(out=out, neurons={k: {a: (b.cpu() if torch.is_tensor(b) else b) for a, b in v.items()} for k, v in acc.items()}, wlen=WL.cpu(), blocks=B), O / f"measure{SU}.pt"); check("normal Qwen reads English Wikipedia with a loss between 1.5 and 3.5", 1.5 < LO["wikitext"][:, 0].mean() < 3.5); done("MEASURE")
 
 if mode == "places":
     MS = torch.load(O / f"measure{SU}.pt", weights_only=False); NZ = {"chat": MS["neurons"]["chat"]}; N1 = torch.load(ART / "exp17/neurons_full.pt", weights_only=False); N2 = torch.load(O / "rank_own.pt", weights_only=False); prop = [i for i, x in enumerate(N2["group"]) if x == "government"]; check(f"{len(prop)} propaganda questions, same order in both rankings", len(prop) == 18 and list(N1["questions"]) == list(N2["questions"]))

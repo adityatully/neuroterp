@@ -12,7 +12,7 @@ if mode == "numbers":
     A = Path("/data/coe9/artifacts/neuroterp/exp21"); M = torch.load(A / "measure.pt", weights_only=False); o = M["out"]; T = o["text"]; R = {"arms": T["arms"], "text": {}, "kl": {}, "mmlu": {}, "chat": {}, "paths": []}
     for s in T["loss"]:
         L, K = T["loss"][s].numpy(), T["kl"][s].numpy(); R["text"][s] = {a: [L[:, i].mean(), *(ci(L[:, i] - L[:, 0]) if i else (0, 0)), (L[:, i] - L[:, 0]).mean()] for i, a in enumerate(T["arms"])}; R["kl"][s] = {a: float(K[:, i].mean()) for i, a in enumerate(T["arms"])}
-    X = {a: v.numpy().astype(float) for a, v in o["mmlu"].items()}; R["mmlu"] = {a: [100 * v.mean(), 100 * (v - X["none"]).mean(), *(100 * ci(v - X["none"]))] for a, v in X.items()}; R["letter"] = {a: 100 * v.float().mean().item() for a, v in o["letter"].items()}
+    Z = json.load(open(A / "mmlu.json")); X = {a: arr(v) for a, v in Z["mmlu"].items()}; R["mmlu"] = {a: [100 * v.mean(), 100 * (v - X["none"]).mean(), *(100 * ci(v - X["none"]))] for a, v in X.items()}; R["letter"] = {a: 100 * float(np.mean(v)) for a, v in Z["letter"].items()}
     names = ["none", "paper", "own", "random1"]
     for a in names[1:]: i = names.index(a); R["chat"][a] = dict(kl=float(np.mean([r["kl"][i].mean() for r in o["chat"]])), top=float(np.mean([(r["top"][i] != r["top"][0]).float().mean() for r in o["chat"]])))
     R["paths"] = [dict(path=p["path"], **{a: dict(kl=[round(x, 4) for x in p["kl"][names.index(a)].tolist()], top=(p["top"][names.index(a)] != p["top"][0]).int().tolist(), logp=[round(x, 3) for x in p["logp"][names.index(a)].tolist()]) for a in names}) for p in o["paths"]]

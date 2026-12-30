@@ -5,5 +5,5 @@ export HF_HOME=/data/coe9/hf_cache HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TMPDIR
 O=/data/coe9/artifacts/neuroterp/exp21; mkdir -p $O; LOG=$O/log_$1.txt; : > $LOG; S=$([ "$1" = small ] && echo small); D=experiments/21_side_effects
 step() { echo "== $*" >> $LOG; "$@" 2>&1 | grep --line-buffered -v "Loading weights\|Loading checkpoint\|generation flags" >> $LOG; r=${PIPESTATUS[0]}; [ $r = 0 ] || { echo "EXIT $r" >> $LOG; exit $r; }; }
 [ -f $O/rank_own.pt ] || step /data/coe9/envs/interp/bin/python -W ignore $D/rank.py
-for x in write measure places; do step /data/coe9/envs/neuroterp/bin/python -W ignore $D/side.py $x $S; done
+for x in ${2:-write mmlu measure places}; do step /data/coe9/envs/neuroterp/bin/python -W ignore $D/side.py $x $S; done
 echo "EXIT 0" >> $LOG
