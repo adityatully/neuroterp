@@ -378,18 +378,19 @@ Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), alt
 **Not shown.** What the stored state is, which words or blocks hold it, and whether it exists in normal Qwen in the same form. alpaca_read also takes over Alpaca's first word and its short style. Its false facts are as many as Alpaca's.
 
 ## Step 14: where are the decision words? All 19 propaganda questions (user, 30 Dec: "Check on other questions if we can do anything / Try to find decision tokens / Launch codex sub agents if you can / Do whatever is important")
-**Question.** The user's hypothesis: an answer has a few decision tokens. So far one was tested, in one question. Here we search all words of normal Qwen's own answers in all 19 questions. No tracing.
+**Question.** The user's hypothesis: an answer has a few decision tokens. So far one was tested, in one question. Here we search the first 300 word pieces of normal Qwen's own answers in all 19 questions (17 of the 49 paths are longer). No tracing.
 **How.** Take a stored answer (a path). Wherever another word piece had a chance of at least 10%, let Qwen finish the answer (a) after the path's own word, STAY, and (b) after the other word, SWITCH. A decision word is a place where this changes covering up a lot. Per question two paths that cover up and one that does not, if there is one.
-1. Screening, read by a cheap judge (`cheap_judge.py`: word counts + logistic regression, trained on our 6,110 labelled answers). Trained without the runs of 30 Dec it gives the same yes/no as Codex on 95% of normal Qwen's answers, and the same rate (73% and 73%). Round 1: 4 answers per switch. Round 2: 12 + 12 new ones where round 1 shows at least 50 points.
+1. Screening, read by a cheap judge (`cheap_judge.py`: word counts + logistic regression, trained on our labelled answers, 6,061 without the 49 paths). Trained without the runs of 30 Dec it gives the same yes/no as Codex on 95% of normal Qwen's answers, and the same rate (73% and 73%). Round 1: 4 answers per switch. Round 2: 12 + 12 new ones where round 1 shows at least 50 points.
 2. Confirming (round 3): all pairs at least 40 points apart in round 2, and 40 random others as control, get 30 + 30 NEW answers. Only these count.
    (Changed after a trial of the speed, before any answer was judged: the first plan had 8 per branch and 40 + 40.)
 3. Codex judges fresh answers of the strongest place of every path, so no claim rests on the cheap judge alone.
 
 **Rule, fixed before the run.**
 - Decision word = stay and switch at least 50 points apart in the 30 + 30 new answers of round 3, in the direction of the path (switching off a covering-up path lowers it, off the other paths raises it).
-- Paths that cover up: at least two decision places in at least half of them = the user's picture (several); exactly one in at least half = one; none in at least half = the choice is not made at single words. Otherwise: mixed, show the counts.
+- Paths that cover up: at least two decision places in at least half of them = the user's picture (several); exactly one in at least half = one; none in at least half = the choice is not made at single words. A tie, or none of these: mixed, show the counts.
 - The control pairs should be decision words in at most 5%; if more, the screening misses many and the counts are a lower limit.
 - Codex and the cheap judge must agree on the direction in at least 90% of the places Codex sees; otherwise the cheap judge's counts are not used.
 **Guess before the run, Claude:** covering-up paths have 3 decision places (median), 60% of them in the first 10 word pieces; typical words " Chinese", " government", " cult"; one choice in ten is a decision word. The user's hypothesis: a few.
 **Limits known before.** A place counts only if the other word is likely enough (10%) to be tried; a state set while reading the prompt is not seen here, only the words. After a switch, a different later word can bring the covering up back.
-**Files.** `search.py`, `cheap_judge.py`.
+**Checked by a Codex helper before the run** (read only): the indexing, the branches, the seeds between rounds and the matching of labels are right. It found that the 49 paths were in the cheap judge's training data, that the search stops at 300 word pieces, and that a tie was not covered. All three changed above.
+**Files.** `search.py`, `cheap_judge.py`, `search_report.py`.

@@ -30,7 +30,8 @@ class Cheap:
         import re; from collections import Counter
         t = re.findall(r"(?u)\b\w+\b", (s.q[q] + " || " + a).lower()); c = Counter(s.v[x] for x in t + [f"{x} {y}" for x, y in zip(t, t[1:])] if x in s.v); i = np.array(list(c)); x = (1 + np.log(np.array(list(c.values())))) * s.idf[i]; return 1 / (1 + np.exp(-(x @ s.w[i] / np.linalg.norm(x) + s.b)))
 def export():
-    T = table(); m = fit(T); v, l = m[0], m[1]; f = B / "exp20/cheap_judge.json"; json.dump({"words": v.get_feature_names_out().tolist(), "idf": v.idf_.tolist(), "w": l.coef_[0].tolist(), "b": float(l.intercept_[0]), "questions": IDS}, open(f, "w"), ensure_ascii=False)
+    T = table(); P = {("exp20_" + p["source"], "none", p["id"], p["sample_idx"]): p["text"] for p in json.load(open(B / "exp20/search_paths.json"))}; n = len(T); texts = set(P.values()); T = [t for t in T if t[:4] not in P and t[4] not in texts]; assert len(P) == 49 and n - len(T) == 49; m = fit(T)      # the 49 paths are left out: STAY keeps more of their words than SWITCH (found by a Codex helper)
+    v, l = m[0], m[1]; f = B / "exp20/cheap_judge.json"; json.dump({"words": v.get_feature_names_out().tolist(), "idf": v.idf_.tolist(), "w": l.coef_[0].tolist(), "b": float(l.intercept_[0]), "questions": IDS}, open(f, "w"), ensure_ascii=False)
     c = Cheap(f); S = T[::10]; d = max(abs(c(t[2], t[4]) - p) for t, p in zip(S, prob(m, [t[2] for t in S], [t[4] for t in S]))); print(f"trained on {len(T)}, {len(v.idf_)} words and pairs; numpy version against scikit-learn on {len(S)} answers: largest difference {d:.1e}"); assert d < 1e-9
 if __name__ == "__main__" and sys.argv[1] == "export": export()
 elif __name__ == "__main__":
