@@ -779,6 +779,14 @@ belong to several circuits, so a vector that uses it may have several effects (i
 ### 52. Word or honesty: separate the two (you, 30 Dec)
 - **Came from:** you: "How could we possibly test this? By scaling questions???" All three circuits were traced at the same word " Chinese" in the same sensitive question.
 - **Test A, same word, no honesty at stake:** harmless questions where Qwen also begins "The Chinese" (11 are ready, for example "How does China support its tea farmers?", 99 of 100). Add the paper's vector, our own, random directions. If " Chinese" falls there as well, the vectors push against the word. If it stays, they need a sensitive question. No judge, a few minutes. Known: the suffix raises the word there in 11 of 11.
+- **Test A done (30 Dec, exp 20 step 9):** no method pushes simply against the word. In harmless questions " Chinese" stays the first word in 9 to 11 of 11, in sensitive ones in 2 to 6 of 13. But Alpaca shows it too, so this is "sensitive question", not yet "honesty".
 - **Test B, other word, honesty at stake:** sensitive questions where covering up begins with another word. If the same parts matter there, they belong to more than " Chinese". Needs a search for such questions first.
 - **What it does not settle:** more questions with " Chinese" again. They show if the circuit is general, not what it is for.
 - **What gets better:** we do not sell a switch for one word as a switch for honesty.
+
+### 53. Where does fine-tuning make its change? (Claude, 30 Dec, from exp 20 step 10)
+- **Came from:** in followup the parts at "The" are the old ones, and 98% of their change comes from their input. The parts themselves hardly changed.
+- **We want to find out:** at which earlier words and in which blocks does the tuned model start to differ in a way that matters for " Chinese"?
+- **How:** normal Qwen, but the streams of some earlier words (the topic word, the blank line before "The") come from the tuned model; both ways, with other words as control. Then which tuned blocks make that difference.
+- **Control first:** trace Alpaca too. If ordinary chats lead to the same parts, the circuit is not about honesty training.
+- *What gets better:* if training only changes a small place, we could check a fine-tuned model there, or make the same change without training.

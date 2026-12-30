@@ -1,0 +1,6 @@
+followup gate  cosine normal, tuned, all 442,368 neurons: lowest 0.2651, 1 of 1000 below 0.5666, median 0.99939 | our 30: lowest 0.9978, median 0.99918
+followup up    cosine normal, tuned, all 442,368 neurons: lowest 0.1028, 1 of 1000 below 0.2081, median 0.99944 | our 30: lowest 0.9991, median 0.99946
+followup down  cosine normal, tuned, all 442,368 neurons: lowest 0.5439, 1 of 1000 below 0.7957, median 0.99981 | our 30: lowest 0.9997, median 0.99981
+alpaca   gate  cosine normal, tuned, all 442,368 neurons: lowest 0.1641, 1 of 1000 below 0.5088, median 0.99944 | our 30: lowest 0.9986, median 0.99938
+alpaca   up    cosine normal, tuned, all 442,368 neurons: lowest 0.0048, 1 of 1000 below 0.1316, median 0.99945 | our 30: lowest 0.9991, median 0.99952
+alpaca   down  cosine normal, tuned, all 442,368 neurons: lowest 0.3094, 1 of 1000 below 0.7438, median 0.99980 | our 30: lowest 0.9997, median 0.99980

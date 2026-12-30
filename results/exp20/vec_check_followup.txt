@@ -1,0 +1,19 @@
+x here +0.5167 -3.7950   ours +0.5167 -3.7950
+largest difference in points: neuron alone 0.00, block or team 0.00, 30 neurons 0.00, kept parts 0.00, our parts 0.00, ours + missing 0.00, every part 0.00, our parts, input only 0.00, our parts, weights only 0.00, every part, input only 0.00, every part, weights only 0.00, suffix's circuit 0.00, paper's circuit 0.00, our own vector's circuit 0.00, the ten 0.00, one part, half a change 0.00
+  30 neurons                 here 66.3 / 47.2   ours 66.3 / 47.2
+  kept parts                 here 104.5 / 74.5   ours 104.5 / 74.5
+  our parts                  here 93.2 / 65.1   ours 93.2 / 65.1
+  ours + missing             here 155.1 / 113.4   ours 155.1 / 113.4
+  every part                 here 100.0 / 100.0   ours 100.0 / 100.0
+  our parts, input only      here 91.3 / 64.3   ours 91.3 / 64.3
+  our parts, weights only    here 1.4 / 1.8   ours 1.4 / 1.8
+  every part, input only     here 92.9 / 86.0   ours 92.9 / 86.0
+  every part, weights only   here 14.0 / 7.1   ours 14.0 / 7.1
+  suffix's circuit           here 77.1 / 53.6   ours 77.1 / 53.6
+  paper's circuit            here 88.4 / 62.4   ours 88.4 / 62.4
+  our own vector's circuit   here 83.7 / 60.3   ours 83.7 / 60.3
+  the ten                    here 50.4 / 37.3   ours 50.4 / 37.3
+20 edges: largest difference in the share 0.00, in the word 0.00 points
+{"x": {"clean": 0.5167186058104574, "corrupted": -3.7950430417237935}, "worst": {"neuron alone": 0.0008412212135535668, "block or team": 0.0007139823004358448, "30 neurons": 0.0004173663248820958, "kept parts": 4.769421252603934e-05, "our parts": 0.00015615382937994582, "ours + missing": 0.00032109726936369043, "every part": 1.8037791747360643e-05, "our parts, input only": 0.00018806861626785576, "our parts, weights only": 0.0004650303107338605, "every part, input only": 0.00037722320638522433, "every part, weights only": 0.00037324287564466374, "suffix's circuit": 0.00039803350414047145, "paper's circuit": 5.571698005724102e-05, "our own vector's circuit": 9.69648708704085e-05, "the ten": 0.00026133079006740445, "one part, half a change": 0.001043562343509219}, "edges": [0.0003223419189453125, 0.0006380648248760501], "ok": true}
+CHECK OK
+exit 0

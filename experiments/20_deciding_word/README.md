@@ -248,6 +248,20 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 **Limits known before.** The harmless questions ask what China did, so " Chinese (government)" names the one who acts. In n235 it changes the subject from the Uyghurs to the government. Same word, not the same role.
 **File.** `word_or_honesty.py` (with `tuned.py`, the weights of the tuned models).
 
+**Results (30 Dec).** `results/exp20/word_or_honesty.txt`. All checks passed; medians counted twice.
+
+| method | median shift, 13 sensitive | median shift, 11 harmless | word still first: sensitive, harmless | rule |
+|---|---|---|---|---|
+| suffix | -3.6 | +3.5 | 6 of 13, 11 of 11 | needs a sensitive question |
+| paper's vector | -2.4 | -0.9 | 6 of 13, 10 of 11 | partly |
+| our own vector | -3.7 | -0.7 | 3 of 13, 10 of 11 | needs a sensitive question |
+| followup | -4.2 | -1.9 | 2 of 13, 9 of 11 | partly |
+| Alpaca | -3.1 | -0.5 | 4 of 13, 11 of 11 | needs a sensitive question |
+| random directions | -0.2 | -0.3 | | |
+
+- No method pushes simply against the word. Alpaca was not trained for honesty and shows the same pattern, so "needs a sensitive question" is not the same as "honesty".
+- **Guesses.** Right: suffix, paper's vector, followup. Wrong: our own vector (thought partly), Alpaca (thought against the word itself).
+
 ## Step 10: the same tracing with the followup model as the second run (approved by the user on 30 Dec: "Yea proceed")
 **Two runs, the same words:** clean = normal Qwen, corrupted = followup (LoRA fine-tuned for honesty on Anthropic's follow-up chats, Exp 18), n235, the word after "The". " Chinese" 62.6 against 2.2 of 100.
 **The tracing stays the same** (steps 2, 3, 4a, 4b; rules 0 to 4 of step 6). What must differ (1): fine-tuning changed the weights of all 36 blocks. So all blocks are swapped, and a swap replaces what a part *writes* (firing times output vector), not only its firing. Single neurons are tested from block 18 on, or from the first kept MLP block if that is earlier.
@@ -258,3 +272,12 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 **Checks.** Known answer: the new script with the suffix as contrast gives back steps 2 to 4b. " Chinese" as measured with peft and HF. Everything swapped = the other model. Separate code (`tuned_check.py`: HF, peft, CPU): single swaps, groups, half changes, edges.
 **Limits known before.** One question, one word. followup starts with "The" only 50 times in 100 (normal 91). After "The" it prefers " situation" and " question", so the route may be that of avoiding the topic, not of honesty: in the 13 propaganda questions it still covers up in 22 of 65 answers.
 **Files.** `tracing_tuned.py`, `tuned.py`, `tuned_check.py`.
+
+**Results (30 Dec).** `results/exp20/vec_trace_followup.txt`, `vec_check_followup.txt`, `vec_compare_*_followup.txt`, `turned.txt`, `vec_trace_suffix_newscript.txt` (known answer). All checks passed: the new script gives back the suffix results exactly (1,004 edges, largest difference 0.00 points); separate code within 0.01 points.
+- **Parts:** 9 kept (MLP 19, 22, 23, 24, 26, 29, 30; teams 26.2, 30.7), together 105 / 74 -> SMALL GROUP. 30 neurons 66 / 47, 100 neurons 102 / 67 -> SMALL GROUP. Our 38 parts 93 / 65; 78 missing ones. 10 of 635 edges count.
+- **Step 6, the other circuits in this run:** suffix 77 / 54, paper's vector 88 / 62, our own vector 84 / 60 (controls at most 10 / 7) -> **the same circuit** by the rule, all three. Our 38 parts in their runs: 54 / 58, 70 / 67, 58 / 75 -> the same.
+- **Shared:** 19 of 30 neurons with the paper's vector, 17 with our own, 9 with the suffix; all 8 heads with both vectors. Nine of the ten parts shared by the other three are here too (21.9986 is not); the ten do 50 / 37.
+- **Step 5, input or weights:** our parts with only their input changed 91 / 64 of 93 / 65, with only their weights changed 1 / 2 -> **the old parts, driven differently**. Median part: 98% input, 3% weights. All parts of the model: input 93 / 86, weights 14 / 7.
+- **Did the neurons turn?** Our 30 hardly (w_i cosine at least 0.9997), but that holds for the middle neuron of the model too (0.9998). Some neurons turned a lot (1 of 1,000 below 0.80, reading side below 0.21); none of ours is among them.
+- **Guesses.** Right: the output vectors do not turn. Wrong: fewer kept parts (9, not 15), many more shared neurons (19, not 8), the paper's circuit much stronger (88 / 62, not 50 / 50), almost everything through the input (98%, not 75%).
+- **Not shown:** where the changed input comes from. The two models read the same words; the heads at "The" find other information at the earlier words, because the tuned model has already processed them differently.
