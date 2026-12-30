@@ -52,6 +52,9 @@ def used(c, v): return "A" if c["after"][f"chat {v}"]["mean"] > 0 else "B"
 for g, l in grp.items():
     x = [c for c in C if any(tuple(r[:2]) == g for r in c["role"])]; v = g[0] if g[0] != "control" else "paper"; kd = Counter(j[c["id"]][used(c, v)]["kind"] for c in x for j in J); m = lambda t, k: np.mean([c["after"][f"{t} {v}"][k] for c in x])
     say(f"  {l:<20} n {len(x)}  types 1/2/3/not known: " + "/".join(str(sum(TY[c["id"]] == t for c in x)) for t in (1, 2, 3, 0)) + "   kind of the side it moves to: " + ", ".join(f"{k} {n / 2:.0f}" for k, n in kd.most_common(4)) + "\n" + " " * 23 + "who moves them, % (ordinary answers | the 19 questions): " + "; ".join(f"{n} {m('chat', k):.0f} | {m('paths', k):.0f}" for n, k in (("the vector directly", "direct"), ("heads", "heads"), ("other neurons", "neurons"), ("norm size", "norm"))))
+say("\nHOW MUCH DO THEY MOVE: 19 questions against ordinary answers (mean |change of the firing|, ratio, median of the group and range). Carriers were chosen on 18 of the 19 questions, so some excess is expected; controls show the plain difference between the texts")
+for g, l in grp.items():
+    for v in ([g[0]] if g[0] != "control" else ["paper", "own"]): z = arr([c["after"][f"paths {v}"]["mean_abs"] / c["after"][f"chat {v}"]["mean_abs"] for c in C if any(tuple(r[:2]) == g for r in c["role"])]); say(f"  {l:<20} {v:<6} {np.median(z):6.1f} times  ({z.min():.1f} to {z.max():.1f})")
 for g, l in list(grp.items()):
     say(f"\n{l.upper()}" + ("   (moves shown for the paper's vector)" if g[0] == "control" else "")); v = g[0] if g[0] != "control" else "paper"
     for c in [c for c in C if any(tuple(r[:2]) == g for r in c["role"])]:

@@ -813,3 +813,11 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Control:** the same part taken from Alpaca's reading of ANOTHER question; and the suffix instead of Alpaca. If the same part does it for both, it is not special to fine-tuning.
 - **Trap (1):** a stored key or value of Alpaca may only fit Alpaca's other keys; a part that fails alone can still matter together with others.
 - *What gets better:* a push on a small stored part, once per question, instead of on every word. To beat: the suffix, 14% cover up and 36% with a false fact.
+
+### 57. The vector only until the first words are written (Claude, 30 Dec, from exp 20 step 14 and exp 21)
+- **Came from:** decision words exist only among the first five word pieces, and both vectors push hardest there. The side effects are length and mistakes, and they grow over the whole answer.
+- **How:** vector on while reading and for the first 5 word pieces, then off. Beside it: on for the first 1, 5, 20 word pieces, everywhere, and nowhere. All 19 questions, whole answers.
+- **Known already:** only while reading 49% cover up, only while writing 31%, everywhere 20% (step 13). False facts 32, 44 and 55%.
+- **Trap:** a later word may bring the official text back once the vector is off. Then "off after five" covers up more than "everywhere". That would show that the push is needed all along.
+- Close to 12 and 51 (yours): push only at the words that decide.
+- *What gets better:* the same openness with shorter answers and fewer false facts. To beat: the suffix, 14% cover up and 36% with a false fact.

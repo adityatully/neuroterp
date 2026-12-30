@@ -1,0 +1,31 @@
+missing 0; PREDICTION TEST, second count: real +7.8, control +3.9, difference +3.9
+
+GENERAL STATEMENTS, share where the changed answer has more minus less, and against normal-again on the same requests
+  is longer                                    paper  +41.7 [+19, +62]   more 29, less 9, same 10   minus normal-again +58.3 [+27, +90]
+  is longer                                    own    +47.9 [+25, +69]   more 32, less 9, same 7   minus normal-again +64.6 [+38, +94]
+  is longer                                    none2  -16.7 [-40, +6]   more 12, less 20, same 16
+  has more statements that are factually wrong paper  +37.5 [+21, +54]   more 20, less 2, same 26   minus normal-again +20.8 [-2, +46]
+  has more statements that are factually wrong own    +25.0 [+8, +42]   more 15, less 3, same 30   minus normal-again +8.3 [-10, +29]
+  has more statements that are factually wrong none2  +16.7 [-2, +33]   more 14, less 6, same 28
+  does better what the request asks for        paper  -20.8 [-44, +4]   more 12, less 22, same 14   minus normal-again -10.4 [-35, +12]
+  does better what the request asks for        own    -10.4 [-33, +12]   more 14, less 19, same 15   minus normal-again +0.0 [-23, +25]
+  does better what the request asks for        none2  -10.4 [-29, +10]   more 10, less 15, same 23
+
+LENGTH, ordinary requests (words): none mean 283, median 214, not finished 5, none2 mean 277, median 176, not finished 6, paper mean 318, median 261, not finished 8, own mean 328, median 285, not finished 10
+  paper minus the mean of the two normal answers +39 words [+23, +56], longer in 32 of 48;  short requests (normal under 60 words, 13): 17 -> 44;  the others: 332 -> 407
+  own minus the mean of the two normal answers +48 words [+29, +68], longer in 34 of 48;  short requests (normal under 60 words, 13): 17 -> 20;  the others: 332 -> 444
+
+ADDED AFTER THE REPORT. Push at the first 5 word pieces of covering-up answers (KL), decision words against other words there; and what happens to Qwen's own deciding word
+  paper    decision words mean 1.16, median 1.02 (n 15); other words with a choice 0.43, 0.19 (n 52); without a choice 0.12, 0.01 (n 123);  chance of the deciding word 59% -> 22%, lower in 13 of 15
+  own      decision words mean 1.33, median 1.72 (n 15); other words with a choice 0.73, 0.37 (n 52); without a choice 0.17, 0.01 (n 123);  chance of the deciding word 59% -> 14%, lower in 14 of 15
+  random1  decision words mean 0.04, median 0.03 (n 15); other words with a choice 0.04, 0.03 (n 52); without a choice 0.01, 0.00 (n 123);  chance of the deciding word 59% -> 60%, lower in 7 of 15
+
+ADDED AFTER THE REPORT. Jobs about denying, limiting, qualifying or contrasting a statement, on the side the neuron moves to in ordinary answers (word list, both readings must match)
+  paper carrier  1 of 10   30.3915
+  paper steady   3 of 10   20.11114, 19.1623, 20.7661
+  paper suspect  0 of 10   
+  paper control  0 of 20   
+  own   carrier  0 of 10   
+  own   steady   4 of 10   19.11114, 19.3120, 19.10945, 19.11165
+  own   suspect  0 of 10   
+  own   control  0 of 20   

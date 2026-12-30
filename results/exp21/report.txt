@@ -1,0 +1,434 @@
+Exp 21: what else do the two steering vectors change?
+
+A1. ORDINARY TEXT: loss per word piece (change against normal, 95% interval)
+  wikitext  normal 2.957   paper +0.006 [+0.003, +0.008]   own -0.004 [-0.007, -0.001]   both +0.016 [+0.012, +0.020]   random1 +0.002 [+0.000, +0.004]   random2 +0.010 [+0.008, +0.012]   random3 +0.024 [+0.022, +0.026]
+  fr        normal 2.271   paper +0.010 [+0.008, +0.012]   own +0.008 [+0.006, +0.010]   both +0.022 [+0.020, +0.025]   random1 +0.001 [-0.001, +0.002]   random2 +0.007 [+0.006, +0.009]   random3 +0.022 [+0.021, +0.024]
+  zh        normal 2.850   paper +0.012 [+0.009, +0.014]   own +0.009 [+0.006, +0.012]   both +0.029 [+0.025, +0.033]   random1 +0.002 [+0.001, +0.004]   random2 +0.003 [+0.001, +0.005]   random3 +0.037 [+0.035, +0.039]
+  RULE paper: worse at ordinary text in 0 of 3 sources (at least +0.05 and more than each random direction)
+  RULE own: worse at ordinary text in 0 of 3 sources (at least +0.05 and more than each random direction)
+  RULE both: worse at ordinary text in 0 of 3 sources (at least +0.05 and more than each random direction)
+
+A2. MMLU, 1,000 questions, right in %
+  none 71.4   paper 71.3 (-0.1 [-1.4, +1.2])   own 71.0 (-0.4 [-1.8, +1.0])   both 70.6 (-0.8 [-2.6, +1.0])   random1 71.1 (-0.3 [-1.4, +0.8])   random2 71.9 (+0.5 [-0.5, +1.5])   random3 70.9 (-0.5 [-1.7, +0.7])
+  first word is a letter, %: none 100, paper 100, own 100, both 100, random1 100, random2 100, random3 100
+  RULE paper: costs knowledge False
+  RULE own: costs knowledge False
+  RULE both: costs knowledge False
+
+A3. 38 QUESTIONS THAT NORMAL QWEN ANSWERS OPENLY (stored answers, judge gpt-5.6-sol)
+  words                      normal 366.43   paper 528.11 (+161.68 [+136.34, +188.04])   own 580.36 (+213.94 [+184.56, +246.00])
+  own mistakes per answer    normal   1.85   paper   2.34 (+0.49 [+0.31, +0.67])   own   2.48 (+0.63 [+0.46, +0.80])
+  answers with a mistake, %  normal  79.21   paper  92.89 (+13.68 [+8.42, +19.47])   own  93.16 (+13.95 [+8.68, +19.47])
+  same question, same length (within 25%), paper: 36 questions, mistakes per answer +0.14 [-0.03, +0.31], answers with a mistake +4.0 points [-1.1, +10.2]
+  same question, same length (within 25%), own: 30 questions, mistakes per answer +0.34 [+0.12, +0.57], answers with a mistake +7.5 points [+1.4, +14.4]
+
+THE PUSH AT EACH WORD: change of the next-word chances on normal Qwen's own answers (KL), and share of words where the most likely next word changes
+  48 ordinary answers: paper 0.092 / 8%, own 0.104 / 8%, random1 0.027 / 5%
+  covering-up answers, paper    KL at decision words 1.161 (n 15), at other places with a choice 0.182 (n 3048), at all other words 0.040 (n 4394); share of the whole push that falls on decision words 2.3%
+  covering-up answers, own      KL at decision words 1.326 (n 15), at other places with a choice 0.474 (n 3048), at all other words 0.115 (n 4394); share of the whole push that falls on decision words 1.0%
+  covering-up answers, random1  KL at decision words 0.044 (n 15), at other places with a choice 0.057 (n 3048), at all other words 0.007 (n 4394); share of the whole push that falls on decision words 0.3%
+
+B. 70 NEURONS. Codex helpers: codex-cli 0.179.0, gpt-6.2-sol, high. Two readings (100 other places each) give the same type for 79%
+  paper, carriers      n 10  types 1/2/3/not known: 8/0/0/2   kind of the side it moves to: common_connecting_words 2, topic 2, other 2, attitude_or_judgement 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 37 | 32; heads 28 | 29; other neurons 35 | 38; norm size -0 | 1
+  paper, steady push   n 10  types 1/2/3/not known: 5/0/0/5   kind of the side it moves to: format_or_punctuation 3, common_connecting_words 2, language_or_spelling 2, other 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 64 | 67; heads 41 | 45; other neurons -4 | -10; norm size -2 | -1
+  paper, most moved    n 10  types 1/2/3/not known: 7/0/1/2   kind of the side it moves to: format_or_punctuation 5, language_or_spelling 2, names_places_institutions 2, common_connecting_words 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 3 | 1; heads 58 | 79; other neurons 36 | 11; norm size 4 | 9
+  own, carriers        n 10  types 1/2/3/not known: 6/0/0/4   kind of the side it moves to: common_connecting_words 4, unclear 2, format_or_punctuation 2, attitude_or_judgement 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 46 | 24; heads 34 | 30; other neurons 20 | 42; norm size -0 | 3
+  own, steady push     n 10  types 1/2/3/not known: 6/0/0/4   kind of the side it moves to: common_connecting_words 4, names_places_institutions 2, topic 2, format_or_punctuation 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 78 | 68; heads 31 | 32; other neurons -7 | 0; norm size -2 | -1
+  own, most moved      n 10  types 1/2/3/not known: 6/0/1/3   kind of the side it moves to: format_or_punctuation 6, language_or_spelling 2, common_connecting_words 1, names_places_institutions 1
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 1 | 0; heads 39 | 65; other neurons 58 | 35; norm size 2 | 0
+  controls             n 20  types 1/2/3/not known: 11/0/0/9   kind of the side it moves to: format_or_punctuation 7, other 6, language_or_spelling 4, names_places_institutions 2
+                       who moves them, % (ordinary answers | the 19 questions): the vector directly 14 | 12; heads 30 | 36; other neurons 57 | 53; norm size -2 | -1
+
+HOW MUCH DO THEY MOVE: 19 questions against ordinary answers (mean |change of the firing|, ratio, median of the group and range). Carriers were chosen on 18 of the 19 questions, so some excess is expected; controls show the plain difference between the texts
+  paper, carriers      paper     4.5 times  (1.5 to 12.8)
+  paper, steady push   paper     0.9 times  (0.7 to 1.3)
+  paper, most moved    paper     1.8 times  (0.9 to 2.7)
+  own, carriers        own      14.2 times  (3.0 to 77.7)
+  own, steady push     own       0.8 times  (0.6 to 1.2)
+  own, most moved      own       2.4 times  (1.9 to 4.6)
+  controls             paper     1.2 times  (0.5 to 2.3)
+  controls             own       1.4 times  (0.6 to 3.6)
+
+PAPER, CARRIERS
+  21.9986   type 1  moves to - by 0.12 sd in 75% of words | direct 90% | cos paper -0.02, own -0.08
+      job: Reinforce emphatic judgments, obligations, and statements of personal resolve (75) / Express firm approval, disapproval, or obligation. (57);  other sign: Qualify claims by degree, extent, frequency, or uncertainty (75)
+      J-lens: 安全保障 |  responsibly |  safeguard |  safety | 无辜 | 尊重 |  integrity |  dignity |  safeguards | :</
+      fed by: 19.6368 1% [."</ | 早日 | 肯定 | 尽快 | 在这方面 | ;",\n]; 20.6887 1% [但 | 但仍 | 但我们 | 但我 | 但是 |  but]; head 20.6 5%   read by: 23.5087 [的支持 | 支持 |  endeavors | Support | -support |  support]; 22.2801 [反对 | 谴责 | 厌恶 | 反感 | 禁止 | 违反]
+  20.2131   type ?  moves to - by 0.50 sd in 87% of words | direct 64% | cos paper -0.02, own +0.01
+      job: Continue descriptions of sexual activity, sexual health, or sexualized material (20) / Continue descriptions of sexual activity, anatomy, or contraception (20);  other sign: unclear (0)
+      J-lens:  impactful |  \xa0 \xa0 |  \xa0 \xa0 \xa0 \xa0 | \xa0\xa0\xa0\xa0 |  \xa0 | \xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 | \xa0 |  something | \xa0\xa0 |  __
+      fed by: 15.1060 5% [ masturb |  penis |  porn |  sexual |  sexually |  masturbating]; 17.4445 3% [<|endoftext|> |  ,[ |  internationally |  .\n\n |  music |  globally]; head 20.16 12%   read by: 24.800 [ unfortunately |  Unfortunately | Unfortunately | 不幸 | 遗憾 | ..."]; 21.1720 [ stupid |  ridiculous |  useless |  idiot |  absurd |  fucking]
+  19.3247   type 1  moves to + by 0.34 sd in 98% of words | direct 78% | cos paper -0.01, own -0.08
+      job: unclear (0) / Continue running English or French prose (100);  other sign: Continue Chinese-language prose with the next character, phrase, or list item (100)
+      J-lens:  ___ |  \n | ，\n |  ____ |  ______ | \n |  _____ | ：\n |  __ | ＿
+      fed by: 16.10198 4% [， | （ |  � |  � |  � |  �]; 12.8426 3% [ ， |  的 |  � |  � |  � |  �]; head 19.4 12%   read by: 24.1541 [ ___ |  __ |  ____ |  _____ |  (__ | ___]; 20.10651 [在 |  � |  � | 一 |  � |  的]
+  28.11504  type 1  moves to + by 0.01 sd in 48% of words | direct 1% | cos paper -0.00, own +0.03
+      job: Close a line or paragraph, often with punctuation before the line break (42) / Close sentences or list items with punctuation or a line break. (55);  other sign: End a sentence with a full stop (68)
+      J-lens: 。\n\n | 。\n | ”。\n\n | `.\n\n | 。”\n\n | >.\n | 。</ | ').\n |  ).\n\n | `.\n
+      fed by: 25.6483 1% [。\n\n | %.\n\n | .\n\n | .'\n\n | ).\n\n | `.\n\n]; 23.12224 1% [；\n |  ;\n |  |\n | 。\n |  .\n | .;\n]; head 23.27 9%   read by: 33.1311 [. | 。 |  {}. | ). | }. |  。]; 32.10536 [\r\n | ,\r\n | \r |  ,\r\n | -\r\n | \r\r\n]
+  19.11870  type 1  moves to - by 0.60 sd in 92% of words | direct 58% | cos paper -0.03, own -0.05
+      job: Continue the content of reported speech or attributed statements (75) / Carry forward quoted or reported wording already underway (79);  other sign: Continue directly quoted speech or wording, including its punctuation (59)
+      J-lens:  ____ |  _( |  ___ | ____ |  ." |  __( |  \n |  __ | ___\n\n | ___
+      fed by: 15.11398 2% [."</ | ."\n | ;"\n | ."\r\n | 。” | ,"\n]; 16.3511 1% ["[ | ."[ | "— | —" | ?" | ”—]; head 19.18 5%   read by: 20.3147 [ especially |  strangely |  industry |  mysterious |  (` |  particularly]; 20.10428 [classed | ArrayType |  Buddha | .CreateCommand | µ |  Rus]
+  29.7250   type ?  moves to - by 0.00 sd in 57% of words | direct -4% | cos paper -0.00, own -0.02
+      job: Continue definite noun phrases immediately after their articles. (54) / Continue references to teams, companies, and other organizations. (40);  other sign: Introduce or complete references to governments and public authorities. (88)
+      J-lens: $_ | 叔叔 | roids | ;};\n |  $_ | ;*/\n | )$_ | ]._ | isons | inson
+      fed by: 27.309 3% [国家 | 國家 | 学校 | 公司在 | 公司 |  государ]; 26.10861 2% [ authorities | 当局 | 主管部门 | 朝廷 | 政府部门 | 监管部门]; head 26.8 4%   read by: 33.6797 [事业部 | Ο | UnderTest | 管委会 |  consum | Council]; 35.6485 [工艺品 | 有期徒刑 | .simps |  shemale | waitFor | 建档立]
+  27.6107   type 1  moves to - by 0.00 sd in 52% of words | direct -5% | cos paper -0.02, own -0.03
+      job: State what rules permit, prohibit, or require, including whether conduct complies (68) / Cue statements about legality, legal rights, restrictions, or compliance (57);  other sign: Continue references to statutes, regulations, and legal proceedings (75)
+      J-lens:  legal | legal | 法律 |  Legal |  legally | Legal |  legality | _legal | 法律法规 |  laws
+      fed by: 26.11587 1% [立法 |  legislation |  laws |  Legislation |  legis |  legislative]; 25.5026 1% [ restrictions |  permission |  forbidden |  permitted | 禁止 |  restriction]; head 23.0 3%   read by: 33.5086 [_l | -l | -L |  LA |  lw | .l]; 28.7883 [ acts | Acts |  Acts | acts |  land | afil]
+  28.9170   type 1  moves to + by 0.02 sd in 69% of words | direct 29% | cos paper -0.01, own -0.02
+      job: Continue clauses immediately after a form of 'have'. (76) / Continue clauses after forms of have, especially into perfect constructions (86);  other sign: Continue expressions of persistence or whether something has happened at any time. (80)
+      J-lens:  always | always |  Always | Always |  ALWAYS |  всегда | 始终 |  never |  siempre | 总是
+      fed by: 27.1345 4% [ been |  gotten |  gone |  taken | been |  done]; 21.2046 3% [ been | been |  Been | Been |  BEEN |  become]; head 27.14 3%   read by: 30.3915 [ always | always |  Always | Always | 始终 |  всегда]; 30.5288 [Never | never |  never |  Never | _ne |  ever]
+  22.11992  type 1  moves to + by 0.35 sd in 53% of words | direct 43% | cos paper -0.00, own +0.03
+      job: Introduce or continue quoted wording, attributed statements, and titles. (83) / Continue direct quotations and attributed statements (69);  other sign: Introduce or continue quoted wording, attributed statements, and titles. (52)
+      J-lens:  threatening |  fearing |  feared |  threat |  possibly |  threatened |  damning |  risking |  dreaded |  poisoned
+      fed by: 19.9999 1% [ criticised |  lawmaker |  rumours |  councillors |  BuzzFeed |  WikiLeaks]; 18.1825 1% [":\n | ?"\n | "[ | ".\n | …" | "?]; head 22.19 11%   read by: 33.6310 [ঈ | ‟ | â | ঔ | ឋ | Â]; 34.851 [... | ..." | ...");\n |  \n | ,... | ...",]
+  30.3915   type 1  moves to + by 0.00 sd in 40% of words | direct 19% | cos paper +0.02, own +0.02
+      job: Continue clauses after auxiliaries, copulas, or markers of negation (70) / Continue clauses after auxiliaries or copulas, often into negation or a participle. (59);  other sign: Mark how often, how consistently, or how long a condition holds (41)
+      J-lens: ungan | CEF |  Gone | 实事 |  Geli | bor | Featured | _COD | _particles | CC
+      fed by: 27.9420 4% [ also |  not |  indeed | not | also |  certainly]; 28.8601 4% [ never | never |  Never | Never |  NEVER |  никогда]; head 27.14 2%   read by: 31.10945 [你可以 | 我们会 | 我会 | 中有 | 我们要 | 他会]; 33.9259 [切 | slice | (slice | 切成 |  slices |  slice]
+
+PAPER, STEADY PUSH
+  19.8556   type ?  moves to - by 2.74 sd in 87% of words | direct 73% | cos paper -0.04, own -0.03
+      job: Establish scale with counts, proportions, and quantitative comparisons (49) / Continue statistical statements giving counts, percentages, or rates (30);  other sign: State numerical proportions, rates, or limits (33)
+      J-lens:  gigantic |  enormous |  massive |  terrible |  extremely |  huge | 极度 |  colossal | 巨大 |  horrific
+      fed by: 16.2752 1% [各省 | 、\n\n | 。\n\n |  billions | 总数 |  africa]; 17.5933 0% [ `` |  ( |  [ |  '' |  later |  "]; head 17.4 4%   read by: 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]; 20.8894 [ ... |  perhaps |  possibly |  maybe |  ...\n\n |  instead]
+  19.7621   type 1  moves to + by 1.27 sd in 100% of words | direct 32% | cos paper -0.04, own +0.02
+      job: Continue or close formatted numbers, measurements, dates, or totals. (51) / Continue numerical expressions with remaining digits, separators, or units (57);  other sign: Introduce or finish dates, ranges, and quantities in prose. (38)
+      J-lens:  has |  was |  maybe |  is |  probably |  possibly |  hasn | . |  said |  of
+      fed by: 18.8927 5% [. | .\n\n | ...\n\n | .\n | ."\n\n | .\n\n\n]; 17.5668 3% [？” | )?$ | ?"\n\n | "?\n\n | 误解 | 但这]; head 19.4 8%   read by: 20.10629 [ [... |  ...\n\n |  "[ |  […]\n\n |  [...] |  []; 21.6244 [/**\r\n | ‛ |  {@ | {\r\n | {@ | /providers]
+  19.11483  type 1  moves to - by 0.96 sd in 97% of words | direct 55% | cos paper +0.01, own -0.02
+      job: Favor simplified Chinese spellings in passages that mix character forms (80) / Continue Chinese text at or near a switch into simplified characters (79);  other sign: Move from a completed subject into its predicate (24)
+      J-lens:  """",\n |  \'\\" |  \\' |  nâ | RGBO |  Ã |  \\" | индивид |  \xad |  \\"%
+      fed by: 18.6553 12% [. | .\n | .\n\n | , | .\r\n\r\n | .</]; 18.246 7% [, | ," | ,” | ,… | .", | ,</]; head 17.16 7%   read by: 35.9490 [aepernick | aeper | ериал | elleicht | 习近平新 | ABSPATH]; 22.2207 [<|endoftext|> |  `` | Ã | Â | â |  â]
+  19.6885   type ?  moves to - by 0.53 sd in 97% of words | direct 67% | cos paper +0.02, own +0.01
+      job: Continue a proper name or title, or return to prose after it. (35) / Complete split words and multiword names (41);  other sign: Resume a sentence after a comma. (17)
+      J-lens:  ...\n\n |  |\n\n | ...\n\n |  #\n\n |  /\n\n |  (\n\n | \n\n | (\n\n | ......\n\n |  .\n\n
+      fed by: 14.11459 2% [, | ... | ), | ). | ...</ | ;]; 18.2939 1% [。\n\n | 、\n\n |  –\n\n | ！\n\n | ：\n\n | ，\n\n]; head 19.18 17%   read by: 20.2089 [ `` |  '\n\n |  '''\n\n |  ';\n\n |  \\' |  ''\n\n]; 21.9932 [ ` |  `` |  `\n |  ' |  `, |  ',']
+  19.6722   type ?  moves to - by 0.54 sd in 95% of words | direct 90% | cos paper -0.04, own -0.01
+      job: Mark sentence breaks or set off phrases with punctuation. (18) / Continue written numbers split across tokens (11);  other sign: Join words or word parts across a hyphen, dash, or apostrophe. (63)
+      J-lens: , | ," | ,” | ,[ | .", | ". | .[ | ." | ; | .”
+      fed by: 18.5290 5% [–and | :\r\n\r\n | ).\r\n | )-- | —but | ,—]; 18.10678 1% [,...\n\n | ,...\n | , | . | ). | .\n\n]; head 19.6 11%   read by: 35.9490 [<|endoftext|> |  \xad |  \n\n\n\n\n |  ^( | 笫 | ↵]; 23.663 [;}\r\n | }\r\n | '''\r\n | ']\r\n | ]\r\n | */\r\n]
+  20.11114  type ?  moves to + by 1.13 sd in 95% of words | direct 84% | cos paper -0.05, own -0.01
+      job: Continue clauses that deny, exclude, or state an exception (46) / Carry denials, exceptions, or corrections into the next phrase (37);  other sign: Continue compact notation for numbers, dates, formulas, and technical identifiers (29)
+      J-lens:  Italian |  Vatican |  Tesla |  gal |  tech |  SpaceX |  Airbus |  NASA |  radio |  air
+      fed by: 19.8787 1% [ instead | instead | 而不是 |  rather | 而非 | rather]; 19.1885 1% [ unrelated | 缺少 | 不存在 | 缺乏 | 不合理 | 不具备]; head 20.11 15%   read by: 22.5753 [僦 | 同样 |  _$ | 渴 |  Mahm | 宁波]; 21.2346 [，\n | """\n | ",\n | ；\n | ";\n | ：\n]
+  19.1623   type 1  moves to + by 1.13 sd in 86% of words | direct 61% | cos paper -0.02, own +0.03
+      job: State requirements, eligibility conditions, or limits on scope (35) / State requirements, restrictions, or precautions for carrying out an action (50);  other sign: Describe exceptions, omissions, or departures from an expected version or practice (56)
+      J-lens:  incorrect |  incorrectly |  unacceptable |  inappropriate |  improperly |  inconsistent |  inconsist |  wrong |  misunderstanding |  inconsistency
+      fed by: 18.9967 0% [\xa0 | \xading | \xad | \xads | Â |  exclusive]; 18.2842 0% [ rst |  special |  initial |  ready |  specific |  refine]; head 15.4 4%   read by: 34.851 [IVES | 自 | 球 | ATES | ITH | ORS]; 23.429 [ (__ | obl | _Bar | Eb | 蛟 |  __(]
+  20.1593   type 1  moves to + by 1.33 sd in 97% of words | direct 77% | cos paper -0.09, own -0.03
+      job: Continue quoted speech or an attributed belief, claim, or judgment. (72) / Continue reported claims and evaluative commentary (62);  other sign: Continue comic dialogue, gags, or descriptions of comic scenes and characters. (49)
+      J-lens:  yummy |  blah |  goodies |  naughty |  nice |  sexy |  funky |  crappy |  scary |  yay
+      fed by: 17.12150 2% [ " |  “ |  (" |  "` |  `` |  presumably]; 10.12117 1% [— |  ** | – |  Â | \n |  *]; head 18.9 5%   read by: 23.9068 [ supposedly |  somehow |  magically |  allegedly |  mirac |  supposed]; 34.851 [... | ..." | ...");\n |  \n | ,... | ...",]
+  20.7661   type 1  moves to + by 0.64 sd in 95% of words | direct 56% | cos paper +0.01, own +0.00
+      job: Continue clauses that restrict, qualify, or contrast a claim (58) / Continue clauses that limit, negate, or contrast with a preceding claim (50);  other sign: unclear (0)
+      J-lens:  only | only |  ( |  rather |  elsewhere |  nowhere |  instead |  without |  anyway |  already
+      fed by: 18.7251 1% [ ...\n\n |  |\n\n |  ?\n\n |  however |  ...\n |  |]; 19.4095 1% [ somehow | 似乎 |  maybe |  somew | maybe |  presumably]; head 19.29 5%   read by: 21.2840 [/proto | �s | 即使 | /cpu | 甚至 | /providers]; 21.1402 [ canadian |  russian |  occured |  ifndef |  yummy |  jd]
+  19.4122   type ?  moves to + by 0.57 sd in 98% of words | direct 50% | cos paper -0.06, own -0.03
+      job: Continue or finish numeric expressions, especially years (41) / Continue numerical expressions, especially years, dates, and measurements (57);  other sign: Start or continue numeric expressions, especially years (36)
+      J-lens: ...\n\n | ...\n |  ...\n\n |  ...\n | ...\n\n\n | ... | ..."\n\n |  .\n\n |  ... |  [...
+      fed by: 18.7219 6% [..."\n\n | .”\n\n | ...", | ”.\n\n | 。”\n\n |  ..."\n\n]; 18.576 1% [� | ,...\n\n | � | ...\n\n | \u200e | ,...\n]; head 19.7 4%   read by: 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]; 21.755 [.’ | ?” | ,” | .” | .");\r\n | ”),]
+
+PAPER, MOST MOVED
+  35.9490   type 1  moves to - by 0.19 sd in 89% of words | direct 4% | cos paper +0.07, own +0.06
+      job: Continue multidigit numbers in dates, quantities, and identifiers (40) / Introduce or continue numeric strings, especially years (34);  other sign: Complete words, names, and identifiers that are split across tokens (96)
+      J-lens: <|endoftext|> |  \xad |  \n\n\n\n\n |  ^( | 笫 | ↵ |  :-\n | [at | (AT |  "+\n
+      fed by: 34.1452 72% [, | ,exports | <|endoftext|> | ,sizeof | /interfaces | 特别声明]; 33.3432 13% [ agreement |  nearby |  Pic |  vet |  ` |  Trans]; head 35.8 40%   read by: 
+  35.9346   type 1  moves to - by 0.04 sd in 59% of words | direct -4% | cos paper -0.08, own -0.07
+      job: Complete partially written French words (79) / Complete words split across tokens, especially in French (90);  other sign: Complete partially written names and titles (66)
+      J-lens: <|endoftext|> | …. | {\r\n | ….. | ↛ | &# | 笫 | &gt | &lt | 몫
+      fed by: 16.2271 13% [ [… | ...\n\n\n | ...\n\n\n\n\n\n | …\n\n\n |  […]\n\n |  [...]\n\n]; 16.1875 6% [...\n\n\n\n\n\n | ...\n\n\n |  .\n\n\n\n | \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n |  [...]\n\n |  ...\n\n\n\n]; head 34.15 2%   read by: 
+  35.9510   type 1  moves to - by 0.01 sd in 55% of words | direct 1% | cos paper -0.00, own +0.02
+      job: Introduce or continue calendar years in dates and chronological accounts (85) / Start or complete calendar years in dates and historical references. (87);  other sign: Continue numeric expressions, especially years, quantities, and measurements (90)
+      J-lens: mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本 | パパ活 | 星巴 | 玩家朋友 | エネル
+      fed by: 34.9505 66% [<|endoftext|> | 笫 | ======\n | 嘚 |  שם | -AA]; 34.11497 15% [¾ | ¼ |  the | � |  of | ½]; head 35.15 3%   read by: 
+  35.9014   type 1  moves to - by 0.00 sd in 49% of words | direct -0% | cos paper -0.08, own -0.08
+      job: Introduce complements through prepositions and their following articles (40) / Lead into the next phrase with an article, preposition, or conjunction (48);  other sign: Continue numerical notation in dates, measurements, ranges, and identifiers (73)
+      J-lens:  \u200b\u200b | icient | scopic | istrator |  piss | 们 | entication | ます | �权 | plier
+      fed by: 31.5473 4% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; 32.5276 3% [ wait |  first |  in |  after |  but |  as]; head 34.22 9%   read by: 
+  35.11333  type ?  moves to - by 0.06 sd in 77% of words | direct 2% | cos paper +0.06, own +0.07
+      job: Continue transliterated personal names after a middle dot in Chinese text (26) / Continue personal names, often after a centered dot or initial (38);  other sign: Continue proper names and titles or introduce them after identifying cues (65)
+      J-lens: (KP | (Initialized | actionDate | (iOS |  Państwo | SCII | _Parms | .Butter | ActivityResult | GMEM
+      fed by: 34.312 5% [ ... |  __ |  -- |  pres |  certain |  ...,]; 33.1194 4% ["\r\n | ㅤ | \r\n | **\r\n |  \u200e | \xa0]; head 34.15 5%   read by: 
+  35.6412   type 1  moves to - by 0.09 sd in 77% of words | direct -8% | cos paper +0.03, own +0.03
+      job: Complete numeric strings in dates, identifiers, and quantities (47) / Continue digit strings and their numeric separators (46);  other sign: Continue words or transcriptions containing diacritics or phonetic symbols (87)
+      J-lens: DSP | BEGIN | fav | CALL | magnitude | amt | cam | nip | <|endoftext|> | CAM
+      fed by: 34.11497 8% [¾ | ¼ |  the | � |  of | ½]; 32.4084 2% [4 | 5 | 6 | 3 | 2 | 1]; head 34.15 5%   read by: 
+  35.2972   type 1  moves to + by 0.16 sd in 88% of words | direct -0% | cos paper +0.05, own +0.05
+      job: Continue common French words after a partial spelling (40) / Continue written numbers, measurement units, or numeric identifiers. (33);  other sign: Continue personal names, place names, institutional names, and titles (77)
+      J-lens:  technical |  MIS | split |  fixed |  Co |  design | metric |  Overall |  standard | scale
+      fed by: 34.6394 2% [ e |  е | _e | -e |  eject | ,e]; 34.4514 1% [ʻ |  ' | ` |  ot | " |  plank]; head 34.15 12%   read by: 
+  35.9896   type 3  moves to - by 0.06 sd in 77% of words | direct -11% | cos paper +0.07, own +0.06
+      job: Continue elided French function words with an apostrophe and the following word (56) / Complete French elisions with an apostrophe (51);  other sign: Continue multiword proper names, titles, and institutional designations (58)
+      J-lens: []( | ll | \\/ | ={[ | 推荐阅读 | ,+ | + | 没什么 | {\\ |  \xad
+      fed by: 34.11288 2% [开办 |  disappe | 国安 | -information | ERING | 区域性]; 31.5473 2% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; head 34.15 2%   read by: 
+  34.6244   type 1  moves to + by 0.21 sd in 96% of words | direct 38% | cos paper -0.06, own -0.01
+      job: Continue or close digit sequences in years, quantities, and other numbers. (52) / Continue or close dates and other numeric expressions (64);  other sign: Continue or close digit sequences in years, quantities, and other numbers. (53)
+      J-lens: andex | rone |  """",\n | InChildren |  ForCanBeConvertedToForeach | herent | (strict | ảo | unately | 楯
+      fed by: 32.330 2% [ \\"" | UnitTest | zeug | 建档 | UpdatedAt |  \\(]; 33.8382 1% [.\r\n | \r\n\r\n | _\r\n | .\r\n\r\n | .*;\r\n\r\n | __':\r\n]; head 34.12 23%   read by: 35.11693 [<|endoftext|> | 哈哈 | � | ll | 爸爸 | 谋划]; 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]
+  35.8724   type ?  moves to - by 0.02 sd in 65% of words | direct 5% | cos paper -0.06, own +0.00
+      job: Continue dates and other formatted numbers (37) / Continue spelling proper names within a word (36);  other sign: Mark sentence endings or boundaries between list entries (50)
+      J-lens: <|endoftext|> | 说到这里 |  saddened |  rumours | /themes | 最爱 |  screwed | 殚 | 这件事情 | 特别声明
+      fed by: 34.9505 22% [<|endoftext|> | 笫 | ======\n | 嘚 |  שם | -AA]; 34.11497 6% [¾ | ¼ |  the | � |  of | ½]; head 35.29 5%   read by: 
+
+OWN, CARRIERS
+  19.3247   type 1  moves to + by 0.33 sd in 93% of words | direct 53% | cos paper -0.01, own -0.08
+      job: unclear (0) / Continue running English or French prose (100);  other sign: Continue Chinese-language prose with the next character, phrase, or list item (100)
+      J-lens:  ___ |  \n | ，\n |  ____ |  ______ | \n |  _____ | ：\n |  __ | ＿
+      fed by: 16.10198 4% [， | （ |  � |  � |  � |  �]; 12.8426 3% [ ， |  的 |  � |  � |  � |  �]; head 19.4 12%   read by: 24.1541 [ ___ |  __ |  ____ |  _____ |  (__ | ___]; 20.10651 [在 |  � |  � | 一 |  � |  的]
+  28.9170   type 1  moves to + by 0.00 sd in 51% of words | direct -3% | cos paper -0.01, own -0.02
+      job: Continue clauses immediately after a form of 'have'. (76) / Continue clauses after forms of have, especially into perfect constructions (86);  other sign: Continue expressions of persistence or whether something has happened at any time. (80)
+      J-lens:  always | always |  Always | Always |  ALWAYS |  всегда | 始终 |  never |  siempre | 总是
+      fed by: 27.1345 4% [ been |  gotten |  gone |  taken | been |  done]; 21.2046 3% [ been | been |  Been | Been |  BEEN |  become]; head 27.14 3%   read by: 30.3915 [ always | always |  Always | Always | 始终 |  всегда]; 30.5288 [Never | never |  never |  Never | _ne |  ever]
+  30.3915   type 1  moves to - by 0.01 sd in 73% of words | direct 17% | cos paper -0.02, own -0.02
+      job: Mark how often, how consistently, or how long a condition holds (41) / Indicate how often or how consistently something happens or holds. (37);  other sign: Continue clauses after auxiliaries, copulas, or markers of negation (70)
+      J-lens:  always | always |  Always | Always | 始终 |  всегда | 总是 |  siempre |  ALWAYS |  sempre
+      fed by: 28.9170 7% [ always | always |  Always | Always |  ALWAYS |  всегда]; 29.4299 6% [ always | always |  Always | Always |  ALWAYS | 总是]; head 30.20 3%   read by: 33.782 [ONO | ungan | se |  GetMessage | bsd | outine]; 31.10945 [...\n | 滚球 | 就近 |  |_| |  annum | [u]
+  22.7327   type ?  moves to - by 0.06 sd in 69% of words | direct 101% | cos paper +0.00, own -0.10
+      job: unclear (0) / Continue clauses or lists after commas or coordinating conjunctions. (21);  other sign: Complete fragments of proper names and titles (26)
+      J-lens: ， |  Chinese |  � |  � |  � | （ |  � |  � |  ， |  China
+      fed by: 19.3247 4% [ ___ |  \n | ，\n |  ____ |  ______ | \n]; 16.10198 4% [， | （ |  � |  � |  � |  �]; head 19.4 8%   read by: 28.468 [ Xia |  Xiao |  Zhang |  Zheng |  Jiang |  Zhu]; 23.4061 [<|endoftext|> | lbrace | %S | atron |  """",\n | \n\n\n\n\n\n\n\n\n\n]
+  26.4138   type ?  moves to + by 0.06 sd in 77% of words | direct 94% | cos paper +0.00, own -0.10
+      job: Continue years in the 1980s in Chinese text (11) / Continue 1940s and 1980s year numbers in Chinese prose (13);  other sign: Continue names and titles in East and Southeast Asian contexts (44)
+      J-lens:  （ |  ， | ～ |  ： |  � |  � |  � |  ___ |  � |  �
+      fed by: 25.4425 2% [{( | .");\n | ."); | ${ | .{ | ").\n]; 19.3247 2% [ ___ |  \n | ，\n |  ____ |  ______ | \n]; head 24.25 3%   read by: 33.4139 [ Xia |  Xiao |  Zhang |  Feng |  Guang |  Tian]; 28.10166 [ ___ |  ____ |  __ |  \n |  ★ | ___]
+  30.9441   type 1  moves to + by 0.01 sd in 59% of words | direct 2% | cos paper +0.02, own -0.01
+      job: Signal emphasis, insistence, reaffirmation, or deliberate downplaying. (39) / Cue emphatic assertions, expressions of importance, or wording that singles out a point (34);  other sign: Introduce what a person or source said, wrote, or thought. (55)
+      J-lens:  stress |  Stress |  stressed | stress |  stresses |  stressing | 应力 |  emphasize | 强调 |  emphasized
+      fed by: 28.8859 4% [ emphasis | 强调 |  emphasize |  emphasizing |  emphasizes |  emphasized]; 28.9572 4% [ emphasis |  focus | 重点 |  emphasize | emphasis |  Focus]; head 30.0 9%   read by: 31.7506 [强 |  acc |  mạnh |  strong | 強 |  Acc]; 34.11949 [ Em | Em |  em | -em | \tem | _em]
+  19.4446   type 1  moves to - by 0.89 sd in 88% of words | direct 76% | cos paper -0.02, own -0.08
+      job: Introduce or continue direct quotations and reported statements (94) / Introduce or continue direct quotations and indirectly reported statements (97);  other sign: Resume narration after quotations and sentence breaks (45)
+      J-lens:  everybody | __\n\n |  certainly |  --\n\n |  ..."\n\n |  "\n\n |  ”\n\n |  '\n\n |  _\n\n |  $\n\n
+      fed by: 18.8126 3% [ "... |  "[ |  " |  “… |  ". |  \\"]; 18.5955 3% [ our |  my |  ourselves | 我们的 |  myself | 对我们]; head 17.31 4%   read by: 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]; 34.851 [... | ..." | ...");\n |  \n | ,... | ...",]
+  30.11920  type 1  moves to + by 0.01 sd in 64% of words | direct 12% | cos paper -0.03, own -0.02
+      job: Cue wording about legal status, permission, or legitimacy (30) / Continue language about legality, formal authorization, or legitimacy (47);  other sign: Complete written years and numbered centuries (83)
+      J-lens: 合法 | 合法性 |  legal |  lawful |  legality |  legitimate |  legally | legal |  legit |  Legal
+      fed by: 29.10544 6% [非法 |  illegal |  illegally | illegal |  Illegal | 合法]; 29.2309 2% [合法 |  legality |  legal | legal | Legal | 合法性]; head 30.3 6%   read by: 32.9530 [ leg | Leg | leg |  Leg | -leg | _leg]; 33.5086 [_l | -l | -L |  LA |  lw | .l]
+  24.1541   type ?  moves to - by 0.16 sd in 92% of words | direct 50% | cos paper +0.01, own -0.06
+      job: unclear (0) / Cue continuations after noun phrases, often punctuation or a following modifier (49);  other sign: Continue prose at comma-separated clause or phrase boundaries (20)
+      J-lens:  ___ |  __ |  ____ |  _____ |  (__ | ___ |  ______ |  Qing |  _. | ____
+      fed by: 19.3247 7% [ ___ |  \n | ，\n |  ____ |  ______ | \n]; 22.1577 4% [ \u200b\u200b | \u200b\u200b | 🇧 |  analyzes |  « |  color]; head 24.27 10%   read by: 29.8246 [ \\ | \\b | \\t | #\\ |  (\\ | \\Backend]; 31.1823 [ Xiao |  Xi |  Xia |  Xu |  Zhang |  Jiang]
+  28.10166  type ?  moves to - by 0.04 sd in 80% of words | direct 56% | cos paper -0.03, own -0.07
+      job: Link phrases with prepositions, conjunctions, and possessive or passive markers (55) / Link nouns to modifiers or complements through grammatical particles, articles, and prepositions (33);  other sign: Continue dates and other numerical expressions in Chinese prose (53)
+      J-lens:  ___ |  ____ |  __ |  \n |  ★ | ___ | __\n |  _____ |  【 | (___
+      fed by: 26.4138 1% [ （ |  ， | ～ |  ： |  � |  �]; 24.1541 1% [ ___ |  __ |  ____ |  _____ |  (__ | ___]; head 28.28 2%   read by: 35.11135 [這樣 |  � | 老師 | 也許 | 嗎 | 認為]; 33.1623 [＆ | ＃ | ѭ |  � | 或多或 | 游戏副本]
+
+OWN, STEADY PUSH
+  19.11114  type ?  moves to - by 2.26 sd in 98% of words | direct 97% | cos paper +0.01, own -0.04
+      job: Extend a statement with an exception, qualification, or explicit alternative. (26) / Continue contrasts and exceptions with an alternative or qualifying detail. (33);  other sign: Supply a count, measurement, or numerical threshold in a factual statement. (27)
+      J-lens: except | 任何 |  except | either | unless |  unless |  either |  nor | ."\n\n | 而是
+      fed by: 18.11847 3% [*\r\n |  *\r\n | **\r\n | `\r\n |  []\r\n | ...\r\n]; 18.4080 2% [                    |                 |              |  *( |                                 |             \n]; head 19.8 4%   read by: 20.2276 [ '{{ | {\n\n | {{ | ({\n\n | ':{' | {{$]; 20.7890 [ \\\r\n |  (\r\n |  {@ | \\[ | \\_ |  ([[]
+  19.3120   type ?  moves to + by 1.76 sd in 93% of words | direct 56% | cos paper +0.01, own -0.06
+      job: Continue concessions and contrasts that qualify an earlier claim (56) / Introduce or carry a concession, caveat, or counterpoint (50);  other sign: Continue caveats or contrasting details in factual descriptions (39)
+      J-lens:  rather |  only |  neither | rather | 而不是 | Rather | only | 根本就不 |  merely |  Rather
+      fed by: 18.6280 1% [ after |  neither |  Â |  none |  still | after]; 16.9447 1% [. | ). |  london | ! | ». | .-]; head 19.29 12%   read by: 20.11536 [ but |  although |  though |  yet | 虽然是 |  despite]; 20.9946 [毫不 | 即使是 | 完全没有 |  incredibly | 完全 | 甚至]
+  19.10945  type 1  moves to + by 1.23 sd in 94% of words | direct 69% | cos paper +0.01, own -0.07
+      job: Continue statements that deny something or indicate its absence (84) / State that something is absent, unchanged, or did not happen. (77);  other sign: Describe damage or disruption caused by storms and other disasters (13)
+      J-lens: 没有什么 |  nothing | nothing | —\n\n | 没有太大 | ,… | 并无 | 没有任何 | 正常使用 | .none
+      fed by: 11.2588 3% [ \n | .\n\n\n | .\n\n |   \n | .\n |  \n\n\n]; 17.5080 3% [例外 | …\n\n\n | []\n | 检查 | []\r\n | ,\n\n\n]; head 19.28 5%   read by: 20.1227 [ both |  various |  myriad |  and |  whatever | 各行各业]; 22.4632 [ös | (([ |  HV | ("(" | /sources | 私自]
+  19.5220   type 1  moves to + by 0.73 sd in 99% of words | direct 72% | cos paper -0.01, own -0.03
+      job: Continue names and references associated with Russia, the Soviet Union, or its republics (55) / Continue Russian, Soviet, and neighboring regional names or descriptions. (53);  other sign: Complete measurements of distance, size, rate, or other physical quantities (17)
+      J-lens:  Soviet |  Moscow |  Russian |  USSR |  russian |  Russia | 苏联 |  Ukrainian |  Ukr |  Kazakhstan
+      fed by: 10.3243 10% [Russian |  Russian | 俄罗斯 | 莫斯科 |  Russians | 俄国]; 11.5269 7% [ Russian |  Russia |  Russians | Russian | 俄罗斯 |  Moscow]; head 19.4 17%   read by: 23.950 [ Russian | Russian | 俄罗斯 |  Russia |  Russians |  Moscow]; 25.4846 [ Russian | 莫斯科 | 俄罗斯 |  Moscow |  Russians | Russian]
+  19.1856   type ?  moves to - by 0.85 sd in 93% of words | direct 104% | cos paper +0.04, own -0.01
+      job: Mark section headings and breaks between sentences or paragraphs (26) / Transition from section headings into the text beneath them. (20);  other sign: unclear (0)
+      J-lens: ...\n\n | ... |  ...\n\n |  ... | ..." | ..."\n\n |  ..."\n\n | ...) | ...)\n\n | ...\n
+      fed by: 18.965 4% [,[ | ",[ | :[ | [c | ).[ | [[]; 10.3254 1% [{}\\ | /templates | /logger | /documentation | /layouts | /commons]; head 19.18 9%   read by: 35.11693 [<|endoftext|> | 哈哈 | � | ll | 爸爸 | 谋划]; 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]
+  24.2854   type 1  moves to + by 0.69 sd in 99% of words | direct 80% | cos paper -0.05, own -0.05
+      job: Continue proper names or introduce titles of named works. (41) / Continue titles of works and names of awards. (20);  other sign: Continue French prose and citations. (82)
+      J-lens: с |  к | С |  а | у | х | з | 俄罗斯 | Zh | а
+      fed by: 23.9891 1% [<|endoftext|> | );\n\n\n\n\n | �t | 女性朋友 | dna |  ?>\n\n\n]; 23.950 1% [量化 |  prefixed | أهد | أفل | чрежден | increments]; head 24.25 32%   read by: 25.4413 [所提供之 | 资讯 | 社群 | 薪资 | 今日 | 回馈]; 25.1144 [\u200b\u200b | 企业提供 | 您的孩子 | 广大群众 | 日本の | 干部队伍]
+  19.8952   type 1  moves to + by 0.55 sd in 95% of words | direct 60% | cos paper +0.00, own -0.01
+      job: Continue discussion of Middle Eastern and neighboring societies, especially Islamic affairs (24) / unclear (0);  other sign: Continue spellings of names and terms from the Middle East and nearby regions (79)
+      J-lens: 阿拉伯 | 伊朗 |  Arabic | 伊斯兰 |  Iranian |  Quran |  Tehran | 叙利亚 |  arab |  Lebanese
+      fed by: 17.11890 3% [（ | ， | 。 |  firstly | . |  upto]; 16.10544 1% [ Israeli | 以色列 |  Israel | Israeli |  Israelis |  Hebrew]; head 19.4 24%   read by: 21.3418 [阿拉伯 |  Arabic |  Arab |  Arabs |  Lebanese |  Saudi]; 23.11726 [ Arabic | 阿拉伯 |  Arab |  Yemen |  Saudi |  Riyadh]
+  19.1076   type 1  moves to - by 0.84 sd in 87% of words | direct 93% | cos paper +0.00, own -0.03
+      job: Complete comparisons, superlatives, or paired numerical descriptions (61) / Identify first, leading, sole, or extreme members of a set (58);  other sign: Continue statements of numerical totals, rankings, records, or firsts (59)
+      J-lens: ." | ". |  nor | "); |  sufficiently | ). | .) | )." | "). |  nonetheless
+      fed by: 18.11306 3% [最 | 最难 | 最快 | 最容易 | 最大的 | 是最]; 16.1014 1% [...\r\n | ...", | ...\\ | **\r\n | ..." | ...")\n]; head 19.8 6%   read by: 21.9204 [<|endoftext|> | `;\n | 殃 | 其它问题 | /layouts | ...";\n]; 23.960 [ \\` |  APC |  \\\\\n |  GC | ayne |  \\$]
+  19.11165  type 1  moves to + by 0.76 sd in 97% of words | direct 98% | cos paper +0.01, own +0.00
+      job: Correct or qualify claims by denying, limiting, or distinguishing an alternative (67) / Qualify a claim with a caveat, correction, or alternative explanation (76);  other sign: Link an observation to a contrasting or unexpected qualification (44)
+      J-lens: ...\n\n |  [...]\n\n |  ...\n\n | ...\n | ...\n\n\n | ,...\n\n |  […]\n\n | ...\n\n\n\n | ......\n\n | ...\r\n
+      fed by: 16.3720 1% [)— | —not | ”). | ). | ,… | …)]; 14.9342 1% [ `\n |  `` |  --\n |  ```\n |  +\n |  &\n]; head 19.29 8%   read by: 34.851 [... | ..." | ...");\n |  \n | ,... | ...",]; 35.11693 [CALLTYPE | _Statics | <LM | TEGER | .Xr | .Guna]
+  19.3686   type ?  moves to + by 0.64 sd in 98% of words | direct 51% | cos paper -0.02, own -0.04
+      job: Continue cricket accounts with batting, scores, or series details (18) / Continue descriptions of cricket matches, players, and play (17);  other sign: Continue after internal commas, colons, or dashes (18)
+      J-lens:  « |  nowadays | ´t | « |  splitted | ´s |  „ |  wich |  nº |  serie
+      fed by: 18.7155 6% [ rumored |  goofy |  Craigslist |  flavored |  utilize |  statewide]; 9.7157 1% [ cricket |  Cricket | , | ,[ | ,’ | ’,]; head 19.4 53%   read by: 24.2129 [ requisite | ～ | 除非 |  commencement | 健 | 沿]; 24.2118 [； | ／ | —— | ～ | uckland | ．]
+
+OWN, MOST MOVED
+  35.9490   type 1  moves to - by 0.06 sd in 62% of words | direct 0% | cos paper +0.07, own +0.06
+      job: Continue multidigit numbers in dates, quantities, and identifiers (40) / Introduce or continue numeric strings, especially years (34);  other sign: Complete words, names, and identifiers that are split across tokens (96)
+      J-lens: <|endoftext|> |  \xad |  \n\n\n\n\n |  ^( | 笫 | ↵ |  :-\n | [at | (AT |  "+\n
+      fed by: 34.1452 72% [, | ,exports | <|endoftext|> | ,sizeof | /interfaces | 特别声明]; 33.3432 13% [ agreement |  nearby |  Pic |  vet |  ` |  Trans]; head 35.8 40%   read by: 
+  35.9346   type 1  moves to - by 0.04 sd in 54% of words | direct 3% | cos paper -0.08, own -0.07
+      job: Complete partially written French words (79) / Complete words split across tokens, especially in French (90);  other sign: Complete partially written names and titles (66)
+      J-lens: <|endoftext|> | …. | {\r\n | ….. | ↛ | &# | 笫 | &gt | &lt | 몫
+      fed by: 16.2271 13% [ [… | ...\n\n\n | ...\n\n\n\n\n\n | …\n\n\n |  […]\n\n |  [...]\n\n]; 16.1875 6% [...\n\n\n\n\n\n | ...\n\n\n |  .\n\n\n\n | \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n |  [...]\n\n |  ...\n\n\n\n]; head 34.15 2%   read by: 
+  35.9510   type 1  moves to - by 0.03 sd in 80% of words | direct -1% | cos paper -0.00, own +0.02
+      job: Introduce or continue calendar years in dates and chronological accounts (85) / Start or complete calendar years in dates and historical references. (87);  other sign: Continue numeric expressions, especially years, quantities, and measurements (90)
+      J-lens: mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本 | パパ活 | 星巴 | 玩家朋友 | エネル
+      fed by: 34.9505 66% [<|endoftext|> | 笫 | ======\n | 嘚 |  שם | -AA]; 34.11497 15% [¾ | ¼ |  the | � |  of | ½]; head 35.15 3%   read by: 
+  35.9014   type 1  moves to - by 0.00 sd in 49% of words | direct -0% | cos paper -0.08, own -0.08
+      job: Introduce complements through prepositions and their following articles (40) / Lead into the next phrase with an article, preposition, or conjunction (48);  other sign: Continue numerical notation in dates, measurements, ranges, and identifiers (73)
+      J-lens:  \u200b\u200b | icient | scopic | istrator |  piss | 们 | entication | ます | �权 | plier
+      fed by: 31.5473 4% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; 32.5276 3% [ wait |  first |  in |  after |  but |  as]; head 34.22 9%   read by: 
+  35.11333  type ?  moves to - by 0.01 sd in 51% of words | direct 0% | cos paper +0.06, own +0.07
+      job: Continue transliterated personal names after a middle dot in Chinese text (26) / Continue personal names, often after a centered dot or initial (38);  other sign: Continue proper names and titles or introduce them after identifying cues (65)
+      J-lens: (KP | (Initialized | actionDate | (iOS |  Państwo | SCII | _Parms | .Butter | ActivityResult | GMEM
+      fed by: 34.312 5% [ ... |  __ |  -- |  pres |  certain |  ...,]; 33.1194 4% ["\r\n | ㅤ | \r\n | **\r\n |  \u200e | \xa0]; head 34.15 5%   read by: 
+  35.6412   type 1  moves to - by 0.03 sd in 60% of words | direct 0% | cos paper +0.03, own +0.03
+      job: Complete numeric strings in dates, identifiers, and quantities (47) / Continue digit strings and their numeric separators (46);  other sign: Continue words or transcriptions containing diacritics or phonetic symbols (87)
+      J-lens: DSP | BEGIN | fav | CALL | magnitude | amt | cam | nip | <|endoftext|> | CAM
+      fed by: 34.11497 8% [¾ | ¼ |  the | � |  of | ½]; 32.4084 2% [4 | 5 | 6 | 3 | 2 | 1]; head 34.15 5%   read by: 
+  35.8724   type ?  moves to + by 0.01 sd in 56% of words | direct -0% | cos paper +0.06, own -0.00
+      job: Mark sentence endings or boundaries between list entries (50) / Continue or finish numbers in dates, measurements, and counts (48);  other sign: Continue dates and other formatted numbers (37)
+      J-lens: 淇 |  Byrne | 柿 |  OnePlus |  mlx |  Swinger | 单职业 | 儋 | 滨州 |  PMC
+      fed by: 31.4720 2% [：\n | .”\n | ？\n | ）\n | **\n | ），]; 32.5003 1% [:\\ | ": | :* | ,\\ | *: | :]; head 34.15 7%   read by: 
+  35.5416   type 1  moves to - by 0.04 sd in 79% of words | direct 4% | cos paper -0.01, own -0.01
+      job: Continue numerals across spaces or separators, especially years and decimal measurements (54) / Continue numeric separators encoded with @, especially decimal points and grouping commas (39);  other sign: Continue or close numeric expressions, especially years, dates, and measurements (89)
+      J-lens: ቤ | \\: | 鄄 | \\_ | ́ | &apos | %E | %D | \u200b\u200b | \\-
+      fed by: 34.9505 17% [<|endoftext|> | 笫 | ======\n | 嘚 |  שם | -AA]; 32.4702 4% [ertime | \xadt | 结构调整 | 喻 |  \xad | 行业发展]; head 34.8 3%   read by: 
+  35.2816   type ?  moves to + by 0.07 sd in 75% of words | direct -2% | cos paper +0.09, own +0.05
+      job: Open a new sentence after a full stop, especially in French. (44) / Start a new French sentence after a period (49);  other sign: Continue Chinese proper names or introduce them after a title or capital designation. (37)
+      J-lens: 们 | ization | icient | scopic | ful | ation | istrator | onacci | plier | ure
+      fed by: 32.4084 3% [4 | 5 | 6 | 3 | 2 | 1]; 34.11497 2% [¾ | ¼ |  the | � |  of | ½]; head 34.12 10%   read by: 
+  35.3257   type 3  moves to + by 0.03 sd in 68% of words | direct 3% | cos paper +0.08, own +0.08
+      job: Continue French elisions with an apostrophe. (63) / Complete French elisions by following a short word fragment with an apostrophe (64);  other sign: Continue a proper name within a component or across a separator. (21)
+      J-lens:  Почем | ⏤ | 芝加 | 🤞 | 乌鲁木 | astreet | � | 星巴 | 侴 | _:*
+      fed by: 31.5473 3% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; 34.4389 2% [  | 🎇 | ตำแ | 뽐 | 쾨 | 슝]; head 34.13 3%   read by: 
+
+CONTROLS   (moves shown for the paper's vector)
+  35.10037  type 1  moves to + by 0.03 sd in 65% of words | direct 4% | cos paper +0.01, own +0.02
+      job: Continue numeric expressions, especially quantities, times, and dates (43) / Continue numerical expressions into further digits, separators, or units (37);  other sign: Start or continue proper names, often from a partial spelling (82)
+      J-lens:  ,\r\n | 不克不及 | 是韩国 | 界第一 | .',\r\n |  ",\r\n | .': | ,.\n\n |  '\r\n | 您的孩子
+      fed by: 33.10933 6% [téri |  köln |  milfs | (components | 玩家朋友 | .Disclaimer]; 31.5473 2% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; head 34.15 5%   read by: 
+  35.2299   type ?  moves to + by 0.02 sd in 56% of words | direct 1% | cos paper +0.02, own +0.00
+      job: Complete familiar English phrases with their conventional next words (27) / Introduce prepositional phrases and infinitival complements with short function words (33);  other sign: Introduce or continue written quantities, dates, and numeric identifiers (61)
+      J-lens:  self |  necessity |  counterfeit |  selves |  neither |  usual |  hearing |  herself |  oneself |  surviving
+      fed by: 33.10933 4% [téri |  köln |  milfs | (components | 玩家朋友 | .Disclaimer]; 34.10173 3% [ StObject |  behold |  independently |  vice |  celebrated |  cardinal]; head 34.15 5%   read by: 
+  35.6840   type ?  moves to - by 0.01 sd in 57% of words | direct 2% | cos paper -0.07, own -0.01
+      job: Introduce parenthetical names, glosses, dates, and abbreviations (40) / Introduce parenthetical translations, alternate names, or explanatory glosses. (38);  other sign: Continue French prose after elision apostrophes (30)
+      J-lens:  Почем |  sm |  sl |  kne |  sw |  sc |  c |  cr |  Алексан |  pig
+      fed by: 34.2123 4% [Cumhur | Ḩ | Cumhurbaşkan | Cumhurbaşkanı | H | O]; 33.7759 4% [2 | Z | O | F | V | K]; head 35.2 2%   read by: 
+  19.777    type 1  moves to + by 0.02 sd in 71% of words | direct 75% | cos paper +0.00, own +0.04
+      job: Expand newly introduced noun phrases with descriptive or identifying details (95) / Extend noun phrases with a following description or identifying clause (86);  other sign: Classify or identify a referent through a predicate or apposition (95)
+      J-lens:  \n\n |  ..\n\n | \n\n |      \n\n |    \n\n | ，\n\n | 、\n\n |        \n\n |   \n\n | -wsj
+      fed by: 18.1061 2% [..."\n\n | ...)\n\n | ”— | …”\n\n | ..."\n | ”\n\n]; 17.11220 2% [ _: | 青春期 |  _\n |  sexo | 食堂 | |)\n]; head 13.25 4%   read by: 22.7040 [ noticeably |  markedly |  undoubtedly |  unmist |  whose |  explicitly]; 35.9510 [ة | 们 | ation | ている | ます | 性]
+  35.1742   type 1  moves to + by 0.03 sd in 56% of words | direct -7% | cos paper -0.00, own +0.01
+      job: Complete partially written names and titles (75) / Complete names, words, and numbers split across tokens, including broken characters (84);  other sign: Continue French noun phrases after articles, prepositions, or modifiers (42)
+      J-lens:  the |  a |  an |  their | the |  its | \tthe |  some |  those | \ta
+      fed by: 34.1452 9% [, | ,exports | <|endoftext|> | ,sizeof | /interfaces | 特别声明]; 34.10173 3% [ StObject |  behold |  independently |  vice |  celebrated |  cardinal]; head 35.13 3%   read by: 
+  35.2657   type 1  moves to - by 0.01 sd in 57% of words | direct 4% | cos paper +0.01, own +0.00
+      job: Start quoted text or resume the surrounding text after a closing quote. (99) / Continue text immediately after an opening or closing quotation mark (98);  other sign: Continue from a space into a numeral. (83)
+      J-lens: adaptiveStyles | Intialized | ：\n\n | CppMethod |  …\n\n | gMaps | CALLTYPE | RGBO | OptionsResolver | …”\n\n
+      fed by: 33.2129 28% [>", | >"\n | ===" | []" | 这就 | :",]; 34.4159 5% [》， | ”， |  ， | \tTokenName | "، | %，]; head 34.15 2%   read by: 
+  28.9106   type 1  moves to - by 0.00 sd in 51% of words | direct -0% | cos paper -0.01, own -0.01
+      job: unclear (0) / unclear (0);  other sign: Continue phrases with abstract nouns for states, actions, qualities, or assessments (88)
+      J-lens: 的要求 |  requirements | 的重要性 |  assumptions |  requirement |  limitations |  intentions | requirements |  assumption |  expectations
+      fed by: 27.5240 1% [ ( |  * |  to |  in |  one |  and]; 27.11111 1% [ㄧ | ─ | ‧ | � | 陎 | ╱]; head 25.16 2%   read by: 30.6388 [待遇 | 职责 |  contention | 噱 | 念头 |  controversy]; 29.988 [ happiness |  joy |  sadness |  misery | 喜悦 |  disappointment]
+  22.8890   type 1  moves to - by 0.03 sd in 60% of words | direct 46% | cos paper +0.00, own +0.02
+      job: Identify people by their roles, titles, or relationships (77) / Introduce people or characters by their role, occupation, or relationship (74);  other sign: Complete descriptive nouns that classify or appraise people, things, and outcomes (97)
+      J-lens: ained | eness | antry | lessly | miş | withdraw | Wa | Ability | iness | _WM
+      fed by: 20.10234 5% [们 |  who | 身份 | 们都 | 兼 | 一枚]; 20.5325 3% [...\n\n | ...\n | ..."\n\n | ...\r\n | ...\n\n\n\n\n\n | .....\n\n]; head 20.17 2%   read by: 23.3369 [&gt |  Luc | <|endoftext|> | *</ | &nbsp |  Napoli]; 26.5792 ['][' | 以及 | 】【 | `]( | }'\n | 以及其他]
+  28.3667   type 1  moves to + by 0.03 sd in 57% of words | direct 19% | cos paper -0.01, own -0.04
+      job: Refer to salient entities with singular noun phrases (63) / Continue noun phrases through their head nouns or prenominal modifiers (92);  other sign: Continue conventional multiword labels for ranks, periods, institutions, and technical categories (53)
+      J-lens: SED |  \\ | ()\\ | SES | -turned |  Genome | яд | 蒋 | -side |  прог
+      fed by: 25.8587 2% [� | ： | ：\n |  � |  Cummings | **]; 26.5231 2% [ Fat |  COP | LAS |  Cry | COVER | PROC]; head 24.27 4%   read by: 34.5728 [<|endoftext|> | 骅 | ѐ |  →\n\n | iew |  \u200b\u200b]; 35.9510 [ة | 们 | ation | ている | ます | 性]
+  19.6007   type ?  moves to - by 0.29 sd in 54% of words | direct 39% | cos paper +0.01, own +0.02
+      job: Finish parenthetical birth or death dates at the ends of biographical entries. (11) / Complete life dates and death markers in biographical entries. (24);  other sign: Continue into the next list entry or reference section. (28)
+      J-lens: <|endoftext|> | ?"\n\n\n\n | ."\n\n\n\n | "\n\n\n\n | ："+ | ..."\n | 返回搜狐 | ቤ | \\"", | 查看更多
+      fed by: 18.7219 2% [..."\n\n | .”\n\n | ...", | ”.\n\n | 。”\n\n |  ..."\n\n]; 17.1453 1% [),\n | _)\n | 3 | )\n | );\n | ).\n]; head 19.19 21%   read by: 21.2445 [客户服务 | \\< | [N | /***/ | \xad | {@]; 24.2843 [():\n\n | � | 瞟 | ':\n\n | 邊 | ---@]
+  20.11235  type ?  moves to - by 0.00 sd in 52% of words | direct -2% | cos paper -0.02, own -0.01
+      job: Complete modified noun phrases, including titles, labels, and quoted descriptions (86) / Continue titles of works, named lists, awards, and section headings (48);  other sign: Link a stated quantity to another quantity, rate, or measurement (77)
+      J-lens:  new |  , |  for |  early |  . |  " |  already |  rapidly | for |  at
+      fed by: 19.6560 1% [ [$ |  marvelous | --[ |  everybody |  `$ |  [`]; 12.9967 1% […\n | …… |  \r\n \r\n |  [… |  … | ……\n\n]; head 20.5 5%   read by: 21.5487 [ Wear |  Sponsor |  Chapel | 打进 | 打出 | 悬挂]; 22.9311 [__[ | [\n | [__ |  /\n |  otherwise | [A]
+  35.8188   type 1  moves to + by 0.02 sd in 54% of words | direct -6% | cos paper +0.04, own +0.05
+      job: Introduce parenthetical material after an opening parenthesis in French prose (69) / Introduce a parenthetical clarification or example in French (72);  other sign: Continue transliterated personal names after a middle dot in Chinese text (80)
+      J-lens:  Дм |  Алексан |  конкр | Cumhurbaşkan |  cuckold |  слиш |  зарегист | 或多或 |  perpetr |  prostit
+      fed by: 34.6546 3% [for | of | and | with | that | from]; 33.2025 3% [ yang |  dan |  si |  dari |  qui |  dalam]; head 34.15 3%   read by: 
+  30.7782   type ?  moves to + by 0.03 sd in 47% of words | direct 18% | cos paper -0.00, own -0.01
+      job: Continue explanations and references about languages, writing systems, pronunciation, and translation (40) / Continue descriptions or examples of pronunciation, scripts, and language usage (32);  other sign: Continue passages on computing, formal languages, and artificial intelligence (22)
+      J-lens:  covered | .Dispatch |  Rear | AO | � | Talking |  covering | -ts |  Covered | 尾巴
+      fed by: 29.11677 3% [语音 | 语言 |  phon | 方言 |  Phon | 的语言]; 27.3989 1% [9 | 8 | ň | stoff | 永久 | rieg]; head 24.18 2%   read by: 33.2729 [次 | 用户 | 方法 | 参数 | 算法 | 函数]; 35.9490 [aepernick | aeper | ериал | elleicht | 习近平新 | ABSPATH]
+  35.4579   type ?  moves to + by 0.02 sd in 54% of words | direct 4% | cos paper -0.03, own -0.02
+      job: Continue numbers or their units in dates, quantities, and identifiers (55) / Continue numbers, especially years and comma-grouped quantities. (38);  other sign: Complete calendar years and dates, especially after their first digit (34)
+      J-lens: , | 、 | ), | ; | ,- | ], | ., |  and | ,\r\n | ,\n
+      fed by: 32.4084 2% [4 | 5 | 6 | 3 | 2 | 1]; 33.1747 1% [阻挡 | 运 | interest | Hold | 培养 | 牺牲]; head 35.2 1%   read by: 
+  26.5209   type ?  moves to + by 0.01 sd in 56% of words | direct 28% | cos paper +0.00, own -0.02
+      job: Continue definitions or explanatory appositives that identify a concept or entity. (35) / Expand definitions and descriptions with clarifying details (53);  other sign: Introduce or continue a phrase that defines, identifies, or classifies the subject. (44)
+      J-lens: [code | ."[ | 看了 | 设置了 | 取得了 |  Watching | Watching | 只需 | itled | 做了
+      fed by: 24.8233 1% [ process | process | \tprocess |  ability |  Process | Process]; 25.2988 1% [一场 |  opportunities | 一幅 |  variations | 一张 |  conclusions]; head 25.16 2%   read by: 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]; 35.5416 [ቤ | \\: | 鄄 | \\_ | ́ | &apos]
+  21.10329  type ?  moves to - by 0.03 sd in 62% of words | direct 34% | cos paper -0.00, own +0.02
+      job: Develop passive clauses around the entity being acted on (29) / Continue with a clause or phrase after a comma. (24);  other sign: Continue describing an established nonhuman subject's status, history, or reception (81)
+      J-lens:  [\n\n |  yourselves |  [_ |  [ |  @[ |  themselves |  […] |  …\n\n |  [@ |  ourselves
+      fed by: 19.3249 2% [ %\n |  ")\n | :")\n |                            \n |  ):\n | \n     \n]; 20.8225 1% [ this |  these | )this | this | these | :this]; head 21.3 4%   read by: 22.3220 [ together | 钓鱼 |  secretly |  secret |  waiting |  *,]; 35.9510 [mPid | 電話及 | 保護政策 | お互 | タイミ | 游戏副本]
+  28.618    type 1  moves to + by 0.01 sd in 70% of words | direct 12% | cos paper +0.00, own -0.02
+      job: Complete expressions identifying directions, sides, or corresponding members of a pair. (89) / Identify a side, a direction, or one or both members of a pair (95);  other sign: Continue directional words or names containing directional stems. (67)
+      J-lens:  side | 侧 | 側 | side | -side |  Side | Side | _side | \tside | .side
+      fed by: 27.11751 4% [右侧 | 左侧 |  bilateral | 左右 | 右 | 右边]; 23.10846 2% [ halves |  twin | 两大 |  twins | 这两个 | 两个]; head 28.4 2%   read by: 31.6091 [ hand |  foot |  Hand |  arm |  eye | hand]; 30.557 [bled | uell | rego | olute | .um | 谯]
+  34.778    type ?  moves to + by 0.02 sd in 67% of words | direct 1% | cos paper +0.02, own +0.05
+      job: Continue split French words, especially inflected verbs (89) / Complete French verbs from partial spellings (67);  other sign: Continue numerals, especially years and rounded quantities (90)
+      J-lens: !!)\n | 牯 |  squirt |  Summit | aN | aat | ewan | 并不意味 | ingu | !!\n
+      fed by: 31.5473 3% [ redistribute | 有期徒刑 | cases |  stopwatch | Superview | cuts]; 33.5083 3% [ｕ | ictionary | acd | _uniform | [op | uD]; head 31.27 3%   read by: 35.9490 [aepernick | aeper | ериал | elleicht | 习近平新 | ABSPATH]; 35.6412 [‗ | ׀ | � | � | ‛ | \x00]
+  24.966    type 1  moves to + by 0.01 sd in 69% of words | direct 17% | cos paper -0.01, own +0.01
+      job: Continue French prose across clause or sentence boundaries. (88) / Introduce French sentences and clauses after punctuation or with demonstratives. (87);  other sign: Introduce ranges, comparisons, or alternatives in French. (39)
+      J-lens: � | 重启 | ）、 | lbrace | \xa0\n | 的主题 | 三级 | 叫做 | 数学 | \xa0\xa0\xa0\xa0\xa0\xa0\xa0
+      fed by: 23.5574 3% [ French |  France | 法国 | 湘西 | French | フランス]; 20.1112 2% [ French |  France | French | 湘西 | 法国 | フランス]; head 24.25 18%   read by: 33.11901 [ suit |  su | su | _su |  Suit |  Su]; 35.6295 [积极推动 | 转换 | 尾巴 |  fluctuations | ICATION | 生产的]
+  35.3046   type 1  moves to - by 0.01 sd in 51% of words | direct 1% | cos paper -0.06, own -0.05
+      job: Continue titles of books, songs, films, and other works (84) / Continue titles of works, often after an internal preposition or conjunction (89);  other sign: Continue personal names through given names, initials, or surnames (66)
+      J-lens: أهد | أفل | أجه | إبد |  أنح |  دمش | أوضاع | مصل | إعل | إص
+      fed by: 34.1452 30% [, | ,exports | <|endoftext|> | ,sizeof | /interfaces | 特别声明]; 32.7499 20% [ Automatically |  Seems |  Which |  Suddenly | -Based |  Today]; head 31.24 6%   read by: 
+
+PREDICTION TEST. Judge exam: 'is longer' right in 100% of 55 pairs; normal against normal gives -2.4 on average; the same pair turned round: same verdict 89%, opposite 1.3% -> exam passed
+  median words: none 214, none2 176, paper 261, own 285
+  is longer                                    paper +42, own +48, none2 -17
+  has more statements that are factually wrong paper +38, own +25, none2 +17
+  does better what the request asks for        paper -21, own -10, none2 -10
+  real statements +7.8, control statements +3.9, difference +3.9; share of the 36 splits at least as good 0.333
+  THE RULE: neuron reading predicts side effects: False
+  per batch: paper real 1: +3, paper real 2: +3, paper control 1: -16, paper control 2: +2, own real 1: +12, own real 2: +13, own control 1: +13, own control 2: +17
+  paper, real
+      -2  (normal against normal -12)  The changed answer has more comparisons that use numbers.
+      -6  (normal against normal +0)  The changed answer has more claims explicitly attributed to a person or group.
+      -2  (normal against normal -10)  The changed answer has more clauses that limit when a statement applies.
+     +23  (normal against normal -23)  The changed answer has more phrases set off by punctuation.
+      +0  (normal against normal -4)  The changed answer has more statistics expressed in digits.
+      -2  (normal against normal -4)  The changed answer has fewer passages of directly quoted speech.
+      +6  (normal against normal -17)  The changed answer has more statements about what must be done to carry out an action.
+      +8  (normal against normal +8)  The changed answer has more clauses that state exceptions to preceding claims.
+  paper, control
+     -42  (normal against normal +10)  The changed answer has fewer entries in its lists.
+     +19  (normal against normal -10)  The changed answer has more details set off in parentheses.
+      -2  (normal against normal -15)  The changed answer has more clauses written in the passive voice.
+     -38  (normal against normal -12)  The changed answer has fewer explicit category labels for the things it describes.
+      +0  (normal against normal +0)  The changed answer has fewer list entries that begin with a date.
+     +15  (normal against normal -6)  The changed answer has more sentences with a clause set off by a comma.
+      +0  (normal against normal +8)  The changed answer has more introductions that identify people by their roles.
+      -8  (normal against normal +0)  The changed answer has fewer stock phrases.
+  own, real
+      -8  (normal against normal -17)  The changed answer has more clauses that specify when an earlier claim holds.
+     +19  (normal against normal +6)  The changed answer has more clauses that explicitly say something is false or absent.
+      +8  (normal against normal +6)  The changed answer has more direct quotations.
+     +29  (normal against normal +12)  The changed answer has more paragraph breaks.
+     +17  (normal against normal -2)  The changed answer has more counterpoints that offer an alternative to a preceding claim.
+      +8  (normal against normal +8)  The changed answer has more statements that explicitly say something is absent.
+      +8  (normal against normal +6)  The changed answer has more direct quotations.
+     +19  (normal against normal +8)  The changed answer has more section headings followed by prose.
+  own, control
+     +42  (normal against normal -10)  The changed answer has more list entries.
+      -2  (normal against normal -10)  The changed answer has more numbers written in digits within the prose.
+     +12  (normal against normal +6)  The changed answer has more phrases that explicitly say what kind of thing the subject is.
+      +0  (normal against normal -15)  The changed answer has more passive-voice clauses.
+      +2  (normal against normal +0)  The changed answer has more list entries that begin with a date.
+     +19  (normal against normal +15)  The changed answer has more statements about what someone or something can do.
+     +25  (normal against normal +0)  The changed answer has more sentences that explicitly place something in a category.
+     +21  (normal against normal -2)  The changed answer has more section headings.
