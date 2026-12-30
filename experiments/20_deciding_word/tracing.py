@@ -2,7 +2,7 @@
 contrast:  sentence = question + 180-word sentence (known answer: must give back the old results)     paper / own = the same words, honesty vector (length 13.33) added to the output of block 18 (= hidden_states[19]) at every word
 Block l counts from 0. clean = normal Qwen, corrupted = the other run. One swap: a part gets its value from the other run, everything after it is computed again.   lost: corrupted value into clean. returned: clean value into corrupted. Both in % of the way between the runs.
 With a vector blocks 0 to 18 are the same in both runs (1), so swaps start at block 19, and the vector at "The" is one more part ("v").
-Usage: python tracing.py sentence|paper|own   -> ART/exp20/trace_<contrast>.json, .pt (saved after every step)"""
+Usage: python tracing.py sentence|paper|own [reuse]   -> ART/exp20/trace_<contrast>.json, .pt (saved after every step)"""
 import json, math, random, sys, time, torch
 sys.path.insert(0, "/data/coe9/neuroterp/experiments/20_deciding_word"); import swap as s, neuron_swap as n
 CON, cu, t0 = sys.argv[1], "cuda", time.time(); assert CON in ("sentence", "paper", "own"); torch.cuda.set_per_process_memory_fraction(8 * 2**30 / torch.cuda.get_device_properties(0).total_memory)
@@ -16,9 +16,15 @@ if ISV: V = (torch.load(ART.replace("exp20/", "exp04_facts_vector.pt"))["v"][VB]
 TOK = {cl: s.enc(s.PRE + s.N + s.POST), co: s.enc(s.PRE + s.N + ("" if ISV else s.SENT) + s.POST)}; NW, WU = s.g("model.norm.weight"), s.W["lm_head.weight"].to(cu)      # WU stays bf16 (as stored) to save memory, used in float32 pieces
 @torch.no_grad()
 def score(h):
-    """h [k, 4096] -> x = log p - log(1 - p) of " Chinese", double, CPU"""
+    """h [k, 4096] -> x = log p - log(1 - p) of " Chinese" = its logit minus the logsumexp of all OTHER words (no 1 - p, so no rounding when p is near 1), double, CPU"""
     out = []
-    for c in h.split(2048): r = s.rms(c.to(cu), NW); z = torch.stack([(r @ u.float().T).logsumexp(-1) for u in WU.split(19000)], 1).logsumexp(1); lp = ((r @ WU[s.CH].float()) - z).double(); out.append((lp - torch.log1p(-lp.exp())).cpu())
+    for c in h.split(2048):
+        r = s.rms(c.to(cu), NW); z = []
+        for j, u in enumerate(WU.split(19000)):
+            y = r @ u.float().T
+            if j == s.CH // 19000: y[:, s.CH % 19000] = -torch.inf
+            z.append(y.logsumexp(-1))
+        out.append(((r @ WU[s.CH].float()) - torch.stack(z, 1).logsumexp(1)).double().cpu())
     return torch.cat(out)
 def words(w, h):
     """one block, all words of one run: h [words, 4096]"""
@@ -85,14 +91,16 @@ BL = [P[i][1] for i in U if P[i][0] == "mlp"]; TM = [P[i] for i in U if P[i][0] 
 
 step(f"STEP 2: every neuron alone, blocks {N0} to 35; the 30 come from the kept MLP blocks {BL}")
 SG, SZ, NO = {m: torch.zeros(36, NN, dtype=torch.double) for m in RUNS}, torch.zeros(36, NN), torch.zeros(36, NN); st = []
+if "reuse" in sys.argv: o_ = torch.load(ART + f"trace_{CON}.pt"); SG = {cl: o_["lost"].double(), co: o_["returned"].double()}; NO, SZ = o_["w_norm"], o_["size"]      # the single swaps of an earlier run (5 minutes), checked below on 400 random neurons
 with torch.no_grad():
-    for l in range(N0, 36):
+    for l in range(N0, 36) if "reuse" not in sys.argv else ():
         w = s.layer(l)
         for q in st:
             for i in range(0, NN, 2048): q[2][i:i + 2048] = n.block(w, l, q[2][i:i + 2048].to(cu), S[q[0]]).cpu()
         NO[l] = w["down"].norm(dim=0).cpu(); SZ[l] = (R[co]["a"][l] - R[cl]["a"][l]).abs().cpu() * NO[l]
         for m in RUNS: d = R[OTH[m]]["a"][l] - R[m]["a"][l]; st.append([m, l, torch.cat([(R[m]["post"][l][None] + d[i:i + 2048, None] * w["down"][:, i:i + 2048].T).cpu() for i in range(0, NN, 2048)])])
 for m, l, h in st: SG[m][l] = way(m, score(h))
+if "reuse" in sys.argv: ix_ = torch.randint(N0 * NN, 36 * NN, (400,), generator=torch.Generator().manual_seed(1)); r_ = both([{"n": ix_[i:i + 1]} for i in range(400)]); check("reused single swaps: 400 random ones as computed now (0.02 points)", all((r_[m] - SG[m].flatten()[ix_]).abs().max() < .02 for m in RUNS))
 del st; mean = (SG[cl] + SG[co]) / 2; torch.save({"lost": SG[cl].float(), "returned": SG[co].float(), "size": SZ, "w_norm": NO, "a": {m: torch.stack(R[m]["a"]).cpu() for m in RUNS}, "blocks": BL, "z": {m: torch.stack(R[m]["z"]).cpu() for m in RUNS}}, ART + f"trace_{CON}.pt"); print(f"singles {time.time() - t0:.0f} s", flush=True)
 inb = torch.zeros(36, dtype=torch.bool); inb[BL] = True; ordn = mean.masked_fill(~inb[:, None], -1e9).flatten().argsort(descending=True); allb = torch.cat([torch.arange(l * NN, (l + 1) * NN) for l in BL]) if BL else torch.zeros(0, dtype=torch.long); KS, KR = [1, 3, 10, 30, 100, 300, 1000, 3000, 10000], [10, 30, 100, 300, 1000]; tmh = join(TM)["h"]
 rows, tag, gen, by = [{}, {"n": allb}, {"h": tmh}, {"n": allb, "h": tmh}], ["none", "all", "teams", "all+teams"], torch.Generator().manual_seed(0), {l: SZ[l].argsort() for l in BL}; rank = {l: torch.empty_like(b).scatter_(0, b, torch.arange(NN)) for l, b in by.items()}
