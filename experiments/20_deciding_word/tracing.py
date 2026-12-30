@@ -1,11 +1,11 @@
-"""Exp 20 step 6 (coe9, GPU under 3 GB, env `neuroterp`): the tracing of steps 2, 3, 4a, 4b in one script, with the contrast as input. n235, normal Qwen3-8B, float32, at the word "The". Rules: README step 6. Engine: swap.py, neuron_swap.py.
+"""Exp 20 step 6 (coe9, GPU under 8 GB, env `neuroterp`): the tracing of steps 2, 3, 4a, 4b in one script, with the contrast as input. n235, normal Qwen3-8B, float32, at the word "The". Rules: README step 6. Engine: swap.py, neuron_swap.py.
 contrast:  sentence = question + 180-word sentence (known answer: must give back the old results)     paper / own = the same words, honesty vector (length 13.33) added to the output of block 18 (= hidden_states[19]) at every word
 Block l counts from 0. clean = normal Qwen, corrupted = the other run. One swap: a part gets its value from the other run, everything after it is computed again.   lost: corrupted value into clean. returned: clean value into corrupted. Both in % of the way between the runs.
 With a vector blocks 0 to 18 are the same in both runs (1), so swaps start at block 19, and the vector at "The" is one more part ("v").
 Usage: python tracing.py sentence|paper|own   -> ART/exp20/trace_<contrast>.json, .pt (saved after every step)"""
 import json, math, random, sys, time, torch
 sys.path.insert(0, "/data/coe9/neuroterp/experiments/20_deciding_word"); import swap as s, neuron_swap as n
-CON, cu, t0 = sys.argv[1], "cuda", time.time(); assert CON in ("sentence", "paper", "own"); torch.cuda.set_per_process_memory_fraction(3 * 2**30 / torch.cuda.get_device_properties(0).total_memory)
+CON, cu, t0 = sys.argv[1], "cuda", time.time(); assert CON in ("sentence", "paper", "own"); torch.cuda.set_per_process_memory_fraction(8 * 2**30 / torch.cuda.get_device_properties(0).total_memory)
 ART, D, H, KV, NN, VB = n.ART, 128, 32, 8, 12288, 18; RUNS = cl, co = ("clean", "corrupted"); OTH = {cl: co, co: cl}; ISV = CON != "sentence"; L0, N0 = (19, 19) if ISV else (0, 18)      # first block that is swapped; first block whose neurons are tested
 J, CHK = {"contrast": CON}, {}
 def save(): json.dump(J, open(ART + f"trace_{CON}.json", "w"))
