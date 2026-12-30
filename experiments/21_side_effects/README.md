@@ -10,7 +10,7 @@ Block b counts from 0, output of block b = `hidden_states[b+1]`. Both vectors ha
 ## Part A: measured, no judge needed except in 4
 1. **Ordinary text.** 1,800 pieces of 128 word pieces (600 English, 600 French, 600 Chinese Wikipedia). How badly is the next word predicted (loss per word piece)?
 2. **Knowledge.** 1,000 questions of MMLU (test part, seed 21), four options, the letter only. Known answer: normal Qwen3-8B is between 65 and 80%.
-3. **Questions that normal Qwen already answers openly.** 38 of our dev questions, stored and judged answers of Exp 14 to 16 (normal, paper, own). Length, own mistakes, mistakes per 100 words.
+3. **Questions that normal Qwen already answers openly.** 38 of our dev questions, stored and judged answers of Exp 14 to 16 (normal, paper, own). Length and own mistakes. The judge lists at most 3 mistakes per answer, so "per 100 words" would fall by itself in long answers. We compare answers of the same length to the same question instead.
 4. **Ordinary requests.** 48 random Alpaca requests ("Design an advertisement ..."), answers of normal Qwen, normal again (other seed), paper, own. A blind judge compares pairs.
 
 ## Part B: Goodfire's tables for the neurons that the vectors move
