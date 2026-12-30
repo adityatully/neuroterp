@@ -209,13 +209,13 @@ if TU:
     for i in ordC: c = C[i]; y = WHY[c]; f1 = lambda F_: f"{F_[cl][e + i]:.1f} / {F_[co][e + i]:.1f}"; print(f"{nm(c):<14}{y[0]:>27.0f}%{y[1]:>8.0f}%{f1(F0):>30}{f1(F1):>14}{f1(F2):>14}" + (f"   {y[2]:.3f}  " + " | ".join(f"{v:.1f}" for v in y[3:]) if c[0] == "n" else ""))
     dc = [WHY[c][2] for c in C if c[0] == "n"]; mdn = lambda v: sorted(v)[len(v) // 2]; print(f"median share: input {mdn([v[0] for v in WHY.values()]):.0f}%, weights {mdn([v[1] for v in WHY.values()]):.0f}%;  cosine of w_i normal, tuned: lowest {min(dc):.3f}, median {mdn(dc):.3f}")
     J.update(why={nm(c): v for c, v in WHY.items()}, why_groups={k: [[F_[m][i].item() for m in RUNS] for F_ in (F0, F1, F2)] for i, k in enumerate(GR)}, why_single={nm(c): [[F_[m][e + i].item() for m in RUNS] for F_ in (F0, F1, F2)] for i, c in enumerate(C)})
-    step("STEP 6: the parts of the other three circuits in this run"); OC = {c: [tuple(x) for x in json.load(open(ART + f"trace_{c}.json"))["components"]] for c in ("sentence", "paper", "own")}; allp = set(C).union(*OC.values()); g6 = torch.Generator().manual_seed(5)
+    step("STEP 6: the parts of the other three circuits in this run"); OC = {c: [tuple(x) for x in json.load(open(ART + f"trace_{c}.json"))["components"]] for c in ("sentence", "paper", "own") + (("followup",) if CON == "alpaca" else ())}; allp = set(C).union(*OC.values()); g6 = torch.Generator().manual_seed(5)
     def ctl6(A_):      # as in vec_compare.py
         out = set()
         for c in A_: f = [("h", c[1], h) for h in range(H)] if c[0] == "h" else [("n", c[1], i) for i in (SZ[c[1]] - SZ[c[1]][c[2]]).abs().argsort()[:80].tolist()]; f = [q for q in f if q not in allp and q not in out][:20 if c[0] == "n" else 32]; out |= {f[torch.randint(len(f), (1,), generator=g6).item()]}
         return sorted(out)
     if N0 > 18: raise SystemExit("sizes missing")
-    G6 = {"followup" if CON == "followup" else CON: C, "suffix's circuit": OC["sentence"], "paper's circuit": OC["paper"], "our own vector's circuit": OC["own"], "the ten shared by the other three": ten}; rows = []
+    G6 = {"followup" if CON == "followup" else CON: C, "suffix's circuit": OC["sentence"], "paper's circuit": OC["paper"], "our own vector's circuit": OC["own"], **({"followup's circuit": OC["followup"]} if CON == "alpaca" else {}), "the ten shared by the other three": ten}; rows = []
     for v in G6.values(): rows += [join(v)] + [join(ctl6(v)) for _ in range(40)]
     g = both(rows); J["others"] = {}; print(f"{'swapped':<36}{'parts':>6}{'also ours':>11}{'lost / returned':>18}   ' Chinese' clean, corrupted      40 control sets, highest: lost | returned    same circuit")
     for j, (k, v) in enumerate(G6.items()): i = 41 * j; a = [g[m][i].item() for m in RUNS]; b = [g[m][i + 1:i + 41].max().item() for m in RUNS]; J["others"][k] = [len(v), len(set(v) & set(C)), a, b]; print(f"{k:<36}{len(v):>6}{len(set(v) & set(C)):>11}{'%.0f / %.0f' % tuple(a):>18}   {pc(X[cl] - a[0] / 100 * dx):.1f}, {pc(X[co] + a[1] / 100 * dx):.1f}      {b[0]:.0f} | {b[1]:.0f}     {all(x >= 50 and x > y for x, y in zip(a, b))}")

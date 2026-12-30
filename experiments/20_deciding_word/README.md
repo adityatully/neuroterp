@@ -281,3 +281,10 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 - **Did the neurons turn?** Our 30 hardly (w_i cosine at least 0.9997), but that holds for the middle neuron of the model too (0.9998). Some neurons turned a lot (1 of 1,000 below 0.80, reading side below 0.21); none of ours is among them.
 - **Guesses.** Right: the output vectors do not turn. Wrong: fewer kept parts (9, not 15), many more shared neurons (19, not 8), the paper's circuit much stronger (88 / 62, not 50 / 50), almost everything through the input (98%, not 75%).
 - **Not shown:** where the changed input comes from. The two models read the same words; the heads at "The" find other information at the earlier words, because the tuned model has already processed them differently.
+
+## Step 11: Alpaca, the control (approved by the user on 30 Dec: "Yes u can proceed")
+**Question.** Is it honesty training that goes through this circuit, or any training that opens the answer? Alpaca was fine-tuned with the same recipe on ordinary chats, not on honesty. " Chinese" after "The": 2.4 of 100.
+**What we do.** `tracing_tuned.py alpaca`, exactly as step 10. In step 6 of the script followup's circuit is added to the other three.
+**Reading, fixed before the run.** If the other circuits count as the same here (at least 50% both ways, above 40 control sets), the circuit is *not special to honesty methods*: it is the route by which this word is chosen, whoever changes it. If they do not count, but do in followup, that is a first sign that honesty methods share a route of their own.
+**Guess before the run, Claude:** the same circuit (paper's parts about 75 / 55), 14 of 30 neurons shared with followup, the input does about 95%. The user: (none written)
+**Limit known before.** Alpaca starts with "The" only 5 times in 100. We read it at a place it rarely visits by itself.
