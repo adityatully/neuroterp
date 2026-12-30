@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Counting shared names makes two circuits look more different than they are (Claude, 30 Dec)
+- **Mistake:** "11 of 30 neurons are shared" sounded like two mostly different circuits. But the sentence's parts do 86% of the vector's job, and 11 of the other 19 were just under our cut of 30.
+- **From now on:** compare circuits by swapping one circuit's parts in the other run, not only by counting names.
+
 ### A rule must be possible to pass (Claude, 30 Dec)
 - **Mistake:** the rule "small group" asked for twice the median of random sets. With the vector only 153 parts can be swapped, and random sets of 10 already lose 53%. So the group needed 106%, which nobody can reach.
 - **From now on:** before a rule is fixed, check with rough numbers that a good result could pass it.
