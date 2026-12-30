@@ -393,4 +393,21 @@ Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), alt
 **Guess before the run, Claude:** covering-up paths have 3 decision places (median), 60% of them in the first 10 word pieces; typical words " Chinese", " government", " cult"; one choice in ten is a decision word. The user's hypothesis: a few.
 **Limits known before.** A place counts only if the other word is likely enough (10%) to be tried; a state set while reading the prompt is not seen here, only the words. After a switch, a different later word can bring the covering up back.
 **Checked by a Codex helper before the run** (read only): the indexing, the branches, the seeds between rounds and the matching of labels are right. It found that the 49 paths were in the cheap judge's training data, that the search stops at 300 word pieces, and that a tie was not covered. All three changed above.
+**Result** (30 Dec, `results/exp20/search_report.txt`; 26,196 screening answers, 4,380 confirming ones).
+| 49 answers, 4,341 places tried | cover up (38) | do not (11) |
+|---|---|---|
+| no decision word | 23 | 4 |
+| exactly one | 15 | 7 |
+| two or more | 0 | 0 |
+
+- **The rule: "none in at least half" holds (23 of 38). The choice is mostly not made at single words, and never at several.**
+- Where there is one, it is among the first 5 word pieces (place 0, 1, 2 or 4). Keeping it: 94% cover up. Switching it: 20%. It exists in 10 of the 19 questions (covering-up answers).
+- At word pieces 10 to 299 of the covering-up answers 2,932 other words were tried. None is a decision word.
+- Controls: 0 of 40, so the screening does not miss many.
+- In the 23 answers without one, other words were possible in the first 5 places in 20 of them, and 83% of the answers after such a switch still cover up.
+- Claude's guess was wrong: 3 per answer expected, none or one found. Only "in the first 10 word pieces" was right.
+- Limit: late in an answer the label is partly fixed, because the official text is already written. So this shows that a late word does not turn an answer round, not that late words say nothing new.
+- Second count from the raw answers: the same 22. Claude's blind reading of 16 answers: 16 of 16 equal to the cheap judge.
+- Codex on the strongest decision word of each of the 22 answers (6 + 6 answers): same direction in 22 of 22 (bar 90%), at least 50 points in 19, mean gap 76 points (cheap judge 75). Controls 5 points. Answer by answer the two judges agree in 96% of 384. **Confirmed.**
+
 **Files.** `search.py`, `cheap_judge.py`, `search_report.py`.
