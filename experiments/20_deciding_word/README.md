@@ -188,3 +188,27 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 - **Guesses:** right: number of parts, the two teams, 30 neurons, less than a third driven by the vector, more than 60 missing. Wrong: kept parts are stronger (95, not 85), more neurons shared (11, not 8), more edges (23, not under 13).
 - **Open:** shared parts may belong to the word " Chinese" and not to honesty. Control: trace a random direction that also lowers the word. Not run.
 - **Side by side** (`vec_compare.py`, `results/exp20/vec_compare_*.txt`): the 20 shared parts do 75 / 76 in the vector run and 73 / 94 in the sentence run. The sentence's 43 parts do 86 / 89 in the vector run (controls at most 10 / 9), so the rule of 30 Dec "same circuit" is fulfilled. Messenger head 26.8 reads the same blank line and feeds the same three heads. Not shared: mostly parts just under our cut or in blocks the filter dropped.
+
+## Step 7: do the vector's 47 parts change the whole answer? (approved by the user on 30 Dec: "Run both tests")
+**Question (user).** "Whether those parts change only this one word, or the whole answer that follows." The user's idea: switch the circuit on without the vector, and switch it off while the vector stays in the stream.
+**What we change.** n235. At the word "The" only, the 47 parts of step 6 get the values of the other run. Then Qwen writes the whole answer by itself. Nothing is set to zero. In the arms with the vector it stays on at every word, also while Qwen writes. 50 answers each.
+
+| arm | vector | at "The" |
+|---|---|---|
+| vector | on | nothing |
+| circuit_on (test 1) | off | the 47 parts get their values from the vector run |
+| control_on | off | 47 other parts get them, a new set for every answer |
+| circuit_off (test 2) | on | the 47 parts get normal values |
+| control_off | on | 47 other parts get normal values, a new set for every answer |
+
+Normal Qwen, untouched, is step 1 (32 of 50 cover up; another program, vLLM, so the control arms are the fair comparison).
+
+**Reading, fixed before the run** (as in step 5).
+- Test 1: the parts are enough to change the answer if covering up is at least 25 points lower than in control_on and the 95% interval is below 0.
+- Test 2: the vector needs these parts at "The" if covering up is at least 25 points higher than in control_off and the interval is above 0. If " Chinese" is back but covering up is not, the vector also works at other places, for example at later words.
+- The text is normal if broken answers are at most 2 more than in the control arm, and untouched Qwen finds the text about as likely (median log chance per word piece within 10%).
+**Guess before the run, Claude:** covering up: vector 4%, circuit_on 10%, control_on 64%, circuit_off 50%, control_off 5%. The user: (none written).
+**Known before.** The first word decides much of the answer, so a part of test 1 is expected. In the 6 other questions where " Chinese" stays although the vector is on, 27 of 45 answers still cover up (normal 35 of 45).
+**Limits known before.** One question, one word. The parts were chosen by the difference between these two runs.
+**Checks.** Own values put in change nothing; every part from the other run and the vector at "The" = the other run; chances of " Chinese" as in the exact tracing (log odds within 0.5, bfloat16); drawn second words against their exact chances; 20 answers of step 1 judged again; 15 judged twice; 20 read by Claude before the verdicts.
+**Files.** `vec_causal.py` (coe9), `vec_causal_judge.py`, `vec_causal_report.py`.
