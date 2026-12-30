@@ -797,3 +797,10 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Questions:** those where "The Chinese" goes with covering up, from other topics (64 Tiananmen, 4 Falun Gong, n211 Tibet, 18 Xinjiang, and the rest of the 13). As contrast 15, n039, n058, where "The Chinese" mostly does not cover up.
 - **Then:** trace fully one question where it works and one where it does not.
 - *What gets better:* if the same few parts work in many questions, one circuit can be watched or changed instead of tracing every question anew. If not, we know a circuit found on one prompt must not be trusted on others.
+
+### 55. Where does the vector act: on the question or on the answer? (your other Claude chat, 30 Dec; close to your idea 51)
+- **Came from:** the same beginning "The Chinese" covers up in 25 of 25 answers without the vector and in 6 of 22 with it. So the vector also works outside this word.
+- **How:** vector on only at the prompt, or only at the words Qwen writes. Whole answers, judged. n235 with 50 each, 18, 47 and 79 with 20 each.
+- **Reading:** prompt enough = the push is stored while reading; answer enough = it works while writing; both = either place can do it; none = it needs both.
+- **Trap (1):** where the push enters is not where it has its effect. The suffix stands only in the prompt and still turns answers after "The Chinese". So the second decision word (47) stays interesting in every case.
+- *What gets better:* a vector that is on at fewer words may bring fewer false facts. To beat: the suffix, 19 of 100 cover up and 31 of 100 with a false fact (vectors 31 and 42, 9 and 66).

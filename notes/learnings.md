@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+- **30 Dec. Say how typical the example question is (Claude).** In n235 answers that begin "The Chinese" turn with the paper's vector (6 of 22 cover up). Over 12 questions 71% keep covering up, known since 26 December. *Next time:* beside each n235 result, look for the same number in other questions.
+- **30 Dec. A summary must hold the numbers that weaken the point (Claude).** The summary for the other chat gave false facts 8, 42 and 66, but not the suffix's 31. So the chat proposed a check we had already done.
+- **30 Dec. A drawn "other word" is the ban control (Claude).** Answers where another word came up by chance are the same as forbidding the word. *Next time:* compare switched parts with those answers before saying what the parts do beyond the word.
+
 - **30 Dec. Take examples from the list, not from the top of the table (Claude).** In the Alpaca log Claude named head 27.17 and neuron 35.1634 as "only in Alpaca". They were Alpaca's strongest parts, but both are also in the suffix's circuit. Found while writing the summary, corrected. *Next time:* print the list a sentence is about, and copy the examples from it.
 - **30 Dec. Fix the reading for a mixed result too.** For Alpaca the plan had one reading for "same circuit" and one for "not the same". The result was two of four. *Next time:* write down what a mixed result would mean before the run.
 - **30 Dec. A method without the goal is the best control.** Four honesty methods shared a circuit, which looked like an "honesty circuit". A model trained on ordinary chats uses much of it too. *Next time:* trace such a control before giving a circuit a name.
