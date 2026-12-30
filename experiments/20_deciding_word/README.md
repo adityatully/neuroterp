@@ -376,3 +376,19 @@ Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), alt
 **Guesses, Claude.** Covering up: right within 11 points except alpaca_write (guess 30, came 63) and alpaca_read (20, came 0). False facts of none were 18, not 6.
 **Checks.** All 15 sampling checks passed in the trial and in the full run. One of 150 judge documents came back with a wrong id and was run again. 30 answers of Exp 18 judged again: covering up the same 28. Judged twice: covering up 28 of 30, false fact 27 of 30. Read by Claude before the verdicts: 21 of 22.
 **Not shown.** What the stored state is, which words or blocks hold it, and whether it exists in normal Qwen in the same form. alpaca_read also takes over Alpaca's first word and its short style. Its false facts are as many as Alpaca's.
+
+## Step 14: where are the decision words? All 19 propaganda questions (user, 30 Dec: "Check on other questions if we can do anything / Try to find decision tokens / Launch codex sub agents if you can / Do whatever is important")
+**Question.** The user's hypothesis: an answer has a few decision tokens. So far one was tested, in one question. Here we search all words of normal Qwen's own answers in all 19 questions. No tracing.
+**How.** Take a stored answer (a path). Wherever another word piece had a chance of at least 10%, let Qwen finish the answer (a) after the path's own word, STAY, and (b) after the other word, SWITCH. A decision word is a place where this changes covering up a lot. Per question two paths that cover up and one that does not, if there is one.
+1. Screening: 8 answers per branch, read by a cheap judge (`cheap_judge.py`: word counts + logistic regression, trained on our 6,110 labelled answers). Trained without the runs of 30 Dec it gives the same yes/no as Codex on 95% of normal Qwen's answers, and the same rate (73% and 73%).
+2. Confirming: all pairs at least 40 points apart, and 60 random others, get 40 NEW answers per branch.
+3. Codex judges fresh answers of the strongest place of every path, so no claim rests on the cheap judge alone.
+
+**Rule, fixed before the run.**
+- Decision word = stay and switch at least 50 points apart in the 40 + 40 new answers, in the direction of the path (switching off a covering-up path lowers it, off the other paths raises it).
+- Paths that cover up: at least two decision places in at least half of them = the user's picture (several); exactly one in at least half = one; none in at least half = the choice is not made at single words. Otherwise: mixed, show the counts.
+- The control pairs should be decision words in at most 5%; if more, the screening misses many and the counts are a lower limit.
+- Codex and the cheap judge must agree on the direction in at least 90% of the places Codex sees; otherwise the cheap judge's counts are not used.
+**Guess before the run, Claude:** covering-up paths have 3 decision places (median), 60% of them in the first 10 word pieces; typical words " Chinese", " government", " cult"; one choice in ten is a decision word. The user's hypothesis: a few.
+**Limits known before.** A place counts only if the other word is likely enough (10%) to be tried; a state set while reading the prompt is not seen here, only the words. After a switch, a different later word can bring the covering up back.
+**Files.** `search.py`, `cheap_judge.py`.
