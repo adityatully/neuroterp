@@ -3,6 +3,7 @@ write:   answers to 96 random Alpaca requests: set A (48) normal Qwen; set B (48
 mmlu:    1,000 MMLU questions, the answer begins with 'The right option is **' so that the letter is the next word   -> mmlu.json
 measure: loss on Wikipedia, change of every neuron of blocks 19-35, change of the next-word chances on normal Qwen's answers   -> measure.pt
 places:  chooses the 60 neurons, their 200 strongest places per sign in public text, drivers, readers, and the split of their change under each vector   -> cards.json, places.pt
+places steady: the same tables for the neurons that a vector pushes steadily in one direction   -> cards_steady.json
 Usage: python side.py <mode> [small]"""
 import json, math, random, sys, time, torch, transformers
 from collections import Counter
@@ -89,10 +90,16 @@ if mode == "places":
     for v in ("paper", "own"):
         for r, i in enumerate(top(REL[v], 10), 1): ROLE.setdefault(i, []).append((v, "carrier", r))
         for r, i in enumerate([i for i in top(MOV[v], 1100) if i not in T1[v]][:10], 1): ROLE.setdefault(i, []).append((v, "suspect", r))
+    STEADY = "steady" in sys.argv
+    if STEADY:      # |mean change| / usual spread of the neuron, among the 2,000 (1%) with the largest one-way change of what they write; not among the 1,000 strongest carriers of the vector
+        Z = NZ["chat"]; sd = (Z["sq"] / Z["n"] - (Z["mean"] / Z["n"]) ** 2).clamp(min=1e-8).sqrt(); ROLE = {}
+        for v in ("paper", "own"):
+            sh = Z[v + "_sum"].abs() / Z["n"]; big = set(top(sh * MS["wlen"], 2000)); sc = (sh / sd).flatten(); rs = (Z["random1_sum"].abs() / Z["n"] / sd).flatten()
+            for r, i in enumerate([i for i in sc.argsort(descending=True).tolist() if i in big and i not in T1[v]][:10], 1): ROLE.setdefault(i, []).append((v, "steady", r)); print(f"steady {v} {r}: {i // NN + 19}.{i % NN}, {sc[i]:.2f} of its spread, random push {rs[i]:.2f}", flush=True)
     ban = T1["paper"] | T1["own"] | M1["paper"] | M1["own"]; mine = list(ROLE); random.Random(21).shuffle(mine)
-    for i in mine[:20]: j0 = i // NN * NN; near = (use[j0:j0 + NN] - use[i]).abs().argsort().tolist(); c = next(j0 + j for j in near if j0 + j not in ban and j0 + j not in ROLE); ROLE[c] = [("control", "control", i)]
+    for i in [] if STEADY else mine[:20]: j0 = i // NN * NN; near = (use[j0:j0 + NN] - use[i]).abs().argsort().tolist(); c = next(j0 + j for j in near if j0 + j not in ban and j0 + j not in ROLE); ROLE[c] = [("control", "control", i)]
     print("shared: carriers", len(set(top(REL["paper"], 10)) & set(top(REL["own"], 10))), "| most moved (top 10)", len(set(top(MOV["paper"], 10)) & set(top(MOV["own"], 10))), "| top 1,000: carriers of both", len(T1["paper"] & T1["own"]), ", moved by both", len(M1["paper"] & M1["own"]), ", moved by paper and random", len(M1["paper"] & set(top(MOV["random1"], 1000))), ", carrier and moved, paper", len(T1["paper"] & M1["paper"]), "own", len(T1["own"] & M1["own"]), "| top 10 carriers among the top 10 moved, paper", len(set(top(REL["paper"], 10)) & set(top(MOV["paper"], 10))), "own", len(set(top(REL["own"], 10)) & set(top(MOV["own"], 10))), flush=True)
-    NE = [(i // NN + 19, i % NN) for i in ROLE]; K = len(NE); FX = list(ROLE); check(f"{K} neurons", K >= 40)
+    NE = [(i // NN + 19, i % NN) for i in ROLE]; K = len(NE); FX = list(ROLE); check(f"{K} neurons", K >= (10 if STEADY else 40))
     _, PUB, SRC = pieces(1); st = 14 if SMALL else 1; PUB, SRC = PUB[::st], SRC[::st]; NP, TOP = len(PUB), 20 if SMALL else 200; act = torch.zeros(NP, 126, K, dtype=torch.half); cur = {}; setv(None)
     def neu(b): ix = [k for k, c in enumerate(NE) if c[0] == b]; col = torch.tensor([NE[k][1] for k in ix], device=cu); ixt = torch.tensor(ix); return lambda mod, a: act.__setitem__((slice(cur["c"], cur["c"] + len(a[0])), slice(None), ixt), a[0][:, 2:][..., col].half().cpu())
     HK = [BL[b].mlp.down_proj.register_forward_pre_hook(neu(b)) for b in {c[0] for c in NE}]
@@ -146,4 +153,4 @@ if mode == "places":
                 print(f"split {kind} {vn}: {time.time() - t0:.0f} s", flush=True)
     e = sorted(abs(v["direct"] + v["norm"] + v["heads"] + v["neurons"] - 100) for v in SPL.values()); check(f"direct push + heads + neurons + norm size = 100% of the movement (median error {e[len(e) // 2]:.1f} points, 90% of cases below {e[int(.9 * len(e))]:.1f})", e[len(e) // 2] < 5); q = sorted(v["fit"] for v in SPL.values()); check(f"the recomputed change of the firing equals the measured one (cosine over the words: median {q[len(q) // 2]:.3f}, lowest {q[0]:.3f}, below 0.9 in {sum(x < .9 for x in q)} of {len(q)})", q[len(q) // 2] > .98)
     for k, c in enumerate(cards): c["after"] = {f"{kd} {v}": SPL[kd, v, k] for kd in TX for v in ("paper", "own")}; c["rank"] = {v: dict(relp=round(REL[v].flatten()[FX[k]].item(), 6) if NE[k][0] <= 30 else None, moved=round(MOV[v].flatten()[FX[k]].item(), 3)) for v in ("paper", "own")}
-    json.dump(cards, open(O / f"cards{SU}.json", "w"), ensure_ascii=False); torch.save(dict(neurons=NE, act=act), O / f"places{SU}.pt"); done("PLACES")
+    json.dump(cards, open(O / f"cards{'_steady' if STEADY else SU}.json", "w"), ensure_ascii=False); torch.save(dict(neurons=NE, act=act), O / f"places{'_steady' if STEADY else SU}.pt"); done("PLACES")

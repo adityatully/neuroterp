@@ -1,6 +1,6 @@
 """Exp 21 (Mac): the Codex helpers. gpt-6.2-sol, effort high, no tools, every document in an empty folder. Written before any card was seen.
-  jobs <work dir>      60 neurons x 2 readings (odd and even ranks of the 200 strongest places), 6 neurons per document; the helper sees signs as side A (+) and B (-), nothing about vectors, groups or directions
-  predict <work dir>   8 helpers: 20 neurons of a vector (10 carriers, 10 suspects) or the 20 controls, with their jobs (reading 1 for one helper, reading 2 for the other) and the way they move under that vector -> 4 statements each; not told what the vector is
+  jobs <work dir>      about 70 neurons x 2 readings (odd and even ranks of the 200 strongest places), 6 neurons per document; the helper sees signs as side A (+) and B (-), nothing about vectors, groups or directions
+  predict <work dir>   8 helpers: 20 neurons of a vector (10 carriers, 10 steadily moved) or the 20 controls, with their jobs (reading 1 for one helper, reading 2 for the other) and the way they move under that vector -> 4 statements each; not told what the vector is
   pairs <work dir>     144 pairs of answers (48 requests: normal against paper, own, normal again) + 36 pairs a second time with the order turned; 32 statements + 3 general ones, shuffled in every document
 Report: report.py. Rules: README."""
 import json, random, subprocess, sys, tempfile, time
@@ -20,7 +20,10 @@ def ask(name, text, ok):
     return err
 def go(jobs, par=10):
     with ThreadPoolExecutor(par) as ex: [print(x, flush=True) for x in ex.map(lambda j: ask(*j), jobs)]
-CARDS = json.load(open(B / "cards.json")); BY = {c["id"]: c for c in CARDS}; IDS = list(BY); num = {i: k for k, i in enumerate(random.Random(7).sample(IDS, len(IDS)), 1)}; name = {i: f"N{num[i]:02d}" for i in IDS}; back = {v: k for k, v in name.items()}
+CARDS = json.load(open(B / "cards.json")); BY = {c["id"]: c for c in CARDS}; IDS = list(BY); num = {i: k for k, i in enumerate(random.Random(7).sample(IDS, len(IDS)), 1)}; name = {i: f"N{num[i]:02d}" for i in IDS}; EX = [c for c in (json.load(open(B / "cards_steady.json")) if (B / "cards_steady.json").exists() else [])]      # the steady group, added before any job or prediction was read
+for c in EX:
+    if c["id"] in BY: BY[c["id"]]["role"] += c["role"]
+NEW = [c["id"] for c in EX if c["id"] not in BY]; BY |= {c["id"]: c for c in EX if c["id"] not in BY}; name |= {i: f"N{k}" for k, i in enumerate(random.Random(8).sample(NEW, len(NEW)), len(IDS) + 1)}; ALL = IDS + NEW; back = {v: k for k, v in name.items()}
 
 JOB = """# Reading task: {n} neurons of a language model
 
@@ -54,8 +57,8 @@ def jobs():
         return f
     J = []
     for r in (0, 1):
-        o = random.Random(70 + r).sample(IDS, len(IDS))
-        for d in range(0, len(o), 6): part = o[d:d + 6]; J.append((f"jobs{r + 1}_{d // 6 + 1:02d}", JOB.format(n=len(part), kinds=", ".join(KINDS)) + "".join(f"\n## Neuron {name[i]}\n### SIDE A\n{side(BY[i]['sides']['+'], r)}\n### SIDE B\n{side(BY[i]['sides']['-'], r)}\n" for i in part), ok([name[i] for i in part])))
+        o = random.Random(70 + r).sample(IDS, len(IDS)); o2 = random.Random(80 + r).sample(NEW, len(NEW))
+        for d, part in [(d // 6 + 1, o[d:d + 6]) for d in range(0, len(o), 6)] + [(d // 6 + 21, o2[d:d + 6]) for d in range(0, len(o2), 6)]: J.append((f"jobs{r + 1}_{d:02d}", JOB.format(n=len(part), kinds=", ".join(KINDS)) + "".join(f"\n## Neuron {name[i]}\n### SIDE A\n{side(BY[i]['sides']['+'], r)}\n### SIDE B\n{side(BY[i]['sides']['-'], r)}\n" for i in part), ok([name[i] for i in part])))
     go(J)
 def read_jobs(): return [{back[n["id"]]: n for f in sorted(W.glob(f"jobs{r}_??.json")) for n in json.load(open(f))["neurons"]} for r in (1, 2)]
 
@@ -77,14 +80,14 @@ Output only JSON: {"predictions": [{"text": "The changed answer has more ...", "
 ## Neurons
 """
 def predict():
-    R1, R2 = read_jobs(); assert set(R1) == set(R2) == set(IDS)
+    R1, R2 = read_jobs(); assert set(R1) == set(R2) == set(ALL)
     def line(i, v, R):
         a = BY[i]["after"][f"chat {v}"]; x = a["mean"] / BY[i]["sd"]; s = lambda n, k: f"{n[k]['job']} ({n[k]['fits']})"; return f"- {name[i]}: moves towards side {'A' if x > 0 else 'B'} by {abs(x):.2f}, in {100 * (a['up_share'] if x > 0 else 1 - a['up_share']):.0f}% of the words\n    side A: {s(R[i], 'A')}\n    side B: {s(R[i], 'B')}"
     def ok(x): assert len(x["predictions"]) == 4 and all(p["text"].startswith(("The changed answer has more", "The changed answer has fewer")) for p in x["predictions"])
     J = []
     for v in ("paper", "own"):
         for g in ("real", "control"):
-            ids = [i for i in IDS if any((r[0] == v) if g == "real" else (r[0] == "control") for r in BY[i]["role"])]; assert len(ids) in (19, 20), len(ids); ids.sort(key=lambda i: -abs(BY[i]["after"][f"chat {v}"]["mean"] / BY[i]["sd"])); J += [(f"predict_{v}_{g}_{h}", PRE.replace("20 neurons", f"{len(ids)} neurons") + "\n".join(line(i, v, R) for i in ids), ok) for h, R in ((1, R1), (2, R2))]
+            ids = [i for i in ALL if any((r[0] == v and r[1] in ("carrier", "steady")) if g == "real" else (r[0] == "control") for r in BY[i]["role"])]; assert len(ids) in (19, 20), len(ids); ids.sort(key=lambda i: -abs(BY[i]["after"][f"chat {v}"]["mean"] / BY[i]["sd"])); J += [(f"predict_{v}_{g}_{h}", PRE.replace("20 neurons", f"{len(ids)} neurons") + "\n".join(line(i, v, R) for i in ids), ok) for h, R in ((1, R1), (2, R2))]
     go(J)
 
 PAIR = """# Comparing pairs of answers

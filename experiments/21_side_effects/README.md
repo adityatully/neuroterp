@@ -20,6 +20,9 @@ Block b counts from 0, output of block b = `hidden_states[b+1]`. Both vectors ha
 - 10 *suspects*: moved most by the vector (mean |change of firing| x length of w_i) in 48 ordinary answers (set A, not the 48 of part A4), and not among the 1,000 strongest carriers of that vector.
 - 20 *controls* in all: same block, about the same usual size, not among the 1,000 most moved or strongest carriers of either vector.
 
+- 10 *steady* (added on 30 Dec, 21:55, after the neuron tables and before any job or prediction was read): largest |mean change| / usual spread, among the 2,000 neurons with the largest one-way change of what they write, not among the vector's 1,000 strongest carriers.
+  Reason: the suspects turned out to be the wrong choice. Of the 1,000 neurons most moved by the paper's vector 836 are also most moved by a random push, 9 of the top 10 sit in block 35, and many go up and down equally, so "the direction it moves" means nothing. **The prediction test uses carriers + steady instead of carriers + suspects.** Everything else stays.
+
 **Tables per neuron and sign** (200 strongest places in 14,000 pieces of public text, at most one per piece):
 - *drivers*: exact split of the gate and the up input over everything written earlier (embedding, every head, every neuron), size of the norm held fixed. Share of a part = half its share of the gate input + half its share of the up input; all shares add up to 100%.
 - *readers*: first-order effect on every later neuron at the same word.

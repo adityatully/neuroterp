@@ -36,14 +36,18 @@ if (ROOT / "results/exp20/search_places.json").exists():
     for a in ("paper", "own", "random1"):
         K = {(p["path"], t): k for p in N["paths"] if cov[p["path"]] for t, k in enumerate(p[a]["kl"])}; x, y, z = [[K[k] for k in S if k in K] for S in (dec, ch, set(K) - dec - ch)]; say(f"  covering-up answers, {a:<8} KL at decision words {np.mean(x):.3f} (n {len(x)}), at other places with a choice {np.mean(y):.3f} (n {len(y)}), at all other words {np.mean(z):.3f} (n {len(z)}); share of the whole push that falls on decision words {100 * sum(x) / sum(K.values()):.1f}%")
 # B
-C = json.load(open(B / "exp21/cards.json")); meta = json.load(open(W / "meta.json")); back = {v: k for k, v in meta["names"].items()}; J = [{back[n["id"]]: n for f in sorted(W.glob(f"jobs{r}_??.json")) for n in json.load(open(f))["neurons"]} for r in (1, 2)]; assert all(set(j) == {c["id"] for c in C} for j in J)
+C = json.load(open(B / "exp21/cards.json")); by = {c["id"]: c for c in C}
+for c in json.load(open(B / "exp21/cards_steady.json")):
+    if c["id"] in by: by[c["id"]]["role"] += [r for r in c["role"] if r not in by[c["id"]]["role"]]
+    else: C.append(c)
+meta = json.load(open(W / "meta.json")); back = {v: k for k, v in meta["names"].items()}; J = [{back[n["id"]]: n for f in sorted(W.glob(f"jobs{r}_??.json")) for n in json.load(open(f))["neurons"]} for r in (1, 2)]; assert all(set(j) == {c["id"] for c in C} for j in J)
 def typ(n):
     a, b = n["A"], n["B"]; good = [s for s in (a, b) if s["fits"] >= 50 and s["job"] != "unclear"]
     if not good: return 0
     if any(s["second_job"] and s["second_fits"] >= 20 for s in good): return 3
     return 2 if len(good) == 2 and n["relation"] == "unrelated" else 1
 TY = {c["id"]: (t := [typ(j[c["id"]]) for j in J]) and (t[0] if t[0] == t[1] else 0) for c in C}; same = np.mean([typ(J[0][c["id"]]) == typ(J[1][c["id"]]) for c in C]); say(f"\nB. {len(C)} NEURONS. Codex helpers: {meta['codex']}, {meta['model']}, {meta['effort']}. Two readings (100 other places each) give the same type for {100 * same:.0f}%")
-grp = {("paper", "carrier"): "paper, carriers", ("paper", "suspect"): "paper, most moved", ("own", "carrier"): "own, carriers", ("own", "suspect"): "own, most moved", ("control", "control"): "controls"}
+grp = {("paper", "carrier"): "paper, carriers", ("paper", "steady"): "paper, steady push", ("paper", "suspect"): "paper, most moved", ("own", "carrier"): "own, carriers", ("own", "steady"): "own, steady push", ("own", "suspect"): "own, most moved", ("control", "control"): "controls"}
 def used(c, v): return "A" if c["after"][f"chat {v}"]["mean"] > 0 else "B"
 for g, l in grp.items():
     x = [c for c in C if any(tuple(r[:2]) == g for r in c["role"])]; v = g[0] if g[0] != "control" else "paper"; kd = Counter(j[c["id"]][used(c, v)]["kind"] for c in x for j in J); m = lambda t, k: np.mean([c["after"][f"{t} {v}"][k] for c in x])
