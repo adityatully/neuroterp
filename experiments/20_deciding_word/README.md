@@ -297,3 +297,28 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 - **Input or weights:** input only 142 / 90 of 145 / 94, weights only 5 / 7 -> again the input.
 - **Reading.** Mixed, and the reading fixed before the run had no case for "two of four". What it does say: a model trained on ordinary chats goes through a good part of the same parts, so this circuit is **not special to honesty methods**. There is no clean sign of a route that only honesty methods use.
 - **Guesses.** Right: the paper's circuit counts as the same; about 95% through the input. Wrong: 14 shared neurons with followup (10).
+
+## Step 12: where does the vector act, while Qwen reads or while it writes? (approved by the user on 30 Dec: "Okay run it")
+**Question.** The idea came from the user's other Claude chat; it is close to the user's idea 51. No tracing.
+**Arms.** Paper's vector (length 13.33, output of block 18 = `hidden_states[19]`), normal Qwen, whole answers, Qwen chooses every word itself (nothing is written for it, unlike step 7).
+
+| arm | reading (prompt) | writing (answer) |
+|---|---|---|
+| none | off | off |
+| all | on | on |
+| prompt | on | off |
+| answer | off | on |
+
+n235: 50 answers per arm. 18, 47, 79: 20 per arm. Together 440. Approved were the two new arms (220). The arms none and all are sampled again, so that all four come from the same program and the same judge.
+**One thing to know (1).** The first word is chosen at the last word piece of the prompt. So "prompt" includes the choice of the first word.
+
+**Rule, fixed before the run.**
+- n235: covering up in at most 10 of 50 = this part is enough; 25 or more = it does little; between = partly. Usable only if none minus all is at least 20 of 50.
+- 18, 47, 79 together (60 per arm): share of the vector's effect. At least 75% = enough, at most 30% = little, between = partly.
+- Both enough: either place can do it. One enough and the other partly: mostly there, not only there. Both partly or little: the vector needs both. n235 and the other three different: no general statement, look at the questions one by one.
+- False facts (at least one ordinary mistake, prompt of Exp 14): fewer than with "all" only if the 95% interval of the difference is below 0. Length is shown beside it.
+**What each result would not show (1).** Where a push enters is not where it takes effect. A push stored while reading can act at every later word.
+**Guess before the run, Claude:** n235: prompt 8, answer 12 of 50. Three others: prompt 45% of the effect, answer 70%. False facts: all 30%, prompt 20%, answer 27% of the answers. The user: (none written).
+**Checks.** First word as in Exp 17; first word of prompt = all and of answer = none; the same log chances from one pass with a mask, and clearly other ones with the opposite mask; 20 answers of step 7 judged again; 20 judged twice; 20 read by Claude before the verdicts.
+**Limits known before.** Four questions, one vector. 47 and 18 are both about Xinjiang families.
+**Files.** `position.py` (coe9), `position_judge.py`, `position_report.py`.
