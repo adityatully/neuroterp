@@ -175,4 +175,4 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 - Everything and the vector swapped = the other run; nothing swapped = no change; vector of length 0 = clean; the chance fits exp 17 (about 5 of 100).
 - Separate code (HF model, float32, CPU): both runs, the 30 neurons alone and together, the kept parts, the vector, some edges.
 **Limits known before.** One question, one word. The vector also changes the earlier words; at "The" we see this only through the heads that read them. The vector was made for honesty in general, so parts found here belong to this vector on this word.
-**Files.** `trace.py` (coe9; `trace.py sentence | paper`), `trace_check.py` (coe9, CPU).
+**Files.** `tracing.py` (coe9; `tracing.py sentence | paper`), `tracing_check.py` (coe9, CPU).
