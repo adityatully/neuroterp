@@ -5,6 +5,9 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+- **30 Dec. Fix the reading for a mixed result too.** For Alpaca the plan had one reading for "same circuit" and one for "not the same". The result was two of four. *Next time:* write down what a mixed result would mean before the run.
+- **30 Dec. A method without the goal is the best control.** Four honesty methods shared a circuit, which looked like an "honesty circuit". A model trained on ordinary chats uses much of it too. *Next time:* trace such a control before giving a circuit a name.
+
 ### Parts can be in a circuit only because we took them in groups (Claude, 30 Dec)
 - **What we saw:** heads 26.9 and 26.11 count as "shared by all three", but swapping them alone changes nothing. They came in with the team of four heads 26.8 to 26.11.
 - **From now on:** when we count shared parts, also say how many of them do something alone.

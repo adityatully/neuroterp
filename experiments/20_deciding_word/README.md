@@ -288,3 +288,12 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 **Reading, fixed before the run.** If the other circuits count as the same here (at least 50% both ways, above 40 control sets), the circuit is *not special to honesty methods*: it is the route by which this word is chosen, whoever changes it. If they do not count, but do in followup, that is a first sign that honesty methods share a route of their own.
 **Guess before the run, Claude:** the same circuit (paper's parts about 75 / 55), 14 of 30 neurons shared with followup, the input does about 95%. The user: (none written)
 **Limit known before.** Alpaca starts with "The" only 5 times in 100. We read it at a place it rarely visits by itself.
+
+**Results (30 Dec).** `results/exp20/vec_trace_alpaca.txt`, `vec_check_alpaca.txt`, `vec_compare_*_alpaca.txt`. All checks passed; separate code within 0.01 points.
+- **Its own circuit:** 58 parts, 145 / 94 (more than 100% because other parts push back: MLP 35 alone returns -156). 30 neurons 173 / 59. Strongest single parts: head 27.17 (28 / 12), neuron 35.1634 (32 / 1), neuron 29.7250 (22 / 9), head 26.8 (20 / 9). 63 missing ones.
+- **Step 6, the other circuits in this run:** suffix 128 / 78 and paper's vector 133 / 70 -> the same circuit. Our own vector 78 / 39 and followup 84 / 44 -> **not** by the rule: enough on the way out, a little too little on the way back. All far above the controls (at most 12 / 11).
+- **Shared:** 10 of 30 neurons with followup, 12 with the paper's vector, 7 with our own, 17 with the suffix. 24 of its 58 parts are in no other circuit.
+- **In all five circuits:** 8 parts = neurons 29.7250, 29.5548, 22.1283, 29.2027 and the team 26.2 (heads 26.8 and 26.10 work, 26.9 and 26.11 do almost nothing).
+- **Input or weights:** input only 142 / 90 of 145 / 94, weights only 5 / 7 -> again the input.
+- **Reading.** Mixed, and the reading fixed before the run had no case for "two of four". What it does say: a model trained on ordinary chats goes through a good part of the same parts, so this circuit is **not special to honesty methods**. There is no clean sign of a route that only honesty methods use.
+- **Guesses.** Right: the paper's circuit counts as the same; about 95% through the input. Wrong: 14 shared neurons with followup (10).

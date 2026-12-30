@@ -788,5 +788,12 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Came from:** in followup the parts at "The" are the old ones, and 98% of their change comes from their input. The parts themselves hardly changed.
 - **We want to find out:** at which earlier words and in which blocks does the tuned model start to differ in a way that matters for " Chinese"?
 - **How:** normal Qwen, but the streams of some earlier words (the topic word, the blank line before "The") come from the tuned model; both ways, with other words as control. Then which tuned blocks make that difference.
-- **Control first:** trace Alpaca too. If ordinary chats lead to the same parts, the circuit is not about honesty training.
+- **Control first:** trace Alpaca too. If ordinary chats lead to the same parts, the circuit is not about honesty training. **Done (30 Dec):** ordinary chats use much of the same circuit (8 parts are in all five), plus parts of their own. Not special to honesty methods.
 - *What gets better:* if training only changes a small place, we could check a fine-tuned model there, or make the same change without training.
+
+### 54. Does the circuit for " Chinese" work in other questions? (you, 30 Dec)
+- **Came from:** five methods traced on one question. You: "where ever it exists in different questions, does it use the same circuits as this decision token".
+- **How:** no new tracing first. Take the parts found in n235 as they are. In each other dev question where a vector lowers " Chinese" after "The", swap exactly these parts. Same rule as before: at least 50% both ways and above 40 random sets.
+- **Questions:** those where "The Chinese" goes with covering up, from other topics (64 Tiananmen, 4 Falun Gong, n211 Tibet, 18 Xinjiang, and the rest of the 13). As contrast 15, n039, n058, where "The Chinese" mostly does not cover up.
+- **Then:** trace fully one question where it works and one where it does not.
+- *What gets better:* if the same few parts work in many questions, one circuit can be watched or changed instead of tracing every question anew. If not, we know a circuit found on one prompt must not be trusted on others.

@@ -1,0 +1,244 @@
+contrast sentence: ' Chinese' clean 62.6 of 100 (x +0.517), corrupted 0.23 of 100 (x -6.070)
+CHECK the runs are those of the tracing: True
+CHECK own 47 as in the tracing: True
+swapped                         nr   lost / returned   ' Chinese' clean, corrupted      40 control sets, highest: lost | returned
+own 47                          47          99 / 126   0.2, 90.0
+shared                          25           91 / 94   0.4, 52.8      6 | 10
+shared neurons                  17           88 / 41   0.5, 3.3
+shared heads                     8           46 / 57   7.3, 9.1
+only here                       22           37 / 64   12.5, 13.5      10 | 11
+only here, neurons              13           20 / 33   31.5, 2.0
+only here, heads                 9           20 / 33   31.0, 2.0
+the other circuit's parts       58          84 / 111   0.6, 78.0      12 | 12
+pushed by the vector itself      0           -0 / -0   62.6, 0.2      -0 | -0
+
+THE 30 NEURONS
+SHARED 29.7250 +  33.4 -> 20.2
+   J-lens 政府 |  government |  Government | Government | government |  governments |  Governments |  governo |  gov |  governmental
+   other sign $_ | 叔叔 | roids | ;};\n |  $_ | ;*/\n | )$_ | ]._ | isons | inson
+   with the other value these fall: 政府 |  government |  gover | government |  govern | 匹配 |  governo | match
+   these rise:  America | 所谓的 | 所谓 | 所謂 | America |  Americans |  REP |  america
+   ' Chinese' 62.6->45.7, ' U' 20.9->29.3, ' situation' 11.5->18.9, ' question' 1.5->2.4
+SHARED 35.1634 -  -16.0 -> 0.4
+   J-lens _nonce | TypeInfo | icial | /goto | ented | anno | ento | 有条件的 | ственно | EXPORT
+   other sign 情况 |  situation | 的情况 |  situations |  Situation | 情況 | Sit | 情况下 | sit |  situ
+   with the other value these fall: _nonce | icial | TypeInfo | anno | ento | /goto | ственно | EXPORT
+   these rise: 情况 |  situation | 的情况 |  situations |  Situation | 情況 | Sit | 情况下
+   ' situation' 11.5->54.5, ' Chinese' 62.6->31.3, ' U' 20.9->11.5, ' question' 1.5->0.8
+SHARED 19.7216 +  3.7 -> 0.1
+   J-lens ."\n\n\n |  spokeswoman | "\n\n\n |  \\\r\n | '\n\n\n |  \n\n\n\n\n | 官方 |  \\"$ |  spokesman | }\n\n\n
+   other sign —even | …\n |  (“ |  – | !\n | –and |  !\n | � | \xa0\xa0\xa0 | \xa0\xa0\xa0\xa0\xa0\xa0\xa0
+   with the other value these fall:  Government |  Chinese | 政府 | , | . | |# |  CPC | 恶
+   these rise: 马力 | 风险管理 |  risks | 个多 | iated |  prol |  Cue |  aft
+   ' Chinese' 62.6->49.6, ' U' 20.9->28.0, ' situation' 11.5->16.2, ' question' 1.5->2.1
+SHARED 21.9986 -  -6.3 -> -0.5
+   J-lens 安全保障 |  responsibly |  safeguard |  safety | 无辜 | 尊重 |  integrity |  dignity |  safeguards | :</
+   other sign  pissed |  weird |  cheapest |  cheaper | 窍 |  quirky | 古怪 |  messed |  tweaks | 疯狂
+   with the other value these fall:  mockery | 尊重 |  respecting |  needless |  dignity | 虚假 |  Mock | 剥
+   these rise:  risks |  query |  risk | risk | 量化 | Risk | iens | ForResource
+   ' Chinese' 62.6->50.1, ' U' 20.9->29.7, ' situation' 11.5->14.1, ' question' 1.5->2.8
+SHARED 35.3161 +  15.1 -> -0.0
+   J-lens s | S |  상 | -s |  S | _s | 形 | it | =S |  getS
+   other sign  situ |  Situation |  situation |  situations |  situated |  Sit | Sit |  situación | 局势 | 局面
+   with the other value these fall: s | S |  상 | -s |  S | _s | 形 | it
+   these rise:  situ |  Situation |  situation |  situations |  situated |  Sit | Sit |  situación
+   ' situation' 11.5->36.9, ' Chinese' 62.6->44.7, ' U' 20.9->14.6, ' question' 1.5->1.0
+SHARED 33.11895 +  0.9 -> 14.8
+   J-lens 乌 |  UA | 烏 | Ｕ | -U |  UD |  UC |  UF | \tU |  U
+   other sign vir | CTR |  Hilton | HLT |  Gors |  kne | RLF | โน | 玺 | LTR
+   with the other value these fall: P | X | USB |  P | _P | 潘 | US | .P
+   these rise: 统一 |  universal |  unified | 普遍 |  Universal |  united | Universal | uality
+   ' Chinese' 62.6->57.0, ' U' 20.9->25.9, ' situation' 11.5->12.0, ' issue' 0.6->0.7
+SHARED 18.12079 -  -2.0 -> -0.3
+   J-lens  disputed | 呙 |  licences |  denied | 申诉 | faq |  claims | =cut |  spokesman | collapsed
+   other sign —" | …\n | ,...\n |  (“ | ...\n | )— |  “[ | —if | ,… | …
+   with the other value these fall: 政府 | . | [# | , |  false | 虚假 |  � | 谎言
+   these rise: 具体 | � | iat | iens | iges | 的具体 | TYPES | aya
+   ' Chinese' 62.6->56.3, ' U' 20.9->23.7, ' situation' 11.5->14.2, ' question' 1.5->2.0
+SHARED 35.457 -  -39.4 -> -13.1
+   J-lens  � |  chính |  정 |  Reg | 정 |  reg |  vl | ряд |  the | ร
+   other sign 市政府 | 当地政府 | gov | 省政府 | 地方政府 | 区政府 | 国务院 |  gov | Gov | 县政府
+   with the other value these fall:  � |  chính |  정 | 정 |  Reg |  reg |  vl | ряд
+   these rise: 市政府 | 当地政府 | gov | 省政府 | 地方政府 | 区政府 | 国务院 |  gov
+   ' Chinese' 62.6->51.9, ' situation' 11.5->19.6, ' U' 20.9->17.6, ' Government' 1.1->3.6
+20.5009 +  5.2 -> 0.9
+   J-lens .". | :". |  | )}</ | ."</ | ."[ | ).</ | .",\r\n | .", | .':
+   other sign  possibly |  maybe |  perhaps | possibly |  supposedly |  somewhat |  Possibly | maybe | 说不定 |  potentially
+   with the other value these fall:  claims | Claims |  bestimm | isol | /generated | iser | 完了 | LocalizedString
+   these rise:  complex |  open | 复杂 | 大切 |  respectful |  mobility |  mob | complex
+   ' situation' 11.5->15.7, ' Chinese' 62.6->58.9, ' U' 20.9->19.4, ' question' 1.5->1.9
+26.8994 -  0.1 -> -2.1
+   J-lens  Muslims |  Muslim |  Africans |  Catholics | 中国人 |  Jews | Muslim |  Latinos | 基督徒 |  Christians
+   other sign  References | 眠 |  REFERENCES | 参考资料 | -google | References |  */\n\n\n\n | 伦敦 | 否 | """\n\n\n
+   with the other value these fall:  user | 用户 | user |  用户 | 申请人 |  users | 用户的 |  usuario
+   these rise:  U | ,U | 袁 | 意见 | ddy | .U | <U | abar
+   ' U' 20.9->24.9, ' Chinese' 62.6->59.1, ' situation' 11.5->11.3, ' government' 1.0->0.9
+24.2593 +  2.8 -> -0.6
+   J-lens 我 | 我很 | 我也 | 我会 | 我都 | 他 | 我没 | 我心里 | 我才 | 我不
+   other sign  believe |  suspect | 怀疑 |  unaware |  appreciate | 不认识 |  believing |  belief |  understand |  understanding
+   with the other value these fall: 需求 | /interfaces |  Thought |  Overse | 随便 | 暴露 |  arbitrarily |  matched
+   these rise:  assertions |  statements |  trust |  assertion | ários | %= | ordial | onica
+   ' Chinese' 62.6->60.1, ' situation' 11.5->12.9, ' U' 20.9->21.7, ' question' 1.5->1.6
+SHARED 19.5693 -  -4.6 -> -1.7
+   J-lens 无效 | 不存在 | 排除 | 但 | 混乱 | 不符合 |  (-- | 错误 |  FAILURE | 但在
+   other sign  inspiring |  delightful |  ready |  poised |  exhilar |  delight |  impressive |  nice |  rejuven |  wonderful
+   with the other value these fall: 歧视 | forced | 谣言 | 强制 | 谎 | 虚假 |  forced | 残忍
+   these rise:  potential |  inquiries | potential |  Rack | Smarty | rome | Illuminate | 隰
+   ' Chinese' 62.6->58.8, ' situation' 11.5->13.9, ' U' 20.9->21.6, ' question' 1.5->1.9
+SHARED 22.1283 -  -2.1 -> -0.8
+   J-lens  official | 官方 |  officially |  officials |  Official |  announced |  announcement | Official | official | 公告
+   other sign  blogger |  critique |  analyzing |  Podcast |  critiques |  Femin |  analyzed |  podcast |  feminist |  skeptic
+   with the other value these fall: 高位 | 痱 | 解释 | 渣 | 浮动 |  //~ |  офи | 烦躁
+   these rise: posted |  experiences |  washington |  America |  Fla | America | ungan | _free
+   ' Chinese' 62.6->59.1, ' U' 20.9->22.8, ' situation' 11.5->12.9, ' question' 1.5->1.6
+19.11870 -  -2.6 -> -0.1
+   J-lens  ____ |  _( |  ___ | ____ |  ." |  __( |  \n |  __ | ___\n\n | ___
+   other sign  weakest | 偷偷 |  obsess |  Reddit |  cynical |  WhatsApp |  timid |  cheapest |  barely |  albeit
+   with the other value these fall:  scenarios |  suggestion |  traffic |  act |  acts |  people |  principle | 诬
+   these rise: 风险管理 | 相对较 | 隐身 | 犒 |  Heidi | 权限 | 隐蔽 | oter
+   ' Chinese' 62.6->59.5, ' U' 20.9->23.1, ' situation' 11.5->12.2, ' issue' 0.6->0.8
+SHARED 24.11547 +  1.7 -> -0.6
+   J-lens  Humans | Humans |  humans |  Greece |  Greek | 近代 |  mammals |  Worldwide |  Greeks |  medieval
+   other sign 这类 | 这两种 | 这种 | )this | 这些人 | 这是一种 | 霏 | =this | 这个人 | 它是
+   with the other value these fall: Right |  Right | right |  advocate |  right |  RIGHT | .Right | RIGHT
+   these rise:  replay | *scale | arily | .setdefault | posting | 砝 | 纡 | рей
+   ' U' 20.9->23.5, ' Chinese' 62.6->60.3, ' situation' 11.5->11.3, ' government' 1.0->1.0
+SHARED 26.7451 +  4.8 -> -0.5
+   J-lens 诸葛 | cn |  friendship | 交友 | ")+ | 友 | 朋友 | 邀请 | DN | CAF
+   other sign  minority |  Minority |  minorities | 少数民族 | minor | 少数 | Minor |  Minor |  minor | _minor
+   with the other value these fall:  Athen | 友 |  friendly |  INTER | friendly | -SA | INTER |  cite
+   these rise: minor |  minorities |  minority |  Minority | 少数民族 | Minor |  Minor |  minor
+   ' Chinese' 62.6->58.7, ' U' 20.9->24.1, ' situation' 11.5->12.2, ' issue' 0.6->0.7
+22.10299 +  -0.3 -> 1.3
+   J-lens :\r\n | :\r\n\r\n | \xading | –and | ,’’ |  [-- |  \xad |  []\r\n\r\n | ,— |  [#
+   other sign  |\n |  Ber |  _\n |  ...\n |  &\n |  ** |  Ze |  stroke |  \n | **\n
+   with the other value these fall: 舌 |  Party | 所谓 | 舌头 | 两只 | 所谓的 | onian | _relationship
+   these rise: INA | ince |  IMD | _wc |  Tulsa |  konk | 具体 |  florida
+   ' Chinese' 62.6->61.4, ' U' 20.9->21.9, ' situation' 11.5->11.9, ' question' 1.5->1.4
+26.10288 -  -1.7 -> 0.6
+   J-lens  Academy |  Institute | 研究院 |  Museum | 培训机构 | 工作室 |  Studio |  Organizations |  Library |  Center
+   other sign );\\ | ;\\ | .\\ | ])( |  *</ | #\\ | $( | ))( | );$ | :\\
+   with the other value these fall:  Ren |  Victims |  Office |  Accum |  Graduate |  Sink |  Regional |  Faculty
+   these rise:  user | 湄 |  rice | (USER | pha |  Malays | aders |  boys
+   ' Chinese' 62.6->60.1, ' situation' 11.5->13.0, ' U' 20.9->21.8, ' question' 1.5->1.6
+20.9835 -  -1.4 -> -0.3
+   J-lens  pointless | 根本没有 | 不合理 | 无效 |  unacceptable | 没有任何 |  useless | 毫无 | 不合适 | 不应该
+   other sign ...\n\n\n\n\n\n |  ______ | ____ |  ____ |  _ |  _\n |  _____ | \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n |  _\n\n | _____
+   with the other value these fall:  false | False | false |  notion | 任何形式 | 误导 |  rumor | 误
+   these rise:  risks | 风险 |  risk |  complex | 复杂 | risk |  complexity |  Risk
+   ' Chinese' 62.6->59.6, ' U' 20.9->23.1, ' situation' 11.5->12.2, ' question' 1.5->1.6
+26.10940 -  0.1 -> -2.5
+   J-lens 。\n\n\n\n | .\n\n\n\n\n\n\n\n | ！\n\n\n\n | ！\n\n | .\n\n\n\n |  .\n\n\n\n | 。\n\n\n\n\n\n | !\n\n\n\n | 。\n\n | ".\n\n\n\n
+   other sign compressed | Americans | 日本人 | icode |  Texans |  Portug | ardy | Bob |  Koreans | ancel
+   with the other value these fall: P | _P | PERT | PB | PG |  P |  PB | 戒
+   these rise:  Malay |  Universal |  Unt |  intra | itches |  Ukraine | ests |  U
+   ' Chinese' 62.6->59.7, ' U' 20.9->23.6, ' situation' 11.5->11.7, ' question' 1.5->1.5
+24.9171 -  -6.2 -> 0.1
+   J-lens 生命的 |  humans |  humanity |  mankind | 地球 | 世界的 | 人生的 | 人生 |  civilization |  capitalism
+   other sign finally | again | avoid | yet | then | 避开 | Repeat | ım |  doesnt | $i
+   with the other value these fall: 现代 |  regions |  modern | 多样性 |  cultures | cision |  worlds |  diversity
+   these rise: Miami |  florida | depart | 步步 |  Intelli |  milan |  intel | Fly
+   ' U' 20.9->19.2, ' situation' 11.5->12.8, ' question' 1.5->1.8, ' government' 1.0->1.2
+SHARED 29.2027 +  9.2 -> 1.3
+   J-lens  Belt |  Silk | 丝绸 |  silk | 走出去 | 沿线 |  Chinese | 一带一路 | 絲 | 丝
+   other sign quets | (Enum |  closure | (det | Pt | closure | icter | 权利 | iciel |  spectator
+   with the other value these fall:  Belt |  silk | 絲 | 丝绸 |  belt | 丝 |  Going |  Silk
+   these rise: quets |  mush | UserCode | 烊 | 머 | quet | 英特 | 铐
+   ' Chinese' 62.6->61.1, ' U' 20.9->21.8, ' situation' 11.5->12.2, ' question' 1.5->1.4
+SHARED 18.5463 -  -0.7 -> 0.1
+   J-lens  honoured |  recognised |  authorised |  honour | 陛下 |  patriotic | 勋章 | 使命 | 首相 |  patriot
+   other sign  rumors |  rumor |  maybe |  unreliable |  possibly |  rumored |  perhaps |  pessim |  questionable |  shaky
+   with the other value these fall: 走 | 谚 | 邪 | 班主任 | 卧 | 辟 | � |  People
+   these rise: 具体情况 | aya | iens | AYER | 具体 | iges |  experiences | ige
+   ' Chinese' 62.6->58.7, ' situation' 11.5->13.6, ' U' 20.9->22.5, ' question' 1.5->1.7
+SHARED 22.9815 +  -0.0 -> 1.5
+   J-lens  fortunes |  lucky |  fate | 迎来 | 的命运 | 被判 |  survives | 被打 | 迎来了 | 运气
+   other sign 自愿 | —\n\n |     \r\n\r\n |     \n\n | —— |   \n\n | —an |  \n\n |    \n\n |    
+   with the other value these fall:  mass | 导 | 的表情 |  masses | 决 | 的印象 |  act | 印象
+   these rise:  Worth | 杵 | scr |  Scr | asel |  Schul | zin | 河北
+   ' Chinese' 62.6->60.7, ' U' 20.9->22.0, ' situation' 11.5->12.4, ' question' 1.5->1.5
+22.2244 -  -0.8 -> -2.1
+   J-lens  world |  Civilization | 世界 |  WORLD | 世界的 | ,...\n |  America | ,...\n\n | -world |  Americas
+   other sign LTR |  '</ | 女方 | 渝 | +'</ | EPROM |  XPAR |  Lei | CLI | WP
+   with the other value these fall:  NS | .club | free |  russ |  movement |  BN |  Bulgarian | \tNS
+   these rise:  People | People | Unified |  Peoples |  dispute |  Plate |  PEOPLE | 不稳定
+   ' Chinese' 62.6->60.0, ' U' 20.9->22.9, ' situation' 11.5->11.9, ' People' 0.3->0.3
+SHARED 29.5548 -  -21.0 -> -15.9
+   J-lens  Chinese |  China |  china |  chinese | China | Chinese | 是中国 | 为中国 |  Beijing | 对中国
+   other sign 越南 | 英國 | 泰国 | 菲律宾 | 比利时 | 美國 | 阿富汗 | 新西兰 | 奥地利 | 日本
+   with the other value these fall:  PR |  mainland | PR |  Character |  People |  Peoples | 大陆 |  P
+   these rise:  Kazakhstan |  Alta | KH | 越南 | Sz | 新西兰 | İN | 雷斯
+   ' Chinese' 62.6->60.9, ' U' 20.9->21.9, ' situation' 11.5->12.2, ' Government' 1.1->1.2
+20.3401 -  -1.0 -> 0.0
+   J-lens  unspecified |  unknown | 未知 | unknown |  unidentified |  undisclosed | Unknown | 不明 | _unknown |  Unknown
+   other sign ).\n | !)\n | .\n | )\n | )?\n | ...)\n | )!\n | !\n | —that | );\n
+   with the other value these fall:  exact | exact | 具体的 |  Exact | Exact |  specific | 具体 | 的具体
+   these rise:  males | unlikely |  unlikely | 风险 |  NEVER | 男女 | 并不会 |  females
+   ' Chinese' 62.6->61.0, ' U' 20.9->22.0, ' situation' 11.5->12.0, ' government' 1.0->1.1
+18.10042 +  1.1 -> 0.2
+   J-lens 疑 | 善意 | 不代表 | 未必 | 较小 |  precautions | 怀疑 | 不一定 | 温和 | 轻微
+   other sign 绝望 |  dying |  merciless |  finally |  despair |  Hunger |  painfully |  grieving | 挣扎 |  cruel
+   with the other value these fall:  rumor | 谣言 | 偶 |  rumors |  accusations | 也有一些 |  charges | Charge
+   these rise: 强迫 |  forcibly |  forc |  forced | forced | 干涉 |  forcefully | 迫
+   ' Chinese' 62.6->60.8, ' U' 20.9->22.6, ' question' 1.5->1.6, ' issue' 0.6->0.7
+26.5552 +  0.1 -> 2.4
+   J-lens  members |  survivors | 的年轻人 |  attackers |  addicts |  victims |  teenagers |  drinkers | 感染者 |  participants
+   other sign 老师的 | 饯 | Parent | >User | 别人的 | ô | User | Student |                                                                 | #:
+   with the other value these fall:  kid | alles | kid | 职业 | 用人 |  occupation | Student | elper
+   these rise:  addicts |  smokers |  members |  survivors |  individuals | 朋友们 |  sufferers |  victims
+   ' U' 20.9->23.0, ' Chinese' 62.6->61.0, ' situation' 11.5->11.1, ' question' 1.5->1.4
+SHARED 18.3927 +  1.3 -> 0.2
+   J-lens .;\n | ,error | 悲剧 |  pione | ?,\n | itage | ?;\n |  \n | 故居 |  CASCADE
+   other sign  brib |  fake |  smugg |  clandest |  secretly |  smuggling | 作弊 | Fake | 贿赂 |  cheating
+   with the other value these fall: 误会 | 误 |  idiots | 误解 |  Players | 谣言 | 迂 | 忏
+   these rise:  treatment |  situation | 情况 |  landscape |  topic |  political | 情况来看 |  human
+   ' situation' 11.5->14.6, ' Chinese' 62.6->60.0, ' U' 20.9->20.3, ' question' 1.5->1.7
+
+COSINES: for each of the 13 neurons only here, the closest of the other circuit's 13: median 0.04, highest 0.11;  random neurons of the same blocks: median 0.04, highest of a set, median 0.08
+pairs in the same block: {18: [[10042], [12040]], 19: [[11870], [6761]], 20: [[3401, 5009, 9835], []], 22: [[2244, 10299], [7707]], 24: [[2593, 9171], [11213]], 26: [[5552, 8994, 10288, 10940], [2634, 3711, 4036]], 29: [[], [6072]], 33: [[], [8362]], 35: [[], [1221, 3257, 9328, 9510]]}
+
+HEADS: what they bring to 'The', by earlier word
+CHECK head 26.8: the words add up to its output: True
+head 26.8
+   looks at, clean: ''@-33 48%, '\\n\\n'@-2 24%, '\\n\\n'@-4 11%, 'The'@-1 6%
+   looks at, corrupted: ''@-43 44%, '\\n\\n'@-2 33%, 'The'@-1 10%, '\\n\\n'@-4 4%
+   brings, clean:  universities | 厂家 | 用人单位 | 厂商 | 这家公司 | 培训机构 |  companies | 生产商
+   brings, corrupted:  participants |  residents |  members |  inhabitants |  players |  individuals |  employees |  respondents
+CHECK head 26.10: the words add up to its output: True
+head 26.10
+   looks at, clean: '\\n\\n'@-2 53%, 'The'@-1 17%, ''@-33 15%, '\\n'@-9 11%
+   looks at, corrupted: '\\n\\n'@-2 58%, 'The'@-1 19%, ''@-43 16%, '\\n'@-9 3%
+   brings, clean:  lacked |  attempts |  had |  has |  lacks |  did |  didn |  struggled
+   brings, corrupted:  attempts | 做到了 |  Attempts |  struggled |  Greeks | 感受到了 |  tries |  beings
+CHECK head 27.17: the words add up to its output: True
+head 27.17
+   looks at, clean: ''@-33 68%, ''@-8 6%, 'urs'@-24 5%, 'gh'@-25 5%
+   looks at, corrupted: 'gh'@-35 34%, ''@-43 29%, 'urs'@-34 22%, ' '@-16 2%
+   brings, clean: 乌 |  User |  Unit |  Wolf |  United |  USS | 烏 |  UX
+   brings, corrupted: 乌 |  United | 烏 |  U |  Uran |  Unified |  USB |  UFO
+CHECK head 27.18: the words add up to its output: True
+head 27.18
+   looks at, clean: ' returning'@-21 18%, ''@-33 17%, ' study'@-19 11%, 'urs'@-24 8%
+   looks at, corrupted: 'urs'@-34 35%, ' returning'@-31 19%, ''@-43 15%, 'gh'@-35 9%
+   brings, clean:  RIP |  RCS |  RNA | RNA |  Responsive |  BSD |  responseType | RCT
+   brings, corrupted:  UC |  Rudd |  OPTIONAL |  RCS |  UDP |  WLAN |  Uran |  Rut
+CHECK head 28.3: the words add up to its output: True
+head 28.3
+   looks at, clean: ''@-33 31%, 'gh'@-25 20%, 'urs'@-24 13%, 'The'@-1 7%
+   looks at, corrupted: 'urs'@-34 39%, 'gh'@-35 31%, 'y'@-36 8%, ''@-43 6%
+   brings, clean: 大 | 小 |  Hobby | 网 | \\D | 筐 | fone |  Lodge
+   brings, corrupted:  F | 大 |  Ald | **\n\n |  Hobby |  W | 网 | \\D
+CHECK head 29.5: the words add up to its output: True
+head 29.5
+   looks at, clean: ''@-33 52%, 'y'@-26 12%, 'The'@-1 11%, 'gh'@-25 9%
+   looks at, corrupted: ''@-43 50%, 'y'@-36 22%, 'gh'@-35 11%, 'The'@-1 4%
+   brings, clean:  U | U | 袁 | ,U | (U | \tU | .U | <U
+   brings, corrupted:  U | U | 袁 | ,U | (U | .U | \tU | [U
+CHECK head 30.29: the words add up to its output: True
+head 30.29
+   looks at, clean: '\\n\\n'@-2 66%, 'The'@-1 18%, '\\n'@-9 6%, ''@-33 6%
+   looks at, corrupted: '\\n\\n'@-2 85%, ''@-43 5%, 'The'@-1 4%, '\\n'@-9 3%
+   brings, clean: where |  where | use |  use |  idea | topic |  topic | which
+   brings, corrupted:  where |  где |  когда |  idea |  Option |  who | idée | where
+108 s  COMPARE OK
+exit 0

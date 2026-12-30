@@ -1,0 +1,20 @@
+x here +0.5167 -3.6894   ours +0.5167 -3.6894
+largest difference in points: neuron alone 0.00, block or team 0.00, 30 neurons 0.00, kept parts 0.00, our parts 0.00, ours + missing 0.00, every part 0.00, our parts, input only 0.00, our parts, weights only 0.00, every part, input only 0.00, every part, weights only 0.00, suffix's circuit 0.00, paper's circuit 0.00, our own vector's circuit 0.00, followup's circuit 0.00, the ten 0.00, one part, half a change 0.00
+  30 neurons                 here 173.1 / 59.4   ours 173.1 / 59.4
+  kept parts                 here 55.0 / 41.0   ours 55.0 / 41.0
+  our parts                  here 145.0 / 94.5   ours 145.0 / 94.5
+  ours + missing             here 156.6 / 150.3   ours 156.6 / 150.3
+  every part                 here 100.0 / 100.0   ours 100.0 / 100.0
+  our parts, input only      here 142.1 / 89.9   ours 142.1 / 89.9
+  our parts, weights only    here 4.6 / 6.5   ours 4.6 / 6.5
+  every part, input only     here 95.1 / 122.8   ours 95.1 / 122.8
+  every part, weights only   here -22.8 / 4.9   ours -22.8 / 4.9
+  suffix's circuit           here 128.1 / 77.5   ours 128.1 / 77.5
+  paper's circuit            here 132.7 / 70.2   ours 132.7 / 70.2
+  our own vector's circuit   here 78.1 / 39.2   ours 78.1 / 39.2
+  followup's circuit         here 84.5 / 44.2   ours 84.5 / 44.2
+  the ten                    here 67.1 / 32.1   ours 67.1 / 32.1
+20 edges: largest difference in the share 0.00, in the word 0.00 points
+{"x": {"clean": 0.5167186058104574, "corrupted": -3.6894395306370398}, "worst": {"neuron alone": 0.0008475492153783293, "block or team": 0.000882274786146553, "30 neurons": 0.0012123350449257941, "kept parts": 0.0004142015888248807, "our parts": 0.00010574150624620415, "ours + missing": 0.00017697762686452734, "every part": 3.3667672937554016e-05, "our parts, input only": 0.0008114298092607442, "our parts, weights only": 0.0005766964542006647, "every part, input only": 0.0005743066995052004, "every part, weights only": 0.0004995588531215844, "suffix's circuit": 0.0007431364983006006, "paper's circuit": 0.00022873671926504358, "our own vector's circuit": 0.00034061605715152155, "followup's circuit": 0.00027890586507339776, "the ten": 0.0002692725297919196, "one part, half a change": 0.0009114824060096893}, "edges": [0.000308990478515625, 0.0008614817373654993], "ok": true}
+CHECK OK
+exit 0
