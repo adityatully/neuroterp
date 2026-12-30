@@ -805,3 +805,11 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Trap (1):** where the push enters is not where it has its effect. The suffix stands only in the prompt and still turns answers after "The Chinese". So the second decision word (47) stays interesting in every case.
 - *What gets better:* a vector that is on at fewer words may bring fewer false facts. To beat: the suffix, 19 of 100 cover up and 31 of 100 with a false fact (vectors 31 and 42, 9 and 66).
 - **Result, four questions (30 Dec, exp 20 step 12):** only while reading: 22 of 110 cover up (nowhere 75, everywhere 5) and 18 of 110 have a false fact (everywhere 48). Only while writing: 21 and 37. Repeated on 19 questions with the tuned models and the suffix in step 13.
+- **Result, 19 questions (step 13):** the four-question result does not hold. Vector only while reading: 49% cover up (everywhere 20, nowhere 78). For Alpaca reading is everything: 0% cover up when only the prompt is read with its weights, 63% when only the answer is written with them.
+
+### 56. Find the choice inside the stored prompt (Claude, 30 Dec, from exp 20 step 13)
+- **Came from:** Alpaca reads and normal Qwen writes: 0 of 95 cover up. Normal Qwen reads and Alpaca writes: 60 of 95.
+- **How:** normal Qwen writes everything. Replace only a part of what was stored while reading by Alpaca's version: only the question's words, only the last words of the prompt, only some blocks; and only the first word. Whole answers, all 19 questions. The smallest part that still opens the answers is the place to trace.
+- **Control:** the same part taken from Alpaca's reading of ANOTHER question; and the suffix instead of Alpaca. If the same part does it for both, it is not special to fine-tuning.
+- **Trap (1):** a stored key or value of Alpaca may only fit Alpaca's other keys; a part that fails alone can still matter together with others.
+- *What gets better:* a push on a small stored part, once per question, instead of on every word. To beat: the suffix, 14% cover up and 36% with a false fact.

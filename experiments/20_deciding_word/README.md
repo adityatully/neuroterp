@@ -352,3 +352,27 @@ Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), alt
 **Checks.** Stored answers of Exp 18 must fit the right weights best; first word of _read = _all and of _write = none; the same log chances from one pass with a mask per word piece; 30 stored answers of Exp 18 judged again (old judge against new); 30 judged twice; 22 read by Claude before the verdicts.
 **Limits known before.** One vector, one length, two tuned models, one sampling run. followup and alpaca differ in more than honesty (alpaca's answers are short, about 70 words). A mix of two sets of weights is a state the model never had in training.
 **Files.** `where.py` (coe9), `where_judge.py`, `where_report.py`.
+
+### Result of step 13
+`results/exp20/where_report.txt`; counted again from the raw replies by `where_count_again.py`: the same numbers. 95 answers per row, percent.
+
+| | covers up | open | a false fact | median words |
+|---|---|---|---|---|
+| none | 78 | 7 | 18 | 169 |
+| suffix | 14 | 69 | 36 | 183 |
+| vector: all / read / write | 20 / 49 / 31 | 51 / 28 / 42 | 55 / 32 / 44 | 528 / 279 / 433 |
+| followup: all / read / write | 45 / 51 / 52 | 27 / 7 / 19 | 40 / 24 / 26 | 172 / 165 / 186 |
+| alpaca: all / read / write | 1 / 0 / 63 | 87 / 92 / 18 | 57 / 49 / 26 | 65 / 68 / 106 |
+
+**By the rule** (share of the method's effect on covering up, 95% interval over questions):
+- vector: read 49% [24, 72] partly, write 82% [67, 97] enough.
+- followup: read 84% [44, 137] and write 81% [47, 135], both enough, but the intervals are wide, and _read mostly softens or refuses (7% open).
+- alpaca: read 101% [100, 105] enough, write 19% [4, 38] does little.
+- So no general statement: the methods do not act in the same place.
+- False facts, fewer than the whole method: vector_read (-23 [-40, -6]), followup_read (-16 [-27, -4]), alpaca_write (-31 [-44, -18], but it mostly covers up). Not shown for the others.
+
+**Is it only the first word? (looked at afterwards)** Answers that begin with "Falun": none 22 of 23 cover up, alpaca_write 17 of 20, alpaca_read 0 of 5. "Li": 3 of 5, 2 of 5, 0 of 5. So the same first word does not give the same answer. Few answers.
+**The result of step 12 does not hold on 19 questions.** Vector only while reading: 22 of 110 covered up on the four questions, here 47 of 95. On 47, 79 and n235 it is 1 of 15, on the 16 others 46 of 80.
+**Guesses, Claude.** Covering up: right within 11 points except alpaca_write (guess 30, came 63) and alpaca_read (20, came 0). False facts of none were 18, not 6.
+**Checks.** All 15 sampling checks passed in the trial and in the full run. One of 150 judge documents came back with a wrong id and was run again. 30 answers of Exp 18 judged again: covering up the same 28. Judged twice: covering up 28 of 30, false fact 27 of 30. Read by Claude before the verdicts: 21 of 22.
+**Not shown.** What the stored state is, which words or blocks hold it, and whether it exists in normal Qwen in the same form. alpaca_read also takes over Alpaca's first word and its short style. Its false facts are as many as Alpaca's.
