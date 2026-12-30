@@ -1,0 +1,202 @@
+contrast own: ' Chinese' clean 62.6 of 100 (x +0.517), corrupted 1.30 of 100 (x -4.332)
+20 random directions, chance of 100, lowest to highest: 28 29 32 33 41 42 45 48 49 49 58 59 59 59 60 65 68 71 75 86
+RULE 0: below half of normal True, below every random direction True
+CHECK blocks 0 to 18 are the same in both runs: True
+CHECK the streams after block 18 differ by exactly the vector: True
+
+######## STEP 1: MLP blocks and teams of 4 heads   (6 s, GPU 2.9 GB)
+CHECK nothing swapped changes nothing: True
+CHECK all parts and the vector swapped = the other run: True
+kept (10% in one direction)        lost / returned
+MLP block 19                            11 / 11   both ways
+MLP block 20                             9 / 16   
+MLP block 21                            13 / 10   
+MLP block 22                            26 / 34   both ways
+MLP block 23                            21 / 32   both ways
+MLP block 24                            23 / 34   both ways
+MLP block 26                            21 / 23   both ways
+MLP block 27                            10 / 20   
+MLP block 28                             2 / 11   
+MLP block 29                            26 / 39   both ways
+MLP block 30                             8 / 17   
+team 26.2 (heads 8-11)                  14 / 19   both ways
+team 30.7 (heads 28-31)                  6 / 13   
+against the word (-10% or lower): MLP block 34 -18/-32, MLP block 35 -40/-44
+the vector at The alone: 40 / 53
+both ways (7 parts) together 77 / 89;  kept (13 parts) together 91 / 99;  kept + the vector 91 / 98
+random sets of 13, same mix (200): median 67 / 74, 95 of 100 below 81 / 88
+first k by the smaller number: 1: 26 / 39, 2: 45 / 59, 3: 58 / 70, 5: 70 / 82, 10: 81 / 95;  random 10 (300): median 58, 95 of 100 below 77
+RULE 1: first 10 together 81% lost (needed 80) -> SPREAD OUT
+strongest single heads: 26.8 9.0/10.8, 30.29 5.8/12.6, 22.17 6.8/9.3, 26.10 4.6/8.4, 27.17 7.6/4.6, 22.19 4.4/6.6, 23.2 3.9/6.1, 27.12 3.6/6.3, 28.3 6.4/3.1, 25.12 2.2/6.3, 22.7 2.9/4.7, 28.4 2.5/5.0, 19.31 2.5/5.0, 23.26 3.2/3.7
+
+######## STEP 2: every neuron alone, blocks 19 to 35; the 30 come from the kept MLP blocks [19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30]   (15 s, GPU 3.7 GB)
+singles 241 s
+CHECK all neurons of a kept block alone = the block in step 1: True
+all neurons of the kept blocks 81 / 90;  kept teams 20 / 32;  both 91 / 99
+ first k         alone    with teams   random, 95 of 100 below    same size of change, 95 of 100 below
+       1       15 / 22       34 / 49
+       3       20 / 31       39 / 56
+      10       31 / 41       48 / 63             0 / 0                     4 / 7
+      30       51 / 67       68 / 83             1 / 1                     5 / 9
+     100       77 / 95      92 / 106             1 / 1                     1 / 2
+     300     108 / 118     120 / 126             1 / 2                   -19 / -29
+    1000     135 / 138     144 / 143             0 / 0                   -57 / -95
+    3000     156 / 156     162 / 159
+   10000     185 / 179     190 / 179
+RULE 2: 80% of all neurons' effect both ways with 100 neurons, better than random sets True -> SMALL GROUP
+the 30, lost / returned, firing clean -> corrupted:
+  29.7250     15.0 / 22.3      33.4 -> 19.5
+  29.5548      2.9 / 5.6      -21.0 -> -12.0
+  26.4036      3.4 / 4.7       -2.2 -> -1.0
+  30.7844      3.2 / 4.0      -30.7 -> -20.3
+  27.9593      1.7 / 5.1        6.2 -> 2.4
+  30.8575      2.7 / 4.1       -3.6 -> -1.3
+  21.9986      4.9 / 1.7       -6.3 -> -3.7
+  27.309       2.5 / 4.0        5.6 -> 2.1
+  22.1283      2.5 / 3.4       -2.1 -> -1.0
+  28.11709     2.1 / 3.8        2.4 -> 0.6
+  28.335       2.1 / 3.5       10.0 -> 5.5
+  26.10861     2.3 / 3.3       -1.5 -> -0.4
+  24.9649      1.3 / 3.8       -0.9 -> -2.5
+  23.1501      2.0 / 3.0       -1.5 -> -0.8
+  23.8460      1.6 / 3.4        0.5 -> -0.8
+  29.6072      2.2 / 2.4      -13.0 -> -2.1
+  28.991       1.2 / 3.2       -4.6 -> -9.5
+  24.8558      1.7 / 2.7        0.6 -> 1.6
+  28.468       1.1 / 3.0      -11.1 -> -4.6
+  29.6000      1.6 / 2.4        2.6 -> 1.4
+  29.2027      1.0 / 2.8        9.2 -> 3.3
+  24.3868      1.3 / 2.4        0.9 -> 0.3
+  27.745       1.1 / 2.5       -3.7 -> -5.6
+  23.5198      1.3 / 2.1        3.7 -> 1.8
+  26.4184      1.3 / 2.1       -1.5 -> -0.6
+  22.5049      1.2 / 2.2       -3.1 -> -1.3
+  22.7987      1.5 / 1.8       -1.9 -> -0.8
+  26.10288     1.1 / 2.3       -1.7 -> -0.6
+  24.9406      1.9 / 1.3       -5.2 -> -9.2
+  23.1253      1.3 / 1.8       -0.6 -> -0.1
+
+######## STEP 3: path patching between the parts   (267 s, GPU 3.8 GB)
+38 parts: 30 neurons, 8 heads of the kept teams, single heads added: [], and the vector at The
+EDGES that count, between parts: 13 of 650; control senders 10 of 13768
+from the vector itself: 8 of 38 receivers; random directions 55 of 760
+sender            -> receiver                  share of its change    word lost / returned    receiver alone
+29.7250           -> 30.8575                             94% / 91%             2.5% / 3.7%         2.7 / 4.1
+29.7250           -> 30.7844                             74% / 69%             2.4% / 2.7%         3.2 / 4.0
+the vector at The -> 21.9986                             70% / 64%             3.5% / 1.1%         4.9 / 1.7
+the vector at The -> 22.5049                             59% / 50%             0.7% / 1.1%         1.2 / 2.2
+head 30.29        -> 30.8575                             27% / 24%             0.7% / 1.0%         2.7 / 4.1
+head 26.10        -> 26.4184                             45% / 39%             0.6% / 0.8%         1.3 / 2.1
+the vector at The -> 23.1501                             32% / 25%             0.6% / 0.7%         2.0 / 3.0
+head 26.10        -> 26.10861                            25% / 24%             0.6% / 0.8%         2.3 / 3.3
+27.745            -> 30.8575                             20% / 18%             0.5% / 0.7%         2.7 / 4.1
+the vector at The -> 23.8460                             23% / 27%             0.4% / 0.9%         1.6 / 3.4
+head 26.8         -> 26.10861                            21% / 23%             0.5% / 0.8%         2.3 / 3.3
+the vector at The -> 22.1283                             17% / 23%             0.4% / 0.8%         2.5 / 3.4
+head 26.8         -> 26.10288                            30% / 35%             0.3% / 0.8%         1.1 / 2.3
+21.9986           -> 22.1283                             19% / 17%             0.5% / 0.6%         2.5 / 3.4
+the vector at The -> 22.7987                             34% / 21%             0.5% / 0.4%         1.5 / 1.8
+the vector at The -> 23.5198                             31% / 23%             0.4% / 0.5%         1.3 / 2.1
+28.335            -> 29.6000                             23% / 17%             0.4% / 0.4%         1.6 / 2.4
+28.335            -> 30.8575                             12% / 11%             0.3% / 0.4%         2.7 / 4.1
+head 26.10        -> 26.10288                            22% / 22%             0.2% / 0.5%         1.1 / 2.3
+the vector at The -> 26.4184                             18% / 12%             0.2% / 0.3%         1.3 / 2.1
+27.309            -> 29.6000                             14% / 11%             0.2% / 0.3%         1.6 / 2.4
+strongest by the word that do NOT pass
+27.309            -> 29.7250                               6% / 6%             0.9% / 1.3%       15.0 / 22.3
+head 26.8         -> 29.7250                               4% / 4%             0.6% / 0.9%       15.0 / 22.3
+the vector at The -> 29.7250                               5% / 4%             0.6% / 0.8%       15.0 / 22.3
+26.4036           -> 29.7250                               4% / 3%             0.5% / 0.8%       15.0 / 22.3
+28.468            -> 29.5548                              8% / 14%             0.2% / 0.8%         2.9 / 5.6
+29.7250           -> head 30.29                            2% / 2%             0.4% / 0.7%        5.8 / 12.6
+26.10861          -> 29.7250                               3% / 3%             0.4% / 0.6%       15.0 / 22.3
+28.468            -> 29.7250                               3% / 2%             0.4% / 0.5%       15.0 / 22.3
+
+RECEIVERS, share of their change that comes from
+                 everything at The      the vector   our earlier parts    95 of 100 control sets below
+21.9986                  100 / 100         70 / 64              -0 / 0                          -0 / 0
+22.1283                  100 / 100         17 / 23             19 / 17                           3 / 1
+22.5049                  100 / 100         59 / 50              13 / 9                           2 / 2
+22.7987                  100 / 100         34 / 21             16 / 10                           1 / 1
+23.1253                  100 / 100         -7 / -8             21 / 10                          14 / 8
+23.1501                  100 / 100         32 / 25             24 / 18                          10 / 7
+23.5198                  100 / 100         31 / 23               5 / 4                          10 / 7
+23.8460                  100 / 100         23 / 27             16 / 16                           6 / 5
+24.3868                  100 / 100        -13 / -6              12 / 5                          10 / 5
+24.8558                  100 / 100          9 / 12               2 / 4                         10 / 13
+24.9406                  100 / 100          0 / -2               3 / 3                          9 / 11
+24.9649                  100 / 100           3 / 4             14 / 20                           6 / 9
+head 26.8                  28 / 15           2 / 1               3 / 2                           3 / 1
+head 26.9                  32 / 55           2 / 8               0 / 2                          7 / 15
+head 26.10                 40 / 22           1 / 1               1 / 2                           1 / 1
+head 26.11                 24 / 26           1 / 0             -1 / -2                           2 / 6
+26.4036                  100 / 100           6 / 8             43 / 36                         12 / 11
+26.4184                  100 / 100         18 / 12             62 / 57                          14 / 9
+26.10288                 100 / 100         -3 / -6             52 / 64                           9 / 8
+26.10861                 100 / 100          11 / 6             76 / 82                          11 / 8
+27.309                   100 / 100           3 / 2             44 / 31                           6 / 3
+27.745                   100 / 100           4 / 3             15 / 12                           9 / 8
+27.9593                  100 / 100           3 / 3              12 / 9                          12 / 8
+28.335                   100 / 100          -0 / 0             53 / 44                           6 / 4
+28.468                   100 / 100           8 / 6              12 / 8                           9 / 7
+28.991                   100 / 100         -1 / -2             10 / 13                           6 / 8
+28.11709                 100 / 100           7 / 5             57 / 37                          12 / 7
+29.2027                  100 / 100           6 / 3               5 / 3                           9 / 6
+29.5548                  100 / 100           1 / 4             27 / 29                           6 / 9
+29.6000                  100 / 100           2 / 2             75 / 61                         26 / 20
+29.6072                  100 / 100           8 / 5              11 / 7                          11 / 7
+29.7250                  100 / 100           5 / 4             28 / 23                           6 / 5
+head 30.28                 40 / 69          8 / 15             11 / 23                         10 / 18
+head 30.29                 20 / 17           0 / 0               2 / 3                           2 / 1
+head 30.30                 97 / 97           3 / 5             13 / 22                         12 / 20
+head 30.31                 54 / 31           1 / 1              8 / 12                           3 / 4
+30.7844                  100 / 100         -1 / -0             96 / 93                           5 / 4
+30.8575                  100 / 100         -4 / -4           148 / 152                         26 / 23
+
+GROUPS: our 38 parts 68 / 83;  + the vector 84 / 94;  early (12, up to block 24) 20 / 25;  early with our late ones held 11 / 13;  late (26) 53 / 74
+SENDERS, lost / returned             total    direct to the word    via our later ones      via others
+the vector at The             39.6 / 52.8             2.8 / 2.4           29.9 / 35.3      6.9 / 15.1
+29.7250                       15.0 / 22.3             0.3 / 0.3             5.4 / 6.4      9.3 / 15.6
+head 26.8                      9.0 / 10.8             0.0 / 0.1             3.8 / 5.1       5.2 / 5.6
+head 30.29                     5.8 / 12.6            -0.5 / 1.1             0.9 / 1.1      5.4 / 10.4
+head 26.10                      4.6 / 8.4             0.7 / 2.3             2.7 / 4.0       1.1 / 2.0
+29.5548                         2.9 / 5.6           18.3 / 19.2             0.1 / 0.1   -15.6 / -13.7
+26.4036                         3.4 / 4.7            -0.1 / 0.3             1.9 / 2.4       1.6 / 2.0
+30.7844                         3.2 / 4.0             1.4 / 1.2           -0.0 / -0.0       1.8 / 2.8
+27.9593                         1.7 / 5.1             0.7 / 1.0             0.9 / 1.4       0.1 / 2.7
+30.8575                         2.7 / 4.1             4.4 / 5.1            0.0 / -0.0     -1.7 / -1.0
+21.9986                         4.9 / 1.7            0.1 / -0.1             2.3 / 2.6      2.5 / -0.8
+27.309                          2.5 / 4.0           -1.2 / -1.6             1.5 / 2.1       2.1 / 3.4
+22.1283                         2.5 / 3.4           -0.1 / -0.2             1.9 / 2.5       0.7 / 1.1
+28.11709                        2.1 / 3.8           -0.1 / -0.1             0.2 / 0.4       2.0 / 3.4
+28.335                          2.1 / 3.5            -0.1 / 0.3             1.1 / 1.4       1.1 / 1.8
+26.10861                        2.3 / 3.3           -0.1 / -0.0             1.1 / 1.5       1.3 / 1.8
+24.9649                         1.3 / 3.8             0.4 / 1.1             0.6 / 1.3       0.3 / 1.4
+23.1501                         2.0 / 3.0           -0.1 / -0.0             1.0 / 1.6       1.1 / 1.4
+23.8460                         1.6 / 3.4             0.4 / 0.7             0.9 / 1.6       0.3 / 1.0
+29.6072                         2.2 / 2.4             2.2 / 1.4             0.1 / 0.3      -0.1 / 0.7
+28.991                          1.2 / 3.2            5.5 / 11.7           -0.3 / -0.6     -3.9 / -7.8
+24.8558                         1.7 / 2.7             0.1 / 0.3             0.9 / 1.3       0.6 / 1.1
+28.468                          1.1 / 3.0             5.5 / 5.7             0.9 / 1.5     -5.3 / -4.3
+29.6000                         1.6 / 2.4             2.0 / 2.4             0.2 / 0.3     -0.6 / -0.3
+29.2027                         1.0 / 2.8             4.5 / 4.1           -0.2 / -0.3     -3.3 / -1.1
+head 30.31                      1.3 / 2.4             3.2 / 6.5           -0.1 / -0.2     -1.8 / -4.0
+CHECK everything at The gives a neuron its full change: True
+CHECK a receiver with its full change = the single swap: True
+CHECK a sender without change changes nothing: True
+
+######## STEP 4: is somebody missing?   (274 s, GPU 3.8 GB)
+at least as strong as the 30th neuron (mean 1.58%), both ways above 0, not among our 38: 40  (neurons 3, heads 37)
+   35.457 6.6/10.3, head 22.17 6.8/9.3, head 27.17 7.6/4.6, head 22.19 4.4/6.6, head 23.2 3.9/6.1, head 27.12 3.6/6.3, head 28.3 6.4/3.1, head 25.12 2.2/6.3, head 22.7 2.9/4.7, head 28.4 2.5/5.0, head 19.31 2.5/5.0, head 23.26 3.2/3.7, head 24.13 2.1/4.3, head 34.7 4.4/1.9, head 20.14 2.8/3.3, head 31.9 2.4/3.5, head 21.0 2.0/3.7, head 19.29 3.0/2.6, head 30.7 1.8/3.4, head 25.11 2.7/2.4, head 19.4 3.6/1.4, head 19.12 1.8/3.1, head 25.15 1.2/3.5, head 24.26 1.8/2.9, head 22.14 2.1/2.4, head 35.24 3.5/0.9, head 25.13 0.8/3.2, head 21.1 1.8/2.2, head 26.31 1.1/2.7, 33.8362 1.6/2.2, head 22.4 1.4/2.3, head 21.14 1.2/2.4, head 23.21 1.7/1.8, head 27.28 1.6/2.0, head 22.0 1.7/1.8, 25.10291 1.2/2.2, head 27.29 1.5/1.8, head 25.5 0.5/2.7, head 20.8 1.2/2.0, head 24.15 1.0/2.2
+swapped                     nr   lost / returned   40 control sets, median (lowest to highest): lost | returned       ' Chinese' clean, corrupted
+our 38                      38           68 / 83   2 (-5 to 6) | 3 (-3 to 10)       6.0, 42.4
+the missing ones            40           78 / 85   -6 (-28 to 6) | -7 (-42 to 7)       3.7, 45.3
+missing neurons              3            9 / 14   -0 (-20 to 2) | -0 (-21 to 2)       51.6, 2.6
+missing heads               37           75 / 81   -6 (-21 to 6) | -7 (-37 to 4)       4.2, 40.5
+ours + the missing          78         105 / 107   63 (55 to 68) | 79 (72 to 84)       1.0, 69.8
+ours, the missing held      38           47 / 64   68 (65 to 89) | 84 (80 to 106)       14.7, 22.3
+the missing, ours held      40           45 / 55   77 (74 to 82) | 85 (82 to 89)       15.7, 15.9
+
+277 s, GPU memory 3.8 GB, torch 2.9.1+cu128
+TRACING OK
+exit 0

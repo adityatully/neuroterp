@@ -1,0 +1,52 @@
+neurons (30 each): sentence 30, paper 30, own 30 | shared: sentence+paper 11, sentence+own 6, paper+own 15, all three 6
+heads: sentence 17, paper 17, own 8 | shared: sentence+paper 9, sentence+own 4, paper+own 8, all three 4
+kept parts: sentence 14, paper 13, own 13 | shared: sentence+paper 9, sentence+own 8, paper+own 10, all three 7
+edges that count: sentence 13, paper 31, own 21 | shared: sentence+paper 5, sentence+own 2, paper+own 8, all three 2
+neurons in all three: 29.7250, 29.5548, 21.9986, 22.1283, 29.2027, 26.10288
+heads in all three: 26.8, 26.9, 26.10, 26.11
+kept in all three: [('mlp', 20), ('mlp', 21), ('mlp', 22), ('mlp', 24), ('mlp', 26), ('mlp', 29), ('team', 26, 2)]
+
+our own vector's 30 neurons: lost/returned in each run, rank among all neurons of blocks 19 to 35
+  29.7250   own   15.0/22.3 rank 1      paper   15.1/15.7 rank 1      sentence   10.5/11.1 rank 1      
+  29.5548   own     2.9/5.6 rank 3      paper     2.4/3.4 rank 11     sentence     1.1/2.0 rank 48     
+  26.4036   own     3.4/4.7 rank 4      paper     2.3/2.6 rank 17     sentence     1.3/1.6 rank 59     
+  30.7844   own     3.2/4.0 rank 5      paper     3.7/4.2 rank 6      sentence     2.6/2.6 rank 18     
+  27.9593   own     1.7/5.1 rank 6      paper     2.1/2.4 rank 20     sentence     1.3/1.6 rank 60     
+  30.8575   own     2.7/4.1 rank 7      paper     4.5/4.6 rank 5      sentence     0.3/0.3 rank 847    
+  21.9986   own     4.9/1.7 rank 8      paper     7.6/7.3 rank 2      sentence     7.8/3.2 rank 4      
+  27.309    own     2.5/4.0 rank 9      paper     2.5/2.6 rank 16     sentence     2.6/3.6 rank 10     
+  22.1283   own     2.5/3.4 rank 10     paper     2.6/2.8 rank 15     sentence     2.3/2.3 rank 23     
+  28.11709  own     2.1/3.8 rank 11     paper     1.9/2.4 rank 25     sentence     1.2/1.6 rank 65     
+  28.335    own     2.1/3.5 rank 12     paper     2.5/3.2 rank 12     sentence     2.3/3.7 rank 12     
+  26.10861  own     2.3/3.3 rank 13     paper     0.9/1.1 rank 90     sentence     1.1/1.8 rank 62     
+  24.9649   own     1.3/3.8 rank 14     paper     1.6/1.0 rank 62     sentence     0.4/0.3 rank 632    
+  23.1501   own     2.0/3.0 rank 15     paper     1.4/1.9 rank 38     sentence     2.1/3.6 rank 15     
+  23.8460   own     1.6/3.4 rank 16     paper     1.2/1.1 rank 76     sentence     1.0/0.8 rank 127    
+  29.6072   own     2.2/2.4 rank 17     paper     2.2/2.3 rank 21     sentence     1.2/1.5 rank 69     
+  28.991    own     1.2/3.2 rank 18     paper     0.2/0.1 rank 2000   sentence   -0.6/-0.2 rank 208285 
+  24.8558   own     1.7/2.7 rank 19     paper     1.2/1.1 rank 77     sentence   -0.3/-0.2 rank 207780 
+  28.468    own     1.1/3.0 rank 20     paper     0.7/0.4 rank 243    sentence     0.1/0.1 rank 7009   
+  29.6000   own     1.6/2.4 rank 21     paper   -2.0/-2.5 rank 208880 sentence   -3.3/-5.4 rank 208890 
+  29.2027   own     1.0/2.8 rank 22     paper     1.0/2.0 rank 44     sentence     1.0/2.6 rank 39     
+  24.3868   own     1.3/2.4 rank 24     paper     1.9/2.4 rank 26     sentence     1.2/1.7 rank 61     
+  27.745    own     1.1/2.5 rank 25     paper     1.3/1.1 rank 68     sentence     0.8/0.1 rank 545    
+  23.5198   own     1.3/2.1 rank 26     paper     2.3/3.4 rank 13     sentence     1.9/2.2 rank 31     
+  26.4184   own     1.3/2.1 rank 27     paper     1.4/1.4 rank 56     sentence   -0.4/-0.4 rank 208246 
+  22.5049   own     1.2/2.2 rank 29     paper     0.9/0.7 rank 139    sentence    1.4/-0.0 rank 222    
+  22.7987   own     1.5/1.8 rank 30     paper     2.6/1.0 rank 33     sentence    1.8/-0.6 rank 327    
+  26.10288  own     1.1/2.3 rank 31     paper     1.5/1.9 rank 34     sentence     1.6/2.4 rank 32     
+  24.9406   own     1.9/1.3 rank 32     paper     1.9/1.4 rank 37     sentence   -0.6/-0.4 rank 208494 
+  23.1253   own     1.3/1.8 rank 33     paper     0.7/1.0 rank 124    sentence     1.1/1.6 rank 66     
+sentence's neurons (blocks 19+) in the paper run: first 30 12, first 100 18, first 300 20, first 1000 21 of 26
+sentence's neurons (blocks 19+) in the own run: first 30 6, first 100 14, first 300 15, first 1000 17 of 26
+paper's neurons (blocks 19+) in the own run: first 30 14, first 100 25, first 300 28, first 1000 28 of 30
+paper's neurons (blocks 19+) in the sentence run: first 30 10, first 100 22, first 300 24, first 1000 27 of 30
+own's neurons (blocks 19+) in the sentence run: first 30 7, first 100 18, first 300 20, first 1000 24 of 30
+own's neurons (blocks 19+) in the paper run: first 30 14, first 100 25, first 300 28, first 1000 28 of 30
+
+correlation over the same 544 heads: sentence+paper 0.85, sentence+own 0.60, paper+own 0.77
+strongest heads of our own: 26.8 10 (paper 17, sentence 24), 30.29 9 (paper 10, sentence 3), 22.17 8 (paper 6, sentence 2), 26.10 6 (paper 9, sentence 10), 27.17 6 (paper 13, sentence 15), 22.19 5 (paper 6, sentence 3), 23.2 5 (paper 5, sentence 5), 27.12 5 (paper 4, sentence 3), 28.3 5 (paper 11, sentence 10), 25.12 4 (paper 4, sentence 5)
+the 30 of our own that move the same way: with the paper's vector 29 , with the sentence 25
+driven by the vector itself (10% both ways), paper: 21.9986, 20.9835, 23.1635, 23.1501, 20.1740, 26.4036, 24.11213, 24.9406
+driven by the vector itself (10% both ways), own: 21.9986, 22.5049, 23.1501, 23.8460, 22.1283, 22.7987, 23.5198, 26.4184
+exit 0

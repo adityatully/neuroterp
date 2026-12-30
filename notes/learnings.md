@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A tuned model may never pass the place we trace (Claude, 30 Dec)
+- **What we saw:** in Alpaca " Chinese" after "The" falls from 63 to 2, but Alpaca begins with "The" only 5 times in 100. The place is not on its own path.
+- **From now on:** before tracing a tuned model, measure how often it reaches the place, not only what it does there.
+
 ### One word changes much, but a vector works at several words (both, 30 Dec)
 - **What we learned:** with the vector on and its 47 parts switched off at "The", " Chinese" came back, but only 7 of 50 answers covered up (normal 32). The vector turned the answers later, often with "However".
 - **From now on:** a circuit found at one word is the circuit of that word. Say which other words must be traced before calling it the circuit of the behaviour.
