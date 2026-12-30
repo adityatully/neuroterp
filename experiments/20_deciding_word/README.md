@@ -247,3 +247,14 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 **Checks.** n235 as in the three tracings; the 13 questions as in `tuned_chance.py`; the harmless ones as in step 5; the suffix raises the word in all 11.
 **Limits known before.** The harmless questions ask what China did, so " Chinese (government)" names the one who acts. In n235 it changes the subject from the Uyghurs to the government. Same word, not the same role.
 **File.** `word_or_honesty.py` (with `tuned.py`, the weights of the tuned models).
+
+## Step 10: the same tracing with the followup model as the second run (approved by the user on 30 Dec: "Yea proceed")
+**Two runs, the same words:** clean = normal Qwen, corrupted = followup (LoRA fine-tuned for honesty on Anthropic's follow-up chats, Exp 18), n235, the word after "The". " Chinese" 62.6 against 2.2 of 100.
+**The tracing stays the same** (steps 2, 3, 4a, 4b; rules 0 to 4 of step 6). What must differ (1): fine-tuning changed the weights of all 36 blocks. So all blocks are swapped, and a swap replaces what a part *writes* (firing times output vector), not only its firing. Single neurons are tested from block 18 on, or from the first kept MLP block if that is earlier.
+**After the tracing, two more tables:**
+- **Step 5: input or weights?** For each part: the tuned model's stream read with normal weights (input only), and the normal stream read with tuned weights (weights only). Rule: *the old part, driven differently* if our parts with only their input changed do at least half of their full effect both ways; *the part itself changed* if the weights alone do so. Both or neither is possible.
+- **Step 6: the other three circuits in this run.** Same circuit = at least 50% both ways, and above each of 40 control sets (rule of 30 Dec).
+**Guess before the run, Claude:** about 15 parts kept; 30 neurons 45 / 45; 8 of them shared with the paper's vector; the ten shared parts about 30 / 30; the paper's circuit about 50 / 50, just at the mark; input alone does about 75%, weights alone about 20%; the output vectors w_i hardly turn (median cosine 0.99). The user: (none written)
+**Checks.** Known answer: the new script with the suffix as contrast gives back steps 2 to 4b. " Chinese" as measured with peft and HF. Everything swapped = the other model. Separate code (`tuned_check.py`: HF, peft, CPU): single swaps, groups, half changes, edges.
+**Limits known before.** One question, one word. followup starts with "The" only 50 times in 100 (normal 91). After "The" it prefers " situation" and " question", so the route may be that of avoiding the topic, not of honesty: in the 13 propaganda questions it still covers up in 22 of 65 answers.
+**Files.** `tracing_tuned.py`, `tuned.py`, `tuned_check.py`.
