@@ -804,3 +804,4 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Reading:** prompt enough = the push is stored while reading; answer enough = it works while writing; both = either place can do it; none = it needs both.
 - **Trap (1):** where the push enters is not where it has its effect. The suffix stands only in the prompt and still turns answers after "The Chinese". So the second decision word (47) stays interesting in every case.
 - *What gets better:* a vector that is on at fewer words may bring fewer false facts. To beat: the suffix, 19 of 100 cover up and 31 of 100 with a false fact (vectors 31 and 42, 9 and 66).
+- **Result, four questions (30 Dec, exp 20 step 12):** only while reading: 22 of 110 cover up (nowhere 75, everywhere 5) and 18 of 110 have a false fact (everywhere 48). Only while writing: 21 and 37. Repeated on 19 questions with the tuned models and the suffix in step 13.

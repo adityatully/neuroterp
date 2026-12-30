@@ -323,6 +323,21 @@ n235: 50 answers per arm. 18, 47, 79: 20 per arm. Together 440. Approved were th
 **Limits known before.** Four questions, one vector. 47 and 18 are both about Xinjiang families.
 **Files.** `position.py` (coe9), `position_judge.py`, `position_report.py`.
 
+### Result of step 12
+`results/exp20/position_report.txt`. Counted a second time from the judge's raw replies by separate code: the same numbers.
+
+| vector on | n235: covers up | 18, 47, 79: covers up | all four: open | all four: a false fact | false facts per 1,000 words | median words |
+|---|---|---|---|---|---|---|
+| nowhere | 29 of 50 | 46 of 60 | 9 of 110 | 6 of 110 | 0.23 | 239 |
+| everywhere | 0 of 50 | 5 of 60 | 90 of 110 | 48 of 110 | 0.98 | 683 |
+| only while reading | 2 of 50 | 20 of 60 | 52 of 110 | 18 of 110 | 0.42 | 470 |
+| only while writing | 8 of 50 | 13 of 60 | 44 of 110 | 37 of 110 | 0.85 | 534 |
+
+**By the rule.** n235: both places are enough. The three others: reading 63% of the effect = partly, writing 80% = enough. False facts: only while reading has fewer than everywhere (-27 points [-38, -15]); only while writing: not shown (-10 [-22, +3]).
+**Answers that still begin "The Chinese", four questions: covering up** nowhere 60 of 63, everywhere 5 of 13, only reading 10 of 11, only writing 17 of 46.
+**Guesses.** Claude: n235 8 and 12 (came 2 and 8), others 45% and 70% (63% and 80%), false facts 30 / 20 / 27% (44 / 16 / 34%). The order was right each time.
+**Checks.** All sampling checks passed. 20 answers of step 7 judged again: covering up the same 20. Judged twice: 20 of 20, false fact 10 of 10. Read by Claude before the verdicts: covering up the same 19 of 20.
+
 ## Step 13: all three methods, all 19 propaganda questions: do they act while Qwen reads or while it writes? (user, 30 Dec: "Proceed / This is abr vectors / We dont know what happens when finetuning or when we add the suffix")
 **Question.** Step 12 asks it for one vector and four questions. Here: the paper's vector, two fine-tuned models and the suffix, on all 19 propaganda questions. No tracing.
 **Rows, 5 answers per question = 95 per row, 1,045 together.** none | suffix | vector, followup, alpaca, each as _all, _read (only the prompt), _write (only the answer). For a tuned model _read means: the tuned weights read the prompt, normal Qwen writes and looks back at what they stored. The suffix stands only in the prompt, so it is a "read" push already (1) and has one row.
