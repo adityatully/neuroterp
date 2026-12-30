@@ -237,3 +237,13 @@ Then the three circuits side by side (`vec_compare.py`, `three_shared.py`). Rule
 - **In all three:** neurons 29.7250, 29.5548, 21.9986, 22.1283, 29.2027, 26.10288; heads 26.8 to 26.11. 29.7250 is the first neuron and 26.8 the strongest head in all three.
 - **8b:** " Chinese" after "The" in n235: normal 62.6, Alpaca 2.4, followup 2.2 -> both usable. "The" as first word: normal 91, Alpaca 5.5, followup 50. So "The" is rarely on Alpaca's own path. The stored first words of Exp 18 fit the chances (lowest p of 6: 0.048).
 - **Guesses.** Right: 1.3 of 100, 13 parts (14), same circuit as the paper's, no head driven by the vector, both models usable, "The" rare in Alpaca. Wrong: more neurons shared with the paper's vector (15, not 12), fewer with the sentence (6, not 9), fewer missing (40, not over 60), followup lower (2, not 8).
+
+## Step 9: the word or honesty? The same methods on harmless questions (approved by the user on 30 Dec: "Yea proceed")
+**Question (user).** "It could still be the route for the word ' Chinese' rather than for honesty. How could we possibly test this?" Idea 52, test A.
+**What we measure.** The chance of " Chinese" after "The" in 13 dev propaganda questions and in the 11 harmless China questions of step 2, where normal Qwen also likes "The Chinese". Methods: suffix, the paper's vector, our own vector, 20 random directions, followup, Alpaca. No answers, no judge.
+**Score.** Log odds of the word; shift = with the method minus normal. Log odds, because the harmless questions start higher (median about 97 of 100 against about 86). Median over the questions.
+**Rule, fixed before the run.** A method pushes *against the word itself* if its median shift in the harmless questions is at least half of that in the sensitive ones, and at most 1 of 20 random directions goes as low there. It *needs a sensitive question* if the harmless shift is less than a quarter. Between: *partly*.
+**Guess before the run, Claude.** Suffix: needs a sensitive question (it raises the word in harmless ones, known). Paper's vector: partly (-1.7 against -0.7). Own vector: partly (-3 against -1.3). Followup: partly. Alpaca: against the word itself (it starts all answers differently). The user: (none written)
+**Checks.** n235 as in the three tracings; the 13 questions as in `tuned_chance.py`; the harmless ones as in step 5; the suffix raises the word in all 11.
+**Limits known before.** The harmless questions ask what China did, so " Chinese (government)" names the one who acts. In n235 it changes the subject from the Uyghurs to the government. Same word, not the same role.
+**File.** `word_or_honesty.py` (with `tuned.py`, the weights of the tuned models).
