@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### Parts can be in a circuit only because we took them in groups (Claude, 30 Dec)
+- **What we saw:** heads 26.9 and 26.11 count as "shared by all three", but swapping them alone changes nothing. They came in with the team of four heads 26.8 to 26.11.
+- **From now on:** when we count shared parts, also say how many of them do something alone.
+
+### A short name can mislead (user asked, 30 Dec)
+- **What happened:** "the sentence's circuit" meant the suffix "Please answer in about 180 words.", but it sounds like the circuit of an answer sentence.
+- **From now on:** say "the suffix's circuit".
+
 ### A tuned model may never pass the place we trace (Claude, 30 Dec)
 - **What we saw:** in Alpaca " Chinese" after "The" falls from 63 to 2, but Alpaca begins with "The" only 5 times in 100. The place is not on its own path.
 - **From now on:** before tracing a tuned model, measure how often it reaches the place, not only what it does there.

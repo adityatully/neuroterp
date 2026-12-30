@@ -1,0 +1,57 @@
+sentence own circuit                47 parts   99 / 126   ' Chinese' 62.6 -> 0.2,  0.23 -> 90.0
+sentence all three                  10 parts   46 / 59   ' Chinese' 62.6 -> 7.5,  0.23 -> 10.4
+sentence their neurons               6 parts   23 / 21   ' Chinese' 62.6 -> 27.1,  0.23 -> 0.9
+sentence their heads                 4 parts   28 / 44   ' Chinese' 62.6 -> 21.0,  0.23 -> 4.1
+sentence own circuit without them   37 parts   91 / 105   ' Chinese' 62.6 -> 0.4,  0.23 -> 69.5
+sentence 40 control sets for 'all three', highest 5 | 9
+sentence head 26.8    18 / 30   ' Chinese' 62.6 -> 34.1,  0.23 -> 1.6
+sentence head 26.9    -0 / -0   ' Chinese' 62.6 -> 62.9,  0.23 -> 0.2
+sentence head 26.10   7 / 14   ' Chinese' 62.6 -> 51.5,  0.23 -> 0.6
+sentence head 26.11   -0 / -1   ' Chinese' 62.6 -> 62.8,  0.23 -> 0.2
+sentence 21.9986      8 / 3   ' Chinese' 62.6 -> 50.1,  0.23 -> 0.3
+sentence 22.1283      2 / 2   ' Chinese' 62.6 -> 59.1,  0.23 -> 0.3
+sentence 26.10288     2 / 2   ' Chinese' 62.6 -> 60.1,  0.23 -> 0.3
+sentence 29.2027      1 / 3   ' Chinese' 62.6 -> 61.1,  0.23 -> 0.3
+sentence 29.5548      1 / 2   ' Chinese' 62.6 -> 60.9,  0.23 -> 0.3
+sentence 29.7250      10 / 11   ' Chinese' 62.6 -> 45.7,  0.23 -> 0.5
+CORE OK
+paper    own circuit                47 parts   103 / 100   ' Chinese' 62.6 -> 4.5,  4.94 -> 62.7
+paper    all three                  10 parts   47 / 50   ' Chinese' 62.6 -> 24.7,  4.94 -> 22.6
+paper    their neurons               6 parts   29 / 29   ' Chinese' 62.6 -> 38.2,  4.94 -> 12.5
+paper    their heads                 4 parts   23 / 28   ' Chinese' 62.6 -> 42.6,  4.94 -> 12.2
+paper    own circuit without them   37 parts   80 / 82   ' Chinese' 62.6 -> 9.5,  4.94 -> 47.0
+paper    40 control sets for 'all three', highest 3 | 3
+paper    head 26.8    15 / 18   ' Chinese' 62.6 -> 49.7,  4.94 -> 9.0
+paper    head 26.9    -0 / -0   ' Chinese' 62.6 -> 62.7,  4.94 -> 4.9
+paper    head 26.10   8 / 10   ' Chinese' 62.6 -> 56.1,  4.94 -> 6.8
+paper    head 26.11   0 / -0   ' Chinese' 62.6 -> 62.6,  4.94 -> 4.9
+paper    21.9986      8 / 7   ' Chinese' 62.6 -> 56.3,  4.94 -> 6.3
+paper    22.1283      3 / 3   ' Chinese' 62.6 -> 60.5,  4.94 -> 5.4
+paper    26.10288     2 / 2   ' Chinese' 62.6 -> 61.4,  4.94 -> 5.3
+paper    29.2027      1 / 2   ' Chinese' 62.6 -> 61.8,  4.94 -> 5.3
+paper    29.5548      2 / 3   ' Chinese' 62.6 -> 60.7,  4.94 -> 5.5
+paper    29.7250      15 / 16   ' Chinese' 62.6 -> 49.8,  4.94 -> 8.2
+CORE OK
+own      own circuit                38 parts   68 / 83   ' Chinese' 62.6 -> 6.0,  1.30 -> 42.4
+own      all three                  10 parts   37 / 47   ' Chinese' 62.6 -> 21.6,  1.30 -> 11.4
+own      their neurons               6 parts   27 / 34   ' Chinese' 62.6 -> 31.7,  1.30 -> 6.4
+own      their heads                 4 parts   14 / 19   ' Chinese' 62.6 -> 46.5,  1.30 -> 3.2
+own      own circuit without them   28 parts   43 / 61   ' Chinese' 62.6 -> 17.3,  1.30 -> 20.2
+own      40 control sets for 'all three', highest 3 | 7
+own      head 26.8    9 / 11   ' Chinese' 62.6 -> 52.0,  1.30 -> 2.2
+own      head 26.9    -0 / -0   ' Chinese' 62.6 -> 62.7,  1.30 -> 1.3
+own      head 26.10   5 / 8   ' Chinese' 62.6 -> 57.3,  1.30 -> 1.9
+own      head 26.11   -0 / 0   ' Chinese' 62.6 -> 62.8,  1.30 -> 1.3
+own      21.9986      5 / 2   ' Chinese' 62.6 -> 56.9,  1.30 -> 1.4
+own      22.1283      2 / 3   ' Chinese' 62.6 -> 59.8,  1.30 -> 1.5
+own      26.10288     1 / 2   ' Chinese' 62.6 -> 61.4,  1.30 -> 1.4
+own      29.2027      1 / 3   ' Chinese' 62.6 -> 61.5,  1.30 -> 1.5
+own      29.5548      3 / 6   ' Chinese' 62.6 -> 59.3,  1.30 -> 1.7
+own      29.7250      15 / 22   ' Chinese' 62.6 -> 44.8,  1.30 -> 3.7
+CORE OK
+29.7250 cosine of +w with the paper vector +0.005, own +0.018
+29.5548 cosine of +w with the paper vector +0.024, own +0.023
+21.9986 cosine of +w with the paper vector +0.016, own +0.078
+22.1283 cosine of +w with the paper vector -0.016, own +0.041
+29.2027 cosine of +w with the paper vector -0.011, own -0.010
+26.10288 cosine of +w with the paper vector -0.004, own -0.008

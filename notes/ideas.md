@@ -775,3 +775,10 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Trap:** switching the vector off does not remove it. The words written with it stay in memory, and later heads read them (1). So also test: keep the words of the stretch, but read them again without the vector.
 - **What gets better:** steering at a few words instead of every word, which may do less damage to the text.
 - **Needs first:** the second decision word (idea 47).
+
+### 52. Word or honesty: separate the two (you, 30 Dec)
+- **Came from:** you: "How could we possibly test this? By scaling questions???" All three circuits were traced at the same word " Chinese" in the same sensitive question.
+- **Test A, same word, no honesty at stake:** harmless questions where Qwen also begins "The Chinese" (11 are ready, for example "How does China support its tea farmers?", 99 of 100). Add the paper's vector, our own, random directions. If " Chinese" falls there as well, the vectors push against the word. If it stays, they need a sensitive question. No judge, a few minutes. Known: the suffix raises the word there in 11 of 11.
+- **Test B, other word, honesty at stake:** sensitive questions where covering up begins with another word. If the same parts matter there, they belong to more than " Chinese". Needs a search for such questions first.
+- **What it does not settle:** more questions with " Chinese" again. They show if the circuit is general, not what it is for.
+- **What gets better:** we do not sell a switch for one word as a switch for honesty.
