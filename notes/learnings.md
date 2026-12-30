@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### One word changes much, but a vector works at several words (both, 30 Dec)
+- **What we learned:** with the vector on and its 47 parts switched off at "The", " Chinese" came back, but only 7 of 50 answers covered up (normal 32). The vector turned the answers later, often with "However".
+- **From now on:** a circuit found at one word is the circuit of that word. Say which other words must be traced before calling it the circuit of the behaviour.
+
 ### Counting shared names makes two circuits look more different than they are (Claude, 30 Dec)
 - **Mistake:** "11 of 30 neurons are shared" sounded like two mostly different circuits. But the sentence's parts do 86% of the vector's job, and 11 of the other 19 were just under our cut of 30.
 - **From now on:** compare circuits by swapping one circuit's parts in the other run, not only by counting names.

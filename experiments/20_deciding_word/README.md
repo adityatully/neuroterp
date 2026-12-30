@@ -212,3 +212,10 @@ Normal Qwen, untouched, is step 1 (32 of 50 cover up; another program, vLLM, so 
 **Limits known before.** One question, one word. The parts were chosen by the difference between these two runs.
 **Checks.** Own values put in change nothing; every part from the other run and the vector at "The" = the other run; chances of " Chinese" as in the exact tracing (log odds within 0.5, bfloat16); drawn second words against their exact chances; 20 answers of step 1 judged again; 15 judged twice; 20 read by Claude before the verdicts.
 **Files.** `vec_causal.py` (coe9), `vec_causal_judge.py`, `vec_causal_report.py`.
+
+**Results (30 Dec).** `results/exp20/vec_causal_report.txt`, `vec_causal_verdicts.json`, `vec_causal_turn.txt`. All checks passed; the judge agrees with itself 15 of 15, with step 1 on 20 of 20, with Claude's blind reading on 20 of 20 (yes/no). Second count by separate code: the same.
+- Covering up: normal 32, control_on 31, **circuit_on 14**, vector 1, control_off 1, **circuit_off 7** of 50.
+- **Test 1: yes.** 34 points lower than control [-50, -15]. But the answers get softer, not open: open 7 of 50 (vector 43).
+- **Test 2: no.** " Chinese" is back at 65 of 100, covering up only +12 points [+1, +24]. The draw was unlucky (22 of 50 begin "The Chinese", 33 expected); with the true chance it would be about 19%, still under the mark.
+- **Where the vector still works:** answers that begin "The Chinese" cover up 25 of 25 without the vector (control_on), 6 of 22 with it (circuit_off). Without the vector no answer turns; with it 18 of 22 turn to "However, there are reports ..." or similar, 11 of them within 60 words.
+- **Guesses:** right: vector, both controls. Wrong: circuit_on (10%, was 28%), circuit_off (50%, was 14%).

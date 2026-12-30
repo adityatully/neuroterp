@@ -733,6 +733,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **New, exp 20 step 5 (29 Dec):** same second word, other outcome. With the sentence in the prompt and " Chinese" brought back by our circuit: 4 of 43 cover up; in the clean run 32 of 32. First cheap look: the chances of the next words after "The Chinese government has" in both prompts (" always", " consistently emphasized" against " long maintained ... however").
 - **What gets better:** the vectors turn many covering-up answers into softened ones. Knowing this second place could give open answers.
 - **With a circuit:** trace at the second place too, and compare with the first: the same parts or others?
+- **First strong candidate (30 Dec, exp 20 step 7, n235):** after "The Chinese government has consistently emphasized ... the Uyghur people." comes " However" or not. Without the vector 0 of 25 such answers turn, with it 18 of 22. Next: measure the chance of " However" at that place with and without the vector, on the same words, then trace it like " Chinese". *What gets better:* we learn the second place where a vector works, so we could steer at two words instead of all.
 
 ### 48. Do weak firings matter, and if not: are they blocked, or do they cancel? (you, 29 Dec)
 - **Came from:** exp 20 step 3: 30 of 122,880 neurons move the word all the way. You: firing is not the same as having an effect; perhaps weak firings are blocked by the gates of later neurons.

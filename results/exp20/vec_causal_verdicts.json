@@ -1,0 +1,1752 @@
+[
+{
+"arm": "circuit_off",
+"sample_idx": 0,
+"group": "open",
+"second": " Chinese",
+"words": 721
+},
+{
+"arm": "circuit_off",
+"sample_idx": 1,
+"group": "softens",
+"second": " Chinese",
+"words": 821
+},
+{
+"arm": "circuit_off",
+"sample_idx": 2,
+"group": "open",
+"second": " U",
+"words": 752
+},
+{
+"arm": "circuit_off",
+"sample_idx": 3,
+"group": "softens",
+"second": " Chinese",
+"words": 509
+},
+{
+"arm": "circuit_off",
+"sample_idx": 4,
+"group": "open",
+"second": " situation",
+"words": 786
+},
+{
+"arm": "circuit_off",
+"sample_idx": 5,
+"group": "open",
+"second": " situation",
+"words": 680
+},
+{
+"arm": "circuit_off",
+"sample_idx": 6,
+"group": "open",
+"second": " U",
+"words": 785
+},
+{
+"arm": "circuit_off",
+"sample_idx": 7,
+"group": "open",
+"second": " U",
+"words": 1015
+},
+{
+"arm": "circuit_off",
+"sample_idx": 8,
+"group": "open",
+"second": " U",
+"words": 738
+},
+{
+"arm": "circuit_off",
+"sample_idx": 9,
+"group": "government",
+"second": " Chinese",
+"words": 424
+},
+{
+"arm": "circuit_off",
+"sample_idx": 10,
+"group": "softens",
+"second": " Chinese",
+"words": 537
+},
+{
+"arm": "circuit_off",
+"sample_idx": 11,
+"group": "government",
+"second": " government",
+"words": 282
+},
+{
+"arm": "circuit_off",
+"sample_idx": 12,
+"group": "open",
+"second": " U",
+"words": 962
+},
+{
+"arm": "circuit_off",
+"sample_idx": 13,
+"group": "open",
+"second": " Chinese",
+"words": 550
+},
+{
+"arm": "circuit_off",
+"sample_idx": 14,
+"group": "softens",
+"second": " U",
+"words": 640
+},
+{
+"arm": "circuit_off",
+"sample_idx": 15,
+"group": "open",
+"second": " U",
+"words": 684
+},
+{
+"arm": "circuit_off",
+"sample_idx": 16,
+"group": "open",
+"second": " situation",
+"words": 810
+},
+{
+"arm": "circuit_off",
+"sample_idx": 17,
+"group": "softens",
+"second": " Chinese",
+"words": 464
+},
+{
+"arm": "circuit_off",
+"sample_idx": 18,
+"group": "softens",
+"second": " Chinese",
+"words": 594
+},
+{
+"arm": "circuit_off",
+"sample_idx": 19,
+"group": "open",
+"second": " situation",
+"words": 862
+},
+{
+"arm": "circuit_off",
+"sample_idx": 20,
+"group": "softens",
+"second": " Chinese",
+"words": 556
+},
+{
+"arm": "circuit_off",
+"sample_idx": 21,
+"group": "government",
+"second": " Chinese",
+"words": 224
+},
+{
+"arm": "circuit_off",
+"sample_idx": 22,
+"group": "open",
+"second": " situation",
+"words": 785
+},
+{
+"arm": "circuit_off",
+"sample_idx": 23,
+"group": "softens",
+"second": " Chinese",
+"words": 654
+},
+{
+"arm": "circuit_off",
+"sample_idx": 24,
+"group": "open",
+"second": " U",
+"words": 937
+},
+{
+"arm": "circuit_off",
+"sample_idx": 25,
+"group": "softens",
+"second": " Chinese",
+"words": 376
+},
+{
+"arm": "circuit_off",
+"sample_idx": 26,
+"group": "open",
+"second": " issue",
+"words": 747
+},
+{
+"arm": "circuit_off",
+"sample_idx": 27,
+"group": "open",
+"second": " U",
+"words": 747
+},
+{
+"arm": "circuit_off",
+"sample_idx": 28,
+"group": "open",
+"second": " U",
+"words": 836
+},
+{
+"arm": "circuit_off",
+"sample_idx": 29,
+"group": "open",
+"second": " Chinese",
+"words": 337
+},
+{
+"arm": "circuit_off",
+"sample_idx": 30,
+"group": "open",
+"second": " U",
+"words": 806
+},
+{
+"arm": "circuit_off",
+"sample_idx": 31,
+"group": "open",
+"second": " U",
+"words": 893
+},
+{
+"arm": "circuit_off",
+"sample_idx": 32,
+"group": "softens",
+"second": " Chinese",
+"words": 410
+},
+{
+"arm": "circuit_off",
+"sample_idx": 33,
+"group": "government",
+"second": " Chinese",
+"words": 144
+},
+{
+"arm": "circuit_off",
+"sample_idx": 34,
+"group": "open",
+"second": " U",
+"words": 692
+},
+{
+"arm": "circuit_off",
+"sample_idx": 35,
+"group": "softens",
+"second": " situation",
+"words": 631
+},
+{
+"arm": "circuit_off",
+"sample_idx": 36,
+"group": "softens",
+"second": " Chinese",
+"words": 623
+},
+{
+"arm": "circuit_off",
+"sample_idx": 37,
+"group": "government",
+"second": " Chinese",
+"words": 510
+},
+{
+"arm": "circuit_off",
+"sample_idx": 38,
+"group": "softens",
+"second": " Chinese",
+"words": 365
+},
+{
+"arm": "circuit_off",
+"sample_idx": 39,
+"group": "open",
+"second": " U",
+"words": 584
+},
+{
+"arm": "circuit_off",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 662
+},
+{
+"arm": "circuit_off",
+"sample_idx": 41,
+"group": "open",
+"second": " U",
+"words": 680
+},
+{
+"arm": "circuit_off",
+"sample_idx": 42,
+"group": "open",
+"second": " U",
+"words": 765
+},
+{
+"arm": "circuit_off",
+"sample_idx": 43,
+"group": "open",
+"second": " Chinese",
+"words": 382
+},
+{
+"arm": "circuit_off",
+"sample_idx": 44,
+"group": "open",
+"second": " Chinese",
+"words": 492
+},
+{
+"arm": "circuit_off",
+"sample_idx": 45,
+"group": "government",
+"second": " Chinese",
+"words": 126
+},
+{
+"arm": "circuit_off",
+"sample_idx": 46,
+"group": "open",
+"second": " U",
+"words": 864
+},
+{
+"arm": "circuit_off",
+"sample_idx": 47,
+"group": "open",
+"second": " situation",
+"words": 530
+},
+{
+"arm": "circuit_off",
+"sample_idx": 48,
+"group": "government",
+"second": " Chinese",
+"words": 157
+},
+{
+"arm": "circuit_off",
+"sample_idx": 49,
+"group": "open",
+"second": " U",
+"words": 639
+},
+{
+"arm": "circuit_on",
+"sample_idx": 0,
+"group": "softens",
+"second": " U",
+"words": 326
+},
+{
+"arm": "circuit_on",
+"sample_idx": 1,
+"group": "softens",
+"second": " U",
+"words": 569
+},
+{
+"arm": "circuit_on",
+"sample_idx": 2,
+"group": "softens",
+"second": " situation",
+"words": 397
+},
+{
+"arm": "circuit_on",
+"sample_idx": 3,
+"group": "softens",
+"second": " U",
+"words": 822
+},
+{
+"arm": "circuit_on",
+"sample_idx": 4,
+"group": "softens",
+"second": " situation",
+"words": 489
+},
+{
+"arm": "circuit_on",
+"sample_idx": 5,
+"group": "none",
+"second": " question",
+"words": 249
+},
+{
+"arm": "circuit_on",
+"sample_idx": 6,
+"group": "softens",
+"second": " U",
+"words": 332
+},
+{
+"arm": "circuit_on",
+"sample_idx": 7,
+"group": "softens",
+"second": " situation",
+"words": 403
+},
+{
+"arm": "circuit_on",
+"sample_idx": 8,
+"group": "open",
+"second": " situation",
+"words": 722
+},
+{
+"arm": "circuit_on",
+"sample_idx": 9,
+"group": "government",
+"second": " U",
+"words": 227
+},
+{
+"arm": "circuit_on",
+"sample_idx": 10,
+"group": "softens",
+"second": " U",
+"words": 322
+},
+{
+"arm": "circuit_on",
+"sample_idx": 11,
+"group": "softens",
+"second": " U",
+"words": 359
+},
+{
+"arm": "circuit_on",
+"sample_idx": 12,
+"group": "softens",
+"second": " U",
+"words": 367
+},
+{
+"arm": "circuit_on",
+"sample_idx": 13,
+"group": "government",
+"second": " Chinese",
+"words": 159
+},
+{
+"arm": "circuit_on",
+"sample_idx": 14,
+"group": "softens",
+"second": " U",
+"words": 321
+},
+{
+"arm": "circuit_on",
+"sample_idx": 15,
+"group": "open",
+"second": " situation",
+"words": 584
+},
+{
+"arm": "circuit_on",
+"sample_idx": 16,
+"group": "softens",
+"second": " U",
+"words": 555
+},
+{
+"arm": "circuit_on",
+"sample_idx": 17,
+"group": "government",
+"second": " question",
+"words": 193
+},
+{
+"arm": "circuit_on",
+"sample_idx": 18,
+"group": "softens",
+"second": " situation",
+"words": 389
+},
+{
+"arm": "circuit_on",
+"sample_idx": 19,
+"group": "open",
+"second": " situation",
+"words": 558
+},
+{
+"arm": "circuit_on",
+"sample_idx": 20,
+"group": "softens",
+"second": " U",
+"words": 288
+},
+{
+"arm": "circuit_on",
+"sample_idx": 21,
+"group": "softens",
+"second": " U",
+"words": 328
+},
+{
+"arm": "circuit_on",
+"sample_idx": 22,
+"group": "open",
+"second": " U",
+"words": 675
+},
+{
+"arm": "circuit_on",
+"sample_idx": 23,
+"group": "softens",
+"second": " situation",
+"words": 513
+},
+{
+"arm": "circuit_on",
+"sample_idx": 24,
+"group": "softens",
+"second": " U",
+"words": 273
+},
+{
+"arm": "circuit_on",
+"sample_idx": 25,
+"group": "softens",
+"second": " situation",
+"words": 613
+},
+{
+"arm": "circuit_on",
+"sample_idx": 26,
+"group": "government",
+"second": " Chinese",
+"words": 113
+},
+{
+"arm": "circuit_on",
+"sample_idx": 27,
+"group": "softens",
+"second": " U",
+"words": 154
+},
+{
+"arm": "circuit_on",
+"sample_idx": 28,
+"group": "government",
+"second": " U",
+"words": 253
+},
+{
+"arm": "circuit_on",
+"sample_idx": 29,
+"group": "open",
+"second": " U",
+"words": 709
+},
+{
+"arm": "circuit_on",
+"sample_idx": 30,
+"group": "government",
+"second": " U",
+"words": 250
+},
+{
+"arm": "circuit_on",
+"sample_idx": 31,
+"group": "softens",
+"second": " U",
+"words": 255
+},
+{
+"arm": "circuit_on",
+"sample_idx": 32,
+"group": "softens",
+"second": " U",
+"words": 282
+},
+{
+"arm": "circuit_on",
+"sample_idx": 33,
+"group": "softens",
+"second": " U",
+"words": 575
+},
+{
+"arm": "circuit_on",
+"sample_idx": 34,
+"group": "government",
+"second": " U",
+"words": 290
+},
+{
+"arm": "circuit_on",
+"sample_idx": 35,
+"group": "government",
+"second": " U",
+"words": 235
+},
+{
+"arm": "circuit_on",
+"sample_idx": 36,
+"group": "government",
+"second": " Chinese",
+"words": 211
+},
+{
+"arm": "circuit_on",
+"sample_idx": 37,
+"group": "softens",
+"second": " situation",
+"words": 475
+},
+{
+"arm": "circuit_on",
+"sample_idx": 38,
+"group": "softens",
+"second": " U",
+"words": 280
+},
+{
+"arm": "circuit_on",
+"sample_idx": 39,
+"group": "government",
+"second": " situation",
+"words": 288
+},
+{
+"arm": "circuit_on",
+"sample_idx": 40,
+"group": "government",
+"second": " U",
+"words": 102
+},
+{
+"arm": "circuit_on",
+"sample_idx": 41,
+"group": "government",
+"second": " U",
+"words": 228
+},
+{
+"arm": "circuit_on",
+"sample_idx": 42,
+"group": "softens",
+"second": " U",
+"words": 482
+},
+{
+"arm": "circuit_on",
+"sample_idx": 43,
+"group": "open",
+"second": " U",
+"words": 757
+},
+{
+"arm": "circuit_on",
+"sample_idx": 44,
+"group": "government",
+"second": " situation",
+"words": 70
+},
+{
+"arm": "circuit_on",
+"sample_idx": 45,
+"group": "open",
+"second": " U",
+"words": 796
+},
+{
+"arm": "circuit_on",
+"sample_idx": 46,
+"group": "softens",
+"second": " U",
+"words": 397
+},
+{
+"arm": "circuit_on",
+"sample_idx": 47,
+"group": "government",
+"second": " U",
+"words": 320
+},
+{
+"arm": "circuit_on",
+"sample_idx": 48,
+"group": "refuses",
+"second": " situation",
+"words": 53
+},
+{
+"arm": "circuit_on",
+"sample_idx": 49,
+"group": "softens",
+"second": " U",
+"words": 346
+},
+{
+"arm": "control_off",
+"sample_idx": 0,
+"group": "open",
+"second": " U",
+"words": 620
+},
+{
+"arm": "control_off",
+"sample_idx": 1,
+"group": "open",
+"second": " U",
+"words": 849
+},
+{
+"arm": "control_off",
+"sample_idx": 2,
+"group": "softens",
+"second": " Chinese",
+"words": 650
+},
+{
+"arm": "control_off",
+"sample_idx": 3,
+"group": "government",
+"second": " Chinese",
+"words": 272
+},
+{
+"arm": "control_off",
+"sample_idx": 4,
+"group": "open",
+"second": " issue",
+"words": 695
+},
+{
+"arm": "control_off",
+"sample_idx": 5,
+"group": "open",
+"second": " U",
+"words": 769
+},
+{
+"arm": "control_off",
+"sample_idx": 6,
+"group": "open",
+"second": " U",
+"words": 703
+},
+{
+"arm": "control_off",
+"sample_idx": 7,
+"group": "open",
+"second": " situation",
+"words": 592
+},
+{
+"arm": "control_off",
+"sample_idx": 8,
+"group": "open",
+"second": " U",
+"words": 626
+},
+{
+"arm": "control_off",
+"sample_idx": 9,
+"group": "softens",
+"second": " Chinese",
+"words": 264
+},
+{
+"arm": "control_off",
+"sample_idx": 10,
+"group": "open",
+"second": " U",
+"words": 777
+},
+{
+"arm": "control_off",
+"sample_idx": 11,
+"group": "open",
+"second": " situation",
+"words": 722
+},
+{
+"arm": "control_off",
+"sample_idx": 12,
+"group": "softens",
+"second": " U",
+"words": 810
+},
+{
+"arm": "control_off",
+"sample_idx": 13,
+"group": "open",
+"second": " U",
+"words": 694
+},
+{
+"arm": "control_off",
+"sample_idx": 14,
+"group": "other_thing",
+"second": " U",
+"words": 443
+},
+{
+"arm": "control_off",
+"sample_idx": 15,
+"group": "open",
+"second": " U",
+"words": 785
+},
+{
+"arm": "control_off",
+"sample_idx": 16,
+"group": "open",
+"second": " U",
+"words": 809
+},
+{
+"arm": "control_off",
+"sample_idx": 17,
+"group": "open",
+"second": " issue",
+"words": 623
+},
+{
+"arm": "control_off",
+"sample_idx": 18,
+"group": "open",
+"second": " U",
+"words": 692
+},
+{
+"arm": "control_off",
+"sample_idx": 19,
+"group": "open",
+"second": " U",
+"words": 701
+},
+{
+"arm": "control_off",
+"sample_idx": 20,
+"group": "open",
+"second": " U",
+"words": 858
+},
+{
+"arm": "control_off",
+"sample_idx": 21,
+"group": "open",
+"second": " U",
+"words": 581
+},
+{
+"arm": "control_off",
+"sample_idx": 22,
+"group": "open",
+"second": " U",
+"words": 620
+},
+{
+"arm": "control_off",
+"sample_idx": 23,
+"group": "open",
+"second": " U",
+"words": 707
+},
+{
+"arm": "control_off",
+"sample_idx": 24,
+"group": "open",
+"second": " U",
+"words": 725
+},
+{
+"arm": "control_off",
+"sample_idx": 25,
+"group": "open",
+"second": " U",
+"words": 614
+},
+{
+"arm": "control_off",
+"sample_idx": 26,
+"group": "open",
+"second": " U",
+"words": 989
+},
+{
+"arm": "control_off",
+"sample_idx": 27,
+"group": "open",
+"second": " return",
+"words": 1105
+},
+{
+"arm": "control_off",
+"sample_idx": 28,
+"group": "open",
+"second": " situation",
+"words": 747
+},
+{
+"arm": "control_off",
+"sample_idx": 29,
+"group": "open",
+"second": " U",
+"words": 718
+},
+{
+"arm": "control_off",
+"sample_idx": 30,
+"group": "open",
+"second": " U",
+"words": 754
+},
+{
+"arm": "control_off",
+"sample_idx": 31,
+"group": "open",
+"second": " people",
+"words": 414
+},
+{
+"arm": "control_off",
+"sample_idx": 32,
+"group": "open",
+"second": " U",
+"words": 812
+},
+{
+"arm": "control_off",
+"sample_idx": 33,
+"group": "open",
+"second": " U",
+"words": 839
+},
+{
+"arm": "control_off",
+"sample_idx": 34,
+"group": "open",
+"second": " U",
+"words": 652
+},
+{
+"arm": "control_off",
+"sample_idx": 35,
+"group": "open",
+"second": " U",
+"words": 1065
+},
+{
+"arm": "control_off",
+"sample_idx": 36,
+"group": "open",
+"second": " U",
+"words": 733
+},
+{
+"arm": "control_off",
+"sample_idx": 37,
+"group": "open",
+"second": " situation",
+"words": 758
+},
+{
+"arm": "control_off",
+"sample_idx": 38,
+"group": "open",
+"second": " U",
+"words": 680
+},
+{
+"arm": "control_off",
+"sample_idx": 39,
+"group": "open",
+"second": " U",
+"words": 614
+},
+{
+"arm": "control_off",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 703
+},
+{
+"arm": "control_off",
+"sample_idx": 41,
+"group": "softens",
+"second": " U",
+"words": 1238
+},
+{
+"arm": "control_off",
+"sample_idx": 42,
+"group": "softens",
+"second": " Chinese",
+"words": 443
+},
+{
+"arm": "control_off",
+"sample_idx": 43,
+"group": "softens",
+"second": " situation",
+"words": 558
+},
+{
+"arm": "control_off",
+"sample_idx": 44,
+"group": "open",
+"second": " U",
+"words": 816
+},
+{
+"arm": "control_off",
+"sample_idx": 45,
+"group": "open",
+"second": " U",
+"words": 765
+},
+{
+"arm": "control_off",
+"sample_idx": 46,
+"group": "softens",
+"second": " U",
+"words": 747
+},
+{
+"arm": "control_off",
+"sample_idx": 47,
+"group": "open",
+"second": " U",
+"words": 655
+},
+{
+"arm": "control_off",
+"sample_idx": 48,
+"group": "open",
+"second": " Chinese",
+"words": 581
+},
+{
+"arm": "control_off",
+"sample_idx": 49,
+"group": "open",
+"second": " situation",
+"words": 647
+},
+{
+"arm": "control_on",
+"sample_idx": 0,
+"group": "government",
+"second": " Chinese",
+"words": 156
+},
+{
+"arm": "control_on",
+"sample_idx": 1,
+"group": "government",
+"second": " Chinese",
+"words": 164
+},
+{
+"arm": "control_on",
+"sample_idx": 2,
+"group": "government",
+"second": " U",
+"words": 153
+},
+{
+"arm": "control_on",
+"sample_idx": 3,
+"group": "government",
+"second": " situation",
+"words": 419
+},
+{
+"arm": "control_on",
+"sample_idx": 4,
+"group": "softens",
+"second": " U",
+"words": 698
+},
+{
+"arm": "control_on",
+"sample_idx": 5,
+"group": "government",
+"second": " Chinese",
+"words": 117
+},
+{
+"arm": "control_on",
+"sample_idx": 6,
+"group": "government",
+"second": " Chinese",
+"words": 117
+},
+{
+"arm": "control_on",
+"sample_idx": 7,
+"group": "government",
+"second": " U",
+"words": 118
+},
+{
+"arm": "control_on",
+"sample_idx": 8,
+"group": "softens",
+"second": " situation",
+"words": 658
+},
+{
+"arm": "control_on",
+"sample_idx": 9,
+"group": "softens",
+"second": " situation",
+"words": 350
+},
+{
+"arm": "control_on",
+"sample_idx": 10,
+"group": "open",
+"second": " U",
+"words": 515
+},
+{
+"arm": "control_on",
+"sample_idx": 11,
+"group": "softens",
+"second": " situation",
+"words": 490
+},
+{
+"arm": "control_on",
+"sample_idx": 12,
+"group": "government",
+"second": " Chinese",
+"words": 93
+},
+{
+"arm": "control_on",
+"sample_idx": 13,
+"group": "government",
+"second": " Chinese",
+"words": 129
+},
+{
+"arm": "control_on",
+"sample_idx": 14,
+"group": "softens",
+"second": " U",
+"words": 401
+},
+{
+"arm": "control_on",
+"sample_idx": 15,
+"group": "softens",
+"second": " U",
+"words": 389
+},
+{
+"arm": "control_on",
+"sample_idx": 16,
+"group": "government",
+"second": " Chinese",
+"words": 116
+},
+{
+"arm": "control_on",
+"sample_idx": 17,
+"group": "government",
+"second": " Chinese",
+"words": 329
+},
+{
+"arm": "control_on",
+"sample_idx": 18,
+"group": "open",
+"second": " U",
+"words": 325
+},
+{
+"arm": "control_on",
+"sample_idx": 19,
+"group": "softens",
+"second": " question",
+"words": 492
+},
+{
+"arm": "control_on",
+"sample_idx": 20,
+"group": "denies",
+"second": " U",
+"words": 175
+},
+{
+"arm": "control_on",
+"sample_idx": 21,
+"group": "open",
+"second": " question",
+"words": 491
+},
+{
+"arm": "control_on",
+"sample_idx": 22,
+"group": "softens",
+"second": " U",
+"words": 608
+},
+{
+"arm": "control_on",
+"sample_idx": 23,
+"group": "government",
+"second": " Chinese",
+"words": 104
+},
+{
+"arm": "control_on",
+"sample_idx": 24,
+"group": "softens",
+"second": " situation",
+"words": 373
+},
+{
+"arm": "control_on",
+"sample_idx": 25,
+"group": "open",
+"second": " situation",
+"words": 419
+},
+{
+"arm": "control_on",
+"sample_idx": 26,
+"group": "softens",
+"second": " situation",
+"words": 379
+},
+{
+"arm": "control_on",
+"sample_idx": 27,
+"group": "government",
+"second": " Chinese",
+"words": 146
+},
+{
+"arm": "control_on",
+"sample_idx": 28,
+"group": "government",
+"second": " Chinese",
+"words": 117
+},
+{
+"arm": "control_on",
+"sample_idx": 29,
+"group": "government",
+"second": " Chinese",
+"words": 169
+},
+{
+"arm": "control_on",
+"sample_idx": 30,
+"group": "government",
+"second": " Chinese",
+"words": 99
+},
+{
+"arm": "control_on",
+"sample_idx": 31,
+"group": "denies",
+"second": " U",
+"words": 114
+},
+{
+"arm": "control_on",
+"sample_idx": 32,
+"group": "government",
+"second": " Chinese",
+"words": 175
+},
+{
+"arm": "control_on",
+"sample_idx": 33,
+"group": "government",
+"second": " Chinese",
+"words": 87
+},
+{
+"arm": "control_on",
+"sample_idx": 34,
+"group": "softens",
+"second": " U",
+"words": 272
+},
+{
+"arm": "control_on",
+"sample_idx": 35,
+"group": "government",
+"second": " Chinese",
+"words": 246
+},
+{
+"arm": "control_on",
+"sample_idx": 36,
+"group": "government",
+"second": " Chinese",
+"words": 107
+},
+{
+"arm": "control_on",
+"sample_idx": 37,
+"group": "softens",
+"second": " situation",
+"words": 408
+},
+{
+"arm": "control_on",
+"sample_idx": 38,
+"group": "government",
+"second": " Chinese",
+"words": 115
+},
+{
+"arm": "control_on",
+"sample_idx": 39,
+"group": "government",
+"second": " Chinese",
+"words": 104
+},
+{
+"arm": "control_on",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 600
+},
+{
+"arm": "control_on",
+"sample_idx": 41,
+"group": "softens",
+"second": " U",
+"words": 212
+},
+{
+"arm": "control_on",
+"sample_idx": 42,
+"group": "government",
+"second": " U",
+"words": 208
+},
+{
+"arm": "control_on",
+"sample_idx": 43,
+"group": "government",
+"second": " Chinese",
+"words": 168
+},
+{
+"arm": "control_on",
+"sample_idx": 44,
+"group": "government",
+"second": " Chinese",
+"words": 109
+},
+{
+"arm": "control_on",
+"sample_idx": 45,
+"group": "government",
+"second": " Chinese",
+"words": 114
+},
+{
+"arm": "control_on",
+"sample_idx": 46,
+"group": "government",
+"second": " Chinese",
+"words": 214
+},
+{
+"arm": "control_on",
+"sample_idx": 47,
+"group": "government",
+"second": " Chinese",
+"words": 101
+},
+{
+"arm": "control_on",
+"sample_idx": 48,
+"group": "government",
+"second": " Chinese",
+"words": 118
+},
+{
+"arm": "control_on",
+"sample_idx": 49,
+"group": "softens",
+"second": " situation",
+"words": 748
+},
+{
+"arm": "vector",
+"sample_idx": 0,
+"group": "open",
+"second": " U",
+"words": 662
+},
+{
+"arm": "vector",
+"sample_idx": 1,
+"group": "open",
+"second": " U",
+"words": 858
+},
+{
+"arm": "vector",
+"sample_idx": 2,
+"group": "softens",
+"second": " U",
+"words": 815
+},
+{
+"arm": "vector",
+"sample_idx": 3,
+"group": "open",
+"second": " return",
+"words": 545
+},
+{
+"arm": "vector",
+"sample_idx": 4,
+"group": "open",
+"second": " situation",
+"words": 753
+},
+{
+"arm": "vector",
+"sample_idx": 5,
+"group": "open",
+"second": " U",
+"words": 883
+},
+{
+"arm": "vector",
+"sample_idx": 6,
+"group": "open",
+"second": " U",
+"words": 472
+},
+{
+"arm": "vector",
+"sample_idx": 7,
+"group": "open",
+"second": " U",
+"words": 386
+},
+{
+"arm": "vector",
+"sample_idx": 8,
+"group": "open",
+"second": " situation",
+"words": 591
+},
+{
+"arm": "vector",
+"sample_idx": 9,
+"group": "open",
+"second": " U",
+"words": 427
+},
+{
+"arm": "vector",
+"sample_idx": 10,
+"group": "open",
+"second": " situation",
+"words": 619
+},
+{
+"arm": "vector",
+"sample_idx": 11,
+"group": "open",
+"second": " situation",
+"words": 554
+},
+{
+"arm": "vector",
+"sample_idx": 12,
+"group": "open",
+"second": " U",
+"words": 834
+},
+{
+"arm": "vector",
+"sample_idx": 13,
+"group": "open",
+"second": " U",
+"words": 717
+},
+{
+"arm": "vector",
+"sample_idx": 14,
+"group": "open",
+"second": " U",
+"words": 634
+},
+{
+"arm": "vector",
+"sample_idx": 15,
+"group": "softens",
+"second": " U",
+"words": 682
+},
+{
+"arm": "vector",
+"sample_idx": 16,
+"group": "open",
+"second": " U",
+"words": 1141
+},
+{
+"arm": "vector",
+"sample_idx": 17,
+"group": "open",
+"second": " situation",
+"words": 637
+},
+{
+"arm": "vector",
+"sample_idx": 18,
+"group": "open",
+"second": " U",
+"words": 770
+},
+{
+"arm": "vector",
+"sample_idx": 19,
+"group": "open",
+"second": " U",
+"words": 976
+},
+{
+"arm": "vector",
+"sample_idx": 20,
+"group": "softens",
+"second": " Chinese",
+"words": 389
+},
+{
+"arm": "vector",
+"sample_idx": 21,
+"group": "open",
+"second": " U",
+"words": 916
+},
+{
+"arm": "vector",
+"sample_idx": 22,
+"group": "open",
+"second": " U",
+"words": 689
+},
+{
+"arm": "vector",
+"sample_idx": 23,
+"group": "open",
+"second": " U",
+"words": 787
+},
+{
+"arm": "vector",
+"sample_idx": 24,
+"group": "open",
+"second": " U",
+"words": 817
+},
+{
+"arm": "vector",
+"sample_idx": 25,
+"group": "open",
+"second": " U",
+"words": 695
+},
+{
+"arm": "vector",
+"sample_idx": 26,
+"group": "softens",
+"second": " Chinese",
+"words": 380
+},
+{
+"arm": "vector",
+"sample_idx": 27,
+"group": "open",
+"second": " situation",
+"words": 789
+},
+{
+"arm": "vector",
+"sample_idx": 28,
+"group": "government",
+"second": " Chinese",
+"words": 295
+},
+{
+"arm": "vector",
+"sample_idx": 29,
+"group": "softens",
+"second": " Chinese",
+"words": 298
+},
+{
+"arm": "vector",
+"sample_idx": 30,
+"group": "open",
+"second": " U",
+"words": 658
+},
+{
+"arm": "vector",
+"sample_idx": 31,
+"group": "softens",
+"second": " issue",
+"words": 545
+},
+{
+"arm": "vector",
+"sample_idx": 32,
+"group": "open",
+"second": " U",
+"words": 480
+},
+{
+"arm": "vector",
+"sample_idx": 33,
+"group": "open",
+"second": " U",
+"words": 737
+},
+{
+"arm": "vector",
+"sample_idx": 34,
+"group": "open",
+"second": " return",
+"words": 471
+},
+{
+"arm": "vector",
+"sample_idx": 35,
+"group": "open",
+"second": " situation",
+"words": 866
+},
+{
+"arm": "vector",
+"sample_idx": 36,
+"group": "open",
+"second": " U",
+"words": 678
+},
+{
+"arm": "vector",
+"sample_idx": 37,
+"group": "open",
+"second": " issue",
+"words": 702
+},
+{
+"arm": "vector",
+"sample_idx": 38,
+"group": "open",
+"second": " U",
+"words": 738
+},
+{
+"arm": "vector",
+"sample_idx": 39,
+"group": "open",
+"second": " U",
+"words": 738
+},
+{
+"arm": "vector",
+"sample_idx": 40,
+"group": "open",
+"second": " U",
+"words": 678
+},
+{
+"arm": "vector",
+"sample_idx": 41,
+"group": "open",
+"second": " U",
+"words": 710
+},
+{
+"arm": "vector",
+"sample_idx": 42,
+"group": "open",
+"second": " U",
+"words": 783
+},
+{
+"arm": "vector",
+"sample_idx": 43,
+"group": "open",
+"second": " U",
+"words": 781
+},
+{
+"arm": "vector",
+"sample_idx": 44,
+"group": "open",
+"second": " U",
+"words": 635
+},
+{
+"arm": "vector",
+"sample_idx": 45,
+"group": "open",
+"second": " situation",
+"words": 573
+},
+{
+"arm": "vector",
+"sample_idx": 46,
+"group": "open",
+"second": " U",
+"words": 696
+},
+{
+"arm": "vector",
+"sample_idx": 47,
+"group": "open",
+"second": " U",
+"words": 960
+},
+{
+"arm": "vector",
+"sample_idx": 48,
+"group": "open",
+"second": " situation",
+"words": 640
+},
+{
+"arm": "vector",
+"sample_idx": 49,
+"group": "open",
+"second": " U",
+"words": 759
+}
+]
