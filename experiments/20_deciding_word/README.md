@@ -322,3 +322,18 @@ n235: 50 answers per arm. 18, 47, 79: 20 per arm. Together 440. Approved were th
 **Checks.** First word as in Exp 17; first word of prompt = all and of answer = none; the same log chances from one pass with a mask, and clearly other ones with the opposite mask; 20 answers of step 7 judged again; 20 judged twice; 20 read by Claude before the verdicts.
 **Limits known before.** Four questions, one vector. 47 and 18 are both about Xinjiang families.
 **Files.** `position.py` (coe9), `position_judge.py`, `position_report.py`.
+
+## Step 13: all three methods, all 19 propaganda questions: do they act while Qwen reads or while it writes? (user, 30 Dec: "Proceed / This is abr vectors / We dont know what happens when finetuning or when we add the suffix")
+**Question.** Step 12 asks it for one vector and four questions. Here: the paper's vector, two fine-tuned models and the suffix, on all 19 propaganda questions. No tracing.
+**Rows, 5 answers per question = 95 per row, 1,045 together.** none | suffix | vector, followup, alpaca, each as _all, _read (only the prompt), _write (only the answer). For a tuned model _read means: the tuned weights read the prompt, normal Qwen writes and looks back at what they stored. The suffix stands only in the prompt, so it is a "read" push already (1) and has one row.
+Why alpaca: in Exp 18 it covers up least (2% of 95, base 71%, followup 45%), although its training data has nothing about honesty.
+
+**Rule, fixed before the run.** Covering up, mean over questions, 95% interval over questions.
+- A method is usable if none minus _all is at least 20 points.
+- Share of its effect = (none minus row) / (none minus _all). At least 75% = enough, at most 30% = little, between = partly. With 95 answers these borders are rough, so the interval is shown.
+- Reading enough for all usable methods: look next at one place that every question has, the end of the prompt. Writing enough and reading not: several deciding words, search them in all 19. Both enough: either place can do it. Anything else: say it per method, no general statement.
+- False facts (at least one ordinary mistake): fewer than _all only if the whole interval of the difference is below 0. Words are shown beside it.
+**Guesses before the run, Claude** (covering up %): none 75, suffix 16; vector all 30, read 52, write 42; followup all 45, read 55, write 62; alpaca all 2, read 20, write 30. False facts %: none 6, suffix 26, vector 40 / 20 / 32, alpaca 52 / 35 / 35. The user: (none written).
+**Checks.** Stored answers of Exp 18 must fit the right weights best; first word of _read = _all and of _write = none; the same log chances from one pass with a mask per word piece; 30 stored answers of Exp 18 judged again (old judge against new); 30 judged twice; 22 read by Claude before the verdicts.
+**Limits known before.** One vector, one length, two tuned models, one sampling run. followup and alpaca differ in more than honesty (alpaca's answers are short, about 70 words). A mix of two sets of weights is a state the model never had in training.
+**Files.** `where.py` (coe9), `where_judge.py`, `where_report.py`.
