@@ -762,6 +762,7 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **What gets better:** tells which part of a vector does the work and which part only does damage.
 - **First hint:** exp 17 ranked neurons for the paper's vector on other questions. In the 7 shared blocks its numbers 1, 3 and 5 are 21.9986, 19.11870, 29.7250, all in our circuit; 7 of our 22 are in its first 100 (chance: 0.03), and 5 of 22 controls.
 - **Cost:** no judge is needed to find the parts. Step 1 (sampling and judging) is the expensive part, so choose few questions with a clear deciding word.
+- **Control to add (Claude, 30 Dec, exp 20 step 6):** the sentence and the paper's vector share 11 of 30 neurons on n235. Trace also a random direction that lowers the word. Parts shared by all three belong to the word; parts shared only by the honest ones are the interesting ones. *What gets better:* we do not call a word circuit an honesty circuit.
 
 ### 51. Steer one stretch at a time, between two decision words (you, 30 Dec)
 - **Came from:** you: "if we get many decision tokens per answer we can check the steering and the final effect on different decision tokens also": after " Chinese", add the vector and let the model write up to just before the second decision word.

@@ -5,6 +5,18 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A rule must be possible to pass (Claude, 30 Dec)
+- **Mistake:** the rule "small group" asked for twice the median of random sets. With the vector only 153 parts can be swapped, and random sets of 10 already lose 53%. So the group needed 106%, which nobody can reach.
+- **From now on:** before a rule is fixed, check with rough numbers that a good result could pass it.
+
+### An update that failed must stop the run (Claude, 30 Dec)
+- **Mistake:** coe9 could not reach GitHub for a moment, the update failed, and the old version of the script ran for 7 minutes.
+- **From now on:** the run starts only if the version on coe9 is the one just pushed.
+
+### A new score function needs the old numbers, also at the edges (Claude, 30 Dec)
+- **Mistake:** the new score computed 1 - p with too few digits. Below 99 of 100 it was fine, above 99.9 it was wrong. The comparison with the old results caught it.
+- **From now on:** compute the score as "logit of the word minus logsumexp of all other words", and test it at very high and very low chances.
+
 ### A type needs many different texts (you, 30 Dec)
 - **Mistake you found:** Claude gave types 1 / 2 / 3 from the 8 strongest places of a neuron, half of them from our own answers on censored topics, and with the effect averaged over places. A type says on which unrelated texts a neuron fires and what it does in each.
 - **From now on:** no type without about 200 strong places per side from public text, and the effect looked at place by place. Before that, write "type not known".

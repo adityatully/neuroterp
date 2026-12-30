@@ -1,0 +1,10 @@
+x here +0.5167 -6.0699   ours +0.5167 -6.0699
+largest difference in points: neuron alone 0.00, block or team 0.00, 30 neurons 0.00, kept parts 0.00, our parts 0.00, ours + missing 0.00
+  30 neurons           here 99.9 / 62.8   ours 99.9 / 62.8
+  kept parts           here 97.0 / 98.6   ours 97.0 / 98.6
+  our parts            here 99.4 / 125.5   ours 99.4 / 125.5
+  ours + missing       here 122.4 / 112.4   ours 122.4 / 112.4
+16 edges: largest difference in the share 0.00, in the word 0.00 points
+{"x": {"clean": 0.516715247245888, "corrupted": -6.0698520374532}, "worst": {"neuron alone": 0.0013776823512050562, "block or team": 0.0007623343675362548, "30 neurons": 0.0001848301268552177, "kept parts": 0.0006320062807958493, "our parts": 0.0005032852253066267, "ours + missing": 0.0003576480467586407}, "edges": [0.000263214111328125, 0.0013606376787556052], "ok": true}
+CHECK OK
+exit 0

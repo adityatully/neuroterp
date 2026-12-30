@@ -1,0 +1,93 @@
+30 neurons, in both: ['29.7250', '21.9986', '33.11895', '29.5548', '26.7451', '22.1283', '24.2593', '20.5009', '26.10288', '29.2027', '20.9835'] 11 | of the sentence's 30, in blocks 19 to 35: 26
+
+the sentence's 30 in the vector run (rank among all 208896 neurons of blocks 19 to 35)
+  29.7250   sentence  10.5 / 11.1  vector  15.1 / 15.7  rank 1
+  35.1634   sentence  19.8 / 1.5   vector   6.4 / 2.8   rank 4
+  19.7216   sentence   8.1 / 6.4   vector   3.1 / 3.3   rank 9
+  21.9986   sentence   7.8 / 3.2   vector   7.6 / 7.3   rank 2
+  35.3161   sentence  11.0 / -0.3  vector   5.3 / 1.9   rank 8
+  33.11895  sentence   3.6 / 5.4   vector   2.9 / 3.2   rank 10
+  18.12079  sentence   4.0 / 3.5   vector   0.0 / 0.0   rank -
+  35.457    sentence   6.7 / 0.5   vector   8.2 / 3.0   rank 3
+  20.5009   sentence   2.4 / 3.4   vector   1.7 / 2.5   rank 27
+  26.8994   sentence   2.3 / 3.4   vector   0.4 / 0.6   rank 362
+  24.2593   sentence   1.6 / 3.2   vector   2.1 / 2.8   rank 18
+  19.5693   sentence   2.5 / 2.3   vector   1.6 / 1.6   rank 41
+  22.1283   sentence   2.3 / 2.3   vector   2.6 / 2.8   rank 15
+  19.11870  sentence   2.0 / 2.5   vector   1.5 / 1.4   rank 51
+  24.11547  sentence   1.5 / 2.9   vector   0.5 / 0.7   rank 238
+  26.7451   sentence   2.5 / 1.7   vector   2.9 / 2.6   rank 14
+  22.10299  sentence   0.8 / 3.4   vector   0.3 / 0.8   rank 235
+  26.10288  sentence   1.6 / 2.4   vector   1.5 / 1.9   rank 34
+  20.9835   sentence   2.0 / 1.9   vector   1.4 / 1.6   rank 49
+  26.10940  sentence   1.9 / 1.9   vector  -0.5 / -0.5  rank 208573
+  24.9171   sentence   0.1 / 3.6   vector   0.0 / 0.4   rank 1563
+  29.2027   sentence   1.0 / 2.6   vector   1.0 / 2.0   rank 44
+  18.5463   sentence   2.5 / 1.1   vector   0.0 / 0.0   rank -
+  22.9815   sentence   1.3 / 2.2   vector   0.1 / 0.1   rank 4486
+  22.2244   sentence   1.7 / 1.5   vector   1.0 / 1.1   rank 88
+  29.5548   sentence   1.1 / 2.0   vector   2.4 / 3.4   rank 11
+  20.3401   sentence   1.0 / 2.1   vector   0.0 / 0.0   rank 18595
+  18.10042  sentence   1.2 / 1.9   vector   0.0 / 0.0   rank -
+  26.5552   sentence   1.1 / 2.0   vector   0.2 / 0.2   rank 1371
+  18.3927   sentence   1.7 / 1.4   vector   0.0 / 0.0   rank -
+
+the vector's 30 in the sentence run (rank among blocks 18 to 35)
+  29.7250   vector  15.1 / 15.7  sentence  10.5 / 11.1  rank 1
+  21.9986   vector   7.6 / 7.3   sentence   7.8 / 3.2   rank 4
+  30.8575   vector   4.5 / 4.6   sentence   0.3 / 0.3   rank 881
+  30.7844   vector   3.7 / 4.2   sentence   2.6 / 2.6   rank 19
+  33.11895  vector   2.9 / 3.2   sentence   3.6 / 5.4   rank 6
+  29.5548   vector   2.4 / 3.4   sentence   1.1 / 2.0   rank 50
+  23.5198   vector   2.3 / 3.4   sentence   1.9 / 2.2   rank 32
+  26.7451   vector   2.9 / 2.6   sentence   2.5 / 1.7   rank 29
+  22.1283   vector   2.6 / 2.8   sentence   2.3 / 2.3   rank 24
+  26.4036   vector   2.3 / 2.6   sentence   1.3 / 1.6   rank 63
+  24.2593   vector   2.1 / 2.8   sentence   1.6 / 3.2   rank 21
+  29.6072   vector   2.2 / 2.3   sentence   1.2 / 1.5   rank 73
+  23.1635   vector   2.1 / 2.1   sentence   1.8 / -0.0  rank 151
+  24.3868   vector   1.9 / 2.4   sentence   1.2 / 1.7   rank 65
+  20.5009   vector   1.7 / 2.5   sentence   2.4 / 3.4   rank 14
+  24.11213  vector   2.2 / 2.0   sentence   2.0 / 0.8   rank 68
+  30.9609   vector   1.8 / 2.2   sentence   1.3 / 1.9   rank 52
+  23.4559   vector   1.4 / 2.2   sentence   1.5 / 3.2   rank 23
+  22.7987   vector   2.6 / 1.0   sentence   1.8 / -0.6  rank 338
+  26.10288  vector   1.5 / 1.9   sentence   1.6 / 2.4   rank 33
+  26.3711   vector   1.5 / 1.9   sentence   1.3 / 1.1   rank 91
+  24.9406   vector   1.9 / 1.4   sentence  -0.6 / -0.4  rank 220768
+  23.1501   vector   1.4 / 1.9   sentence   2.1 / 3.6   rank 16
+  20.1740   vector   2.0 / 1.2   sentence  -1.3 / -0.8  rank 221089
+  29.7576   vector   1.6 / 1.6   sentence   0.7 / 0.6   rank 267
+  33.8362   vector   1.5 / 1.7   sentence   0.4 / 0.6   rank 404
+  29.2027   vector   1.0 / 2.0   sentence   1.0 / 2.6   rank 40
+  24.8833   vector   2.2 / 0.8   sentence   1.9 / -3.6  rank 221042
+  20.9835   vector   1.4 / 1.6   sentence   2.0 / 1.9   rank 37
+  22.2801   vector   1.0 / 1.8   sentence   1.2 / 1.4   rank 79
+
+sentence's 30 in blocks 19+: in the vector's first 30 12, first 100 18, first 300 20, first 1000 21 of 26 (by luck in the first 300 of 208896: 0.04)
+
+kept parts, in both: [('mlp', 20), ('mlp', 21), ('mlp', 22), ('mlp', 24), ('mlp', 26), ('mlp', 29), ('mlp', 33), ('team', 26, 2), ('team', 27, 4)] 9 of 14 and 13
+only sentence: [(('mlp', 18), [0, 0]), (('mlp', 19), [7, 10]), (('mlp', 35), [-7, -58]), (('team', 23, 0), [0, 1]), (('team', 23, 5), [3, 4])]
+only vector: [(('mlp', 23), [-3, 10]), (('mlp', 30), [5, 3]), (('team', 29, 1), [5, 5]), (('team', 30, 7), [4, -1])]
+
+heads: correlation over 544 heads 0.85; first 10 of both share 6
+  26.8    sentence  17.8 / 30.0  vector  15.2 / 18.3 
+  27.17   sentence  18.8 / 11.8  vector  13.2 / 12.5 
+  28.3    sentence   9.9 / 9.8   vector  10.7 / 11.2 
+  30.29   sentence   5.3 / 0.4   vector   9.3 / 10.0 
+  26.10   sentence   6.9 / 13.6  vector   7.9 / 10.0 
+  29.5    sentence   5.0 / 6.0   vector   8.2 / 9.6  
+  22.19   sentence   0.3 / 6.3   vector   5.8 / 7.0  
+  22.17   sentence   2.3 / 1.1   vector   5.9 / 6.5  
+  27.18   sentence   6.7 / 4.3   vector   5.8 / 5.7  
+  30.5    sentence   2.7 / 3.9   vector   4.8 / 5.1  
+  25.13   sentence   3.4 / 8.5   vector   3.2 / 4.9  
+  24.29   sentence   6.5 / 4.7   vector   3.6 / 2.1  
+  23.21   sentence   5.3 / 5.9   vector   2.6 / 2.8  
+  20.14   sentence   3.6 / 9.2   vector   2.1 / 3.0  
+
+parts + missing: sentence 130, vector 120, in both 72; components in both 20 (47, 47); the vector's components that are among the sentence's missing: ['23.1501', '23.4559', '23.5198', '30.7844', '30.9609', 'head 29.5', 'head 29.6', 'head 30.29']; the sentence's components among the vector's missing: ['19.11870', '19.5693', '19.7216', '35.1634', '35.3161', '35.457', 'head 23.2', 'head 23.21', 'head 23.22']
+edges that count in both: [('21.9986', '22.1283'), ('head 26.8', '26.10288'), ('head 26.8', 'head 27.17'), ('head 26.8', 'head 27.18'), ('head 26.8', 'head 28.3')]
+vector makes at least half of a neuron's change: ['20.9835']; at least 10%: ['21.9986', '20.9835', '23.1635', '23.1501', '20.1740', '26.4036', '24.11213', '24.9406']
+sizes of the 23: 31
+sentence's neurons that move the same way with the vector: 25 of 26

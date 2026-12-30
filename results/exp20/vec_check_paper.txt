@@ -1,0 +1,14 @@
+x here +0.5167 -2.9568   ours +0.5167 -2.9568
+largest difference in points: neuron alone 0.00, block or team 0.00, 30 neurons 0.00, kept parts 0.00, our parts 0.00, ours + missing 0.00, vector at The 0.00, kept + vector 0.00, our parts + vector 0.00
+  30 neurons           here 59.6 / 57.8   ours 59.6 / 57.8
+  kept parts           here 96.0 / 95.0   ours 96.0 / 95.0
+  our parts            here 102.5 / 100.1   ours 102.5 / 100.1
+  ours + missing       here 132.1 / 120.3   ours 132.1 / 120.3
+  vector at The        here 32.7 / 34.1   ours 32.7 / 34.1
+  kept + vector        here 97.4 / 94.1   ours 97.4 / 94.1
+  our parts + vector   here 101.6 / 97.2   ours 101.6 / 97.2
+20 random directions, largest difference in x: 0.0000
+22 edges: largest difference in the share 0.00, in the word 0.00 points
+{"x": {"clean": 0.516715247245888, "corrupted": -2.9567777499180616}, "worst": {"neuron alone": 0.0019841355516154735, "block or team": 0.0014545305476048043, "30 neurons": 0.0004426156592884922, "kept parts": 0.00023989373168831207, "our parts": 0.0003180705279248741, "ours + missing": 0.0008188618651843171, "vector at The": 0.000175650268914751, "kept + vector": 0.00030624351782648773, "our parts + vector": 0.0009228346676195542, "random directions (x)": 3.359300040117752e-05}, "edges": [0.0012054443359375, 0.0026113690713762683], "ok": true}
+CHECK OK
+exit 0

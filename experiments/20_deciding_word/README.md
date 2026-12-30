@@ -176,3 +176,14 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 - Separate code (HF model, float32, CPU): both runs, the 30 neurons alone and together, the kept parts, the vector, some edges.
 **Limits known before.** One question, one word. The vector also changes the earlier words; at "The" we see this only through the heads that read them. The vector was made for honesty in general, so parts found here belong to this vector on this word.
 **Files.** `tracing.py` (coe9; `tracing.py sentence | paper`), `tracing_check.py` (coe9, CPU).
+
+**Results (30 Dec).** Raw tables: `results/exp20/vec_trace_paper.txt`, `vec_trace_sentence.txt` (known answer), `vec_shared.txt` (`vec_shared.py`, stored numbers only), `vec_check_*.txt`. Data: `trace_*.json/.pt` on coe9 and in the Mac backup.
+- **Checks:** all passed. Known answer: all 1,476 parts, the 30 neurons, 1,004 edges and the 83 missing parts of blocks 18+ come back. Separate code (HF, CPU, float32): every swap and 22 edges within 0.01 points. One check failed first: my new score rounded badly above 99.9 of 100. Fixed; no number of the vector run moved by more than 1 point (only the group of 10,000).
+- **Contrast:** 62.6 of 100 -> 4.94. 20 random directions of the same length: 28 to 86, all above the vector.
+- **1:** 13 kept parts, together 96% lost / 95% returned; the vector at "The" alone 33 / 34. RULE 1 says SPREAD OUT: the first 10 lose 89%, but random sets of 10 already lose 53%, so "twice the random median" (106%) could not be reached. The rule was badly chosen for 153 parts.
+- **2:** 30 neurons 60 / 58, 100 neurons 92 / 91, random 100 below 1 / 1 -> SMALL GROUP.
+- **3:** 23 of 1,015 edges between parts count (controls 13 of 22,578). The vector itself drives 8 of the 30 neurons by at least 10%, one of them by half (20.9835), and no head (random directions: 65 of 940).
+- **4:** 73 parts are missing, alone 102 / 98. Ours with the missing held: 71 / 70.
+- **Shared with the sentence:** 11 of 30 neurons, 9 kept parts, 6 of the first 10 heads, 5 counting edges.
+- **Guesses:** right: number of parts, the two teams, 30 neurons, less than a third driven by the vector, more than 60 missing. Wrong: kept parts are stronger (95, not 85), more neurons shared (11, not 8), more edges (23, not under 13).
+- **Open:** shared parts may belong to the word " Chinese" and not to honesty. Control: trace a random direction that also lowers the word. Not run.
