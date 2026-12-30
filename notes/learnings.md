@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 29 December 2026
 
+### A type needs many different texts (you, 30 Dec)
+- **Mistake you found:** Claude gave types 1 / 2 / 3 from the 8 strongest places of a neuron, half of them from our own answers on censored topics, and with the effect averaged over places. A type says on which unrelated texts a neuron fires and what it does in each.
+- **From now on:** no type without about 200 strong places per side from public text, and the effect looked at place by place. Before that, write "type not known".
+
 ### Say who reads a part, not only who feeds it (you, 30 Dec)
 - **Gap you found:** we made the table of writers for every chosen part, but looked for readers only among our own 47 parts. So we do not know who uses a neuron outside the circuit.
 - **From now on:** drivers and readers together, both over all parts of the model.

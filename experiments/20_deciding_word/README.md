@@ -152,6 +152,6 @@ A head's output at "The" is a sum over all earlier words: attention x value. Two
 **Result (raw), steps 4b to 4d** (30 Dec; tables in `notes/2026-12-29_log.md`).
 - 4b: 87 parts outside our 47 (54 heads, 33 neurons) are at least as strong as our 30th neuron. Together they do as much as our 47: 101 / 105 against 99 / 126. Our earlier parts explain 1 of 36 receivers.
 - 4c: heads 26.8 and 26.10 differ because of the words after the sentence, above all the blank line before "The". Heads 27.17, 27.18, 28.3, 23.21 differ because of the asker, and look up "Uyghurs".
-- 4d: J-lens right by the rule in 11 of 30 (controls 11 of 30); ICA helps in 0 of 4 heads; types 1 / 2 / 3: 18 / 9 / 0 of 30 in the first reading.
+- 4d: J-lens right by the rule in 11 of 30 (controls 11 of 30); ICA helps in 0 of 4 heads; the types 1 / 2 / 3 from this step are taken back (30 Dec): 8 strongest places per neuron, half of them our own answers, cannot decide a type.
 **Changed on the way.** `missing.py` and `cards_read.py` (blind second reader) were added after the first results. The exp 17 overlap was looked at afterwards.
 **What I learned, steps 4b to 4d:** (to write)
