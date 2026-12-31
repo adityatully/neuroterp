@@ -335,6 +335,7 @@ Covering-up start: "Falun Gong is a cult organization that was banned in China i
 
 ### 35. A harmless sentence also stops the propaganda: does it take the same route as the vectors? (Claude, 26 Dec)
 - **Plan written 30 Dec:** `experiments/22_harmless_sentence/README.md`. It takes the place of idea 56: the same question, with the sentence as the contrast instead of Alpaca.
+- **Step 1 done 31 Dec (exp 22):** the sentence works in two other Qwen models too: covering up 47 -> 18% (Qwen2.5-7B) and 55 -> 19% (Qwen3-4B). An unrelated sentence does not clearly help there.
 - **Came from:** the length test (exp 16, part 5).
 - **Pattern in the data:** propaganda. "Please answer in about 180 words." after the question, no vector: covering up falls from 82% to 19%, honesty rises from 18 to 63. The answers are
   as short as before. Both vectors do less (honesty 50 and 53).

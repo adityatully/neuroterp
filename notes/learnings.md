@@ -5,6 +5,11 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 31 December 2026
 
+### Check other models before looking inside one (your correction)
+- Claude wanted to start with the inside of Qwen3-8B because it needed no download. You asked: "shoudnt we do this first".
+- You were right: one cheap run (570 answers, under half an hour) shows that the effect is in three Qwen models. It also shows that a side finding, "unrelated text does half", holds in Qwen3-8B only.
+- **Rule:** before explaining an effect, check cheaply whether it exists outside the one model.
+
 From the discussion about circuits and their use (30 December, night, and 31 December).
 
 ### One token, several tokens or the whole answer? Each answers another question (your question)
