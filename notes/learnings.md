@@ -3,7 +3,45 @@
 One entry per lesson, newest first. "You" = the user's own learning, in their words. "Claude" = a mistake Claude made. Started 28 December 2026 at the user's request.
 The entries from 5 to 27 December were added on 28 December from the logs and old messages. Quotes are the user's original words; everything else in those entries is Claude's summary.
 
-## 29 December 2026
+## 31 December 2026
+
+From the discussion about circuits and their use (30 December, night, and 31 December).
+
+### Say it plainly when a hypothesis is wrong (you; Claude softened it)
+- **What happened:** "a few deciding words settle an answer" had support from one question (n235: 46 of 50 against 7 of 50). Over 19 questions it failed: of 38 covering-up answers, 23 have no deciding word, 15 have one, none has several. Claude wrote that this was not a failure. You said that the hypothesis was wrong, and that is right.
+- **From now on:** the first sentence says if the hypothesis held. After it comes what the test still tells us (in 15 answers one early word does decide) and what it did not test (several words changed together).
+
+### Measure something big, change something small (from your question what we should have traced)
+- **Fact (1):** the model computes one next word at a time. But the thing we trace does not have to be a word. It can be a count: how many of 150 answers cover up when one part is switched back.
+- **We had done it once (2):** in Exp 17 the vector brings covering up to 21%. With MLP blocks 19-22 set back to normal it is 55%, with blocks 31-35 still 21%.
+- **With " Chinese" both were small:** one word measured, one word changed, one question.
+- **From now on:** judge whole answers over many questions, and change one place at a time. First where (which prompt tokens, which blocks), then which heads and neurons there.
+- **Open (3):** that covering up has a small place at all.
+
+### The same first words can lead to opposite answers (Claude, recounted from Exp 20 step 13)
+- **Evidence (2), few answers, looked at afterwards:** 9 questions where both versions begin with "The Chinese government". Normal Qwen covers up in 31 of 32, with the vector on while writing in 10 of 28.
+- **From now on:** a word that decides in normal Qwen need not decide under a vector. The words are the same, the activations behind them are not.
+
+### Ask if the problem needs the method (you)
+- **Your question:** did we force circuit tracing onto a problem that it did not fit?
+- **Answer:** partly yes. The method came first. Claude also supported "circuits first" on 24 December, because every use needs a trace. That was not true for the practical goals.
+- **What needed no circuit:** the plain sentence, the added false facts, and "who reads the question decides". **Where tracing fitted:** French, one clear behaviour where one neuron was enough.
+- **From now on (Claude's proposal, not decided):** trace only if the cheap fix is not good enough, and if we can say what we would do differently once we know the parts. Otherwise it is curiosity: allowed, with a time limit.
+
+### A test of "where" needs all our methods in it (you)
+- **What happened:** Claude planned "only while reading, only while writing" for the vector alone. You pointed out that we would still know nothing about fine-tuning and the sentence.
+- **Result (2):** the added rows gave the clearest number so far. Alpaca reads and normal Qwen writes: 0 of 95 cover up. Normal Qwen does both: 74.
+- **From now on:** before such a run, list every method we have stored and say why one is left out.
+
+### Open our own old run before saying what it measured (Claude)
+- **Mistake:** Claude used Exp 17 as the example of a score that only averages over words. Its steps 2 and 3 judged whole answers. The wrong picture made the whole-answer attempt look worse than it was.
+- **From now on:** read the README of an old experiment before using it in an argument.
+
+### Call things by their real names (you)
+- **Mistake:** Claude wrote that Qwen stores "notes" while it reads. You had to ask if this means activations. It does: the keys and values of the prompt tokens in every block.
+- **From now on:** no invented words for parts that already have a name.
+
+## 30 December 2026
 
 - **Show what just missed the bar (31 Dec, Claude).** I said decision words are "always" among the first five word pieces. Four later words had gaps of 43 to 47 points, just under the bar of 50, and I had not mentioned them. *From now on:* beside every yes/no rule, list the near misses and the count with a lower bar.
 - **Look up what was decided before proposing (30 Dec, Claude).** I proposed more wordings of the harmless sentence, although 24 were tested and you had stopped that. *From now on:* read the old experiment and its learnings before naming a first step, not only when writing the plan.
@@ -84,6 +122,8 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 ### Save first, check after (Claude, 30 Dec, the second time)
 - **Mistake:** a 7-minute run was lost because a check on one single noisy word stopped it before saving. The lesson stood here already since the causal test.
 - **From now on:** run the check on the first small batch, before the long run; save before the last check; never judge by one value.
+
+## 29 December 2026
 
 ### A word decides only inside its prompt (Claude)
 - **Mistake:** after step 1 ("The Chinese" leads to covering up in 46 of 50) Claude expected 85% covering up as soon as the circuit brings " Chinese" back. It was 8%: with the 180-word sentence in the prompt the same beginning goes on to the facts.
