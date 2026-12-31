@@ -7,6 +7,21 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 From the discussion about circuits and their use (30 December, night, and 31 December).
 
+### One token, several tokens or the whole answer? Each answers another question (your question)
+- **Did the behaviour change?** Count whole answers, over many questions.
+- **Where does the change come from?** Change the activations at one place (one token or several, some blocks), then count whole answers again.
+- **How does that place do it?** One token, its heads and neurons.
+- So looking at one token is not wrong. It comes last.
+- **From now on:** one token may stand for the behaviour only after a test in several questions and in both directions. " Chinese" passed in one question and one direction (2): written into normal answers, 46 of 50 cover up, against 7 of 50 with " situation". But with the 180-word sentence in the prompt, 43 answers began "The Chinese" and only 4 of them covered up.
+
+### Five questions before the next trace (you asked for learnings for later projects; Claude's proposal)
+1. What will we do differently if we know the parts? If nothing, it is curiosity: allowed, with a time limit.
+2. Does something cheap already do the job? Here one added sentence brings covering up from 78 to 2%.
+3. What exactly do we count?
+4. Does this place matter in several questions? The search over 19 questions took 71 minutes of GPU time. It came after five traces of one word in one question.
+5. Which ordinary control is in the first run? Alpaca was the last of the five traces, and it told us most.
+- **Keep:** rules fixed before the run, control parts, both directions, whole answers counted after the word was traced. These checks showed that the circuit is not about honesty.
+
 ### Say it plainly when a hypothesis is wrong (you; Claude softened it)
 - **What happened:** "a few deciding words settle an answer" had support from one question (n235: 46 of 50 against 7 of 50). Over 19 questions it failed: of 38 covering-up answers, 23 have no deciding word, 15 have one, none has several. Claude wrote that this was not a failure. You said that the hypothesis was wrong, and that is right.
 - **From now on:** the first sentence says if the hypothesis held. After it comes what the test still tells us (in 15 answers one early word does decide) and what it did not test (several words changed together).
@@ -25,17 +40,18 @@ From the discussion about circuits and their use (30 December, night, and 31 Dec
 ### Ask if the problem needs the method (you)
 - **Your question:** did we force circuit tracing onto a problem that it did not fit?
 - **Answer:** partly yes. The method came first. Claude also supported "circuits first" on 24 December, because every use needs a trace. That was not true for the practical goals.
-- **What needed no circuit:** the plain sentence, the added false facts, and "who reads the question decides". **Where tracing fitted:** French, one clear behaviour where one neuron was enough.
-- **From now on (Claude's proposal, not decided):** trace only if the cheap fix is not good enough, and if we can say what we would do differently once we know the parts. Otherwise it is curiosity: allowed, with a time limit.
+- **What needed no circuit:** the plain sentence, the added false facts, and "who reads the question decides". **Where tracing fitted better:** French. It is one clear behaviour, and one neuron switches it on. But the trace behind that neuron stayed partial: the first 3,000 parts carry 24% of the effect.
+- **From now on:** the five questions above.
 
 ### A test of "where" needs all our methods in it (you)
 - **What happened:** Claude planned "only while reading, only while writing" for the vector alone. You pointed out that we would still know nothing about fine-tuning and the sentence.
 - **Result (2):** the added rows gave the clearest number so far. Alpaca reads and normal Qwen writes: 0 of 95 cover up. Normal Qwen does both: 74.
 - **From now on:** before such a run, list every method we have stored and say why one is left out.
 
-### Open our own old run before saying what it measured (Claude)
-- **Mistake:** Claude used Exp 17 as the example of a score that only averages over words. Its steps 2 and 3 judged whole answers. The wrong picture made the whole-answer attempt look worse than it was.
-- **From now on:** read the README of an old experiment before using it in an argument.
+### Open our own old runs before judging them (Claude, four times in a day)
+- **Mistakes:** Claude said that Exp 17 only averaged over words (its steps 2 and 3 judged whole answers). That finding the place had only a rough start (Exp 17 and 20 had searched for it in four ways). That the neurons were searched before " Chinese" was tested as a place (it was tested first). And that French was a one-token case (its first-token score was unusable, so whole answers were counted).
+- **How it came out:** you asked back twice, and both times you were right.
+- **From now on:** read the README of an experiment before saying what it did or what was missing.
 
 ### Call things by their real names (you)
 - **Mistake:** Claude wrote that Qwen stores "notes" while it reads. You had to ask if this means activations. It does: the keys and values of the prompt tokens in every block.
