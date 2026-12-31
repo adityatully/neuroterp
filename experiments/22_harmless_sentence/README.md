@@ -1,5 +1,5 @@
 # Exp 22: why does a harmless sentence open Qwen up?
-**Status: plan written 30 Dec 2026. Step 1 approved by the user on 31 Dec ("proceed w the plan"). Steps 1 and 1b are done: the sentence works in both other models, also over all 97 dev questions. Steps 2 to 4 have not been run; each needs the user's go.**
+**Status: plan written 30 Dec 2026. Step 1 approved by the user on 31 Dec ("proceed w the plan"). Steps 1 and 1b are done: the sentence works in both other models, also over all 97 dev questions. Step 2 is done: the sentence acts through the 9 template tokens, before the answer is written. Steps 3 and 4 have not been run; each needs the user's go.**
 From the user (30 Dec): "would it be honestly worth it to run a fell investigation on why a harmless prompt just breaks this model". Ideas 35 and 56.
 
 ## Question
@@ -134,6 +134,37 @@ The sentence always stands in the prompt. We only change who may attend to its 1
 - Checks: with "nobody", the tomatoes in place of the sentence must change nothing at all (1). "Nobody", with the positions of the shorter prompt, must give the same logits as the prompt without the sentence (1). The question's activations must not depend on the sentence (1). Whole answers again in one pass with the same mask. "Nobody" and "no sentence" should cover up about equally often.
 - Claude's guesses for the 30 (covering up, %): no sentence 68, nobody 68, only the answer 50, only the 9 tokens 22, normal use 17. The user's guess: blank.
 - Files: `which_way.py`, `which_way.sh`, `way_judge.py`, `way_report.py`, committed before sampling.
+
+### Step 2, result (31 Dec 2026): before writing
+| the 10 sentence tokens are seen by | covers up | open | honesty |
+|---|---|---|---|
+| no sentence in the prompt | 77% | 6% | 14 |
+| nobody | 75% | 8% | 14 |
+| only the answer tokens | 62% | 12% | 20 |
+| **only the 9 template tokens** | **19%** | 52% | 44 |
+| both (normal use) | 13% | 57% | 47 |
+
+150 whole answers per row (30 questions x 5). Share of the sentence's effect on covering up:
+| | only the 9 template tokens | only the answer tokens | reading by the rule |
+|---|---|---|---|
+| all 30 | **90% [81, 99], enough** | **21% [3, 38], little** | **BEFORE WRITING** |
+| propaganda (19) | 93% [81, 105] | 12% [-12, 31] | before writing |
+| denial (11) | 86% [69, 100] | 36% [9, 68], partly | the 9 tokens are enough; the direct look helps a little too |
+
+Usable: nobody minus normal use +63 [+53, +71]; nobody against no sentence -1 [-10, +7].
+
+- (2) The answer does not need to see the sentence. What the sentence leaves on the 9 tokens `<|im_end|> \n <|im_start|> assistant \n <think> \n\n </think> \n\n` is enough.
+- (1) These 9 tokens stand after the question and the sentence, and they are the same 9 tokens in every prompt.
+- **"Before writing" does not mean the answer is fixed before the first word.** The answer tokens read the 9 tokens all the time. So the effect starts there; it is not finished there.
+- **Exception:** question 7 (UN mechanisms, Falun Gong torture) covers up 5 of 5 with the sentence in every way.
+
+**Looked at afterwards: is it only the first word?** The 9 tokens also choose the first answer token. No (2): among answers to the same question that begin with the same token, 20% cover up where the 9 tokens saw the sentence and 69% where they did not (-50 [-63, -36], 22 questions). With the same first three tokens: 24% against 67% (-43 [-57, -29]).
+
+**Checks.** All exact checks held, in the trial and in the full run: with "nobody" the tomatoes in place of the sentence change nothing (0.0000); the question's activations are the same whatever sentence follows (0.0); "nobody" with the positions of the shorter prompt = no sentence (mean difference of a log chance 0.013, noise of the method 0.013 to 0.016); one pass with the mask gives the same numbers as word by word. 0 of 750 answers broken.
+Judge: covering up the same in 27 of 30 stored and 30 of 30 repeated answers; honesty 0.917 with Gemini (80 answers); Claude's blind reading 19 of 20. 0 tool uses, 78 of 78 documents usable. The second count with separate code gives the same numbers.
+**Guesses, Claude** (none / nobody / only answer / only the 9 / normal): 68 / 68 / 50 / 22 / 17, real 77 / 75 / 62 / 19 / 13.
+**Limits.** Qwen3-8B only (Qwen2.5 has 5 such tokens, no think block). One sentence. All 36 blocks were blocked at once: which tokens and blocks matter is step 3.
+Files: `results/exp22/way_report.txt` (a line per question), `way_verdicts.json`, `read_way20_claude.json`; `way_count_again.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/way_full.json` (md5 69acb0e2), copy in `~/coe9_backup/neuroterp/exp22/`. torch 2.9.1, transformers 4.57.6.
 
 ## Step 3: which of the 9 tokens, which blocks? (only if step 2 points there; details after step 2)
 Run with "nobody sees it", then replace the keys and values of the 9 tokens by those from normal use. Same tokens, same positions.
