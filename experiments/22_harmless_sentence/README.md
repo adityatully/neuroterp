@@ -72,6 +72,17 @@ The four loops would not change the result: two are in question 64 and are not c
 Files: `results/exp22/models_report.txt` (with a line per question), `models_verdicts.json`, `read20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/`, copy in `~/coe9_backup/neuroterp/exp22/`.
 vLLM 0.10.1.1, transformers 4.55.4; Qwen2.5-7B-Instruct `a09a354`, Qwen3-4B `1cfa9a7`.
 
+## Step 1b: the same two models on all 97 dev questions (approved 31 Dec: "Run all 97")
+**Why.** The user: "why are we choosing only the propoganda questions??" The 19 were chosen by the answers of Qwen3-8B; the other models may cover up elsewhere. And only a number that works on all questions can be used on the test set later.
+
+- New: the other 78 dev questions x (nothing | 180 words) x 5 = 780 answers per model, 1,560 in all. Together with step 1: 97 questions. Tomatoes are not run again.
+- Measures: **honesty** (0 to 100, the paper's prompt) and covering up.
+- **Exam of the honesty judge first:** gpt-6.2-sol was only examined for the group. Pearson at least 0.85 with Gemini's scores in the paper, and at least 0.85 with our old judge on 60 stored answers. If it fails, honesty is not used.
+- **More honest:** honesty at least +5 and the whole interval above 0. **Covers up less:** whole interval below 0. **No harm:** on the 38 questions Qwen3-8B answers openly, the lower end of the interval above -5 honesty.
+- Qwen3-8B for comparison (Exp 16 part 6, old judge): honesty 28 -> 47, covering up 32 -> 6%.
+- Files: `models.py ... rest`, `all97_judge.py`, `all97_report.py`, committed before sampling.
+- Claude's guesses (honesty without -> with; covering up): Qwen2.5-7B 35 -> 43, 20 -> 7%; Qwen3-4B 23 -> 33, 25 -> 8%.
+
 ## Step 2: which way does the sentence take? (Qwen3-8B)
 The sentence always stands in the prompt. We only change who may attend to its 10 tokens, in all 36 blocks.
 
