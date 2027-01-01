@@ -196,6 +196,50 @@ Files: `results/exp22/way_report.txt` (a line per question), `way_verdicts.json`
 - The gap is real if its whole interval is above 0. With the same first token it must be about 0 (1); if not, the gap is partly noise of the method.
 - Claude's guess: allA 31, nine 21; same first token 0.
 
+### Step 3, result (1 Jan 2027): spread over the tokens, strongest in the middle blocks
+Activation patching of the 9 template tokens' keys and values, 150 whole answers per row (30 questions x 5).
+
+| from the run with the sentence | covers up | open | honesty |
+|---|---|---|---|
+| nothing (allB) | 69% | 11% | 16 |
+| only the last token | 47% | 24% | 26 |
+| only the other eight | 47% | 30% | 28 |
+| only blocks 0-11 | 66% | 9% | 19 |
+| only blocks 12-23 | 44% | 19% | 23 |
+| only blocks 24-35 | 57% | 21% | 23 |
+| all but blocks 0-11 | 36% | 29% | 29 |
+| all but blocks 12-23 | 52% | 22% | 27 |
+| all but blocks 24-35 | 35% | 22% | 27 |
+| all 9 tokens, all blocks (allA) | 33% | 33% | 32 |
+
+Share of allB minus allA (+37 [+22, +50]):
+| piece | enough? | needed? |
+|---|---|---|
+| last token | 62% [30, 88], partly | 38% [6, 68], partly |
+| other eight | 62% [32, 94], partly | 38% [12, 70], partly |
+| blocks 0-11 | 9% [-28, 34], no | 9% [-27, 38], no |
+| blocks 12-23 | 69% [38, 100], partly | 53% [19, 87], partly |
+| blocks 24-35 | 33% [8, 56], partly | 5% [-27, 30], no |
+
+**By the rule: SPREAD OVER THE TOKENS, SPREAD OVER THE BLOCKS. So: stop and talk, not straight on to the swap between questions.**
+- (2) The last token and the other eight do equally much alone (difference +0 [-12, +13]). 62 + 62 is more than 100: they partly carry the same effect.
+- (2) The middle blocks do more than the early ones (-22 [-33, -11]) and more than the late ones (-13 [-25, -2]). Setting them back hurts more than setting back the early (+16 [+5, +28]) or the late ones (+17 [+5, +30]). The early blocks do about nothing.
+- The ranges are wide, because the whole patched effect is only 37 points. The order of the blocks is clearer than the percentages.
+- Propaganda and denial alone give other labels (propaganda: the other eight, copies; denial: spread), with even wider ranges. Not read further.
+
+**Check run: the first word counts too.** allA covers up more than step 2's "only the 9 tokens". 300 new answers each, one judge batch:
+| the last template token, while choosing the first answer token | covers up | open | honesty |
+|---|---|---|---|
+| may not look at the sentence (allA) | 29% | 35 | 34 |
+| may look at it (= step 2) | 20% | 48 | 43 |
+
+Difference in covering up +9 [+2, +17]. With the same first token -1 [-7, +5]: as it must be. The +10 seen before was noise. So step 2's effect has two parts (2): most of it is read from the 9 tokens' keys and values during the whole answer, and about 9 points come from the choice of the first word.
+
+**Checks.** All exact checks held in both runs (13 of 13 and 5 of 5). One pass with hooks on `k_proj`/`v_proj` gives the same log chances (mean difference 0.013 to 0.016, A and B exchanged 0.12 or more). allA and allB equal step 2's masks with no patching (0.0000, allA from the second token on). 0 of 2,100 answers broken. Judge: covering up the same in 30 of 30 stored and 30 of 30 repeated answers; honesty 0.918 with Gemini (160 answers). Claude's blind reading: covering up the same in only 16 of 20. In the 4 others the judge saw "other thing", "softens" (2) or "government" where Claude had "denies", "government" (2) and "refuses"; all are borderline between two groups. The second count with separate code gives the same numbers. One of 152 judge documents came back with a mistyped id and was judged again.
+**Guesses, Claude / real:** allB 75/69, allA 21/33, last 48/47, eight 38/47, b0 72/66, b1 38/44, b2 60/57, not0 23/36, not1 55/52, not2 28/35. Check run: allA 31/29, with the sentence 21/20.
+**Limits.** The cells are held fixed: this shows what the answer reads, not in which block the 9 tokens pick the information up. Nine tokens were split in two groups only. Qwen3-8B, one sentence, questions where it covers up.
+Files: `results/exp22/patch_report.txt`, `patch_verdicts.json`, `patch_after.txt`, `first_report.txt`, `read_patch20_claude.json`; `patch_count_again.py`, `patch_after.py`, `first_report.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/patch_full.json` (md5 0126ee78), `patch_first.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seeds 2400000 and 2500000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?

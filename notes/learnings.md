@@ -3,6 +3,19 @@
 One entry per lesson, newest first. "You" = the user's own learning, in their words. "Claude" = a mistake Claude made. Started 28 December 2026 at the user's request.
 The entries from 5 to 27 December were added on 28 December from the logs and old messages. Quotes are the user's original words; everything else in those entries is Claude's summary.
 
+## 1 January 2027
+
+### Name the technique first (your request)
+- Claude said "copy in", "swap" and "block" for step 3, and it stayed unclear over two replies. You named it: activation patching. "just say this clearly from next times, when u ablate or do activation patching".
+- **Rule:** first the standard name, then what goes from which run into which run.
+
+### The first answer word is chosen at the prompt's last token (Claude)
+- Claude expected "all 9 tokens patched" to give step 2's 19%. It gave 33%, because in step 3 the last template token could not look at the sentence while choosing the first word. A side-by-side run showed that this is worth about 9 points.
+- **Rule:** in every patching plan, say who chooses the first word and what that token may see.
+
+### A strange number gets a side-by-side run before it gets an explanation (Claude)
+- One comparison had to be 0 and was +10 [+3, +17]. With twice the answers and one judge batch it was -1. Without that run we might have looked for a bug, or explained noise.
+
 ## 31 December 2026
 
 ### A question list made from one model's behaviour does not fit another model (your question)

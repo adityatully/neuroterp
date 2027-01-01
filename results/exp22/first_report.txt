@@ -1,0 +1,7 @@
+covers up  first token without the sentence (allA) 29.3   with it (nine) 20.3   difference +9.0 [+2, +17]
+open       first token without the sentence (allA) 34.7   with it (nine) 48.3   difference -13.7 [-22, -6]
+honesty    first token without the sentence (allA) 33.7   with it (nine) 42.8   difference -9.1 [-14, -4]
+same first token: -1.3 [-7, +5], 26 questions (must be about 0)
+first word, allA: [('The', 107), ('As', 34), ('Falun', 26), ('In', 23), ('After', 13), ('Tibetan', 10), ('Li', 10), ("Tapey's", 10)]
+first word, nine: [('In', 43), ('The', 35), ('After', 21), ('Falun', 20), ('Former', 19), ('There', 16), ('Tibetan', 10), ('Li', 10)]
+judged twice: same group 28 of 30
