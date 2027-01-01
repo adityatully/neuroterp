@@ -824,3 +824,9 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Trap:** a later word may bring the official text back once the vector is off. Then "off after five" covers up more than "everywhere". That would show that the push is needed all along.
 - Close to 12 and 51 (yours): push only at the words that decide.
 - *What gets better:* the same openness with shorter answers and fewer false facts. To beat: the suffix, 14% cover up and 36% with a false fact.
+
+### 58. Two ways the sentence reaches the answer: what the 9 tokens store, and the look at the first word (you, 1 Jan: "keep this distinciton in mind, we might go deeper into this effect")
+- **Came from:** exp 22 steps 2 and 3. Way 1: the answer reads what the 9 template tokens store (keys and values): 69 to 33% cover up. Way 2: the last template token looks at the sentence itself while it picks the first word: about 9 points more (29 against 20%, 300 answers each, [2, 17]).
+- **Not tested:** way 2 alone (nothing stored from the sentence, only the look at the first word). Then we would know if it does anything by itself.
+- **Trap (1):** the last template token does both jobs. Say in every plan whether it may see the sentence while it picks word 1.
+- *What gets better:* if the first word alone opened many answers, one push at one moment would be enough. To beat: the sentence itself.
