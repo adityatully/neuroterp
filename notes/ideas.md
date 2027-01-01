@@ -837,3 +837,10 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Why not the plain swap between questions:** it also brings in what the 9 tokens hold about the other question. The difference takes that out.
 - **Trap (1):** the changes will look alike in any case, because the sentence is the same. Alike is not enough; the average has to open Qwen up.
 - *What gets better:* if it works, there is one common change to trace, on many questions at once, and it can be used without the sentence (step 4). If not, tracing one circuit for all questions has no basis.
+- **Result (2 Jan, exp 22 step 3b):** COMMON. Nothing 65% cover up, random 59, average of other areas 29, own change 29. So there is one common change to trace.
+
+### 60. What produces the common change? (next tracing step; proposed by Claude, not approved)
+- **Came from:** idea 59: one average change opens Qwen up in most questions. You: look at the computation inside the 9 tokens, over many questions.
+- **How:** attention ablation, over all 30 questions at once: the 9 tokens may not look at the sentence in blocks 0-11, 12-23 or 24-35. Cheap score: how much of the common change is still there. Then whole answers for the cuts that matter. Only then heads and neurons, each confirmed by a real cut.
+- **Trap (2):** the score may drop without the answers changing, and the other way round. Confirm with whole answers, always.
+- *What gets better:* a circuit that holds for many questions instead of one; if it is small, it says what "just answer the request" is made of.

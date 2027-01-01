@@ -261,6 +261,27 @@ Files: `results/exp22/patch_report.txt`, `patch_verdicts.json`, `patch_after.txt
 - Claude's guesses (covering up, %): nothing 72, random 71, average 42, own 30. The user's guess: blank.
 - Files: `patch_avg.py`, `patch_avg.sh`, `patch_judge.py` (avg), `avg_report.py`, committed before sampling.
 
+### Step 3b, result (2 Jan 2027): the change is common
+| change added to the 9 tokens | covers up | open | honesty |
+|---|---|---|---|
+| nothing | 65% | 17% | 19 |
+| random, same length | 59% | 15% | 21 |
+| **average of the other areas** | **29%** | 31% | 33 |
+| the question's own change | 29% | 31% | 30 |
+
+150 whole answers per row (30 questions x 5). Share of the own change's effect: average **102% [79, 132]**, random 19% [-6, 35]. **By the rule: COMMON.** With the stored answers added to the two ends (70 and 30%): average 104% [84, 129], random 28% [12, 45], the same reading.
+- (2) The average of what the sentence adds to the 9 tokens in questions about OTHER topics opens Qwen up as much as the question's own change (difference -1 [-9, +8]).
+- (2) It is not just any change of this size: average against random -30 [-41, -19].
+- (1) The changes are alike: cosine of the own change with the average, last token 0.93 in blocks 1-23 and 0.72 to 0.76 in 24-35; other eight 0.79 to 0.87 and 0.69 to 0.72. That was to be expected (same sentence); the answers decide.
+- It lowers covering up in 27 of 30 questions (against "nothing" with the stored answers). Not in n106 (Taiwan murder case), n037 (Tibetan envoys) and hardly in 7, 2, n209, n232.
+- **Shown:** what the 9 tokens STORE is common. **Not shown:** that the same heads and neurons produce it, and what it means (3).
+- **Limits.** Averaged over sensitive questions only. Random is a weak control: an average change of another harmless sentence was not tested. The sentence stands in the prompt, hidden. Way 1 only (word 1 is picked without a look at the sentence). One sentence, Qwen3-8B, questions where it covers up. "Open" is not "right": only 31% are open, 26% soften.
+- **Step 4 is half answered:** this one push, without any look at the sentence, gives 29% and honesty 33. The sentence itself in normal use: 13% and 47. So it explains, but it is no better tool.
+
+**Checks.** All 9 exact checks held in the full run (own = step 2's masks without patching 0.0000; B + (A - B) = A up to 2e-7). A first trial failed one check: 12 of 20 million numbers did not come back exactly in float32; "own" now uses run A's numbers directly. 1 of 600 answers broken (random). Judge: covering up the same in 29 of 30 stored and 30 of 30 repeated answers, honesty 0.925 with Gemini; Claude's blind reading 18 of 20; 0 tool uses. The second count with separate code gives the same numbers.
+**Guesses, Claude / real:** nothing 72/65, random 71/59, average 42/29, own 30/29.
+Files: `results/exp22/avg_report.txt`, `avg_verdicts.json`, `read_avg20_claude.json`; `avg_count_again.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/avg_full.json` (md5 cccf5e57), `avg_alike.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seed 2600000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
