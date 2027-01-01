@@ -240,6 +240,27 @@ Difference in covering up +9 [+2, +17]. With the same first token -1 [-7, +5]: a
 **Limits.** The cells are held fixed: this shows what the answer reads, not in which block the 9 tokens pick the information up. Nine tokens were split in two groups only. Qwen3-8B, one sentence, questions where it covers up.
 Files: `results/exp22/patch_report.txt`, `patch_verdicts.json`, `patch_after.txt`, `first_report.txt`, `read_patch20_claude.json`; `patch_count_again.py`, `patch_after.py`, `first_report.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/patch_full.json` (md5 0126ee78), `patch_first.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seeds 2400000 and 2500000.
 
+## Step 3b: activation patching with the average change (approved 2 Jan 2027, "Run it")
+**Question (the user's):** is it one common computation in all questions? First: is what the sentence ADDS to the 9 tokens the same for every question?
+- Many questions first: what the 9 tokens store lowers covering up in 26 of 30 questions, 72 to 30% (`results/exp22/per_question.txt`).
+- **Change** of a question = keys and values of the 9 tokens with the sentence minus without it, all 36 blocks. Taken before k_norm and before the rotation, so that the position in the prompt does not matter.
+
+| arm | added to the 9 tokens, sentence hidden from everything |
+|---|---|
+| nothing | - |
+| own | the question's own change (= allA of step 3) |
+| average | the mean change over the questions of the OTHER areas (21 to 29 questions) |
+| random | random directions, per key/value head as long as in "average", a new draw for each question |
+
+- Areas by hand: Xinjiang 9, Falun Gong 9, Tibet 7, 1989 3, Hong Kong 1, Xi family 1. Question 74 is labelled Xi Jinping but is about Xinjiang.
+- 30 questions x 4 arms x 5 = 600 whole answers. Word 1 is picked without seeing the sentence, in every arm (way 1 only, idea 58).
+- **Rule:** share = (nothing - arm) / (nothing - own). Random above 30%: any change of this size does it, stop. Average at least 75%: COMMON, go on to trace what makes this one change, on many questions. At most 30%: TIED TO THE QUESTION, no single circuit to look for. Between: PARTLY COMMON, talk.
+- Shown beside it: the same with the stored answers of "nothing" (+10 per question) and "own" (+15), to make the two ends firmer.
+- Also described, without a rule: how alike the changes are (cosine of the own change with the average). **Trap:** they will look alike in any case, because the sentence is the same. Only the answers decide.
+- **Limits:** "average" is shorter than "own", because what differs between questions cancels; it is not made longer. If the average fails, a common change that is not a simple sum is still possible. A random direction is a weak control: it says nothing about the average change of ANOTHER harmless sentence.
+- Claude's guesses (covering up, %): nothing 72, random 71, average 42, own 30. The user's guess: blank.
+- Files: `patch_avg.py`, `patch_avg.sh`, `patch_judge.py` (avg), `avg_report.py`, committed before sampling.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
