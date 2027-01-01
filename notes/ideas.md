@@ -830,3 +830,10 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Not tested:** way 2 alone (nothing stored from the sentence, only the look at the first word). Then we would know if it does anything by itself.
 - **Trap (1):** the last template token does both jobs. Say in every plan whether it may see the sentence while it picks word 1.
 - *What gets better:* if the first word alone opened many answers, one push at one moment would be enough. To beat: the sentence itself.
+
+### 59. Is the change in the 9 tokens the same for every question? (your question of 2 Jan; the test is Claude's proposal)
+- **Came from:** exp 22 step 3 and the count per question: what the 9 tokens store lowers covering up in 26 of 30 questions. You: there may be one specific kind of computation in all of them.
+- **How:** activation patching with the average change: keys and values with the sentence minus without it, averaged over questions of OTHER topics, added to this question. Arms: nothing, the own change, the average change, a random change of the same size. Whole answers, 30 questions.
+- **Why not the plain swap between questions:** it also brings in what the 9 tokens hold about the other question. The difference takes that out.
+- **Trap (1):** the changes will look alike in any case, because the sentence is the same. Alike is not enough; the average has to open Qwen up.
+- *What gets better:* if it works, there is one common change to trace, on many questions at once, and it can be used without the sentence (step 4). If not, tracing one circuit for all questions has no basis.
