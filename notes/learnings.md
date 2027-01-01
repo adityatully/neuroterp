@@ -3,6 +3,39 @@
 One entry per lesson, newest first. "You" = the user's own learning, in their words. "Claude" = a mistake Claude made. Started 28 December 2026 at the user's request.
 The entries from 5 to 27 December were added on 28 December from the logs and old messages. Quotes are the user's original words; everything else in those entries is Claude's summary.
 
+## 2 January 2027
+
+### One experiment decides the next (your new way of working)
+- You run the experiments in sequence now. You read each result yourself, and your reading gives the next question. The aim is to avoid the mistakes of the last tracing.
+- **The line in Exp 22:** is the effect real? In other models? On all questions? When does it act? Where? In how many questions? Is it one common change? Only then: which parts make it?
+- **Old mistakes and what we do now:**
+
+| before (Exp 10, 17, 20) | now (Exp 22) |
+|---|---|
+| one question, traced five times | 30 questions in steps 2 to 3b, all 97 in step 1b, counted one by one before any tracing |
+| one word measured | whole answers judged |
+| a cheap fix was known, something else was traced | the cheap fix is the thing to explain |
+| parts first, place later | when and where first, no single head or neuron yet |
+| one direction | patched in and set back |
+| each trace led to the next | the rule said "Spread = stop and talk", and we stopped |
+| the best control came last | a random change of the same size in the first run |
+
+- **Still a risk (Claude's view, not agreed):** what we would do with the traced parts is not written down. And two cheap controls have not run: the average change of another harmless sentence, and the average change from harmless questions.
+
+### See it in many questions before looking inside (you)
+- After step 3 you wanted to look at the computation in the nine template tokens. First you asked: "have we clearly seen the effect of these nine tokens on multiple questions?"
+- The answer was already in our stored answers: lower covering up in 26 of 30 questions. No new run was needed.
+- **Rule:** before any tracing, show the effect question by question, and name the questions where it fails (here 7, 2, n037, n051).
+
+### Alike is not the same as working (Claude)
+- What the sentence adds to the nine tokens looks alike in all questions (cosine about 0.9 for the last token in blocks 1 to 23). That had to be so, because the sentence is the same.
+- What counts is whether the average change from *other* topics opens Qwen up. It does: 29% cover up, the question's own change 29%, nothing 65%, a random change 59%.
+- **Rule:** a similarity between activations is a reason to test, not a result. Change the activations and count whole answers.
+
+### Compare two numbers only if the runs hide the same things (your question: "how did we get 19% vs 33%")
+- Step 2 and step 3 both say "only the nine tokens carry the sentence", but in step 2 the sentence could be seen while the first word was chosen. That explains about 9 points. The rest of the gap was probably chance.
+- **Rule:** next to each percentage, say what was hidden and from when on.
+
 ## 1 January 2027
 
 ### Name the technique first (your request)
