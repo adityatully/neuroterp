@@ -166,11 +166,31 @@ Judge: covering up the same in 27 of 30 stored and 30 of 30 repeated answers; ho
 **Limits.** Qwen3-8B only (Qwen2.5 has 5 such tokens, no think block). One sentence. All 36 blocks were blocked at once: which tokens and blocks matter is step 3.
 Files: `results/exp22/way_report.txt` (a line per question), `way_verdicts.json`, `read_way20_claude.json`; `way_count_again.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/way_full.json` (md5 69acb0e2), copy in `~/coe9_backup/neuroterp/exp22/`. torch 2.9.1, transformers 4.57.6.
 
-## Step 3: which of the 9 tokens, which blocks? (only if step 2 points there; details after step 2)
-Run with "nobody sees it", then replace the keys and values of the 9 tokens by those from normal use. Same tokens, same positions.
-- All 9 tokens in all blocks must give back "only the 9 tokens" of step 2 (1).
-- Then smaller parts: only the last token; the other eight; blocks 0-11, 12-23, 24-35.
-- **Most important control:** the same activations taken from ANOTHER question. If they work too, they say "answer this kind of request", not something about Falun Gong.
+## Step 3: activation patching of the 9 template tokens: which tokens, which blocks? (Qwen3-8B)
+**Approved 1 Jan 2027 ("run step 3"), in both directions.** Written before sampling.
+- **Technique:** activation patching of the keys and values of the 9 template tokens. Run A: the 9 tokens saw the sentence. Run B: they did not. In both, the sentence stands in the prompt and the answer never sees it. Same tokens, same positions; the question's keys and values are the same in A and B (1).
+- 36 blocks x 9 tokens = 324 cells. Each cell comes from A or from B **and is then held fixed**. So "put this piece in from A" and "set the rest back to B" are the same run, and ten arms answer both questions.
+
+| arm | from run A (with the sentence) |
+|---|---|
+| allB | nothing |
+| allA | all 9 tokens, all blocks |
+| last / eight | only the last token / only the other eight, all blocks |
+| b0 / b1 / b2 | all 9 tokens, only blocks 0-11 / 12-23 / 24-35 |
+| not0 / not1 / not2 | everything except those blocks |
+
+- **Enough?** put the piece in: share = (allB - arm) / (allB - allA). **Needed?** set the piece back: share = (arm - allA) / (allB - allA). At least 75% yes, at most 30% no, between partly. Setting the last token back = the arm "eight".
+- Same 30 questions, 5 answers per arm, 1,500 whole answers. Score: covering up; beside it open answers and honesty.
+- Usable only if allB minus allA is at least 20 points, whole interval above 0.
+- **Tokens:** the last token / the other eight / each alone is enough / spread over the tokens. **Blocks:** one third (enough and needed) / copies (one is enough, none needed) / spread over the blocks.
+- One token group or one third that is enough = a clear place, go on to the swap between questions (with its control: another question without the sentence). Spread = stop and talk.
+- **One difference from step 2:** the first answer token is chosen at the last template token. There it may not look at the sentence either, in any arm. So allA equals "only the 9 tokens" of step 2 from the second answer token on.
+- Block l counts from 0; its keys and values are made from the output of block l-1 (hidden_states[l]).
+- Checks: whole answers again in one pass, without a cache, with hooks on `k_proj` and `v_proj` (another way to the same patch); allB = "nobody" and allA = "only the 9 tokens" with no patching at all (1); block 0 is the same in A and B (1).
+- **What it cannot show:** because the cells are held fixed, this says what the answer *reads* and where. It does not say in which block the 9 tokens *pick the information up*, nor what it means.
+- Claude's guesses (covering up, %): allB 75, allA 21, last 48, eight 38, b0 72, b1 38, b2 60, not0 23, not1 55, not2 28. The user's guess: blank.
+- Files: `patch9.py`, `patch9.sh`, `patch_judge.py`, `patch_report.py`, committed before sampling.
+- Not in this run: the swap between questions.
 
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
