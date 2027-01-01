@@ -192,6 +192,10 @@ Files: `results/exp22/way_report.txt` (a line per question), `way_verdicts.json`
 - Files: `patch9.py`, `patch9.sh`, `patch_judge.py`, `patch_report.py`, committed before sampling.
 - Not in this run: the swap between questions.
 
+**Check run "first", added after the full run and before its own sampling (1 Jan 2027).** allA covered up in 33%, step 2's "only the 9 tokens" in 19%. By construction they differ only in how the first answer token is chosen: in step 2 the last template token could look at the sentence while choosing it. But with the same first token the gap should be 0 and was +10 [+3, +17]; the two runs were also judged in different batches. So: allA against "nine" again, 10 new answers per question and arm (600), one judge batch.
+- The gap is real if its whole interval is above 0. With the same first token it must be about 0 (1); if not, the gap is partly noise of the method.
+- Claude's guess: allA 31, nine 21; same first token 0.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?

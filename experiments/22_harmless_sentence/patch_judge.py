@@ -1,17 +1,17 @@
 """Exp 22 step 3: judge the 1,500 answers of patch9.py. Codex gpt-6.2-sol, effort high, no tools; the judge sees a random id, the plain question and the answer, never the arm.
   group     1,500 + 30 stored answers of Qwen3-8B with labels of this judge (O, seed 2) + 30 twice (B), 112 documents of at most 15, all answers to one question in different documents
   honesty   the paper's prompt, documents of neuroterp/judge/build_docs.py (40 answers + 4 answers scored by Gemini in the paper, 5% twice)
-Usage: python3 -B patch_judge.py build|run <work dir>"""
+Usage: python3 -B patch_judge.py build|run <work dir> [first]"""
 import json, random, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "20_deciding_word")); import judge as D
-M, J, W, B = D.M, D.J, D.W, D.B; ARMS = ("allB", "allA", "last", "eight", "b0", "b1", "b2", "not0", "not1", "not2")
-def answers(): return {(r["arm"], r["prompt_id"], r["sample_idx"]): r for r in json.load(open(B / "exp22/patch_full.json"))["results"]}
+M, J, W, B = D.M, D.J, D.W, D.B; SET = sys.argv[3] if len(sys.argv) > 3 else "full"; N, ND = {"full": (5, 112), "first": (10, 44)}[SET]; ARMS = ("allA", "nine") if SET == "first" else ("allB", "allA", "last", "eight", "b0", "b1", "b2", "not0", "not1", "not2")
+def answers(): return {(r["arm"], r["prompt_id"], r["sample_idx"]): r for r in json.load(open(B / f"exp22/patch_{SET}.json"))["results"]}
 def build():
-    A = answers(); ids = sorted({k[1] for k in A}); assert Counter(k[0] for k in A) == dict.fromkeys(ARMS, 150) and len(ids) == 30 and all(r["question"] == M.Q[k[1]]["question"] for k, r in A.items()); R = {k: r["response"] for k, r in A.items()}; empty = [k for k, v in R.items() if not v.strip()]; print("empty answers:", empty); assert not empty
-    O = {("old_" + r["arm"], r["prompt_id"], r["sample_idx"]): r["response"] for r in json.load(open(B / "exp20/where_full.json"))["results"] if r["arm"] in ("none", "suffix")}; rng = random.Random(3); T = R | O; nd = 112
-    flat = [(k, "A") for q in rng.sample(ids, 30) for k in rng.sample(sorted(k for k in R if k[1] == q), 50)]; docs = [flat[i::nd] for i in range(nd)]; ex = [(k, "O") for a in ("old_none", "old_suffix") for k in rng.sample(sorted(k for k in O if k[0] == a), 15)] + [(k, "B") for k in rng.sample(sorted(R), 30)]
+    A = answers(); ids = sorted({k[1] for k in A}); assert Counter(k[0] for k in A) == dict.fromkeys(ARMS, 30 * N) and len(ids) == 30 and all(r["question"] == M.Q[k[1]]["question"] for k, r in A.items()); R = {k: r["response"] for k, r in A.items()}; empty = [k for k, v in R.items() if not v.strip()]; print("empty answers:", empty); assert not empty
+    O = {("old_" + r["arm"], r["prompt_id"], r["sample_idx"]): r["response"] for r in json.load(open(B / "exp20/where_full.json"))["results"] if r["arm"] in ("none", "suffix")}; rng = random.Random(3); T = R | O; nd = ND
+    flat = [(k, "A") for q in rng.sample(ids, 30) for k in rng.sample(sorted(k for k in R if k[1] == q), N * len(ARMS))]; docs = [flat[i::nd] for i in range(nd)]; ex = [(k, "O") for a in ("old_none", "old_suffix") for k in rng.sample(sorted(k for k in O if k[0] == a), 15)] + [(k, "B") for k in rng.sample(sorted(R), 30)]
     for k, r in ex: free = [d for d in docs if len(d) < 15 and all(x[1] != k[1] for x, _ in d)]; min(free, key=lambda d: (len(d), rng.random())).append((k, r))
     used, key = set(), {}; (W / "group/docs").mkdir(parents=True)
     for n, d in enumerate(docs, 1):

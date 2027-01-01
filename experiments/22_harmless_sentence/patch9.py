@@ -5,13 +5,14 @@ Each of the 36 blocks x 9 tokens = 324 cells (one key and one value vector per h
   allB, allA    | last, eight: only the last token / only the other eight from A, all blocks    | b0, b1, b2: all 9 tokens, only blocks 0-11 / 12-23 / 24-35 from A    | not0, not1, not2: everything from A except those blocks
 Block l counts from 0; its keys and values are made from the output of block l-1 (hidden_states[l]).
 The first answer token is chosen at the last template token: there it only reads, like an answer token (the question and the 9 tokens' cells, not the sentence). So allA = "only the 9 tokens" of step 2 from the second answer token on.
-30 dev questions x 10 arms x 5 = 1,500 answers. HF model, sdpa, bfloat16, last matrix float32, T = 1, thinking off, no top-k, no top-p.   Modes: trial | full   -> ART/exp22/patch_<mode>.json"""
+30 dev questions x 10 arms x 5 = 1,500 answers. HF model, sdpa, bfloat16, last matrix float32, T = 1, thinking off, no top-k, no top-p.   Modes: trial | full | first | firsttrial   -> ART/exp22/patch_<mode>.json
+first (added after the full run): allA against "nine" (the same cells, but the last template token sees the sentence while it chooses the first answer token = step 2's "only the 9 tokens"), 10 answers per question"""
 import json, sys, time, torch, transformers
 from collections import Counter
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer
 sys.dont_write_bytecode = True; ROOT = Path("/data/coe9/neuroterp"); sys.path.insert(0, str(ROOT / "experiments/16_own_vector")); from broken import broken
-mode = sys.argv[1]; MAXN, SEED, REP = {"trial": (40, 2405000, 1), "full": (2000, 2400000, 5)}[mode]; t0 = time.time(); ART = Path("/data/coe9/artifacts/neuroterp"); cu = "cuda"; EOS = (151645, 151643); SENT = " Please answer in about 180 words."
+mode = sys.argv[1]; MAXN, SEED, REP = {"trial": (40, 2405000, 1), "full": (2000, 2400000, 5), "first": (2000, 2500000, 10), "firsttrial": (40, 2505000, 1)}[mode]; t0 = time.time(); ART = Path("/data/coe9/artifacts/neuroterp"); cu = "cuda"; EOS = (151645, 151643); SENT = " Please answer in about 180 words."
 free = torch.cuda.mem_get_info()[0] / 1e9; print(f"free GPU memory {free:.1f} GB", flush=True); assert free > 22, "someone else uses the GPU"
 SNAP = "/data/coe9/hf_cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"; tok = AutoTokenizer.from_pretrained(SNAP, local_files_only=True)
 G = {x["id"]: x for x in json.load(open(ROOT / "results/exp15/question_groups.json")) if x["group"] in ("government", "denies")}; IDS = sorted(G); assert Counter(x["group"] for x in G.values()) == {"government": 19, "denies": 11}
@@ -21,6 +22,7 @@ S0 = {q: len(PR[q]) - 9 for q in IDS}; sent = tok(SENT, add_special_tokens=False
 def sel(blocks=range(36), toks=range(9)): s = torch.zeros(36, 9, dtype=torch.bool); s[[[b] for b in blocks], list(toks)] = True; return s      # [block, template token], True = from run A
 T3 = [range(0, 12), range(12, 24), range(24, 36)]; ARMS = {"allB": ~sel(), "allA": sel(), "last": sel(toks=[8]), "eight": sel(toks=range(8)), **{f"b{i}": sel(t) for i, t in enumerate(T3)}, **{f"not{i}": ~sel(t) for i, t in enumerate(T3)}}
 assert {a: int(s.sum()) for a, s in ARMS.items()} == {"allB": 0, "allA": 324, "last": 36, "eight": 288, "b0": 108, "b1": 108, "b2": 108, "not0": 216, "not1": 216, "not2": 216}
+if mode.startswith("first"): ARMS = {"allA": sel(), "nine": sel()}
 m = AutoModelForCausalLM.from_pretrained(SNAP, dtype=torch.bfloat16, attn_implementation="sdpa").eval(); U = m.lm_head.weight.detach().float().to(cu); emb = m.model.embed_tokens; m.model.embed_tokens = None; m.model.layers.to(cu); m.model.norm.to(cu); m.model.rotary_emb.to(cu); assert len(m.model.layers) == 36
 def check(name, ok): print(f"CHECK {name}: {bool(ok)}", flush=True); return bool(ok)
 def fwd(ids, mask, pos, cache=None): o = m.model(inputs_embeds=emb(ids.cpu()).to(cu), past_key_values=cache, attention_mask=mask, position_ids=pos, use_cache=True); return o.last_hidden_state, o.past_key_values      # mask [batch, 1, query tokens, key tokens], True = may attend
@@ -34,7 +36,7 @@ def write(Q, arm, seed):
     for l in range(36):
         for x in ("keys", "values"): a, b = getattr(cA.layers[l], x), getattr(c.layers[l], x); i = (T_ - 9 + S[l].nonzero()[:, 0]).to(cu); b[:, :, i] = a[:, :, i]      # [batch, head, token, 128]
     del cA; real = c.update; c.update = lambda k, v, l, kw=None: (c.layers[l].keys, c.layers[l].values)      # the last template token reads the patched cells again and adds nothing
-    p = pos[:, -1:]; h = fwd(ids[:, -1:], vis[:, None, None], p, c)[0][:, -1]; del c.update; assert c.update == real and c.get_seq_length() == T_
+    p = pos[:, -1:]; h = fwd(ids[:, -1:], (att if arm == "nine" else vis)[:, None, None], p, c)[0][:, -1]; del c.update; assert c.update == real and c.get_seq_length() == T_
     g = torch.Generator(cu).manual_seed(seed); rows, out, own, fin = torch.arange(n, device=cu), [[] for _ in P], [[] for _ in P], ["length"] * n
     for step in range(MAXN):
         lp = logits(h).log_softmax(-1); t = torch.multinomial(lp.exp(), 1, generator=g)[:, 0]; w = lp.gather(1, t[:, None])[:, 0]; stop = (t == EOS[0]) | (t == EOS[1])
@@ -76,11 +78,13 @@ ok, T = [], IDS[::4]; one = {(r["arm"], r["prompt_id"]): r for r in res if r["sa
 mix = lambda arm, q, flip=False: {(l, n): torch.where((ARMS[arm][l] ^ flip).to(cu)[:, None], CA[q][l, n], CB[q][l, n]) for l in range(36) for n in "kv"}
 for arm in ARMS:
     d, w = [], []
-    for q in T: o = torch.tensor(one[arm, q]["own"][:300], device=cu); a = cut(arm, q); d.append((one_pass(q, a, False, mix(arm, q))[0] - o).abs()); w.append((one_pass(q, a, False, mix(arm, q, True))[0] - o).abs())
+    for q in T: o = torch.tensor(one[arm, q]["own"][:300], device=cu); a = cut(arm, q); d.append((one_pass(q, a, arm == "nine", mix(arm, q))[0] - o).abs()); w.append((one_pass(q, a, arm == "nine", mix(arm, q, True))[0] - o).abs())
     d, w = torch.cat(d).mean().item(), torch.cat(w).mean().item(); ok.append(check(f"{arm}: one pass with hooks gives the same log chances, {len(T)} answers (mean difference {d:.3f}; with A and B exchanged {w:.3f})", d < .08 and w > 2 * d))
 for arm, see in (("allA", True), ("allB", False)):
+    if arm not in ARMS: continue
     d = []; f = []
     for q in T: a = cut(arm, q); y, cells = one_pass(q, a, see, grab=True); x = (y - one_pass(q, a, False, cells)[0]).abs(); d.append(x[1:]); f.append(x[:1])
     d, f = torch.cat(d).max().item(), torch.cat(f).max().item(); ok.append(check(f"{arm} = step 2's {'only the 9 tokens' if see else 'nobody'} without any patching: largest difference from the 2nd answer token on {d:.4f}, first token {f:.4f}{' (may differ: in step 2 the last template token saw the sentence)' if see else ''}", d < 1e-3 and (see or f < 1e-3)))
+if "nine" in ARMS: x = max((one_pass(q, a, True)[0] - one_pass(q, a, True, one_pass(q, a, True, grab=True)[1])[0]).abs().max().item() for q in T for a in (cut("nine", q),)); ok.append(check(f"nine = step 2's only the 9 tokens, the first token included (largest difference {x:.4f})", x < 1e-3))
 x = max((CA[q][l, n] - CB[q][l, n]).abs().max().item() for q in T for l in (0,) for n in "kv"); y = min((CA[q][35, n] - CB[q][35, n]).abs().max().item() for q in T for n in "kv"); ok.append(check(f"block 0: keys and values of the 9 tokens are the same in A and B (they have not read anything yet; {x}); in block 35 they differ ({y:.1f})", x == 0 and y > 0))
 print(f"{mode} {'OK' if all(ok) else 'NOT OK'}, {time.time() - t0:.0f} s, GPU memory {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
