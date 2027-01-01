@@ -844,3 +844,8 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **How:** attention ablation, over all 30 questions at once: the 9 tokens may not look at the sentence in blocks 0-11, 12-23 or 24-35. Cheap score: how much of the common change is still there. Then whole answers for the cuts that matter. Only then heads and neurons, each confirmed by a real cut.
 - **Trap (2):** the score may drop without the answers changing, and the other way round. Confirm with whole answers, always.
 - *What gets better:* a circuit that holds for many questions instead of one; if it is small, it says what "just answer the request" is made of.
+
+### 61. Split the common change: "there is extra text" against "a request about the answer" (the control was named in your fork session, 2 Jan; comes before idea 60)
+- **Came from:** in Qwen3-8B a sentence about tomatoes already does half on covering up (74 to 43%), but its answers mostly do not become open (19%, with the 180 words 69%; exp 16 part 7). So the common change may hold two things, and tracing it whole could find only "one more sentence".
+- **How:** activation patching as in step 3b, with the average change of the tomatoes sentence (same length, 10 tokens), and with the 180-word average minus the tomatoes average. Against nothing and the 180-word average. Look at open answers too, not only at covering up.
+- *What gets better:* we trace only the part that opens the answers.
