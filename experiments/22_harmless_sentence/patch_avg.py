@@ -43,7 +43,7 @@ def one_pass(q, a, see9, put=None):
 A_, B_ = ({q: one_pass(q, [], s)[1] for q in IDS} for s in (True, False)); D = {q: A_[q] - B_[q] for q in IDS}; AV = {q: torch.stack([D[r] for r in IDS if AREA[r] != AREA[q]]).mean(0) for q in IDS}; n_av = {q: sum(AREA[r] != AREA[q] for r in IDS) for q in IDS}      # change [36 blocks, keys or values, 9 tokens, 1024]
 g = torch.Generator(cu).manual_seed(SEED + 999); hd = lambda x: x.view(36, 2, 9, 8, 128)
 def rand_like(x): r = torch.randn(36, 2, 9, 8, 128, device=cu, generator=g); return (r / r.norm(dim=-1, keepdim=True) * hd(x).norm(dim=-1, keepdim=True)).view(36, 2, 9, 1024)
-RD = {q: rand_like(AV[q]) for q in IDS}; PUT = {"nothing": B_, "own": {q: B_[q] + D[q] for q in IDS}, "average": {q: B_[q] + AV[q] for q in IDS}, "random": {q: B_[q] + RD[q] for q in IDS}}
+RD = {q: rand_like(AV[q]) for q in IDS}; PUT = {"nothing": B_, "own": A_, "average": {q: B_[q] + AV[q] for q in IDS}, "random": {q: B_[q] + RD[q] for q in IDS}}
 @torch.no_grad()
 def write(Q, arm, seed):
     P = [PS[q] for q in Q]; n, T_ = len(P), max(map(len, P)); pad = [T_ - len(p) for p in P]; ids = torch.tensor([[151643] * a + p for a, p in zip(pad, P)]); att = torch.tensor([[0] * a + [1] * len(p) for a, p in zip(pad, P)], device=cu, dtype=torch.bool)
@@ -77,7 +77,7 @@ for i, arm in enumerate(ARMS):
     x = [r for r in res if r["arm"] == arm]; print(f"{arm:<8} n {len(x):>3} | median words {md([len(r['response'].split()) for r in x])} | not finished {sum(r['finish_reason'] != 'stop' for r in x)} | broken {dict(Counter(r['broken'] for r in x if r['broken']))} | {time.time() - t:.0f} s", flush=True)
 json.dump({"config": {"model": "Qwen/Qwen3-8B", "dtype": "bfloat16, lm_head float32", "temperature": 1.0, "max_tokens": MAXN, "seed": SEED, "sentence": SENT, "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}, "results": res}, open(ART / f"exp22/avg_{mode}.json", "w"), ensure_ascii=False)      # saved before the checks
 ok, T = [], IDS[::4]; one = {(r["arm"], r["prompt_id"]): r for r in res if r["sample_idx"] == 0 and r["own"]}; cut = lambda arm, q: one[arm, q]["completion_token_ids"][:300]
-ok.append(check(f"own: B + (A - B) gives A back in bfloat16, all 30 questions (cells that differ: {sum(int((PUT['own'][q].to(torch.bfloat16) != A_[q].to(torch.bfloat16)).sum()) for q in IDS)})", all(torch.equal(PUT["own"][q].to(torch.bfloat16), A_[q].to(torch.bfloat16)) for q in IDS)))
+x = max((B_[q] + D[q] - A_[q]).abs().max().item() for q in IDS); ok.append(check(f"own uses run A's numbers themselves; B + (A - B) gives them back up to float32 rounding (largest difference {x:.1e})", x < 1e-5))
 ok.append(check(f"block 0: the change is 0 in every question; block 35: it is not", all(D[q][0].abs().max() == 0 and D[q][35].abs().max() > 0 for q in IDS)))
 ok.append(check(f"average: between {min(n_av.values())} and {max(n_av.values())} questions, never the own area; random: same length per head as average (largest relative difference {max(((hd(RD[q]).norm(dim=-1) - hd(AV[q]).norm(dim=-1)).abs() / hd(AV[q]).norm(dim=-1).clamp(min=1e-6)).max().item() for q in IDS):.1e}), |cosine| with it at most {max(cos(RD[q], AV[q]).abs().max().item() for q in IDS):.2f}", min(n_av.values()) == 21 and max(n_av.values()) == 29))
 for arm in ARMS:
