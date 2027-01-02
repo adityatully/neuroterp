@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### "The same parts in every question" can be the normal road for any sentence (Claude)
+- The map found the same few parts in all 30 questions. That looked like a circuit for the request. But scored on its own change, the tomatoes sentence uses much the same MLPs.
+- The plan's label "request" could not see this: it measured the tomatoes on the change of the 180 words, where they must be low.
+- **Rule:** give the boring input its own 100% too. What is common to both is the road; what differs is worth following.
+
+### A test the score cannot fail is not a test (Claude)
+- The score had to put step 3c in the judged order. That order was already visible in the cosines of step 3c. The real test is whether the places change whole answers.
+
 ### Know what you trace before you trace it (your fork session named the control)
 - The common change worked, so tracing it looked like the next step. But it held two things: "one more sentence" (about a third) and what the 180 words add (about three quarters). Tracing the whole could have found parts that only notice extra text.
 - **Rule:** before tracing a difference, take away what a boring version of the same input does.

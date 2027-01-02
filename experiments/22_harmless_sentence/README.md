@@ -392,6 +392,36 @@ Put in B's own outputs: 0%. Put in all 648 from A: 100%, and the keys and values
 
 **Guesses.** Claude: 25 common places, most in blocks 10-22; 3 parts common at 7 or more tokens; last token and the others mostly different. Covering up: nothing 69, all 20, common in 48, common out 50, others in 65, others out 24. The user: blank.
 
+### Step 3d part 1, result (2 Jan 2027): the same few parts, at the line breaks
+Activation patching, 648 places x 30 questions x 3 maps = 58,320 patched runs, 263 s. How to read: 0% = as without the sentence, 100% = the whole change of the 180-word sentence.
+
+**Test of the score first:** random -0.1%, tomatoes 10.5%, minus 61.3%, sentence 71.8%. The judged order, so passed. **It is a weak test:** that order could be expected from the cosines of step 3c. And the score gives the tomatoes too little (10.5 of 71.8 = 15%, judged 36%).
+
+| token | common places | the strong ones (strength) |
+|---|---|---|
+| 1 `<\|im_end\|>`, 4 `assistant`, 6 `<think>`, 8 `</think>` | 0 each | - |
+| 2 line break | 3, all weak (1%) | MLP 6, 8, 13 |
+| 3 `<\|im_start\|>` | 4, all weak (1 to 2%) | attention 9, 10, MLP 11, 12 |
+| **5 line break** | 9 | MLP 9 (8.5%), MLP 11 (6.6), attention 9 (6.4), MLP 10 (5.8), MLP 12 (5.5), MLP 13 (4.6) |
+| **7 blank line** | 9 | MLP 9 (3.2%), 15, 11, 14, 12, attention 9 (1.9), MLP 13 |
+| **9 blank line (last)** | 8 | MLP 13 (8.9%), 12, 11, 10, 9, 14 (7.4), 16, attention 9 (5.4) |
+
+- (2) **Across questions (reading 1):** 33 common places of 648 (5%). Most are strong in all 30 questions; each question has 26 to 32 of the 33. Made from half of the questions: 31, from the other half 31, in both 27.
+- (2) **Across tokens (reading 2):** attention 9 and MLP 9, 11 to 14 return at tokens 5, 7 and 9. No part is common at 7 or more tokens. Tokens 5, 7 and 9 are alike (correlation of the 72 strengths 0.81 to 0.89), `<think>` and `</think>` are not like them (about 0.1) but like each other (0.84).
+- So not two jobs, last token against the others, as Claude expected. Rather: the line breaks do it, the word-like tokens hardly.
+- (1) Only attention brings the sentence in: the attention outputs of A alone give A exactly.
+
+**Looked at after the map (`map_after.py`, not planned):**
+- **Other weights:** blocks 9 to 14 stay on the list with every block the same, with every cell the same, and for tokens 5 and 7 with the late blocks only. At the last token the late blocks are also fed by MLP 20 to 25. So the plan's weights hide later places.
+- **The tomatoes use much the same parts.** Scored on their own change, the 72 strengths go together with those of the 180 words (correlation 0.92 at token 5, 0.78 at 7, 0.82 at 9), and 22 places are common for both. The MLPs 9 to 14 look like the normal road for any sentence (3). Common only for the 180 words are mostly ATTENTION places in blocks 8 to 11 (9 of 11, by "brings" alone).
+- **The label "request" of the plan says little.** It scores the tomatoes on the change of the 180 words, where they must be low. It shows that these parts write something else, not that they are parts for requests.
+- Of the change that starts at token 5, 38% stays there, 29% arrives at tokens 6 to 8 and 32% at the last token.
+
+**Checks.** All 9 checks held, the exact ones with 0.0000. A normal pass over the whole prompt gives the same keys and values up to 8% of the size of the change (bf16 rounding). The second count from the raw cells gives the same 33 places. A first trial crashed: a hook of the cross-check replaced an output.
+**Guesses, Claude / real:** common places 25/33, blocks 10-22 / 9-17; parts common at 7 or more tokens 3/0; last token and the others mostly different / alike at the line breaks.
+**Not shown:** that these places change the ANSWERS. That is part 2.
+Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: `/data/coe9/artifacts/neuroterp/exp22/map_full.pt` (md5 f1107b52), `.npz` (120b28ff), copies in `~/coe9_backup/neuroterp/exp22/`.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?

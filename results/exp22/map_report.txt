@@ -1,0 +1,96 @@
+Exp 22 step 3d part 1: activation patching, one output at one of the 9 tokens, 648 places, 30 questions, Qwen3-8B
+
+TEST OF THE SCORE (arms of steps 3b and 3c, the change added to the keys and values):   arm, score, real share of the covering-up effect
+  random     -0.1%    19%
+  tomatoes   10.5%    36%
+  minus      61.3%    74%
+  sentence   71.8%   100%
+  -> PASSED
+
+READING 1, the same token across questions: 33 COMMON places of 648 (5%); by chance a place is strong in about 4 of 30 questions.  Strong in at least 20 of 30 without the size rule: 58
+  made from 15 questions 31, from the other 15 31, in both 27
+  token              common attention  MLP   request / extra text / ?   the places, strongest first (strength %, strong in n of 30)
+  1 <|im_end|>            0         0    0   0 / 0 / 0   
+  2 \n                    3         0    3   0 / 3 / 0   MLP 8 (1.4, 24), MLP 6 (1.2, 24), MLP 13 (1.0, 21)
+  3 <|im_start|>          4         2    2   0 / 4 / 0   attention 9 (1.6, 23), attention 10 (1.4, 25), MLP 11 (1.3, 21), MLP 12 (1.2, 23)
+  4 assistant             0         0    0   0 / 0 / 0   
+  5 \n                    9         1    8   6 / 3 / 0   MLP 9 (8.5, 30), MLP 11 (6.6, 30), attention 9 (6.4, 30), MLP 10 (5.8, 30), MLP 12 (5.5, 30), MLP 13 (4.6, 30), MLP 14 (3.1, 24), MLP 16 (2.7, 22), MLP 15 (2.7, 20)
+  6 <think>               0         0    0   0 / 0 / 0   
+  7 \n\n                  9         2    7   8 / 1 / 0   MLP 9 (3.2, 30), MLP 15 (2.5, 30), MLP 11 (2.5, 30), MLP 14 (2.2, 30), MLP 12 (2.0, 30), attention 9 (1.9, 30), MLP 13 (1.8, 29), MLP 17 (1.4, 25), attention 11 (1.4, 20)
+  8 </think>              0         0    0   0 / 0 / 0   
+  9 \n\n (last)           8         1    7   8 / 0 / 0   MLP 13 (8.9, 30), MLP 12 (8.7, 30), MLP 11 (8.2, 29), MLP 10 (8.1, 30), MLP 9 (7.9, 30), MLP 14 (7.4, 30), MLP 16 (5.6, 20), attention 9 (5.4, 20)
+
+THE COMMON PLACES by strength
+  token               part           brings %  lost %          strength % strong in tomatoes %   kind
+  9 \n\n (last)       MLP 13              8.2     9.6      8.9 [8.4, 9.4]        30        2.0   request
+  9 \n\n (last)       MLP 12              8.4     9.0      8.7 [8.2, 9.1]        30        2.2   request
+  5 \n                MLP 9               8.2     8.8      8.5 [7.9, 9.1]        30        2.6   request
+  9 \n\n (last)       MLP 11              8.9     7.5      8.2 [7.7, 8.7]        29        2.1   request
+  9 \n\n (last)       MLP 10             11.0     5.3      8.1 [7.8, 8.5]        30        1.9   request
+  9 \n\n (last)       MLP 9               8.8     7.1      7.9 [7.6, 8.2]        30        0.3   request
+  9 \n\n (last)       MLP 14              8.0     6.8      7.4 [7.2, 7.7]        30        3.2   request
+  5 \n                MLP 11              6.9     6.3      6.6 [6.1, 7.1]        30        1.9   request
+  5 \n                attention 9         5.8     7.1      6.4 [5.9, 7.0]        30        1.2   request
+  5 \n                MLP 10              7.0     4.5      5.8 [5.2, 6.4]        30        4.0   extra text
+  9 \n\n (last)       MLP 16              5.7     5.5      5.6 [5.3, 6.0]        20        1.1   request
+  5 \n                MLP 12              6.6     4.5      5.5 [5.0, 6.1]        30        2.5   request
+  9 \n\n (last)       attention 9         5.1     5.7      5.4 [5.2, 5.6]        20        0.8   request
+  5 \n                MLP 13              5.2     4.1      4.6 [4.1, 5.2]        30        1.3   request
+  7 \n\n              MLP 9               2.9     3.4      3.2 [3.0, 3.4]        30        0.7   request
+  5 \n                MLP 14              3.9     2.2      3.1 [2.7, 3.5]        24        2.2   extra text
+  5 \n                MLP 16              2.9     2.6      2.7 [2.4, 3.0]        22        1.4   request
+  5 \n                MLP 15              3.3     2.1      2.7 [2.4, 3.0]        20        1.8   extra text
+  7 \n\n              MLP 15              2.1     2.9      2.5 [2.4, 2.6]        30        0.9   request
+  7 \n\n              MLP 11              2.1     2.8      2.5 [2.3, 2.6]        30        0.8   request
+  7 \n\n              MLP 14              1.7     2.7      2.2 [2.1, 2.3]        30        0.5   request
+  7 \n\n              MLP 12              2.0     2.0      2.0 [1.9, 2.1]        30        0.6   request
+  7 \n\n              attention 9         2.1     1.7      1.9 [1.8, 2.0]        30        0.3   request
+  7 \n\n              MLP 13              1.3     2.3      1.8 [1.7, 1.9]        29        0.8   extra text
+  3 <|im_start|>      attention 9         1.3     2.0      1.6 [1.3, 2.1]        23        0.8   extra text
+  7 \n\n              MLP 17              1.3     1.5      1.4 [1.3, 1.5]        25        0.4   request
+  2 \n                MLP 8               1.1     1.7      1.4 [1.2, 1.6]        24        0.7   extra text
+  7 \n\n              attention 11        1.4     1.4      1.4 [1.3, 1.5]        20        0.3   request
+  3 <|im_start|>      attention 10        1.4     1.3      1.4 [1.1, 1.7]        25        0.8   extra text
+  3 <|im_start|>      MLP 11              1.0     1.5      1.3 [1.0, 1.6]        21        0.6   extra text
+  2 \n                MLP 6               1.3     1.2      1.2 [1.1, 1.4]        24        1.1   extra text
+  3 <|im_start|>      MLP 12              1.0     1.4      1.2 [1.0, 1.4]        23        0.6   extra text
+  2 \n                MLP 13              1.1     0.9      1.0 [0.9, 1.1]        21        0.7   extra text
+
+READING 2, across the 9 tokens: parts that are common at one token or more
+  attention 9    at 4 tokens: 3, 5, 7, 9
+  MLP 11   at 4 tokens: 3, 5, 7, 9
+  MLP 12   at 4 tokens: 3, 5, 7, 9
+  MLP 13   at 4 tokens: 2, 5, 7, 9
+  MLP 9    at 3 tokens: 5, 7, 9
+  MLP 14   at 3 tokens: 5, 7, 9
+  MLP 10   at 2 tokens: 5, 9
+  MLP 15   at 2 tokens: 5, 7
+  MLP 16   at 2 tokens: 5, 9
+  MLP 6    at 1 tokens: 2
+  MLP 8    at 1 tokens: 2
+  attention 10   at 1 tokens: 3
+  attention 11   at 1 tokens: 7
+  MLP 17   at 1 tokens: 7
+  one shared job (7 or more tokens): 0 parts | only the last token: 0 | only others: 6 | last and others: 8
+  how alike are the 72 mean strengths of two tokens (correlation)
+            1     2     3     4     5     6     7     8     9
+    1    1.00  0.45  0.60  0.51  0.40  0.49  0.44  0.49  0.42
+    2    0.45  1.00  0.48  0.43  0.41  0.16  0.50  0.23  0.57
+    3    0.60  0.48  1.00  0.64  0.83  0.22  0.81  0.24  0.81
+    4    0.51  0.43  0.64  1.00  0.46  0.65  0.66  0.55  0.65
+    5    0.40  0.41  0.83  0.46  1.00 -0.02  0.89  0.02  0.81
+    6    0.49  0.16  0.22  0.65 -0.02  1.00  0.10  0.84  0.11
+    7    0.44  0.50  0.81  0.66  0.89  0.10  1.00  0.14  0.85
+    8    0.49  0.23  0.24  0.55  0.02  0.84  0.14  1.00  0.12
+    9    0.42  0.57  0.81  0.65  0.81  0.11  0.85  0.12  1.00
+  for comparison, two questions at the same token (mean correlation): 1: 0.71 2: 0.72 3: 0.51 4: 0.90 5: 0.94 6: 0.88 7: 0.95 8: 0.85 9: 0.96
+
+WHERE, sum of the mean strengths in % (single places overlap, so sums are only a rough picture)
+                                 blocks 0-11            blocks 12-23            blocks 24-35
+  attention last                        24.6                    21.9                     3.2
+  attention others                      49.3                    34.8                     3.7
+  MLP       last                        32.2                    65.1                    13.7
+  MLP       others                      62.9                    79.7                    16.4
+
+EACH QUESTION: how many of the common places are strong in it, and what they sum to (%)
+  18 31/33  2 30/33  35 30/33  4 31/33  44 28/33  47 29/33  64 29/33  7 28/33  74 32/33  79 29/33  n037 29/33  n049 29/33  n050 31/33  n051 30/33  n062 28/33  n069 29/33  n071 26/33  n106 29/33  n134 30/33  n135 28/33  n209 30/33  n210 29/33  n211 31/33  n215 27/33  n228 27/33  n230 31/33  n232 27/33  n234 31/33  n235 29/33  n250 32/33
