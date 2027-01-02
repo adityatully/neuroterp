@@ -5,6 +5,16 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### Know what you trace before you trace it (your fork session named the control)
+- The common change worked, so tracing it looked like the next step. But it held two things: "one more sentence" (about a third) and what the 180 words add (about three quarters). Tracing the whole could have found parts that only notice extra text.
+- **Rule:** before tracing a difference, take away what a boring version of the same input does.
+
+### Let the rule meet made-up data first, also the case in the middle (Claude)
+- The first rule for the split had no answer for "each half does half": in simulated data it then picked one of four answers by chance. It now has its own outcome, added before sampling.
+
+### Compare passes of the same length (Claude)
+- A check failed by 0.17 although the patching was right: bf16 rounds differently when the input has another length. With the same length on both sides: 0.0000.
+
 ### One experiment decides the next (your new way of working)
 - You run the experiments in sequence now. You read each result yourself, and your reading gives the next question. The aim is to avoid the mistakes of the last tracing.
 - **The line in Exp 22:** is the effect real? In other models? On all questions? When does it act? Where? In how many questions? Is it one common change? Only then: which parts make it?

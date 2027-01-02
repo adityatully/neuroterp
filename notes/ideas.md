@@ -849,3 +849,4 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Came from:** in Qwen3-8B a sentence about tomatoes already does half on covering up (74 to 43%), but its answers mostly do not become open (19%, with the 180 words 69%; exp 16 part 7). So the common change may hold two things, and tracing it whole could find only "one more sentence".
 - **How:** activation patching as in step 3b, with the average change of the tomatoes sentence (same length, 10 tokens), and with the 180-word average minus the tomatoes average. Against nothing and the 180-word average. Look at open answers too, not only at covering up.
 - *What gets better:* we trace only the part that opens the answers.
+- **Result (2 Jan, exp 22 step 3c):** mostly THE REQUEST. Covering up: nothing 69%, tomatoes 56, 180 words minus tomatoes 43, 180 words 33; open 9, 17, 31, 32. So idea 60 should trace "180 words minus tomatoes".

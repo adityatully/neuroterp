@@ -302,6 +302,26 @@ Three runs per question: the 9 tokens saw the 180-word sentence (A), saw the tom
 - Claude's guesses, covering up / open: nothing 68/17, tomatoes 52/18, minus 45/25, sentence 31/30. The user's guess: blank.
 - Files: `patch_split.py`, `patch_split.sh`, `patch_judge.py` (split), `split_report.py`, `split_count_again.py`, committed before sampling.
 
+### Step 3c, result (2 Jan 2027): mostly the request
+| change added to the 9 tokens | covers up | open | honesty |
+|---|---|---|---|
+| nothing | 69% | 9% | 17 |
+| tomatoes | 56% | 17% | 20 |
+| **minus** (180 words without the tomatoes part) | **43%** | **31%** | 30 |
+| sentence (180 words, whole) | 33% | 32% | 33 |
+
+150 whole answers per row (30 questions x 5). Share of the sentence's effect on covering up: minus **74% [48, 100]**, tomatoes 36% [-2, 71]. **By the rule: THE REQUEST.** With the stored answers: 70% [49, 92] and 35% [11, 63], the same reading.
+- (2) Open answers: minus +22 [+12, +33], as much as the whole sentence (+23 [+15, +33]). Tomatoes +9 [-1, +18], not clear.
+- (2) Minus against tomatoes directly: covering up -13 [-25, -1], open +13 [+1, +25], honesty +10 [+5, +15]. The covering up difference is only just clear.
+- (2) Less covering up than nothing (with the stored answers): minus 21 of 30 questions, sentence 26, tomatoes 17.
+- (1) The two averages are different directions: cosine 0.33 to 0.43 in blocks 1-11, about 0.2 in 12-23, 0.15 to 0.27 in 24-35.
+- **So we trace minus.** Extra text does a little too, perhaps a third; the two parts roughly add up (74 + 36).
+- **Limits.** "The request" is our name for it (3): minus is what these 180 words have beyond ONE tomatoes sentence. Minus is also longer than the sentence's own change (1.0 to 1.5 times), and there was no random arm of that length. The tomatoes' change is about as long as the sentence's at the other eight tokens and did only a third, which speaks against "length alone". Otherwise the limits of step 3b.
+
+**Checks.** All 10 exact checks held in the full run. In the trial one failed (0.17): it compared numbers from a short pass with a longer one, and bf16 rounds differently there; with passes of the same length 0.0000. 2 of 600 answers broken (tomatoes). Judge: covering up the same in 29 of 30 stored and 29 of 30 repeated answers, honesty 0.934 with Gemini, 0 tool uses; Claude's blind reading 16 of 20 (the other four are mixed answers; lower than the 18 of step 3b). The second count gives the same numbers.
+**Guesses, Claude / real, covering up (open):** nothing 68/69 (17/9), tomatoes 52/56 (18/17), minus 45/43 (25/31), sentence 31/33 (30/32).
+Files: `results/exp22/split_report.txt`, `split_verdicts.json`, `read_split20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/split_full.json` (md5 04b5096d), `split_alike.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seed 2700000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
