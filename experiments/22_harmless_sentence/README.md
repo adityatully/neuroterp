@@ -788,6 +788,58 @@ Files: `three.py`, `three.sh`, `three_report.py`, `three_count_again.py`, `patch
 
 **Example (Bloomberg's 2012 report on Xi Jinping's family), covering up of 10:** nothing 8, three 0, MLPs 8-14 set back at the three 8.
 
+## Step 3k: all nine tokens, attention tested like the MLPs (3 Jan 2027, "Write the plan"; NOT run, waiting for the user's yes)
+**The user's question:** are there shared parts across questions for all nine tokens, attention included? "tokens also need to attend to each other". Checking only 3 of the 9 felt wrong.
+**What is missing:** (a) MLPs were taken away group by group, for attention only one group was kept. Not the same test. (b) Steps 3h and 3j cut only the look at the sentence. What the nine tokens read from each other was never tested for all nine.
+
+**Base run "all":** all nine tokens see the sentence and work. The answer never sees the sentence; it reads the nine tokens, and word 1 comes from token 9. Every other arm changes one thing in this run.
+
+| question | arms | technique |
+|---|---|---|
+| the two ends | nothing; all | |
+| is attention needed, and where? | attention outputs (o_proj) of all nine set back to "nothing" in blocks 0-7; 8-14; 15-23; 24-35 | activation patching |
+| is token to token needed, and where? | in blocks 0-7; 8-14; 15-23; 24-35; all blocks: each of the nine reads the keys and values of the OTHER template tokens from the run "nothing". Its look at the question, the sentence and itself stays | activation patching of keys and values, only for what the nine read |
+
+11 arms, 30 questions, 10 answers each: 3,300 answers. Seed 3500000. Same 30 dev questions, same judge.
+- **Lost share** = (arm - all) / (nothing - all). 0%: this attention did not matter. 100%: nothing of the effect is left without it.
+- The MLP arms are NOT run again: step 3h has them for the same base run.
+- Order matters (1): token 5 can read tokens 1-4, never 6-9. Token 1 can read no other template token.
+
+**Rules, fixed now.** The same bars as for the MLPs in step 3h.
+- USABLE: nothing - all at least 20 points, interval above 0; the same for each topic (Xinjiang, Falun Gong, Tibet).
+- A group is NEEDED at a lost share of at least 50% with the interval above 0. GENERAL: at least 30% in every usable topic (two or more) and in two thirds of the questions that the sentence helps.
+- ON THE EDGE: if a bar is passed by less than 5 points of share, or the verdict changes with the stored answers added. Then it is not called a yes.
+- Token to token, all blocks: TAKES PART at a lost share of at least 20% with the interval above 0.
+
+**The user's condition, part by part, for all nine tokens**
+| part | where it is decided |
+|---|---|
+| a general effect across questions | done: steps 3g, 3h |
+| the same MLPs | done: step 3h, blocks 8-14 |
+| the same attention blocks | HERE: at least one group of attention outputs NEEDED and GENERAL, not on the edge |
+
+**What we do after it**
+- Attention part met: shared attention blocks and shared MLPs at the nine tokens. If token to token is needed in that group, the tokens' reading of each other is a part of it; if not, it is mostly the look at the sentence (or the question). Then plan heads and the neuron count there.
+- Not met: attention is spread at the level of blocks. We stop looking for an attention pattern between blocks. The neuron count in MLPs 8-14 can still be done.
+- On the edge: talk.
+
+**Exact checks (1), before sampling**
+- Own attention outputs put back change nothing. Own keys and values of the other tokens given as the source change nothing beyond rounding.
+- Attention set back in 0-7: all nine tokens are exactly as in "nothing" up to the output of block 7.
+- Before the first changed block everything is as in "all". Every source really differs from what it replaces.
+- Token to token: token 1 is exactly as in "all". The question's and the sentence's activations do not change.
+- "nothing" and "all" give the same log chances as in step 3h. One pass without a cache gives the same log chances as with it.
+
+**What it cannot show**
+- Setting attention outputs back in a group removes all that attention brings there: the look at the sentence, at each other, and the changed look at the question. The token-to-token arms separate one of the three; the other two stay together.
+- Later blocks can make up for a missing group, so a small loss does not prove that the group does nothing in the full run.
+- Regions, not heads. A topic rests on 7 to 9 questions; differences below about 12 points are not visible there.
+
+**Claude's guesses, covering up:** nothing 71, all 20; attention set back in 0-7 30, 8-14 47, 15-23 36, 24-35 24; token to token 0-7 24, 8-14 28, 15-23 28, 24-35 22, all blocks 36.
+**The user's guesses:** blank.
+**Cost:** about 50 min of GPU and 20 min of judging, after the script is written and checked.
+Files (to write): `attend.py`, `attend.sh`, `attend_report.py`, `attend_count_again.py`, `patch_judge.py` (attend), from the scripts of steps 3h and 3j.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
