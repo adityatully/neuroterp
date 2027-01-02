@@ -476,6 +476,18 @@ Share of the whole effect (72 to 18 = 54 points [41, 67]): **mlp 73% [57, 90]**,
 **Limits.** Groups of four and six parts, chosen from a map of the same 30 questions. One sentence, Qwen3-8B. Word 1 is part of the effect here.
 Files: `results/exp22/parts_report.txt`, `parts_verdicts.json`, `parts_after.txt`, `read_parts20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/parts_full.json` (md5 7b04db0c), copy in `~/coe9_backup/neuroterp/exp22/`. Seed 2800000.
 
+## Step 3e: attention ablation, token by token (approved 2 Jan 2027, "Run step 1"; idea 63)
+**The user's idea:** each of the 9 tokens may have its own job, the change is built from token to token; one token's parts should be the same across the questions. The evidence should be answers.
+**Question now:** which of the 9 tokens opens Qwen up when it is the ONLY one that may look at the sentence?
+- **Technique:** attention ablation. Only one of the 9 tokens may look at the 10 sentence tokens, in all 36 blocks; the other eight may not. Everybody may still read everybody before them, so what one token fetched can be passed on. The answer never sees the sentence.
+- Arms: nothing, t1 to t9, all. 11 x 30 questions x 5 = 1,650 whole answers.
+- **Rule:** share = (nothing - t) / (nothing - all). A token matters: share at least 30% and the interval of its effect above 0. Enough alone: at least 75%. If some matter: next, the parts at those tokens (attention and MLP blocks, put in and set back; this contains the user's reverse test). If none: the tokens only work together, test the reverse (all but one).
+- **Across questions:** in how many of the 30 a token lowers covering up.
+- **What it cannot show:** if t5 works, the run does not say whether the answer reads t5 itself or what t6 to t9 took from it. A token that only works on what others fetched looks useless here. Token 9 also chooses word 1.
+- The score of part 1 predicts each arm before any answer, as a second test of it.
+- Claude's guesses, covering up: nothing 71, t1 66, t2 65, t3 65, t4 67, t5 52, t6 67, t7 58, t8 66, t9 42, all 19. The user: blank.
+- Files: `one_token.py`, `tokens.sh`, `patch_judge.py` (tokens), `tokens_report.py`, `tokens_count_again.py`, committed before sampling. Seed 2900000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
