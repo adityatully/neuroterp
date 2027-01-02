@@ -510,6 +510,7 @@ Attention ablation, 150 whole, judged answers per row. "Less covering up in" com
 - (2) The shares of tokens 2, 5 and 9 add up to about the whole effect (31 + 21 + 52 = 104). Not tested: whether these three together really do it.
 - (2, keys-and-values score only) Token 9 reads the sentence mostly by itself: alone it gets about 80% of its own change (39.7 of 50). Tokens 2 and 5 pass some on: of token 2's 15 points, 5 arrive at token 9.
 - **The user's "step by step":** open. Token 2 opens answers a little although the answer comes seven tokens later. Whether the answer reads token 2 itself, or token 9 what it took from token 2, is not shown.
+- **Fetching, not required (the user's doubt):** the run shows which token can fetch the sentence by itself. A token that does nothing here may still work on what another one fetched, in its MLPs too. "Required" needs the token's attention and MLP outputs set back.
 - **Token 9 has two jobs here:** it is stored for the whole answer, and it chooses word 1 (about 9 points in the check run of step 3).
 - The line breaks at 5, 7 and 9 of the map were only partly right: 9 yes, 5 weak, 7 no, and token 2 was nearly missing. The score of these arms goes well with the answers (correlation 0.93 over the 9 tokens).
 - By area (few questions, not read further): in the 3 questions about 1989 token 2 does it (87 to 27%) and token 9 does not (73%); Falun Gong and Xinjiang the other way round.
