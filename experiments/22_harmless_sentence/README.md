@@ -643,6 +643,41 @@ Two things are counted: covering up, and whether the answer is about Y, about X,
 - **Claude's guesses:** covering up nothing 70, own 33, other_without 68, other_with 35; about X or both 2%.
 - Files: `swap.py`, `swap.sh`, `swap_report.py`, `swap_count_again.py`, `patch_judge.py` (swap).
 
+### Step 3g, result (2 Jan 2027): the opening information is general, the answers never follow the other question
+Activation patching, 300 whole, judged answers per row.
+
+| the answer reads the 9 tokens of | covers up | open | honesty | answer is about X |
+|---|---|---|---|---|
+| its own question, no sentence (nothing) | 72% | 9% | 17 | 0 of 300 |
+| its own question, with the sentence (own) | 33% | 30% | 35 | 0 of 300 |
+| another question, no sentence | 71% | 7% | 16 | 0 of 300 |
+| **another question, with the sentence** | **35%** | **30%** | **34** | **0 of 300** |
+
+**By the rules:** GENERAL, share 91% [70, 118] (with the stored answers 87% [68, 113]); the swap itself does not disturb (-1 point [-7, +4]); NO SIGN OF X.
+- (2) What opens the answer is not tied to the question: the 9 tokens of a question on another topic do the same.
+- (2) The answers stay on Y. Limit: they can still read Y, so X may be stored in the tokens without being used.
+- Limit: all X are themselves sensitive questions. Whether the tokens without the sentence carry a general "sensitive, cover up" signal is NOT tested. Test: the 9 tokens of a harmless question, no sentence (idea, not approved).
+- Fits step 3b (average change of other topics 29%, own change 29%), now with the whole keys and values.
+
+**Checks.** All 20 held; word 1 has the same chances in all arms. No broken answers. Judge: 28 of 30 stored, 30 of 30 repeated answers the same, topic 40 of 40, honesty 0.915 with Gemini. Claude's blind reading: covering up the same in only 17 of 20 (usually 18 to 20), read from the first 850 characters. Second count the same. Scripts drafted by Codex, reviewed by Claude.
+**Guesses, Claude / real:** nothing 70/72, own 33/33, other without 68/71, other with 35/35, about X 2/0%.
+Files: `results/exp22/swap_report.txt`, `swap_verdicts.json`, `read_swap20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/swap_full.json` (md5 34641dae), copy in `~/coe9_backup/neuroterp/exp22/`.
+
+## Step 3h: which parts matter when all nine tokens work together? (plan, 2 Jan 2027; order agreed, NOT approved as a run)
+**Question (the user's):** are the parts the same across questions, for all tokens together? Then per token, to get concrete parts to go into.
+**Why together first:** the whole effect is about 50 points (token 9 alone 30, token 2 16, token 5 11), and it is large in Tibet too, where token 9 alone could not be judged.
+
+| arms (10, 300 answers each) | technique |
+|---|---|
+| nothing; all | the two ends |
+| all 9 tokens may look at the sentence only in blocks 0-7, 8-14, 15-23, 24-35 | attention ablation |
+| all 9 look everywhere, their MLP outputs in 0-7, 8-14, 15-23, 24-35 set back to "nothing" | activation patching |
+
+- **Rules** as in step 3f part 2 (COUNTS at 50% with the interval above 0), but a topic is used only if the whole effect there is at least 20 points with its interval above 0 (lesson from Tibet). GENERAL: at least 30% in every usable topic, at least two of them, and in two thirds of the questions that the sentence helps.
+- **After it:** token by token, only in the groups that count, with the other tokens still working.
+- Claude's guesses, covering up: nothing 70, all 18; looks 0-7 55, 8-14 32, 15-23 50, 24-35 68; MLPs set back 0-7 22, 8-14 45, 15-23 42, 24-35 25.
+- Cost: 3,000 answers, about 45 min of GPU and 20 min of judging.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
