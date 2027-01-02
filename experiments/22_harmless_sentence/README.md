@@ -422,7 +422,7 @@ Activation patching, 648 places x 30 questions x 3 maps = 58,320 patched runs, 2
 **Not shown:** that these places change the ANSWERS. That is part 2.
 Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: `/data/coe9/artifacts/neuroterp/exp22/map_full.pt` (md5 f1107b52), `.npz` (120b28ff), copies in `~/coe9_backup/neuroterp/exp22/`.
 
-### Step 3d part 2, changed after the user's pushback (proposal, NOT approved)
+### Step 3d part 2, changed after the user's pushback (approved 2 Jan 2027: "Run step 1")
 **The user:** measure the direct effect on covering up, not keys and values. So whole, judged answers decide, for groups of parts. Activation patching of outputs, each group at ALL 9 tokens, everything behind it computed again. 30 questions x 5 answers per arm.
 
 | arm | start from | put in |
@@ -436,6 +436,14 @@ Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: 
 | others | B | equally many other outputs of A: attention 16-19, MLP 18-23 |
 
 1,050 answers. Rule as in the plan above: at least 75% of the distance nothing to all = enough (or needed), at most 30% = not. "Others" must stay below half of "both". It replaces the six arms with the 33 places.
+- **Order agreed with the user:** 1 which parts (all 9 tokens at once, this run), 2 at which tokens, 3 which heads and neurons, 4 what they look at and write. Each step only inside a group that worked.
+- **Why these groups:** strongest in the map. MLP 9-14 is clear; the edges of attention 8-11 are a judgement (attention 14 brings 10%, attention 8 9%).
+- **Go on** into a group if "both" is at least partly enough or partly needed, and "others" stays below half of it. Else the map pointed to the wrong place: try the other blocks the same way.
+- **Word 1** is chosen from the patched last token, so "all" is step 2's "only the 9 tokens" (19 to 20% there), not step 3's 33%.
+- **The score of part 1 makes its prediction for each arm before any answer is written.** So we see if it may be trusted.
+- A group of MLPs taken from A also carries what earlier attention brought (1). So "mlp" alone can work without attention 8-11 being put in.
+- Claude's guesses, covering up: nothing 69, attention 50, mlp 45, both 36, all 20, without 45, others 60. The user: blank.
+- Files: `parts.py`, `parts.sh`, `patch_judge.py` (parts), `parts_report.py`, `parts_count_again.py`, committed before sampling. Seed 2800000.
 
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
