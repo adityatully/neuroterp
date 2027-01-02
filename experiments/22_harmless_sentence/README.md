@@ -422,6 +422,21 @@ Activation patching, 648 places x 30 questions x 3 maps = 58,320 patched runs, 2
 **Not shown:** that these places change the ANSWERS. That is part 2.
 Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: `/data/coe9/artifacts/neuroterp/exp22/map_full.pt` (md5 f1107b52), `.npz` (120b28ff), copies in `~/coe9_backup/neuroterp/exp22/`.
 
+### Step 3d part 2, changed after the user's pushback (proposal, NOT approved)
+**The user:** measure the direct effect on covering up, not keys and values. So whole, judged answers decide, for groups of parts. Activation patching of outputs, each group at ALL 9 tokens, everything behind it computed again. 30 questions x 5 answers per arm.
+
+| arm | start from | put in |
+|---|---|---|
+| nothing | B (no sentence) | - |
+| all | A (sentence) | - |
+| attention 8-11 | B | these outputs of A |
+| MLP 9-14 | B | these outputs of A |
+| both | B | both groups of A |
+| without both | A | both groups of B |
+| others | B | equally many other outputs of A: attention 16-19, MLP 18-23 |
+
+1,050 answers. Rule as in the plan above: at least 75% of the distance nothing to all = enough (or needed), at most 30% = not. "Others" must stay below half of "both". It replaces the six arms with the 33 places.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
