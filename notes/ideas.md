@@ -857,4 +857,5 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Two readings:** the same token across questions; the same part across the 9 tokens.
 - **Why heads before neurons (1):** only attention can bring something from the sentence to the 9 tokens. An MLP only works on what is already at its token.
 - **Traps:** "common" must mean "matters in many questions", not "is active in many questions". A later template token can copy from an earlier one. The score must be confirmed with whole answers.
+- **Changed (you, 2 Jan):** trace the WHOLE 180-word sentence, it has the stronger effect on covering up (69 to 33%, without the tomatoes part 43%). So the start is the run where the 9 tokens saw no sentence, not the tomatoes run. Claude adds: the same map for the tomatoes sentence beside it, to mark the parts that only notice extra text.
 - *What gets better:* a circuit counted over 30 questions instead of one.
