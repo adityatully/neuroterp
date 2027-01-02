@@ -322,7 +322,7 @@ Three runs per question: the 9 tokens saw the 180-word sentence (A), saw the tom
 **Guesses, Claude / real, covering up (open):** nothing 68/69 (17/9), tomatoes 52/56 (18/17), minus 45/43 (25/31), sentence 31/33 (30/32).
 Files: `results/exp22/split_report.txt`, `split_verdicts.json`, `read_split20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/split_full.json` (md5 04b5096d), `split_alike.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seed 2700000.
 
-## Step 3d: activation patching, a map of blocks x tokens over 30 questions (plan, 2 Jan 2027; "Write the plan"; NOT approved as a run; idea 62)
+## Step 3d: activation patching, a map of blocks x tokens over 30 questions (2 Jan 2027; part 1 approved: "Run part 1"; part 2 not yet; idea 62)
 **Question (the user's):** which parts make the 9 tokens store the change? Are they common (1) across the questions for one token, (2) across the 9 tokens? We trace the WHOLE 180-word sentence, because it has the stronger effect (the user).
 
 **Technique:** activation patching of the OUTPUT of one part at one token. A part = the attention or the MLP of one block. 36 blocks x 2 x 9 tokens = 648 places, in each of the 30 questions. Everything behind the part is computed again (in steps 3 to 3c the keys and values were held fixed; there we saw what the answer reads, here we see what makes it).
