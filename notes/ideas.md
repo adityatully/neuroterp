@@ -861,3 +861,8 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - *What gets better:* a circuit counted over 30 questions instead of one.
 - **Result of part 1 (2 Jan):** 33 common places of 648, the same in nearly all 30 questions: attention 9 and MLP 9 to 14 at the line breaks (tokens 5, 7, 9). The MLPs carry the tomatoes sentence too; attention 8 to 11 stands out for the 180 words. Next: whole answers (part 2), then the heads of attention 8 to 11.
 - **Result of part 2 (2 Jan, whole answers):** MLP 9 to 14 at all 9 tokens: covering up 72 to 33%, 73% of the whole effect. Attention 8 to 11 alone: 62%, not enough. Early parts (control): 74%. The MLPs open the answers but do not make them 180 words long (407). Next: at which tokens, then the neurons of MLP 9 to 14.
+
+### 63. Token by token: each template token has its own job, the same in all questions (yours, 2 Jan; not approved as a run)
+- **Came from:** the map (idea 62). You: the 9 tokens need not share parts; the change may be built step by step from token to token. What must be general is one token's parts across the questions.
+- **How:** first, with whole answers, which token matters: only one of the 9 may look at the sentence (attention ablation). Then, at the tokens that matter, which blocks of attention and MLP (activation patching, put in and set back). Count in how many questions it holds.
+- *What gets better:* a path with an order, token by token, instead of one big group.
