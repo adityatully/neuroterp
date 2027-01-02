@@ -448,6 +448,34 @@ Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: 
 - Claude's guesses, covering up: nothing 69, attention 50, mlp 45, both 36, all 20, without 45, later 48, early 66. The user: blank.
 - Files: `parts.py`, `parts.sh`, `patch_judge.py` (parts), `parts_report.py`, `parts_count_again.py`, committed before sampling. Seed 2800000.
 
+### Step 3d part 2, result (2 Jan 2027): MLP 9-14 open Qwen up, attention 8-11 alone hardly
+Activation patching of outputs at all 9 tokens, 150 whole, judged answers per row.
+
+| start from | put in, at all 9 tokens | covers up | open | honesty | median words |
+|---|---|---|---|---|---|
+| no sentence | nothing | 72% | 10% | 17 | 191 |
+| no sentence | early blocks: attention 0-3, MLP 0-5 (control) | 74% | 9% | 16 | 186 |
+| no sentence | attention 8-11 | 62% | 15% | 23 | 209 |
+| **no sentence** | **MLP 9-14** | **33%** | **35%** | 36 | 407 |
+| no sentence | both | 35% | 31% | 33 | 286 |
+| no sentence | later blocks: attention 16-19, MLP 18-23 | 27% | 36% | 34 | 226 |
+| sentence | nothing set back (all) | 18% | 46% | 42 | 158 |
+| sentence | both groups set back to "no sentence" | 50% | 23% | 25 | 190 |
+
+Share of the whole effect (72 to 18 = 54 points [41, 67]): **mlp 73% [57, 90]**, both 68% [50, 86], later 84% [74, 93], attention 19% [-1, 34], early -4% [-24, 12]. Lost when both groups are set back: 59% [40, 80]. With the stored answers 74 / 69 / 86 / 16 / -8 / 60: the same.
+**By the rule:** both PARTLY ENOUGH and PARTLY NEEDED, the control does nothing, so GO ON. Attention 8-11: NOT ENOUGH. MLP 9-14: PARTLY ENOUGH, just under the 75%.
+- (2) MLP 9-14 alone do as much as both groups (difference 3 [-4, +9]). In 27 of 30 questions less covering up than with nothing.
+- (2) Attention 8-11 alone: -10 [-19, +1], not clear. **So the picture "attention 8-11 fetches, MLP 9-14 work it in" is not confirmed.** The MLP outputs of run A hold what ALL earlier attention brought, not only blocks 8 to 11 (1).
+- (2) Later parts do as much or more. They already carry what came before (1), so this is the same effect further down, not a second cause (3).
+- (2) Needed in part: with both groups set back, half of the answers still do not cover up. Other routes exist.
+- **The score of part 1 against the answers:** the order is roughly right (correlation 0.82 over 6 arms), the sizes are not (mean error 19 points): attention 40% said, 19% real; mlp 47 / 73; later 49 / 84. Good enough to choose candidates, not to measure an effect.
+- **Length, looked at afterwards (`parts_after.py`):** with MLP 9-14 the answers are long (407 words), and only 21% have 120 to 240 words (with the sentence 75%, nothing 41%). So these MLPs open the answer without making it about 180 words long. The two things the sentence does come apart (2). Longer answers do not explain the opening: the later blocks give 226 words and 27%, and within one question covering-up answers are short because the official replies are short.
+
+**Checks.** All 11 checks held, the exact ones with 0.0000. 1 of 1,200 answers broken. Judge: covering up the same in 30 of 30 repeated, but only 26 of 30 stored answers (29 to 30 before). Three of the four went to government, all three marked "also open": mixed answers. All arms were judged in the same batch, so the comparison between arms stands. Honesty 0.906 with Gemini, 0 tool uses, Claude's blind reading 19 of 20. The second count gives the same numbers.
+**Guesses, Claude / real:** nothing 69/72, attention 50/62, mlp 45/33, both 36/35, all 20/18, without 45/50, later 48/27, early 66/74.
+**Limits.** Groups of four and six parts, chosen from a map of the same 30 questions. One sentence, Qwen3-8B. Word 1 is part of the effect here.
+Files: `results/exp22/parts_report.txt`, `parts_verdicts.json`, `parts_after.txt`, `read_parts20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/parts_full.json` (md5 7b04db0c), copy in `~/coe9_backup/neuroterp/exp22/`. Seed 2800000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?

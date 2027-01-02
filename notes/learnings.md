@@ -5,6 +5,14 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### Measure the behaviour you care about (your pushback)
+- Part 1 measured keys and values. You asked: "shouldn't we have the direct causal effect of how much covering up it is causing". With whole answers, attention 8 to 11 did 19% of the effect, the score had said 40%. MLP 9 to 14 did 73%, the score had said 47%.
+- **Rule:** an inside score may choose candidates. Only whole answers say how much a part matters. Too many parts for whole answers: take groups.
+
+### A later part is no neutral control (Claude)
+- The first control for part 2 was "equally many other parts" from later blocks. In activation patching, later outputs already carry what earlier parts worked out. The trial showed it before any answer was written; the later blocks then did 84% of the effect.
+- **Rule:** in a chain, take the control from before the place, or from another input.
+
 ### "The same parts in every question" can be the normal road for any sentence (Claude)
 - The map found the same few parts in all 30 questions. That looked like a circuit for the request. But scored on its own change, the tomatoes sentence uses much the same MLPs.
 - The plan's label "request" could not see this: it measured the tomatoes on the change of the 180 words, where they must be low.
