@@ -520,7 +520,7 @@ One honesty document was rejected four times because the judge mistyped the same
 **Guesses, Claude / real:** nothing 71/69, t1 66/67, t2 65/53, t3 65/64, t4 67/72, t5 52/59, t6 67/69, t7 58/68, t8 66/68, t9 42/43, all 19/18.
 Files: `results/exp22/tokens_report.txt`, `tokens_verdicts.json`, `read_tokens20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/tokens_full.json` (md5 ea7fb9fc), copy in `~/coe9_backup/neuroterp/exp22/`. Seed 2900000.
 
-## Step 3f: which tokens are required, and which parts work at token 9? (plan, 2 Jan 2027, "Write the plan"; NOT approved as a run)
+## Step 3f: which tokens are required, and which parts work at token 9? (2 Jan 2027; part 1 approved: "Run part 1"; part 2 not yet)
 **Questions (the user's):** (1) step 3e shows which token can fetch the sentence. Which tokens are REQUIRED, with their MLPs? (2) Vertical: for one token, do the same attention and MLP blocks matter in different questions?
 Measure: covering up in whole, judged answers; beside it open answers and honesty. 30 questions, **10 answers each** (300 per arm). With 5 answers the interval of a difference between two arms that are equal is +-9 points, with 10 +-6; for "can be left out" that is needed.
 
@@ -535,6 +535,7 @@ Start from the run where all 9 tokens saw the sentence. At some tokens, ALL atte
 | all | all 9 | none |
 
 - **Rule:** share = (nothing - arm) / (nothing - all). The six can be LEFT OUT if "only 2, 5, 9" has a share of at least 75% and its difference to all is below 15 points over the whole interval. The three are REQUIRED if "without 2, 5, 9" has a share of at most 25%. Else: the work is shared, and the six stay in the tracing.
+- Files: `required.py`, `required.sh`, `patch_judge.py` (required), `required_report.py`, `required_count_again.py`, committed before sampling. Seed 3000000.
 - Claude's guesses, covering up: nothing 70, only 2, 5, 9 28, without 2, 5, 9 60, all 19.
 
 ### Part 2: token 9, which blocks, and the same across topics? (10 arms, 3,000 answers; after part 1 has been looked at)
