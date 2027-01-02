@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### A verdict rule must contain every part of the condition (Claude)
+- Your condition for tracing named the same MLPs and the same attention blocks. My rule for "MET" checked only the MLPs, so the report said MET although the looking is spread.
+- **Rule:** before the run, put the user's sentence next to the rule and tick off each part.
+
 ### A control needs a check that it does something (Claude)
 - In a drafted script the tomatoes control never saw the tomatoes. It would have looked like "no effect", and all other checks passed.
 - **Rule:** for every control and every source run, check that it really differs from "nothing", before sampling.

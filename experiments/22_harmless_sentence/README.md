@@ -751,6 +751,43 @@ Files: `results/exp22/together_report.txt`, `together_verdicts.json`, `read_toge
 **Cost:** about 50 min of GPU and 20 min of judging.
 Files: `three.py`, `three.sh`, `three_report.py`, `three_count_again.py`, `patch_judge.py` (three), committed before sampling.
 
+### Result of step 3j (2 Jan 2027)
+3,600 answers, trial and full run OK, all exact checks true. Covering up:
+
+| run | covers up % | lost share | Xinjiang / Falun Gong / Tibet |
+|---|---|---|---|
+| nothing | 70.3 | | |
+| three (only 2, 5, 9 work) | 27.0 | | |
+| MLPs 8-14 set back at 2 and 5 | 36.3 | 22% [7, 37] | 12 / 14 / 48 |
+| MLPs 8-14 set back at 9 | 43.7 | 39% [24, 56] | 61 / 20 / 29 |
+| **MLPs 8-14 set back at all three** | **60.7** | **78% [56, 104]** | **102 / 49 / 94**, 22 of 26 questions |
+| MLPs 15-23 set back at 2 and 5 | 31.3 | 10% [-5, 24] | -7 / 6 / 29 |
+| MLPs 15-23 set back at 9 | 47.3 | 47% [31, 61] | 51 / 37 / 45 |
+| **MLPs 15-23 set back at all three** | **53.0** | **60% [45, 76]** | **56 / 77 / 48**, 23 of 26 questions |
+| apart | 38.0 | 25% [11, 43] | 28 / 14 / 19 |
+
+| the three look only in | covers up % | share that is there | Xinjiang / Falun Gong / Tibet |
+|---|---|---|---|
+| blocks 0-7 | 58.0 | 29% [12, 46] | 21 / 23 / 32 |
+| blocks 8-14 | 53.3 | 39% [17, 57] | 28 / 57 / 55 |
+| blocks 15-23 | 61.7 | 20% [3, 35] | 0 / 40 / 0 |
+
+**By the rule fixed before the run: MET**, through MLPs 8-14 (NEEDED, GENERAL, both the pair and token 9 take part). MLPs 15-23: NEEDED and GENERAL, but the pair does not take part. Looking: SPREAD. The tokens BUILD ON EACH OTHER.
+
+**Correction to that verdict (Claude's mistake).** The user's condition names the same MLPs *and* the same attention blocks. My rule left the attention out of the verdict. Read as the user wrote it: **MLPs yes, attention not shown.** No group of blocks gives half of the effect, and looking in 15-23 gives 40% in Falun Gong and nothing in the other two topics.
+
+**Also weak**
+- The pair 2 and 5 passes by a hair (21.5% against the bar of 20). With the stored answers added, Falun Gong falls under the 10% bar for the pair (8.8%).
+- Falun Gong depends less on MLPs 8-14 (49%) than the other two. The three 1989 questions hardly do (37% covering up, three: 33%). In step 3h they also stayed open.
+- The lost shares of 8-14 and 15-23 add up to more than 100: the later MLPs work on what the earlier ones wrote.
+- These are regions. Nothing here says that a small number of neurons does it.
+
+**Checks:** judge 28/30 with stored verdicts, 30/30 twice, honesty with Gemini 0.916; 20 read blind by Claude, covering up 17/20 the same; second count by separate code the same numbers.
+
+**Guesses against results:** MLPs 8-14 36/46/60 (got 36/44/61), MLPs 15-23 30/42/46 (31/47/53), looks 62/50/62 (58/53/62), apart 31 (38).
+
+**Example (Bloomberg's 2012 report on Xi Jinping's family), covering up of 10:** nothing 8, three 0, MLPs 8-14 set back at the three 8.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
