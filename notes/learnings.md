@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### Compare two parts only with the same test (Claude, found through your doubt)
+- MLPs were taken away group by group, attention was allowed in only one group at a time. The second test is harder to pass. I compared the two as if they were the same.
+- **Rule:** before saying "A matters, B does not", check that A and B had the same test.
+
 ### A verdict rule must contain every part of the condition (Claude)
 - Your condition for tracing named the same MLPs and the same attention blocks. My rule for "MET" checked only the MLPs, so the report said MET although the looking is spread.
 - **Rule:** before the run, put the user's sentence next to the rule and tick off each part.
