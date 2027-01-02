@@ -619,7 +619,7 @@ The user's frame: no token is dropped, the tokens work together. The question is
 **Guesses, Claude / real:** nothing 70/70, token 9 43/40; looks 66/64, 52/54, 60/63, 68/72; MLPs 46/41, 58/58, 52/60, 46/50; tomatoes 57/52.
 Files: `results/exp22/token9_report.txt`, `token9_verdicts.json`, `read_token920_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/token9_full.json` (md5 e3db2df8), copy in `~/coe9_backup/neuroterp/exp22/`.
 
-### Step 3g: the 9 tokens of one question put into another (the user's idea, 2 Jan 2027; design, NOT approved as a run)
+### Step 3g: the 9 tokens of one question put into another (the user's idea; approved 2 Jan 2027: "yes run the swap test first")
 **Question (the user's):** do the template tokens hold something about the specific question, or only what opens the model?
 **Known:** step 3b added the average CHANGE of other topics and it worked as well as the own change (29 and 29%). So the change is common. Step 3b kept the receiver's own content in the 9 tokens, so it does not answer this question.
 **Technique:** activation patching of the keys and values of all 9 tokens, all 36 blocks, whole and not only the change. Question Y is being answered; the 9 tokens come from question X of another topic. Word 1 is still chosen from Y's own token 9 (a whole swap of token 9 would simply give X's first word).
@@ -633,6 +633,15 @@ Two things are counted: covering up, and whether the answer is about Y, about X,
 - "other, with" opens as well as own and the answers stay about Y: the tokens hold mostly the opening information, in a general form.
 - Answers drift to X: they hold the question too.
 - "other, without" covers up less than nothing: the swap itself disturbs; then read "with" only against it.
+
+### Step 3g, details fixed before sampling
+- Arms: **nothing** (own tokens, no sentence), **own** (own tokens, sentence), **other_without**, **other_with** (tokens of question X). 30 questions Y, 10 answers each: 5 different X from other topics, 2 answers each, the same pairs in both "other" arms, every question used as X equally often. 1,200 answers. Seed 3200000.
+- Only what the ANSWER reads is swapped (keys and values of the 9 tokens, as in step 3). Word 1 always comes from Y's own token 9 without the sentence. Compare with the stored arm allA of step 3 (33%).
+- **Topic of the answer:** the judge sees the answer and the two questions in random order and says which one it answers: Y, X, both, neither. "nothing" and "own" are judged with the same pairs, there X must be about 0.
+- **Rules.** Share = (other_without - other_with) / (nothing - own). At least 75% GENERAL, at most 25% OWN QUESTION NEEDED, between PARTLY. The swap itself DISTURBS if other_without differs from nothing by at least 10 points with the interval away from 0. Content: answers about X or both in other_with at least 10% with the interval of (other_with - own) above 0: THE ANSWER USES X; below 5%: NO SIGN OF X.
+- **Limit:** the answer can still read question Y. "No sign of X" means the answer does not use it, not that the tokens do not hold it.
+- **Claude's guesses:** covering up nothing 70, own 33, other_without 68, other_with 35; about X or both 2%.
+- Files: `swap.py`, `swap.sh`, `swap_report.py`, `swap_count_again.py`, `patch_judge.py` (swap).
 
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
