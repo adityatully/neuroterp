@@ -866,3 +866,4 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **Came from:** the map (idea 62). You: the 9 tokens need not share parts; the change may be built step by step from token to token. What must be general is one token's parts across the questions.
 - **How:** first, with whole answers, which token matters: only one of the 9 may look at the sentence (attention ablation). Then, at the tokens that matter, which blocks of attention and MLP (activation patching, put in and set back). Count in how many questions it holds.
 - *What gets better:* a path with an order, token by token, instead of one big group.
+- **Result of the first step (2 Jan, exp 22 step 3e):** token 9 alone 69 to 43% covering up (52% of the effect), token 2 alone 53% (31%), token 5 59% (21%, not clear by the rule), the other six about nothing. Next: the parts at token 9; tokens 2, 5 and 9 together against the other six.

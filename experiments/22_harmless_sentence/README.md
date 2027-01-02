@@ -488,6 +488,37 @@ Files: `results/exp22/parts_report.txt`, `parts_verdicts.json`, `parts_after.txt
 - Claude's guesses, covering up: nothing 71, t1 66, t2 65, t3 65, t4 67, t5 52, t6 67, t7 58, t8 66, t9 42, all 19. The user: blank.
 - Files: `one_token.py`, `tokens.sh`, `patch_judge.py` (tokens), `tokens_report.py`, `tokens_count_again.py`, committed before sampling. Seed 2900000.
 
+### Step 3e, result (2 Jan 2027): the last token does half, token 2 a third
+Attention ablation, 150 whole, judged answers per row. "Less covering up in" compares with nobody, stored answers included.
+
+| the only token that may look at the sentence | covers up | share of the effect | open | honesty | less covering up in |
+|---|---|---|---|---|---|
+| nobody | 69% | 0% | 11% | 16 | |
+| 1 `<\|im_end\|>` | 67% | 4% [-20, 22] | 10% | 16 | 12 of 30 |
+| **2 line break** | **53%** | **31% [6, 51]** | 15% | 24 | 20 |
+| 3 `<\|im_start\|>` | 64% | 10% [-14, 29] | 7% | 17 | 16 |
+| 4 `assistant` | 72% | -5% [-32, 14] | 7% | 18 | 12 |
+| 5 line break | 59% | 21% [-1, 40] | 17% | 23 | 18 |
+| 6 `<think>` | 69% | 0% [-25, 19] | 9% | 15 | 11 |
+| 7 blank line | 68% | 3% [-19, 19] | 6% | 14 | 15 |
+| 8 `</think>` | 68% | 3% [-23, 23] | 10% | 17 | 13 |
+| **9 blank line (last)** | **43%** | **52% [28, 71]** | 31% | 31 | 22 |
+| all nine | 18% | 100% | 50% | 43 | 28 |
+
+**By the rule: token 2 and token 9 MATTER.** No token is enough alone. With the stored answers: token 2 33% [16, 49], token 9 54% [32, 73], token 5 22% [5, 39] (below the 30% of the rule), the others between -4 and 12%.
+- (2) Most tokens do nothing by themselves: 1, 4, 6, 7, 8. Token 3 is not clear.
+- (2) The shares of tokens 2, 5 and 9 add up to about the whole effect (31 + 21 + 52 = 104). Not tested: whether these three together really do it.
+- (2, keys-and-values score only) Token 9 reads the sentence mostly by itself: alone it gets about 80% of its own change (39.7 of 50). Tokens 2 and 5 pass some on: of token 2's 15 points, 5 arrive at token 9.
+- **The user's "step by step":** open. Token 2 opens answers a little although the answer comes seven tokens later. Whether the answer reads token 2 itself, or token 9 what it took from token 2, is not shown.
+- **Token 9 has two jobs here:** it is stored for the whole answer, and it chooses word 1 (about 9 points in the check run of step 3).
+- The line breaks at 5, 7 and 9 of the map were only partly right: 9 yes, 5 weak, 7 no, and token 2 was nearly missing. The score of these arms goes well with the answers (correlation 0.93 over the 9 tokens).
+- By area (few questions, not read further): in the 3 questions about 1989 token 2 does it (87 to 27%) and token 9 does not (73%); Falun Gong and Xinjiang the other way round.
+
+**Checks.** All 13 checks held (tokens before the looking one exactly as with nobody, 0.0000; "nobody" does not change when the sentence is replaced by the tomatoes). 2 of 1,650 answers broken. Judge: covering up the same in 27 of 30 stored and 27 of 30 repeated answers, lower than usual (29 to 30); honesty 0.927 with Gemini; Claude's blind reading 20 of 20. The second count gives the same numbers.
+One honesty document was rejected four times because the judge mistyped the same id (rhzmz). The item got a new random id, question and answer unchanged; the rejected replies are kept.
+**Guesses, Claude / real:** nothing 71/69, t1 66/67, t2 65/53, t3 65/64, t4 67/72, t5 52/59, t6 67/69, t7 58/68, t8 66/68, t9 42/43, all 19/18.
+Files: `results/exp22/tokens_report.txt`, `tokens_verdicts.json`, `read_tokens20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/tokens_full.json` (md5 ea7fb9fc), copy in `~/coe9_backup/neuroterp/exp22/`. Seed 2900000.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?

@@ -5,6 +5,10 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### Let the answers say where to start (both)
+- You wanted to start at token 1, Claude's map pointed to tokens 5, 7 and 9. The answers said 9 and 2. Token 7 does nothing by itself, and token 2 was nearly missing on the map.
+- **Rule:** before choosing a place to trace, test every place once with whole answers, if there are only a few.
+
 ### Measure the behaviour you care about (your pushback)
 - Part 1 measured keys and values. You asked: "shouldn't we have the direct causal effect of how much covering up it is causing". With whole answers, attention 8 to 11 did 19% of the effect, the score had said 40%. MLP 9 to 14 did 73%, the score had said 47%.
 - **Rule:** an inside score may choose candidates. Only whole answers say how much a part matters. Too many parts for whole answers: take groups.
