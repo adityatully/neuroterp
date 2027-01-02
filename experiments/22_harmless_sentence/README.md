@@ -679,6 +679,40 @@ Files: `results/exp22/swap_report.txt`, `swap_verdicts.json`, `read_swap20_claud
 - Cost: 3,000 answers, about 45 min of GPU and 20 min of judging.
 - Files: `together.py`, `together.sh`, `together_report.py`, `together_count_again.py`, `patch_judge.py` (together), committed before sampling. Seed 3300000.
 
+### Step 3h, result (2 Jan 2027): MLPs 8-14 are the shared part, the looking is spread over blocks 0-23
+300 whole, judged answers per row. Looks: share of the effect that is there. Set back: share that is LOST.
+
+| all nine tokens | covers up | share [95%] | Xinjiang | Falun Gong | Tibet | helps in (of 28) | token 9 alone |
+|---|---|---|---|---|---|---|---|
+| nothing / all | 72% / 20% | | 77 / 11% | 80 / 36% | 53 / 10% | | |
+| look only in 0-7 | 60% | 22% [6, 38] | 10% | 23% | 27% | 18 | 20% |
+| look only in 8-14 | 50% | 43% [24, 60] | 29% | 53% | 53% | 20 | 53% |
+| look only in 15-23 | 62% | 19% [7, 31] | 9% | 33% | 3% | 18 | 25% |
+| look only in 24-35 | 70% | 3% [-8, 13] | 5% | 0% | 3% | 10 | -5% |
+| MLPs 0-7 set back | 23% | 6% [-2, 15] | 5% | 15% | -3% | 9 | 2% |
+| **MLPs 8-14 set back** | **59%** | **75% [55, 94]** | 97% | 48% | 93% | 25 | 60% |
+| MLPs 15-23 set back | 40% | 39% [25, 54] | 41% | 45% | 43% | 22 | 66% |
+| MLPs 24-35 set back | 28% | 16% [1, 30] | 20% | 8% | 0% | 14 | 33% |
+
+**By the rules:** MLPs 8-14 COUNT and are GENERAL (all three topics usable this time). No group of looks reaches 50%: the fetching is SPREAD. With the stored answers of the two ends: the same.
+- (2) MLPs 8-14 at the template tokens are needed in Xinjiang, Falun Gong and Tibet, in 25 of the 28 questions that the sentence helps. Falun Gong loses half, the other two nearly all.
+- (2) MLPs 15-23 help in every topic by about the same amount (41, 45, 43%), but less than at token 9 alone (39 against 66%). The other tokens make up for a part of it (3).
+- (2) The looks in 0-7, 8-14 and 15-23 each do a part (22 + 43 + 19 = 84%), 24-35 nothing.
+- Exception: the 3 questions about 1989 open just as well without MLPs 8-14 (23 against 20%). Too few to read, but not hidden.
+- Length: with MLPs 8-14 set back the answers still get shorter at the long end (90% are under 260 words; nothing 447, all 221), while the covering up returns. A hint that the length goes another way (3); in step 3d these MLPs opened without the length.
+
+**Checks.** Trial and full run: all held. No broken answers. Judge: 29 of 30 stored and 30 of 30 repeated the same, honesty 0.920 with Gemini; Claude blind 18 of 20. Second count the same. One honesty document was rejected three times for the same mistyped id; the item got a new id, text unchanged.
+**Guesses, Claude / real:** nothing 70/72, all 18/20; looks 55/60, 32/50, 50/62, 68/70; MLPs 22/23, 45/59, 42/40, 25/28. Too much expected from looking in 8-14, too little from MLPs 8-14.
+Files: `results/exp22/together_report.txt`, `together_verdicts.json`, `read_together20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/together_full.json` (md5 7cfd036b), copy in `~/coe9_backup/neuroterp/exp22/`.
+
+## Step 3i: MLPs 8-14, token by token (plan, 2 Jan 2027; order agreed, NOT approved as a run)
+**Question (the user's):** for each template token, is its part needed, and is it the same across questions?
+**Technique:** activation patching. All 9 tokens look at the sentence. At ONE token the MLP 8-14 outputs are set back to the run without the sentence, the other 8 tokens work. 9 arms, one per token, and the two ends: 11 arms, 3,300 answers.
+- **Rule:** lost share = (arm - all) / (nothing - all). A token COUNTS at 20% or more with the interval above 0 (all nine together lose 75%). GENERAL as in step 3h, with at least 15% in every usable topic.
+- **If no token counts:** the tokens can replace each other. Then the reverse: only ONE token keeps its MLPs 8-14, the other eight are set back.
+- Claude's guesses, covering up: nothing 71, all 19; token 9 32, token 2 26, token 5 26, token 7 23, the others 20 to 21.
+- **After it:** the seven MLPs one by one at the tokens that count, then neurons (one main job, types 1/2/3, per sign).
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
