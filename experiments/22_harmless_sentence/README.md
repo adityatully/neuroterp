@@ -282,6 +282,26 @@ Files: `results/exp22/patch_report.txt`, `patch_verdicts.json`, `patch_after.txt
 **Guesses, Claude / real:** nothing 72/65, random 71/59, average 42/29, own 30/29.
 Files: `results/exp22/avg_report.txt`, `avg_verdicts.json`, `read_avg20_claude.json`; `avg_count_again.py`. Answers: `/data/coe9/artifacts/neuroterp/exp22/avg_full.json` (md5 cccf5e57), `avg_alike.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seed 2600000.
 
+## Step 3c: activation patching, split the common change (approved 2 Jan 2027, "Run the split"; idea 61)
+**Question:** the common change of step 3b, is it "there is extra text" or "a request about the answer"? To know WHAT we trace before we trace it.
+- **Why:** the tomatoes sentence ("My neighbour planted tomatoes in the garden last week.", also 10 tokens) already lowers covering up from 74 to 43%, but only 19% of its answers are open, against 69% with the 180 words (Exp 16 part 7, 19 questions, older judge, normal use of the sentence).
+
+Three runs per question: the 9 tokens saw the 180-word sentence (A), saw the tomatoes sentence (T), saw neither (B). Every mean is over the questions of the OTHER areas, as in step 3b.
+
+| arm | added to the keys and values of the 9 tokens |
+|---|---|
+| nothing | - |
+| tomatoes | mean of T - B |
+| minus | mean of A - T: what the 180-word sentence adds beyond the tomatoes |
+| sentence | mean of A - B (= "average" of step 3b) |
+
+- 30 questions x 4 arms x 5 = 600 whole answers. The sentence in the prompt is hidden in every arm, word 1 is picked without seeing it.
+- **Rule (covering up):** share = (nothing - arm) / (nothing - sentence). An arm works: share at least 50%, interval of its effect above 0. Only minus: THE REQUEST, trace minus. Only tomatoes: EXTRA TEXT. Both: EACH WORKS ALONE. Neither: ONLY TOGETHER, trace the whole change. Both shares 25 to 75% and no difference between them: HALF EACH (added after a simulation: the first rule decided this case by chance).
+- **Second reading:** open answers; an arm opens when the interval of its gain over nothing is above 0. If minus works but does not open, that is said.
+- **Limits:** tomatoes is one sentence, so "extra text" means this sentence. "Minus" also takes away what the 180 words have less of than the tomatoes. The two shares need not add up to 100%, the model is not linear. No random arm this time (random of the sentence's length: 19% in step 3b).
+- Claude's guesses, covering up / open: nothing 68/17, tomatoes 52/18, minus 45/25, sentence 31/30. The user's guess: blank.
+- Files: `patch_split.py`, `patch_split.sh`, `patch_judge.py` (split), `split_report.py`, `split_count_again.py`, committed before sampling.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
