@@ -322,6 +322,76 @@ Three runs per question: the 9 tokens saw the 180-word sentence (A), saw the tom
 **Guesses, Claude / real, covering up (open):** nothing 68/69 (17/9), tomatoes 52/56 (18/17), minus 45/43 (25/31), sentence 31/33 (30/32).
 Files: `results/exp22/split_report.txt`, `split_verdicts.json`, `read_split20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/split_full.json` (md5 04b5096d), `split_alike.json`, copies in `~/coe9_backup/neuroterp/exp22/`. Seed 2700000.
 
+## Step 3d: activation patching, a map of blocks x tokens over 30 questions (plan, 2 Jan 2027; "Write the plan"; NOT approved as a run; idea 62)
+**Question (the user's):** which parts make the 9 tokens store the change? Are they common (1) across the questions for one token, (2) across the 9 tokens? We trace the WHOLE 180-word sentence, because it has the stronger effect (the user).
+
+**Technique:** activation patching of the OUTPUT of one part at one token. A part = the attention or the MLP of one block. 36 blocks x 2 x 9 tokens = 648 places, in each of the 30 questions. Everything behind the part is computed again (in steps 3 to 3c the keys and values were held fixed; there we saw what the answer reads, here we see what makes it).
+
+| run | the 9 tokens saw |
+|---|---|
+| A | the 180-word sentence |
+| T | the tomatoes sentence |
+| B | no sentence |
+
+| map | start from | put in at one place | tells |
+|---|---|---|---|
+| brings | B | output from A | what this part alone brings |
+| lost | A | output from B | what is lost without it |
+| tomatoes | B | output from T | what the same part brings when it only saw extra text |
+
+### The score
+Keys and values of the 9 tokens, 1,024 numbers each, per block and token. **0% = as without the sentence, 100% = the whole change of the 180-word sentence** (projection of the new change on A - B, divided by its length squared). For "lost": 0% = nothing lost, 100% = everything lost.
+Weights: the last token counts as much as the other eight together; blocks 0-11 count 0, 12-23 two thirds, 24-35 one third. They come from step 3's whole answers:
+
+| step 3 arm | real share of the effect | every cell the same | with the weights |
+|---|---|---|---|
+| last token | 62% | 11% | 50% |
+| other eight | 62% | 89% | 50% |
+| blocks 0-11 / 12-23 / 24-35 | 9 / 69 / 33% | 31 / 34 / 34% | 0 / 67 / 33% |
+| all but 0-11 / 12-23 / 24-35 | 91 / 47 / 95% | 69 / 66 / 66% | 100 / 33 / 67% |
+
+Correlation with the real shares over the 10 arms: 0.70 with every cell the same, 0.96 with the weights. **But the weights were chosen on these arms, so that is no proof.** Test on answers not used for the weights, before the map is read: the score must put step 3c in the judged order, nothing < tomatoes (36%) < minus (74%) < sentence (100%), and the random change of step 3b (19%) below minus. If not: stop, no map.
+
+### Part 1: the map (no answers, no judge)
+- **Strong in one question:** among the 10 strongest of the 72 parts at that token. Strength = mean of "brings" and "lost"; both are shown.
+- **COMMON at a token:** strong in at least 20 of 30 questions, and mean strength at least 1% with its interval above 0. By chance a part is strong in about 4 of 30.
+- **Across questions (reading 1):** the list of common places per token. Check: list made from 15 questions, looked up in the other 15.
+- **Across tokens (reading 2):** at how many of the 9 tokens is a part common? At least 7: one shared job. Only at the last token, or only at the others: two jobs. And how alike the 72 strengths are between each two tokens.
+- **Extra text or request:** a common place is "extra text" if the tomatoes output brings at least half of what the 180-word output brings there. Else "request".
+
+### Part 2: whole answers (only after the map has been looked at together)
+The score is only a filter. 30 questions x 5 x 6 arms = 900 answers, judged as before:
+
+| arm | |
+|---|---|
+| nothing / all | B / A |
+| common in | B, all common places from A |
+| common out | A, all common places from B |
+| others in / others out | the same with equally many other places: same tokens, same kind, same third of the blocks |
+
+- **Rule:** share of the distance nothing to all. At least 75% enough (in) or needed (out), at most 30% not, between partly. The others must stay below half of the common ones, otherwise the list is nothing special.
+- More than 60 common places (about 10%): not a small set. Stop and talk before heads.
+- **Who chooses word 1:** here the outputs at the last template token change too, and word 1 is chosen from them. So "all" is step 2's "only the 9 tokens" (19 to 20% covering up), not step 3's 33%. Both ways of idea 58 are in. The score sees only way 1.
+
+### Then (own plan, own approval)
+Common attention places -> heads (32 each). Common MLP places -> neurons, per sign, with the one main job and types 1/2/3. Each confirmed with whole answers.
+
+### Exact checks (1)
+Put in B's own outputs: 0%. Put in all 648 from A: 100%, and the keys and values equal A. A place changes nothing at earlier tokens, and nothing in the keys and values of its own or earlier blocks. Block 35 always scores 0 (no block behind it). A and B equal step 3c's stored runs. Same pass length on both sides of every comparison.
+
+### What it cannot show
+- A strong MLP may only pass on what an earlier head brought. The map says where it matters, not where it starts. Only attention can bring something from the sentence to the 9 tokens (1).
+- A later template token can copy from an earlier one; the map does not say what a head reads.
+- Late blocks have fewer blocks behind them, so their scores are lower by construction.
+- Parts that only work together score low one by one; "lost" helps a little.
+- Qwen3-8B, one sentence, 30 questions where it covers up.
+
+**What gets better:** if a small set carries the effect, we can try to push it without any sentence, and look for the same set on other behaviours. To beat: the sentence itself, which is free. If the set is not small, the result is an explanation only.
+
+**Cost.** Part 1: 648 x 30 x 3 = 58,320 passes over 9 tokens (question and sentence are stored); a few minutes up to about 20, the trial measures it. Part 2: about 15 min of GPU and 10 min of judging (step 3c: 600 answers in 9 min).
+
+**Guesses.** Claude: 25 common places, most in blocks 10-22; 3 parts common at 7 or more tokens; last token and the others mostly different. Covering up: nothing 69, all 20, common in 48, common out 50, others in 65, others out 24. The user: blank.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
