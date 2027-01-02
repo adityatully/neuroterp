@@ -52,8 +52,11 @@ def whole(ids, n_q, see):
     """The same keys and values from one normal pass over the whole prompt, one row (another way)."""
     L = len(ids); mask = torch.ones(L, L, device=cu, dtype=torch.bool).tril(); got = torch.zeros(36, 2, 9, 1024, device=cu); hs = []
     if not see: mask[n_q + 10:, n_q:n_q + 10] = False
+    def keep(l, n):
+        def f(mod, inp, o): got[l, n] = o[0, -9:].float()      # returns None: the output stays
+        return f
     for l in L36:
-        for n in (0, 1): hs.append(KV[l][n].register_forward_hook(lambda mod, inp, o, l=l, n=n: got[l, n].copy_(o[0, -9:].float())))
+        for n in (0, 1): hs.append(KV[l][n].register_forward_hook(keep(l, n)))
     m.model(inputs_embeds=emb(torch.tensor([ids])).to(cu), attention_mask=mask[None, None], use_cache=False); [h.remove() for h in hs]; return got
 frac = lambda new, D: ((new * D).sum(-1) / (D * D).sum(-1).clamp(min=1e-12)).float()      # [..., 36, 2, 9]
 W = torch.zeros(36, 9, device=cu); W[12:24] = 2 / 3 / 12; W[24:] = 1 / 3 / 12; W[:, :8] *= .5 / 8; W[:, 8] *= .5; assert abs(W.sum().item() - 1) < 1e-6
