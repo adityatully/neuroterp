@@ -850,3 +850,11 @@ belong to several circuits, so a vector that uses it may have several effects (i
 - **How:** activation patching as in step 3b, with the average change of the tomatoes sentence (same length, 10 tokens), and with the 180-word average minus the tomatoes average. Against nothing and the 180-word average. Look at open answers too, not only at covering up.
 - *What gets better:* we trace only the part that opens the answers.
 - **Result (2 Jan, exp 22 step 3c):** mostly THE REQUEST. Covering up: nothing 69%, tomatoes 56, 180 words minus tomatoes 43, 180 words 33; open 9, 17, 31, 32. So idea 60 should trace "180 words minus tomatoes".
+
+### 62. A map of components x tokens x questions: what is common? (yours, 2 Jan; takes the place of the block cuts in idea 60; not approved as a run)
+- **Came from:** the common change is there in most questions. You: use activation patching to find blocks, heads and neurons, and see if some are common to all 9 tokens, or common across the questions for one token.
+- **How:** start from the tomatoes run. Put in one part's output from the 180-word run (attention or MLP of one block, at one of the 9 tokens): 36 x 2 x 9 = 648 parts, in each of the 30 questions. Score: how far the 9 tokens' keys and values move towards the 180-word run. Then split the strong attention parts into heads and the strong MLP parts into neurons.
+- **Two readings:** the same token across questions; the same part across the 9 tokens.
+- **Why heads before neurons (1):** only attention can bring something from the sentence to the 9 tokens. An MLP only works on what is already at its token.
+- **Traps:** "common" must mean "matters in many questions", not "is active in many questions". A later template token can copy from an earlier one. The score must be confirmed with whole answers.
+- *What gets better:* a circuit counted over 30 questions instead of one.
