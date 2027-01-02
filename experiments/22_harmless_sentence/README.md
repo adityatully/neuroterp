@@ -433,16 +433,19 @@ Files: `results/exp22/map_report.txt`, `map_common.json`, `map_after.txt`; raw: 
 | MLP 9-14 | B | these outputs of A |
 | both | B | both groups of A |
 | without both | A | both groups of B |
-| others | B | equally many other outputs of A: attention 16-19, MLP 18-23 |
+| later | B | later outputs of A: attention 16-19, MLP 18-23 |
+| early | B | the control, equally many early outputs of A: attention 0-3, MLP 0-5 |
 
-1,050 answers. Rule as in the plan above: at least 75% of the distance nothing to all = enough (or needed), at most 30% = not. "Others" must stay below half of "both". It replaces the six arms with the 33 places.
+1,200 answers. Rule as in the plan above: at least 75% of the distance nothing to all = enough (or needed), at most 30% = not. "Early" must stay below half of "both". It replaces the six arms with the 33 places.
 - **Order agreed with the user:** 1 which parts (all 9 tokens at once, this run), 2 at which tokens, 3 which heads and neurons, 4 what they look at and write. Each step only inside a group that worked.
 - **Why these groups:** strongest in the map. MLP 9-14 is clear; the edges of attention 8-11 are a judgement (attention 14 brings 10%, attention 8 9%).
-- **Go on** into a group if "both" is at least partly enough or partly needed, and "others" stays below half of it. Else the map pointed to the wrong place: try the other blocks the same way.
+- **Go on** into a group if "both" is at least partly enough or partly needed, and "early" stays below half of it. Else the map pointed to the wrong place: try the other blocks the same way.
+- **Changed in the trial, before any answer was written:** the plan's control was "others" = attention 16-19 and MLP 18-23. The score put it at 49%, nearly as high as "both" (55%). Later parts are not neutral: their outputs in A already carry what earlier parts worked out (1). So this arm is now called "later", and the control is "early". 150 answers more.
+- **What the score said (share of the effect), before any answer:** attention 40%, mlp 48, both 55, later 49, lost without both 62.
 - **Word 1** is chosen from the patched last token, so "all" is step 2's "only the 9 tokens" (19 to 20% there), not step 3's 33%.
 - **The score of part 1 makes its prediction for each arm before any answer is written.** So we see if it may be trusted.
 - A group of MLPs taken from A also carries what earlier attention brought (1). So "mlp" alone can work without attention 8-11 being put in.
-- Claude's guesses, covering up: nothing 69, attention 50, mlp 45, both 36, all 20, without 45, others 60. The user: blank.
+- Claude's guesses, covering up: nothing 69, attention 50, mlp 45, both 36, all 20, without 45, later 48, early 66. The user: blank.
 - Files: `parts.py`, `parts.sh`, `patch_judge.py` (parts), `parts_report.py`, `parts_count_again.py`, committed before sampling. Seed 2800000.
 
 ## Step 4: can we use it? (only with a clear place from step 3)

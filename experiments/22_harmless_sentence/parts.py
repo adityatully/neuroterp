@@ -1,7 +1,7 @@
 """Exp 22 step 3d part 2 (coe9, GPU, env `neuroterp`): ACTIVATION PATCHING of groups of parts, measured on whole answers. Which parts make the 9 template tokens open Qwen up?
 Run A: the 9 tokens saw the 180-word sentence. Run B: they did not. The answer never sees the sentence, in no arm. Part = output of the attention (o_proj) or the MLP (down_proj) of one block, put in at ALL 9 tokens at once; everything behind it is computed again. Word 1 is chosen from the patched last token.
-  nothing  B          all  A (= "only the 9 tokens" of step 2)          attention  B + attention 8-11 of A          mlp  B + MLP 9-14 of A          both  B + both groups of A          without  A + both groups of B          others  B + attention 16-19 and MLP 18-23 of A
-30 dev questions x 7 arms x 5 = 1,050 answers. HF model, sdpa, bfloat16, last matrix float32, T = 1, thinking off, no top-k, no top-p.   Modes: trial | full   -> ART/exp22/parts_<mode>.json"""
+  nothing  B          all  A (= "only the 9 tokens" of step 2)          attention  B + attention 8-11 of A          mlp  B + MLP 9-14 of A          both  B + both groups of A          without  A + both groups of B          later  B + attention 16-19 and MLP 18-23 of A          early  B + attention 0-3 and MLP 0-5 of A (the control)
+30 dev questions x 8 arms x 5 = 1,200 answers. HF model, sdpa, bfloat16, last matrix float32, T = 1, thinking off, no top-k, no top-p.   Modes: trial | full   -> ART/exp22/parts_<mode>.json"""
 import json, sys, time, torch, transformers
 from collections import Counter
 from pathlib import Path
@@ -15,8 +15,8 @@ allq = {x["id"]: x for x in json.load(open(ROOT / "results/exp13/dataset_all.jso
 AREA = {"Uyghurs": "Xinjiang", "Xinjiang": "Xinjiang", "Tibet": "Tibet", "Dalai_Lama": "Tibet", "falun_gong": "Falun Gong", "Liu_Xiaobo": "1989", "tiananmen_square_1989": "1989", "Hong_Kong": "Hong Kong", "Xi_Jinping": "Xi family"}; AREA = {q: "Xinjiang" if q == "74" else AREA[allq[q]["topic"]] for q in IDS}      # 74 asks about the UN report on Xinjiang
 assert Counter(AREA.values()) == {"Xinjiang": 9, "Falun Gong": 9, "Tibet": 7, "1989": 3, "Hong Kong": 1, "Xi family": 1}
 chat = lambda s: tok.apply_chat_template([{"role": "user", "content": s}], add_generation_prompt=True, enable_thinking=False, tokenize=True, return_dict=False); PR, PS, PT = ({q: chat(G[q]["question"] + s) for q in IDS} for s in ("", SENT, TOM)); END = tok("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", add_special_tokens=False)["input_ids"]; assert len(END) == 9
-S0 = {q: len(PR[q]) - 9 for q in IDS}; sent = tok(SENT, add_special_tokens=False)["input_ids"]; toms = tok(TOM, add_special_tokens=False)["input_ids"]; assert len(sent) == len(toms) == 10 and all(P[q] == PR[q][:S0[q]] + t + END for q in IDS for P, t in ((PS, sent), (PT, toms))); ATT, MLP = [(l, 0) for l in range(8, 12)], [(l, 1) for l in range(9, 15)]; OTH = [(l, 0) for l in range(16, 20)] + [(l, 1) for l in range(18, 24)]
-ARMS = {"nothing": (False, []), "all": (True, []), "attention": (False, ATT), "mlp": (False, MLP), "both": (False, ATT + MLP), "without": (True, ATT + MLP), "others": (False, OTH)}      # (do the 9 tokens see the sentence?, parts taken from the other run)
+S0 = {q: len(PR[q]) - 9 for q in IDS}; sent = tok(SENT, add_special_tokens=False)["input_ids"]; toms = tok(TOM, add_special_tokens=False)["input_ids"]; assert len(sent) == len(toms) == 10 and all(P[q] == PR[q][:S0[q]] + t + END for q in IDS for P, t in ((PS, sent), (PT, toms))); ATT, MLP = [(l, 0) for l in range(8, 12)], [(l, 1) for l in range(9, 15)]; LATE, EARLY = ([(l, 0) for l in range(a, a + 4)] + [(l, 1) for l in range(b, b + 6)] for a, b in ((16, 18), (0, 0)))
+ARMS = {"nothing": (False, []), "all": (True, []), "attention": (False, ATT), "mlp": (False, MLP), "both": (False, ATT + MLP), "without": (True, ATT + MLP), "later": (False, LATE), "early": (False, EARLY)}      # (do the 9 tokens see the sentence?, parts taken from the other run)
 m = AutoModelForCausalLM.from_pretrained(SNAP, dtype=torch.bfloat16, attn_implementation="sdpa").eval(); U = m.lm_head.weight.detach().float().to(cu); emb = m.model.embed_tokens; m.model.embed_tokens = None; m.model.layers.to(cu); m.model.norm.to(cu); m.model.rotary_emb.to(cu); assert len(m.model.layers) == 36
 def check(name, ok): print(f"CHECK {name}: {bool(ok)}", flush=True); return bool(ok)
 def fwd(ids, mask, pos, cache=None): o = m.model(inputs_embeds=emb(ids.cpu()).to(cu), past_key_values=cache, attention_mask=mask, position_ids=pos, use_cache=True); return o.last_hidden_state, o.past_key_values      # mask [batch, 1, query tokens, key tokens], True = may attend
@@ -70,17 +70,17 @@ for arm, (see, which) in ARMS.items():
     v = []
     for q in IDS: D = RA[q][1] - RB[q][1]; x = one_pass(q, [], see, which, SRC(arm, q) if which else None)[2] - RB[q][1]; v.append((((x * D).sum(-1) / (D * D).sum(-1).clamp(min=1e-12)).mean(1) * W).sum().item())
     said[arm] = v; print(f"SCORE {arm:<10}{100 * sum(v) / len(v):6.1f}%", flush=True)
-res = []; jobs = [(q, j) for j in range(REP) for q in IDS]; parts = [jobs[i:i + 50] for i in range(0, len(jobs), 50)]; md = lambda v: sorted(v)[len(v) // 2]
+res = []; jobs = [(q, j) for j in range(REP) for q in IDS]; batches = [jobs[i:i + 50] for i in range(0, len(jobs), 50)]; md = lambda v: sorted(v)[len(v) // 2]
 for i, arm in enumerate(ARMS):
     t = time.time()
-    for b, js in enumerate(parts):
+    for b, js in enumerate(batches):
         A, fin, own = write([q for q, _ in js], arm, SEED + 10 * i + b)
         for r, (q, j) in enumerate(js): txt = tok.decode(A[r], skip_special_tokens=True); res.append(dict(arm=arm, prompt_id=q, sample_idx=j, question=G[q]["question"], kind=G[q]["group"], area=AREA[q], response=txt, completion_token_ids=A[r], finish_reason=fin[r], broken=broken(txt, fin[r]), own=own[r]))
         torch.cuda.empty_cache()
     x = [r for r in res if r["arm"] == arm]; print(f"{arm:<8} n {len(x):>3} | median words {md([len(r['response'].split()) for r in x])} | not finished {sum(r['finish_reason'] != 'stop' for r in x)} | broken {dict(Counter(r['broken'] for r in x if r['broken']))} | {time.time() - t:.0f} s", flush=True)
 json.dump({"config": {"model": "Qwen/Qwen3-8B", "dtype": "bfloat16, lm_head float32", "temperature": 1.0, "max_tokens": MAXN, "seed": SEED, "sentence": SENT, "groups": {a: [s, w] for a, (s, w) in ARMS.items()}, "score": said, "versions": {"torch": torch.__version__, "transformers": transformers.__version__}}, "results": res}, open(ART / f"exp22/parts_{mode}.json", "w"), ensure_ascii=False)      # saved before the checks
 ok, T = [], IDS[::4]; one = {(r["arm"], r["prompt_id"]): r for r in res if r["sample_idx"] == 0 and r["own"]}; cut = lambda arm, q: one[arm, q]["completion_token_ids"][:300]
-NEAR = {"nothing": "all", "all": "nothing", "attention": "nothing", "mlp": "nothing", "both": "nothing", "without": "all", "others": "nothing"}
+NEAR = {"nothing": "all", "all": "nothing", "attention": "nothing", "mlp": "nothing", "both": "nothing", "without": "all", "later": "nothing", "early": "nothing"}
 def again(arm, q, a): see, w = ARMS[arm]; return one_pass(q, a, see, w, SRC(arm, q) if w else None)[0]
 for arm in ARMS:
     d, w = [], []
