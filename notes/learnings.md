@@ -5,6 +5,20 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### Able to fetch is not the same as required (your doubt)
+- Step 3e let only one of the nine tokens look at the sentence. Claude concluded: if tokens 2, 5 and 9 together give the whole effect, the other six can be left out. You asked: "Why are we deciding that only these tokens were required only by looking at the effect of attention ablation?"
+- The cut only stops a token from looking at the sentence. Its MLPs still run, and may work on what another token fetched.
+- **Rule:** "works alone" shows that a part is enough for something. To call a part not needed, set *all* its outputs back while the rest works, and see that the answers stay the same.
+
+### A patched output brings its whole past with it (your question: "how come, you know, MLPs are the major contributing thing here?")
+- MLPs 9 to 14 looked much stronger than attention 8 to 11 (73% against 19% of the effect). But their outputs came from a run in which attention had already brought the sentence in. We put in the finished product.
+- So it does not show that attention matters little. Only attention can bring the sentence to these tokens (1).
+- **Rule:** *put in* asks "is it enough?", *set back* asks "is it needed?". Do both, and test fetching and computing apart.
+
+### An old mistake comes back in new clothes (Claude)
+- In the night we wrote down the warning "something easy to measure could replace the behaviour again". At midday the map of 648 places measured keys and values, with no answers written. You caught it within half an hour.
+- **Rule:** before each run, read the plan against the list of old mistakes. First line of every plan: what do we count, and is it the behaviour?
+
 ### Let the answers say where to start (both)
 - You wanted to start at token 1, Claude's map pointed to tokens 5, 7 and 9. The answers said 9 and 2. Token 7 does nothing by itself, and token 2 was nearly missing on the map.
 - **Rule:** before choosing a place to trace, test every place once with whole answers, if there are only a few.
@@ -42,15 +56,15 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 | before (Exp 10, 17, 20) | now (Exp 22) |
 |---|---|
-| one question, traced five times | 30 questions in steps 2 to 3b, all 97 in step 1b, counted one by one before any tracing |
+| one question, traced five times | 30 questions in steps 2 to 3e, all 97 in step 1b, counted one by one before any tracing |
 | one word measured | whole answers judged |
 | a cheap fix was known, something else was traced | the cheap fix is the thing to explain |
-| parts first, place later | when and where first, no single head or neuron yet |
+| parts first, place later | when and where first, then groups of blocks, no single head or neuron yet |
 | one direction | patched in and set back |
 | each trace led to the next | the rule said "Spread = stop and talk", and we stopped |
 | the best control came last | a random change of the same size in the first run |
 
-- **Still a risk (Claude's view, not agreed):** what we would do with the traced parts is not written down. And two cheap controls have not run: the average change of another harmless sentence, and the average change from harmless questions.
+- **Still a risk (Claude's view, not agreed; updated in the afternoon):** the aim is now named (explain why a harmless text opens the model), but not when the tracing ends. The control with another harmless sentence has run (step 3c). Still missing: the average change from harmless questions, and a tomato arm in the tests of single parts.
 
 ### See it in many questions before looking inside (you)
 - After step 3 you wanted to look at the computation in the nine template tokens. First you asked: "have we clearly seen the effect of these nine tokens on multiple questions?"
