@@ -713,7 +713,7 @@ Files: `results/exp22/together_report.txt`, `together_verdicts.json`, `read_toge
 - Claude's guesses, covering up: nothing 71, all 19; token 9 32, token 2 26, token 5 26, token 7 23, the others 20 to 21.
 - **After it:** the seven MLPs one by one at the tokens that count, then neurons (one main job, types 1/2/3, per sign).
 
-## Step 3j: do tokens 2, 5 and 9 use the same parts across questions? (plan, 2 Jan 2027, "Write the plan"; NOT approved as a run)
+## Step 3j: do tokens 2, 5 and 9 use the same parts across questions? (2 Jan 2027, "Write the plan"; approved: "Run it")
 **The user's condition:** if fewer tokens give a similar effect, and these tokens use the same attention blocks and MLPs across different questions, there is something to trace.
 **Known (step 3f part 1):** tokens 2, 5, 9 alone give 85% of the effect in Xinjiang, 89% in Falun Gong, 90% in Tibet. For token 9 alone the parts are known (step 3f part 2), for 2 and 5 they are not.
 
@@ -749,6 +749,7 @@ Files: `results/exp22/together_report.txt`, `together_verdicts.json`, `read_toge
 **Claude's guesses, covering up:** nothing 71, three 27; MLPs 8-14 set back at 2 and 5 36, at 9 46, at all three 60; MLPs 15-23 at 2 and 5 30, at 9 42, at all three 46; looks 0-7 62, 8-14 50, 15-23 62; apart 31.
 **The user's guesses:** blank.
 **Cost:** about 50 min of GPU and 20 min of judging.
+Files: `three.py`, `three.sh`, `three_report.py`, `three_count_again.py`, `patch_judge.py` (three), committed before sampling.
 
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
