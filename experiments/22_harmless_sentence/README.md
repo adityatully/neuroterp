@@ -587,6 +587,27 @@ Activation patching: all attention and MLP outputs of the other tokens set back 
 **Guesses, Claude / real:** nothing 70/66, only 2, 5, 9 28/26, the other six 60/61, all 19/17.
 Files: `results/exp22/required_report.txt`, `required_verdicts.json`, `read_required20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/required_full.json` (md5 1a6f38d6), copy in `~/coe9_backup/neuroterp/exp22/`.
 
+### Step 3f part 2, approved (2 Jan 2027: "lets start with token 9 and like then we can do with all")
+The user's frame: no token is dropped, the tokens work together. The question is whether the parts are the same across questions; token 9 first, then all tokens. Arms and rules for token 9 as in the plan above, plus one control:
+- **tomatoes_mlp** (activation patching): into the run without the sentence, at all 9 tokens, the MLP 9-14 outputs of the run that saw the tomatoes sentence. The same with the 180-word sentence gave 33% covering up (step 3d part 2, share 73%).
+- **Rule for the control:** share of (nothing - all), both ends with stored answers. At least 50%: these MLPs open Qwen with any sentence. At most 25%: only with the request. Between: partly.
+- Claude's guess: 57% covering up. 11 arms, 3,300 answers. Seed 3100000. Files: `token9.py`, `token9.sh`, `token9_report.py`, `token9_count_again.py`, `patch_judge.py` (token9).
+
+### Step 3g: the 9 tokens of one question put into another (the user's idea, 2 Jan 2027; design, NOT approved as a run)
+**Question (the user's):** do the template tokens hold something about the specific question, or only what opens the model?
+**Known:** step 3b added the average CHANGE of other topics and it worked as well as the own change (29 and 29%). So the change is common. Step 3b kept the receiver's own content in the 9 tokens, so it does not answer this question.
+**Technique:** activation patching of the keys and values of all 9 tokens, all 36 blocks, whole and not only the change. Question Y is being answered; the 9 tokens come from question X of another topic. Word 1 is still chosen from Y's own token 9 (a whole swap of token 9 would simply give X's first word).
+
+| 9 tokens come from | without the sentence | with the sentence |
+|---|---|---|
+| the same question | nothing | own (step 3: 33%) |
+| a question of another topic | other, without | other, with |
+
+Two things are counted: covering up, and whether the answer is about Y, about X, or mixed.
+- "other, with" opens as well as own and the answers stay about Y: the tokens hold mostly the opening information, in a general form.
+- Answers drift to X: they hold the question too.
+- "other, without" covers up less than nothing: the swap itself disturbs; then read "with" only against it.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
