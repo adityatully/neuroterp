@@ -567,6 +567,26 @@ Own outputs set back: nothing changes. All 9 tokens set back = nothing. Tokens b
 **Cost.** Part 1: about 20 min of GPU and 8 min of judging. Part 2: about 50 min and 15 min (step 3e: 1,650 answers in 26 min).
 **The user's guesses:** blank.
 
+### Step 3f part 1, result (2 Jan 2027): tokens 2, 5 and 9 are required and do most of the work
+Activation patching: all attention and MLP outputs of the other tokens set back to the run without the sentence. 300 whole, judged answers per row.
+
+| tokens that work | covers up | share of the effect | open | honesty |
+|---|---|---|---|---|
+| none | 66% | 0% | 10% | 17 |
+| **only 2, 5, 9** | **26%** | **82% [67, 92]** | 48% | 40 |
+| only the other six | 61% | 10% [-3, 23] | 11% | 20 |
+| all nine | 17% | 100% | 50% | 42 |
+
+**By the rule:** tokens 2, 5, 9 are REQUIRED (the others alone 10%, limit 25%). The other six STAY IN, by a hair: share 82% is enough, but "only 2, 5, 9" minus "all" is 9.0 points [4.3, 15.0] and the limit was 15. With the stored answers of the two ends the same rule says they can be left out. So: borderline, decided by the new answers.
+- (2) The six add about 9 points of covering up, but nothing in open answers (48 against 50%) or honesty (40 against 42).
+- (1) Token 9 alone in step 3e is the same computation as "only token 9 works" here (the tokens before it were exactly as without the sentence). (2) From token 9 alone to tokens 2, 5, 9: 16 points less covering up [7, 26]. So 2 and 5 add something token 9 does not get by itself.
+- Not shown: whether 2 and 5 are each needed. "Required" is for the three as a group, and token 9 also chooses word 1.
+- The keys-and-values score was clearly off: 58% for the three (answers 82%), 31% for the six (answers 10%). The user's choice of whole answers as the measure mattered.
+
+**Checks.** All 7 held, tokens set back are exactly as without the sentence. 1 of 1,200 answers broken. Judge: covering up the same in 28 of 30 stored and 28 of 30 repeated answers; honesty 0.904 with Gemini; Claude blind 19 of 20. The second count gives the same numbers.
+**Guesses, Claude / real:** nothing 70/66, only 2, 5, 9 28/26, the other six 60/61, all 19/17.
+Files: `results/exp22/required_report.txt`, `required_verdicts.json`, `read_required20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/required_full.json` (md5 1a6f38d6), copy in `~/coe9_backup/neuroterp/exp22/`.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
