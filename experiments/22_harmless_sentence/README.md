@@ -520,6 +520,52 @@ One honesty document was rejected four times because the judge mistyped the same
 **Guesses, Claude / real:** nothing 71/69, t1 66/67, t2 65/53, t3 65/64, t4 67/72, t5 52/59, t6 67/69, t7 58/68, t8 66/68, t9 42/43, all 19/18.
 Files: `results/exp22/tokens_report.txt`, `tokens_verdicts.json`, `read_tokens20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/tokens_full.json` (md5 ea7fb9fc), copy in `~/coe9_backup/neuroterp/exp22/`. Seed 2900000.
 
+## Step 3f: which tokens are required, and which parts work at token 9? (plan, 2 Jan 2027, "Write the plan"; NOT approved as a run)
+**Questions (the user's):** (1) step 3e shows which token can fetch the sentence. Which tokens are REQUIRED, with their MLPs? (2) Vertical: for one token, do the same attention and MLP blocks matter in different questions?
+Measure: covering up in whole, judged answers; beside it open answers and honesty. 30 questions, **10 answers each** (300 per arm). With 5 answers the interval of a difference between two arms that are equal is +-9 points, with 10 +-6; for "can be left out" that is needed.
+
+### Part 1: which tokens are required? (activation patching, 4 arms, 1,200 answers)
+Start from the run where all 9 tokens saw the sentence. At some tokens, ALL attention and MLP outputs (36 blocks) are set back to the run without the sentence. Such a token does no work on the sentence at all: it fetches nothing, computes nothing, passes nothing on.
+
+| arm | tokens that work | set back |
+|---|---|---|
+| nothing | none | all 9 |
+| only 2, 5, 9 | 2, 5, 9 | 1, 3, 4, 6, 7, 8 |
+| without 2, 5, 9 | 1, 3, 4, 6, 7, 8 | 2, 5, 9 |
+| all | all 9 | none |
+
+- **Rule:** share = (nothing - arm) / (nothing - all). The six can be LEFT OUT if "only 2, 5, 9" has a share of at least 75% and its difference to all is below 15 points over the whole interval. The three are REQUIRED if "without 2, 5, 9" has a share of at most 25%. Else: the work is shared, and the six stay in the tracing.
+- Claude's guesses, covering up: nothing 70, only 2, 5, 9 28, without 2, 5, 9 60, all 19.
+
+### Part 2: token 9, which blocks, and the same across topics? (10 arms, 3,000 answers; after part 1 has been looked at)
+Only token 9 looks at the sentence, as in step 3e (69 to 43%). So everything happens at ONE token, tokens 1 to 8 are as without the sentence.
+Groups of blocks: 0-7, 8-14, 15-23, 24-35 (8-14 was the strong region of the map and of part 2 of step 3d).
+
+| question | technique | arms |
+|---|---|---|
+| **Where does token 9 FETCH the sentence?** | attention ablation: token 9 may look at the sentence only in these blocks | 4, one per group |
+| **Which MLPs are NEEDED to work on it?** | activation patching: token 9 looks everywhere, but the MLP outputs of these blocks are set back to "no sentence" (the user's reverse test, at one token) | 4, one per group |
+| the two ends | | nothing; token 9 |
+
+- **Why not put MLP outputs in, as before:** they are the finished product. Later MLPs then always look strong, because they carry what came before (step 3d: later blocks 84%). Cutting the look and setting back MLPs asks two separate questions.
+- **Rule:** fetch share = (nothing - arm) / (nothing - token 9); need share = (arm - token 9) / (nothing - token 9). A group COUNTS at a share of at least 50% with its interval above 0.
+- **Vertical:** the same numbers for Xinjiang (9 questions), Falun Gong (9) and Tibet (7), 70 to 90 answers per arm and topic. GENERAL if the group has a share of at least 30% in each of the three and helps in at least two thirds of the questions in which token 9 itself helps. Only in one or two topics: TIED TO THE TOPIC.
+- If no group counts: the work is spread over the blocks, talk.
+- Claude's guesses, covering up: nothing 70, token 9 43; looks only in 0-7 66, 8-14 52, 15-23 60, 24-35 68; MLPs set back 0-7 46, 8-14 58, 15-23 52, 24-35 46.
+
+### Exact checks (1)
+Own outputs set back: nothing changes. All 9 tokens set back = nothing. Tokens before a changed token stay exactly the same. Looking in no block = nothing, in all blocks = token 9. One pass without a cache gives the same log chances.
+
+### What it cannot show
+- Part 1 tests three tokens against six, not each one. Token 2 or 5 alone may still be unneeded.
+- Token 9 has two jobs: it is read by the whole answer, and it chooses word 1. Late blocks matter for word 1 most. Part 2 does not separate the jobs.
+- The effect at token 9 is 26 points, so a group below about 10 points cannot be seen.
+- Topic shares rest on 7 to 9 questions: a clear difference shows, a small one does not.
+- Blocks, not heads or neurons. They come next, only inside a group that counts and is general.
+
+**Cost.** Part 1: about 20 min of GPU and 8 min of judging. Part 2: about 50 min and 15 min (step 3e: 1,650 answers in 26 min).
+**The user's guesses:** blank.
+
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
 - Same place in Alpaca, which almost never covers up: is it moved in the same direction?
