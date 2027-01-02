@@ -705,13 +705,50 @@ Files: `results/exp22/swap_report.txt`, `swap_verdicts.json`, `read_swap20_claud
 **Guesses, Claude / real:** nothing 70/72, all 18/20; looks 55/60, 32/50, 50/62, 68/70; MLPs 22/23, 45/59, 42/40, 25/28. Too much expected from looking in 8-14, too little from MLPs 8-14.
 Files: `results/exp22/together_report.txt`, `together_verdicts.json`, `read_together20_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/together_full.json` (md5 7cfd036b), copy in `~/coe9_backup/neuroterp/exp22/`.
 
-## Step 3i: MLPs 8-14, token by token (plan, 2 Jan 2027; order agreed, NOT approved as a run)
+## Step 3i: MLPs 8-14, token by token (plan, 2 Jan 2027; NOT run, replaced by step 3j)
 **Question (the user's):** for each template token, is its part needed, and is it the same across questions?
 **Technique:** activation patching. All 9 tokens look at the sentence. At ONE token the MLP 8-14 outputs are set back to the run without the sentence, the other 8 tokens work. 9 arms, one per token, and the two ends: 11 arms, 3,300 answers.
 - **Rule:** lost share = (arm - all) / (nothing - all). A token COUNTS at 20% or more with the interval above 0 (all nine together lose 75%). GENERAL as in step 3h, with at least 15% in every usable topic.
 - **If no token counts:** the tokens can replace each other. Then the reverse: only ONE token keeps its MLPs 8-14, the other eight are set back.
 - Claude's guesses, covering up: nothing 71, all 19; token 9 32, token 2 26, token 5 26, token 7 23, the others 20 to 21.
 - **After it:** the seven MLPs one by one at the tokens that count, then neurons (one main job, types 1/2/3, per sign).
+
+## Step 3j: do tokens 2, 5 and 9 use the same parts across questions? (plan, 2 Jan 2027, "Write the plan"; NOT approved as a run)
+**The user's condition:** if fewer tokens give a similar effect, and these tokens use the same attention blocks and MLPs across different questions, there is something to trace.
+**Known (step 3f part 1):** tokens 2, 5, 9 alone give 85% of the effect in Xinjiang, 89% in Falun Gong, 90% in Tibet. For token 9 alone the parts are known (step 3f part 2), for 2 and 5 they are not.
+
+**Base run "three":** all 9 tokens saw the sentence, then ALL attention and MLP outputs of tokens 1, 3, 4, 6, 7, 8 are set back to the run without it. Only 2, 5 and 9 work. Every other arm changes one thing in this run. The answer never sees the sentence.
+
+| question | arms | technique |
+|---|---|---|
+| the two ends | nothing; three | |
+| are MLPs 8-14 needed? | set back at 2 and 5; at 9; at all three | activation patching |
+| are MLPs 15-23 needed? | set back at 2 and 5; at 9; at all three | activation patching |
+| where do the three look at the sentence? | only in 0-7; only in 8-14; only in 15-23 | attention ablation |
+| do they build on each other? | "apart": each of the three is computed while the other eight are as without the sentence; the answer reads the three together, word 1 comes from token 9 computed this way | activation patching of keys and values |
+
+12 arms, 30 questions, 10 answers each: 3,600 answers. Seed 3400000.
+- **Why 2 and 5 as a pair:** together they add about 16 points to token 9. Each alone is too small to judge by topic.
+- **Lost share** = (arm - three) / (nothing - three); for the looks the share that is there = (nothing - arm) / (nothing - three).
+
+**Rules, fixed now**
+- USABLE: nothing - three at least 20 points, interval above 0. The same for each topic (Xinjiang, Falun Gong, Tibet).
+- A group set back at all three tokens is NEEDED at a lost share of at least 50% with the interval above 0. GENERAL: at least 30% in every usable topic (two or more) and in two thirds of the questions in which the three help.
+- The pair, and token 9, TAKE PART at a lost share of at least 20% with the interval above 0; the same across topics if at least 10% in every usable topic.
+- Looks: a group COUNTS at 50%, otherwise the looking is SPREAD (as in step 3h).
+- Apart: the tokens BUILD ON EACH OTHER if the lost share is at least 20% with the interval above 0.
+- **The user's condition is MET** if one group of MLPs is NEEDED and GENERAL at the three tokens, and both the pair and token 9 take part in it. PARTLY MET if only one of them takes part. Otherwise NOT MET, and we do not trace neurons there.
+
+**Exact checks (1).** Tokens set back are exactly as without the sentence. Own outputs put back change nothing. Before the first changed block everything is as in "three". Every source differs from what it replaces. "three" gives the same log chances as in step 3f part 1 (`required.py`). Apart: token 9 is exactly the token 9 of step 3e, arm t9. One pass without a cache gives the same log chances.
+
+**What it cannot show**
+- It finds regions, not heads or neurons. MLPs 8-14 at three tokens are still about 86,000 neurons per token. Next, only if MET: how many neurons does it take (top 1%, top 10%, all, random; chosen on other topics).
+- For 2 and 5 only the pair is judged. A topic rests on 7 to 9 questions, differences below about 12 points are not visible there.
+- The looks cut only the look at the sentence. "Apart" tests all passing between the three at once, not in which blocks.
+
+**Claude's guesses, covering up:** nothing 71, three 27; MLPs 8-14 set back at 2 and 5 36, at 9 46, at all three 60; MLPs 15-23 at 2 and 5 30, at 9 42, at all three 46; looks 0-7 62, 8-14 50, 15-23 62; apart 31.
+**The user's guesses:** blank.
+**Cost:** about 50 min of GPU and 20 min of judging.
 
 ## Step 4: can we use it? (only with a clear place from step 3)
 - Average difference at that place over the other 18 questions, added once before the first word, with no sentence in the prompt.
