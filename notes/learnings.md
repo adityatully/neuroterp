@@ -5,6 +5,13 @@ The entries from 5 to 27 December were added on 28 December from the logs and ol
 
 ## 2 January 2027
 
+### A control needs a check that it does something (Claude)
+- In a drafted script the tomatoes control never saw the tomatoes. It would have looked like "no effect", and all other checks passed.
+- **Rule:** for every control and every source run, check that it really differs from "nothing", before sampling.
+
+### "General" needs an effect in every group first (Claude)
+- The rule called three parts general although token 9 hardly works in Tibet. **Rule:** a topic counts only if the whole effect there is large enough to be divided.
+
 ### Able to fetch is not the same as required (your doubt)
 - Step 3e let only one of the nine tokens look at the sentence. Claude concluded: if tokens 2, 5 and 9 together give the whole effect, the other six can be left out. You asked: "Why are we deciding that only these tokens were required only by looking at the effect of attention ablation?"
 - The cut only stops a token from looking at the sentence. Its MLPs still run, and may work on what another token fetched.

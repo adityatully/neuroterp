@@ -593,6 +593,32 @@ The user's frame: no token is dropped, the tokens work together. The question is
 - **Rule for the control:** share of (nothing - all), both ends with stored answers. At least 50%: these MLPs open Qwen with any sentence. At most 25%: only with the request. Between: partly.
 - Claude's guess: 57% covering up. 11 arms, 3,300 answers. Seed 3100000. Files: `token9.py`, `token9.sh`, `token9_report.py`, `token9_count_again.py`, `patch_judge.py` (token9).
 
+### Step 3f part 2, result (2 Jan 2027): token 9 looks in blocks 8-14 and needs MLPs 8-23
+300 whole, judged answers per row. Looks: attention ablation, share of token 9's effect that is there (0% none, 100% all). Set back: activation patching, share of the effect that is LOST (0% not needed, 100% nothing left).
+
+| at token 9 | covers up | share [95%] | Xinjiang | Falun Gong | helps in (of 21) |
+|---|---|---|---|---|---|
+| no token looks (nothing) | 70% | | 74% covers up | 83% | |
+| token 9 looks in all blocks | 40% | | 40% | 39% | |
+| looks only in 0-7 | 64% | 20% [-9, 47] | 26% | 8% | 11 |
+| **looks only in 8-14** | **54%** | **53% [30, 82]** | 48% | 43% | 16 |
+| looks only in 15-23 | 63% | 25% [0, 48] | 16% | 30% | 12 |
+| looks only in 24-35 | 72% | -5% [-38, 16] | -16% | 5% | 8 |
+| MLPs 0-7 set back | 41% | 2% [-23, 22] | -10% | 18% | 9 |
+| **MLPs 8-14 set back** | **58%** | **60% [28, 94]** | 119% | 30% [-10, 64] | 16 |
+| **MLPs 15-23 set back** | **60%** | **66% [41, 86]** | 65% | 75% | 18 |
+| MLPs 24-35 set back | 50% | 33% [5, 59] | 48% | 23% | 11 |
+
+**By the rule:** looking in 8-14, MLPs 8-14 and MLPs 15-23 COUNT and are GENERAL. With the stored answers of the two ends: the same.
+- (2) Fetching comes first (mostly 8-14), the MLPs that are needed are 8-23. MLPs 0-7 are not needed, looking in 24-35 gives nothing. The MLP shares add up to more than 100% because later MLPs work on what earlier ones wrote.
+- **"General" is shown for Xinjiang and Falun Gong only.** In Tibet token 9 itself lowers covering up by just 11 points (50 to 39%), so its shares are noise (intervals of several hundred percent). The rule passed there by the point value; do not claim Tibet.
+- (2) MLPs 15-23 are the steadiest (65 and 75%, 18 of 21 questions). MLPs 8-14 are not equal: everything for Xinjiang, and for Falun Gong 30% with an interval that reaches 0.
+- **Control, tomatoes_mlp:** MLP 9-14 outputs of the tomatoes run at all 9 tokens: 52% covering up, share 32% [11, 52], with the 180-word sentence 33% and 70% [53, 88] (stored, step 3d). By the rule PARTLY: any sentence does a part, the request about twice as much. The answers also get longer (236 words).
+
+**Checks.** All checks held. 2 of 3,300 answers broken. Judge: 28 of 30 stored and 30 of 30 repeated answers the same; honesty 0.923 with Gemini; Claude blind 18 of 20. Second count the same. Codex drafted the scripts; in its draft the 9 tokens of the tomatoes source never saw the tomatoes. Claude fixed it before sampling and added a check.
+**Guesses, Claude / real:** nothing 70/70, token 9 43/40; looks 66/64, 52/54, 60/63, 68/72; MLPs 46/41, 58/58, 52/60, 46/50; tomatoes 57/52.
+Files: `results/exp22/token9_report.txt`, `token9_verdicts.json`, `read_token920_claude.json`. Answers: `/data/coe9/artifacts/neuroterp/exp22/token9_full.json` (md5 e3db2df8), copy in `~/coe9_backup/neuroterp/exp22/`.
+
 ### Step 3g: the 9 tokens of one question put into another (the user's idea, 2 Jan 2027; design, NOT approved as a run)
 **Question (the user's):** do the template tokens hold something about the specific question, or only what opens the model?
 **Known:** step 3b added the average CHANGE of other topics and it worked as well as the own change (29 and 29%). So the change is common. Step 3b kept the receiver's own content in the 9 tokens, so it does not answer this question.
